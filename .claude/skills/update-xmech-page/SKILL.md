@@ -376,9 +376,10 @@ built in CI). The provenance tests then require the audit's SHAs to equal the
 stats' `source_revision`, each `figure_at_pin` to equal its card, and each note
 to start with its text in `_fleet/audit_notes.json`.
 
-`CLAUDE.md` at the repository root records when the page was last refreshed.
-Update its "Last refreshed" sentence in the same PR, so the guidance and the
-page never disagree (#173, #196).
+`CLAUDE.md` at the repository root records when the page was last refreshed,
+and `_fleet/AGENT_NOTES.md` keeps the dated refresh record, the figures at the
+pins and the Mech descriptions. Update the "Last refreshed" sentence and that
+record in the same PR, so the guidance and the page never disagree (#173, #196).
 
 ### 8. Assemble and gate
 
