@@ -27,8 +27,8 @@ links name pinned repository files. DUFMech's card links its family browser and 
 source of its count. Its native FamilyRecord corpus now has a LinkML schema, history and individual
 pages; the census still measures the frozen seed worklist.
 
-The November 15 membership observation has its own `membership_checked_at_utc`; it retains the
-November 11 corpus evidence and separately dated website reviews.
+The November 15 membership observation has its own `membership_checked_at_utc`; it retained the
+November 11 corpus evidence and the then separately dated website reviews.
 
 The November 19, 2026 website-feature re-audit (#627) rechecked all sixteen published corpus Mech
 sites against the existing 24 criteria and moved the common baseline, the top-level `checked_on` in
