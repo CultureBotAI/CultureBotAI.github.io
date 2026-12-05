@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from card_markup import card_figures, card_names, markup_problems
+from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
 from refresh_manifest import validate
 from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld
@@ -498,8 +499,13 @@ def infrastructure_markup(document, snapshot):
         member = snapshot["mechs"].get(name)
         if member is not None and member["github"] != repository:
             raise ValueError("Infrastructure repository differs from canonical membership")
-        if item["corpus"] is not None or item["site"] is not None:
-            raise ValueError("Infrastructure corpus or website requires a separate reviewed admission")
+        if item["corpus"] is not None:
+            raise ValueError("Infrastructure corpus requires a separate reviewed admission")
+        site_link = ""
+        site = item["site"]
+        validate_infrastructure_site(repository, site)
+        if site is not None:
+            site_link = f'<p><a href="{escape(site, quote=True)}">Open the {escape(name)} browser</a></p>'
         if not _text(item["description"]) or not _text(item["scope_note"]):
             raise ValueError("Infrastructure description and scope must be explicit")
         _audit_date(item["checked_on"], "infrastructure checked_on")
@@ -511,8 +517,9 @@ def infrastructure_markup(document, snapshot):
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
             f'<p><span class="badge">{badge}</span> {escape(item["description"])}</p>'
             f'<p>{escape(item["scope_note"])}</p>'
+            f'{site_link}'
             f'<p><small>Infrastructure scope checked {escape(item["checked_on"])}. '
-            f'<a href="{escape(item["evidence_url"], quote=True)}">Pinned fleet declaration</a>'
+            f'<a href="{escape(item["evidence_url"], quote=True)}">Infrastructure scope evidence</a>'
             '</small></p></article>'
         )
     return "\n".join(rows)

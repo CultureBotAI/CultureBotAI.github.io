@@ -1,21 +1,21 @@
 {
  "_revisions": {
-  "HabitatMech": "83aa5f212521389cb9c3507ded58d0bcd0a22ee0",
-  "CommunityMech": "03eab4fc6cf9ee91545e610cb8e008eaeeb20cd3",
-  "TraitMech": "69d6c885a535d38c29cd8365cd8b5cb91ba491fb",
-  "PathwayMech": "a815a1c482e4ff9c11ae4f3c619a10ebbc1fb0a5",
-  "CellStructureMech": "75c2cb82a69cc2e80ff9e833524cbfc239826a4c",
-  "ProteinTraitsMech": "4ae6338bc8147eefd5e07221ee2ad79b117a86c0",
-  "DUFMech": "17755af9c3c73a8a9d1cb472743cdd6f329b7b92",
-  "NaturalProductMech": "c1ef7d712d64b0d45d013a8369710a1b76ecb561",
-  "AntibioticMech": "f6fc3b838630c5ff1c70a8c893996cba6b0c0740",
-  "CMMMech": "000fd9c1bad8e0de32a55b4bc1554d4a86696dae",
-  "MediaIngredientMech": "67a9df2c465a8fbff9d701bc9934c58e6cda583b",
-  "CultureMech": "2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8",
-  "TaxonMech": "e287c7784ed6fe8b6ce85ad6ce26f24f4ebf502c",
-  "AIMech": "78dcdfa7ff0b44ceb19c929e657ee630aea423e0",
-  "CofactorMech": "131fc3ea47615a29bde04a3185b29f03edf2ada1",
-  "AssayMech": "95a01f4981cbdf70e2e135d55d4d8f2f464a6e12"
+  "HabitatMech": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+  "CommunityMech": "a8b26a5196e7652b88009087750fd0b594fdbaca",
+  "TraitMech": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+  "PathwayMech": "042226f2b11c1442665c11e9089bb985acff9a61",
+  "CellStructureMech": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+  "ProteinTraitsMech": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
+  "DUFMech": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+  "NaturalProductMech": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+  "AntibioticMech": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+  "CMMMech": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+  "MediaIngredientMech": "865c13d8e6be03144d555babcc4e916ba98eef68",
+  "CultureMech": "13c710defa9eddf17dab531f40b915e449f68663",
+  "TaxonMech": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
+  "AIMech": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+  "CofactorMech": "1af737829b74a619610a7ee81972357d7fe178fd",
+  "AssayMech": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e"
  },
  "edges": {
   "HabitatMech|CommunityMech": {
@@ -303,9 +303,9 @@
    ]
   },
   "CommunityMech|CellStructureMech": {
-   "n": 76,
+   "n": 77,
    "by": {
-    "NCBITaxon": 49,
+    "NCBITaxon": 50,
     "GO": 14,
     "CHEBI": 13
    },
@@ -775,12 +775,12 @@
    ]
   },
   "PathwayMech|ProteinTraitsMech": {
-   "n": 3037,
+   "n": 3053,
    "by": {
-    "UniProt": 986,
-    "CHEBI": 943,
-    "RHEA": 904,
-    "GO": 138,
+    "UniProt": 988,
+    "CHEBI": 947,
+    "RHEA": 912,
+    "GO": 140,
     "NCBITaxon": 58,
     "KEGG": 8
    },
@@ -800,13 +800,13 @@
    ]
   },
   "PathwayMech|NaturalProductMech": {
-   "n": 135,
+   "n": 136,
    "by": {
     "CHEBI": 81,
     "NCBITaxon": 27,
     "UniProt": 16,
     "RHEA": 9,
-    "MIBiG": 2
+    "MIBiG": 3
    },
    "ex": [
     {
@@ -910,9 +910,9 @@
    ]
   },
   "PathwayMech|TaxonMech": {
-   "n": 116,
+   "n": 117,
    "by": {
-    "NCBITaxon": 109,
+    "NCBITaxon": 110,
     "UniProt": 6,
     "CHEBI": 1
    },
@@ -989,9 +989,9 @@
    ]
   },
   "CellStructureMech|NaturalProductMech": {
-   "n": 51,
+   "n": 52,
    "by": {
-    "NCBITaxon": 42,
+    "NCBITaxon": 43,
     "CHEBI": 6,
     "UniProt": 3
    },
@@ -1099,9 +1099,9 @@
    ]
   },
   "CellStructureMech|TaxonMech": {
-   "n": 175,
+   "n": 176,
    "by": {
-    "NCBITaxon": 172,
+    "NCBITaxon": 173,
     "UniProt": 2,
     "GO": 1
    },
@@ -1738,13 +1738,13 @@
   "TraitMech|NCBITaxon": 579,
   "TraitMech|PATO": 49,
   "TraitMech|UniProt": 234,
-  "PathwayMech|CHEBI": 281,
-  "PathwayMech|GO": 185,
+  "PathwayMech|CHEBI": 283,
+  "PathwayMech|GO": 187,
   "PathwayMech|KEGG": 8,
-  "PathwayMech|MIBiG": 3,
-  "PathwayMech|NCBITaxon": 281,
-  "PathwayMech|RHEA": 170,
-  "PathwayMech|UniProt": 261,
+  "PathwayMech|MIBiG": 4,
+  "PathwayMech|NCBITaxon": 284,
+  "PathwayMech|RHEA": 172,
+  "PathwayMech|UniProt": 263,
   "CellStructureMech|CHEBI": 37,
   "CellStructureMech|GO": 1015,
   "CellStructureMech|InterPro": 164,

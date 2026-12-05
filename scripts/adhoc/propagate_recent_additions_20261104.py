@@ -34,7 +34,7 @@ def main():
         for number, record in enumerate(row['records'], 1):
             label = record['label'].replace('[', '\\[').replace(']', '\\]')
             section += f"{number}. **[{label}]({record['url']})** (`{record['id']}`, added {record['added_date']})\n"
-        section += '\nSee all fourteen Mechs\' recent additions on the [X-Mech Suite overview](/mechs/#recent-additions).\n\n'
+        section += "\nSee recent additions across all " + str(len(rows)) + " Mechs on the [X-Mech Suite overview](/mechs/#recent-additions).\n\n"
         path = ROOT / filename
         text = path.read_text()
         prefix, remainder = text.split('## Recent Additions', 1)

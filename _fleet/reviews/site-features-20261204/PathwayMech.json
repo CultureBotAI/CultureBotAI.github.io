@@ -1,0 +1,172 @@
+{
+  "mech": "PathwayMech",
+  "baseline_revision": "d2f73822d650851193ce541d68c8ebd8ffac4907",
+  "deployment_before": {
+    "id": 8246624487,
+    "sha": "042226f2b11c1442665c11e9089bb985acff9a61",
+    "created_at": "2026-12-03T04:32:03Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T04:34:06Z",
+    "http_status": 200,
+    "last_modified": "Thu, 03 Dec 2026 04:33:59 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:08 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/PathwayMech/pages/index.html": {
+      "http": 200,
+      "title": "PathwayMech",
+      "body_length": 1848,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Part of the CultureBotAI Mech knowledge bases. Explore all Mech projects",
+      "links": 20,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/browse.html": {
+      "http": 200,
+      "title": "PathwayMech records",
+      "body_length": 28746,
+      "counts": [
+        "285 of 285 pathways match"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 288,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "pathway-type",
+        "pathway-taxon",
+        "pathway-grounding",
+        "pathway-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=glycolysis": {
+      "http": 200,
+      "title": "PathwayMech records",
+      "body_length": 5716,
+      "counts": [
+        "1 of 285 pathways match"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 288,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "pathway-type",
+        "pathway-taxon",
+        "pathway-grounding",
+        "pathway-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html": {
+      "http": 200,
+      "title": "4-aminobenzoate biosynthesis I",
+      "body_length": 12146,
+      "counts": [
+        "16 nodes \u00b7 16 relationships \u00b7 59% size."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 68,
+      "visible_rows": 33,
+      "svg_shapes": 20,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "graph-node-picker"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/records/GO_0036040.html": {
+      "http": 200,
+      "title": "curcumin catabolic process",
+      "body_length": 14881,
+      "counts": [
+        "12 nodes \u00b7 17 relationships \u00b7 48% size."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 74,
+      "visible_rows": 29,
+      "svg_shapes": 23,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "graph-node-picker"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:43:08.788410+00:00",
+  "actions": {
+    "initial": {
+      "counts": [
+        "285 of 285 pathways match"
+      ],
+      "visible_rows": 0
+    },
+    "known_identifier": {
+      "counts": [
+        "1 of 285 pathways match"
+      ],
+      "visible_rows": 0
+    },
+    "no_match": {
+      "counts": [
+        "0 of 285 pathways match"
+      ],
+      "visible_rows": 0
+    },
+    "filter": {
+      "counts": [
+        "2 of 285 pathways match"
+      ],
+      "visible_rows": 0
+    },
+    "sort": {
+      "counts": [
+        "2 of 285 pathways match"
+      ],
+      "visible_rows": 0
+    },
+    "reset": {
+      "counts": [
+        "285 of 285 pathways match"
+      ],
+      "visible_rows": 0
+    }
+  },
+  "deployment_after": {
+    "id": 8246624487,
+    "sha": "042226f2b11c1442665c11e9089bb985acff9a61",
+    "created_at": "2026-12-03T04:32:03Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T04:34:06Z",
+    "http_status": 200,
+    "last_modified": "Thu, 03 Dec 2026 04:33:59 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:26 GMT"
+  }
+}

@@ -40,7 +40,11 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn('data-infrastructure="EdgeMech"', page)
         self.assertIn('<tr><th scope="row">EdgeMech</th>', page)
         self.assertIn("The manifest also declares one infrastructure member: EdgeMech.", page)
-        self.assertIn("No published scientific corpus or Pages browser", page)
+        site = self.infrastructure["members"]["EdgeMech"]["site"]
+        self.assertEqual(site, "https://culturebotai.github.io/EdgeMech/")
+        self.assertEqual(page.count(f'href="{site}"'), 1)
+        self.assertIn(f'<a href="{site}">Open the EdgeMech browser</a>', page)
+        self.assertIn("10,000 occurrences", page)
         self.assertIn("not independent scientific approvals", page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertNotIn("EdgeMech", card_figures(page))
@@ -67,13 +71,36 @@ class InfrastructureMembershipTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "separate from corpus"):
             self.render()
 
-    def test_invented_corpus_or_site_requires_separate_review(self):
-        for key, value in (("corpus", 0), ("site", "https://example.org")):
-            with self.subTest(key=key):
-                changed = deepcopy(self.infrastructure)
-                changed["members"]["EdgeMech"][key] = value
-                with self.assertRaisesRegex(ValueError, "separate reviewed admission"):
-                    infrastructure_markup(changed, self.inputs[1])
+    def test_invented_corpus_requires_separate_review(self):
+        self.infrastructure["members"]["EdgeMech"]["corpus"] = 0
+        with self.assertRaisesRegex(ValueError, "separate reviewed admission"):
+            infrastructure_markup(self.infrastructure, self.inputs[1])
+
+    def test_legacy_null_site_and_fleet_declaration_still_render(self):
+        member = self.infrastructure["members"]["EdgeMech"]
+        member.update(site=None, evidence_url=self.inputs[1]["source"]["url"])
+        page = self.render()
+        self.assertNotIn("https://culturebotai.github.io/EdgeMech/", page)
+        self.assertIn(f'<a href="{member["evidence_url"]}">Infrastructure scope evidence</a>', page)
+
+    def test_browser_link_uses_the_reviewed_repository_path(self):
+        member = self.infrastructure["members"]["EdgeMech"]
+        for site in ("https://culturebotai.github.io/EdgeMech",
+                     "https://culturebotai.github.io/EdgeMech/browser/index.html"):
+            with self.subTest(site=site):
+                member["site"] = site
+                self.assertIn(f'href="{site}"', infrastructure_markup(self.infrastructure, self.inputs[1]))
+
+    def test_invalid_infrastructure_browser_url_is_rejected(self):
+        member = self.infrastructure["members"]["EdgeMech"]
+        for site in ("", False, "javascript:alert(1)", "https://example.org/EdgeMech/",
+                     "http://culturebotai.github.io/EdgeMech/", "https://culturebotai.github.io/EdgeMechElse/",
+                     "https://culturebotai.github.io/EdgeMech/../Other/", "https://culturebotai.github.io/EdgeMech/%2e%2e/Other/",
+                     "https://culturebotai.github.io/EdgeMech/browser name"):
+            with self.subTest(site=site):
+                member["site"] = site
+                with self.assertRaisesRegex(ValueError, "GitHub Pages URL for its repository"):
+                    infrastructure_markup(self.infrastructure, self.inputs[1])
 
     def test_repository_and_scope_fields_fail_closed(self):
         for mutation in (lambda item: item.update(repository="CultureBotAI/WrongMech"),
@@ -87,6 +114,8 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
     def test_infrastructure_scope_evidence_is_independent_of_membership_pin(self):
         member = self.infrastructure["members"]["EdgeMech"]
+        self.assertRegex(member["evidence_url"],
+                         r"^https://github\.com/CultureBotAI/EdgeMech/blob/[a-f0-9]{40}/docs/public-sample-browser\.md$")
         self.inputs[1]["source"]["revision"] = "f" * 40
         self.inputs[1]["source"]["url"] = (
             "https://github.com/CultureBotAI/culturebotai-claw/blob/"

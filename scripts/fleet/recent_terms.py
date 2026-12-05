@@ -15,6 +15,8 @@ import subprocess
 import sys
 import urllib.parse
 
+import yaml
+
 import build_subsets
 import duf_records
 from roots import ORDER, mech_root, record_paths, revision, unchanged
@@ -68,6 +70,12 @@ def _record_url(mech: str, rev: str, rel_path: str, full_path: str, doc_id: str,
 
 def _display_identity(mech: str, full_path: str, text: str) -> tuple[str, str]:
     doc_id, label, _ = build_subsets.record_identity(full_path, text, mech)
+    if mech == "MediaIngredientMech":
+        # The permanent ID can follow the ingredient's complete curation history.
+        record = yaml.safe_load(text)
+        native_id = record.get("mim_id") if isinstance(record, dict) else None
+        if isinstance(native_id, str) and native_id.strip():
+            doc_id = native_id.strip()
     if mech == "AIMech" and doc_id and label.endswith(" · " + doc_id):
         label = label[: -len(" · " + doc_id)]
     if mech == "CultureMech":

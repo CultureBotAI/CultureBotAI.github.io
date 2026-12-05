@@ -77,24 +77,19 @@ Content pages use Jekyll front matter with `layout`, `title`, `description` and
 
 ### The X-Mech Suite page
 
-The November 12, 2026 integration combines the November 11 corpus refresh with
-the verified CofactorMech and AssayMech browser launches. All sixteen live card
-sources and 54 cross-reference links were rechecked; subsequent repository
-changes did not alter the measured corpora. Website-feature observations keep
-their evidenced November 9 baseline and separate November 12 new-site audits
-(#571), rather than being redated from deployment metadata alone.
+The December 5, 2026 UTC snapshot covers all sixteen corpus Mechs. The website
+feature table records its own baseline and the dates of later browser checks.
 The suite has sixteen corpus Mechs, all under https://github.com/CultureBotAI,
 plus the orchestrator `culturebotai-claw` and separately declared infrastructure.
-The November 7, 2026 membership-only update added EdgeMech as infrastructure,
-and the November 15, 2026 membership-only update pins `culturebotai-claw` at
-`b00b8661076a5e3ad494389a4805e8344fd11e98` (CLAW PR #1280, a merge dependency).
-Its checked infrastructure scope is in
-`_fleet/infrastructure.json`: no scientific corpus or Pages browser enters this
-audit, and it does not contribute a corpus count, pin or historical PR total.
+The refresh pins `culturebotai-claw` at
+`763a4e1cb723300911f0ae217d97b5e07e4ad7f5`. EdgeMech publishes a separate
+browser for KG-Microbe release-edge samples.
+Its checked infrastructure scope is in `_fleet/infrastructure.json`.
+The sixteen scientific corpora supply the record and website-feature tables.
 Infrastructure gets a repository description and canonical capability
 row, without a numeric card, graph node or website-feature verdict. Three corpus
 Mechs have pages here; thirteen link to their own GitHub Pages sites.
-CofactorMech and AssayMech's website verdicts have their own November 12, 2026 review; their corpus pins and record links remain unchanged. CMMMech and AIMech began publishing theirs on October 12, 2026; their heatmap record links name pinned repository files. DUFMech's card links its family browser and seed
+CMMMech and AIMech began publishing their browsers on October 12, 2026; their heatmap record links name pinned repository files. DUFMech's card links its family browser and seed
 snapshot, the source of its count. Its native FamilyRecord corpus now has a
 LinkML schema, history and individual pages; the census still measures the
 frozen seed worklist. CLAW membership is read from `_fleet/data/manifest.json`, independently of
@@ -104,8 +99,6 @@ nor a website feature verdict implies admission.
 Public membership is projected by the committed CLAW `FleetManifest.public()`
 API before serialization and aggregation. The site uses that snapshot as its
 allowlist, including for repository requests; do not add a private-name denylist.
-The November 15 membership observation has its own `membership_checked_at_utc`;
-it retains the November 11 corpus evidence and separately dated website reviews.
 
 `mechs.md` (`/mechs/`) is **generated**. Edit its sources, never the page:
 `_fleet/mechs_template.md` (prose, cards, the cross-reference list),
@@ -177,11 +170,11 @@ Sources, refreshed differently:
   date and other sites unchanged. Schema-documentation prose reflects the
   website verdict, never an inference about whether a repository has a schema.
 
-The November 11, 2026 refresh pins all sixteen Mechs (common acquisition bound
-2026-11-11 19:59 UTC). All participate in the census, overlap assets and
-repository statistics, including PathwayMech's 282 records, DUFMech's 8,296
+The December 5, 2026 (UTC) refresh pins all sixteen Mechs (common acquisition bound
+2026-12-05 07:42 UTC). All participate in the census, overlap assets and
+repository statistics, including PathwayMech's 285 records, DUFMech's 8,296
 seed families, CofactorMech's 14 cofactor records, CMMMech's 713 material records,
-AssayMech's 9 assay records and AIMech's 1,929 concepts.
+AssayMech's 9 assay records and AIMech's 1,932 concepts.
 TraitMech has 1,130 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in
 #87. Shared identifiers draw vocabulary chords; direct-reference arrows require
 committed evidence as described in `_fleet/README.md`. DUFMech's retained
@@ -211,7 +204,7 @@ maintained concepts without a source that states it.
 - **AssayMech** (https://culturebotai.github.io/AssayMech/) - microbiological diagnostic and operational analytical assays grounded in METPO, with operational assays linked to CMMMech material records.
 - **MediaIngredientMech** (`/mediaingredientmech/`) - LLM-assisted curation of media-ingredient mappings; its records map mostly to ChEBI, then MeSH, NCIT, MicrO, FOODON and ENVO. Where curation found no ontology term, about 175 mapped ingredients carry kg-microbe registry ids, mostly for preparations and mixtures, and about 85 carry CAS Registry Numbers; about 55 more carry kg-microbe placeholder ids pending curation. None map to PubChem or METPO (#150, #186, #215).
 - **CultureMech** (`/culturemech/`) - versioned, ontology-grounded culture-media recipes from MediaDive, TogoMedium, KOMODO and the major collections.
-- **AIMech** (https://culturebotai.github.io/AIMech/, repository https://github.com/CultureBotAI/AIMech) - AI concepts, with 442 imported AIO records and 1,487 maintained concepts. Its website first deployed on October 12, 2026; heatmap record links point to pinned repository files.
+- **AIMech** (https://culturebotai.github.io/AIMech/, repository https://github.com/CultureBotAI/AIMech) - AI concepts, with 442 imported AIO records and 1,490 maintained concepts. Its website first deployed on October 12, 2026; heatmap record links point to pinned repository files.
 
 Wherever the suite is enumerated (index.md, resources.md, each page's Related
 Tools), list all sixteen and link to `/mechs/`. Name ontologies consistently across
