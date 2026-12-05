@@ -78,8 +78,9 @@ flow from recipes to ingredients to communities.
 
 Last refreshed: corpus pins of November 11, 2026 (common acquisition bound 2026-11-11 19:59 UTC),
 integrated on November 12, 2026; membership-only update of November 15, 2026, pinning
-`culturebotai-claw` at `b00b8661076a5e3ad494389a4805e8344fd11e98`. A refresh updates this line and
-the record in [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) together.
+`culturebotai-claw` at `b00b8661076a5e3ad494389a4805e8344fd11e98`; website-feature re-audit of
+November 19, 2026 (#627), which left the pins unchanged. A refresh updates this line and the
+record in [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) together.
 
 Read [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) before you refresh, check or audit the suite
 page, run a membership-only update, change its pipeline (`_fleet/`, `scripts/fleet/`,

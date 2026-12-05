@@ -13,7 +13,7 @@ or website statements, it means this file as well; update it in the same pull re
 The November 12, 2026 integration combines the November 11 corpus refresh with the verified
 CofactorMech and AssayMech browser launches. All sixteen live card sources and 54 cross-reference
 links were rechecked; subsequent repository changes did not alter the measured corpora.
-Website-feature observations keep their evidenced November 9 baseline and separate November 12
+Website-feature observations then kept their evidenced November 9 baseline and separate November 12
 new-site audits (#571), rather than being redated from deployment metadata alone. The November 7,
 2026 membership-only update added EdgeMech as infrastructure, and the November 15, 2026
 membership-only update pins `culturebotai-claw` at `b00b8661076a5e3ad494389a4805e8344fd11e98` (CLAW
@@ -21,7 +21,7 @@ PR #1280, a merge dependency). Its checked infrastructure scope is in `_fleet/in
 no scientific corpus or Pages browser enters this audit, and it does not contribute a corpus count,
 pin or historical PR total. Infrastructure gets a repository description and canonical capability
 row, without a numeric card, graph node or website-feature verdict. CofactorMech and AssayMech's
-website verdicts have their own November 12, 2026 review; their corpus pins and record links remain
+website verdicts had their own November 12, 2026 review; their corpus pins and record links remain
 unchanged. CMMMech and AIMech began publishing theirs on October 12, 2026; their heatmap record
 links name pinned repository files. DUFMech's card links its family browser and seed snapshot, the
 source of its count. Its native FamilyRecord corpus now has a LinkML schema, history and individual
@@ -29,6 +29,13 @@ pages; the census still measures the frozen seed worklist.
 
 The November 15 membership observation has its own `membership_checked_at_utc`; it retains the
 November 11 corpus evidence and separately dated website reviews.
+
+The November 19, 2026 website-feature re-audit (#627) rechecked all sixteen published corpus Mech
+sites against the existing 24 criteria and moved the common baseline, the top-level `checked_on` in
+`_fleet/data/site_features.json`, to that date. It replaced the November 9 baseline and both
+November 12 site reviews, so no site now carries its own `checked_on` or `scope`. Corpus pins,
+census assets, card figures and public membership were unchanged. Its evidence is in
+`_fleet/reviews/site-features-20261119/`.
 
 ## Build outputs and the heatmap
 

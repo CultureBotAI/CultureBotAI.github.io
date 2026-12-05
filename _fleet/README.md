@@ -439,7 +439,7 @@ The November 12 integration rechecked all sixteen live card sources and all
 54 cross-reference evidence links, and incorporated the separately reviewed
 CofactorMech and AssayMech browser launches. Repository comparisons found no
 subsequent changes to the measured corpora, so the November 11 corpus pins
-remain intact. Website-feature observations retain their documented November 9
+remain intact. Until the November 19 re-audit (#627), website-feature observations kept their documented November 9
 baseline and separate November 12 new-site audits; deployment metadata alone
 does not redate a browser review (#571). See `reviews/refresh-20261112/` and
 `reviews/site-launch-20261112/` for the retained checks and limitations.
