@@ -337,6 +337,22 @@ class GapBuildTests(unittest.TestCase):
         self.assertEqual(manifest["infrastructure"], projected)
         self.assertIn("EdgeMech", summary)
         self.assertIn("Shared curation infrastructure (no scientific corpus)", summary)
+        site = infra["members"]["EdgeMech"]["site"]
+        self.assertEqual(projected[0]["site"], site)
+        self.assertIn(f'<a href="{site}">Open the EdgeMech browser</a>', summary)
+        self.assertNotIn("EdgeMech", [s["name"] for s in manifest["sources"]])
+        self.assertEqual(manifest["counts"]["items"], len(self.snapshot["items"]))
+
+        historical = copy.deepcopy(infra)
+        historical["members"]["EdgeMech"]["site"] = None
+        old_projection = build.validate_infrastructure(historical, self.snapshot["sources"])
+        self.assertNotIn("site", old_projection[0])
+        self.assertNotIn(site, build.summary_html(self.snapshot["sources"], manifest["counts"], old_projection))
+
+        wrong_site = copy.deepcopy(infra)
+        wrong_site["members"]["EdgeMech"]["site"] = "https://culturebotai.github.io/TraitMech/"
+        with self.assertRaisesRegex(ValueError, "GitHub Pages URL for its repository"):
+            build.validate_infrastructure(wrong_site, self.snapshot["sources"])
 
         overlap = copy.deepcopy(infra)
         overlap["members"]["TraitMech"] = copy.deepcopy(overlap["members"]["EdgeMech"])

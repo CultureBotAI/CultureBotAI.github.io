@@ -9,7 +9,7 @@ import re
 from card_markup import card_figures, card_names, markup_problems
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
 from refresh_manifest import validate
-from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld
+from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld, validate_infrastructure_site
 
 REPO = Path(__file__).resolve().parents[2]
 FLEET = REPO / "_fleet"
@@ -502,13 +502,8 @@ def infrastructure_markup(document, snapshot):
             raise ValueError("Infrastructure corpus requires a separate reviewed admission")
         site_link = ""
         site = item["site"]
+        validate_infrastructure_site(repository, site)
         if site is not None:
-            owner, project = repository.rstrip("/").split("/")
-            pages_root = f"https://{owner.lower()}.github.io/{project}"
-            # Permit the project root or a canonical browser path beneath it.
-            path = r"(?:/(?!\.{1,2}(?:/|$))[\w.~-]+)*/?"
-            if not isinstance(site, str) or not re.fullmatch(re.escape(pages_root) + path, site, re.ASCII):
-                raise ValueError("Infrastructure site must be a GitHub Pages URL for its repository")
             site_link = f'<p><a href="{escape(site, quote=True)}">Open the {escape(name)} browser</a></p>'
         if not _text(item["description"]) or not _text(item["scope_note"]):
             raise ValueError("Infrastructure description and scope must be explicit")

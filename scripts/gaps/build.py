@@ -15,7 +15,7 @@ import re
 import tempfile
 
 from analytics import build_analytics_document, normalize_attach_layer
-from roots import public_members
+from roots import public_members, validate_infrastructure_site
 from snapshot import (ROOT, ORDER, contains_unlisted_mech, digest, is_withheld, json_bytes,
                       load_exporter, matches, publication_allowed, validate_public_sources,
                       write_atomic)
@@ -153,8 +153,10 @@ def validate_infrastructure(infrastructure, sources):
             raise ValueError("Withheld Mech in infrastructure declaration")
         if name not in declared_public or member.get("repository") != declared_public[name]["github"]:
             raise ValueError("Infrastructure member must match canonical public manifest")
-        if member.get("corpus") is not None or member.get("site") is not None:
-            raise ValueError("Invented corpus or site requires separate reviewed admission")
+        if member.get("corpus") is not None:
+            raise ValueError("Infrastructure corpus requires separate reviewed admission")
+        site = member.get("site")
+        validate_infrastructure_site(member["repository"], site)
         for key in ("description", "scope_note", "evidence_url"):
             if not isinstance(member.get(key), str) or not member[key].strip():
                 raise ValueError(f"Infrastructure member missing {key}: {name}")
@@ -167,6 +169,7 @@ def validate_infrastructure(infrastructure, sources):
             "name": name,
             "repository": member["repository"],
             "repository_url": f"https://github.com/{member['repository']}",
+            **({"site": site} if site is not None else {}),
             "description": member["description"].strip(),
             "scope_note": member["scope_note"].strip(),
             "checked_on": checked_on,
@@ -202,9 +205,12 @@ def summary_html(sources, counts, infrastructure=None):
     if infrastructure:
         lines.append('<div class="gap-static-infrastructure"><h3>Shared curation infrastructure (no scientific corpus)</h3><ul>')
         for member in infrastructure:
+            site_link = (f'<a href="{esc(member["site"], quote=True)}">Open the {esc(member["name"])} browser</a>. '
+                         if member.get("site") else "")
             lines.append(
                 f'<li><a href="{esc(member["repository_url"], quote=True)}">{esc(member["name"])}</a>: '
                 f'{esc(member["description"])} {esc(member["scope_note"])} '
+                f'{site_link}'
                 f'Checked {esc(member["checked_on"])} '
                 f'(<a href="{esc(member["evidence_url"], quote=True)}">scope evidence</a>).</li>'
             )
