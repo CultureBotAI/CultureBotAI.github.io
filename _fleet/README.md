@@ -11,9 +11,8 @@
 - `data/manifest.json` — membership and all capability declarations from a pinned
   commit of CLAW's canonical manifest, plus the canonical artifact count.
 - `infrastructure.json` — explicit infrastructure members and checked scope,
-  separate from scientific corpora. EdgeMech has a repository and canonical
-  capability row, with no numeric corpus card, graph node or published browser
-  in this audit. Admission to the corpus census requires a separate review.
+  separate from scientific corpora. EdgeMech has a capability row and a linked
+  public sample browser. Admission to the corpus census requires a separate review.
 - `data/site_features.json` — the hand-curated website feature table, judged on the live
   sites on `checked_on` rather than at the repository pins. Top level: `checked_on` (ISO
   date), `scope` (what was checked and how), `groups` (each `title` with its `features`, in
@@ -51,8 +50,8 @@
   The November 19, 2026 full feature-only revalidation covers all sixteen published
   corpus sites and moves the common feature baseline to that date; its retained
   [observations, independent reviews and arbitration](reviews/site-features-20261119/README.md)
-  are separate from the unchanged corpus census and pins. EdgeMech's proposed
-  sample browser is tracked in its own PR and is not counted as published here.
+  document that baseline. EdgeMech publishes a [release-edge sample browser](https://culturebotai.github.io/EdgeMech/)
+  in its role as infrastructure. The feature matrix covers the sixteen corpus sites.
 - `audit_notes.json` — hand-checked explanations of each source and its counted
   entities. PathwayMech records, DUFMech seed families, CofactorMech cofactors
   and AssayMech assays use the same pinned census, statistics and site-audit
@@ -62,9 +61,8 @@
 ## Membership and capability updates
 
 The site lists sixteen corpus Mechs and separate infrastructure members.
-The November 7, 2026 membership-only update added EdgeMech as infrastructure,
-and the November 15, 2026 membership-only update pins CLAW at
-`b00b8661076a5e3ad494389a4805e8344fd11e98`: the canonical snapshot declares
+The December 5, 2026 UTC refresh pins CLAW at
+`763a4e1cb723300911f0ae217d97b5e07e4ad7f5`. The canonical snapshot declares
 17 public members (all sixteen corpus Mechs plus EdgeMech infrastructure), 26 governed
 artifacts and 29 capabilities, including record-review declarations and the
 `evidence_reference_validation` contract (enabled for MediaIngredientMech,
@@ -81,13 +79,7 @@ DUFMech's contribution to that census is a measured seed worklist, labeled as
 families rather than curated mechanism records. Its schema-documentation prose
 uses the website feature verdict, not membership or an inferred schema absence.
 
-This pin is the published public-projection candidate in
-[CLAW #1280](https://github.com/CultureBotAI/culturebotai-claw/pull/1280), which
-must merge before this site change. It replaces the integration dependency in
-site #551 without restoring that PR's obsolete pending-admission descriptions.
-CofactorMech and AssayMech retain their admitted corpora, numeric cards and
-separately reviewed browsers. Knowledge-gap snapshot, vocabulary and built assets
-keep their existing contract pin and bytes.
+The knowledge-gap snapshot and its vocabulary use a separately pinned contract.
 
 `refresh_manifest.py` loads the committed canonical package and calls
 `FleetManifest.public()` before serializing identities or counting applicable
@@ -259,8 +251,8 @@ These evidence leads do not establish functional validation or kg-microbe ingest
 
 ## Vocabulary census updates
 
-The November 11, 2026 census measures all sixteen Mechs. PathwayMech contributes
-282 pathway records. CofactorMech contributes 14 cofactor records and AssayMech
+The December 5, 2026 (UTC) census measures all sixteen Mechs. PathwayMech contributes
+285 pathway records. CofactorMech contributes 14 cofactor records and AssayMech
 contributes 9 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
 JSON worklist, with Pfam and InterPro identifiers read from their typed fields.
 A worklist row is one measured family; the JSON container and its redundant TSV
@@ -275,7 +267,7 @@ its vocabulary can be measured. `duf_records.py` validates the selected dated
 worklist and its manifest before projecting individual family documents.
 `record_paths` tracks physical provenance; `record_documents` and the census's
 record counts represent logical records, including those worklist rows. AIMech
-adds 442 imported `data/aio/*.yaml` concepts and 1,487 maintained
+adds 442 imported `data/aio/*.yaml` concepts and 1,490 maintained
 `data/curated/*.yaml` concepts. Its AIO identifiers are vocabulary terms;
 arXiv identifiers are citations. Neither addition changes the smaller namespace
 set used for shared-term graph edges.
@@ -411,8 +403,8 @@ and vocabulary name. Rows sort from most to fewest vocabularies used, with ties
 retaining the biological scale order.
 The table includes measured numeric rows for every suite member, including
 PathwayMech and DUFMech.
-Every cell opens the summary below the table. All 357 populated cells across 163 vocabularies at the
-November 11 pins have record-list assets, including DOI,
+Every cell opens the summary below the table. All populated cells at the
+current pins have record-list assets, including DOI,
 PMID and other citation namespaces. Each list reports the full distinct-record
 total and shows up to 300 record links; repeated occurrences in one record still
 count separately in the heatmap. Zero cells show an empty summary without
@@ -433,18 +425,13 @@ defines the namespace and the same model/reaction identifiers carried by
 PathwayMech. The identifier namespace is counted separately from ontology
 terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
 
-## Published-site refresh (November 11, 2026)
+## Published-site refresh (December 5, 2026 (UTC))
 
-The November 12 integration rechecked all sixteen live card sources and all
-54 cross-reference evidence links, and incorporated the separately reviewed
-CofactorMech and AssayMech browser launches. Repository comparisons found no
-subsequent changes to the measured corpora, so the November 11 corpus pins
-remain intact. Website-feature observations retain their documented November 9
-baseline and separate November 12 new-site audits; deployment metadata alone
-does not redate a browser review (#571). See `reviews/refresh-20261112/` and
-`reviews/site-launch-20261112/` for the retained checks and limitations.
+The December refresh adds three AIMech concepts and three PathwayMech pathways
+to the card totals. Feature observations use the review dates in
+`data/site_features.json`.
 
-All sixteen Mechs and `culturebotai-claw` were pinned at their published `main` revisions on November 11, 2026 (common acquisition bound 2026-11-11 19:59 UTC). The census, shared-term subsets, heatmap record lists,
+All sixteen Mechs and `culturebotai-claw` were pinned at their published `main` revisions on December 5, 2026 (UTC) (common acquisition bound 2026-12-05 07:42 UTC). The census, shared-term subsets, heatmap record lists,
 repository statistics and `data/site_audit.json` record the same revisions across all sixteen Mechs; provenance checks reject a
 mixture of snapshots. The corpora are read from isolated snapshots of committed
 Git blobs, never from shared checkouts' uncommitted files.
@@ -471,12 +458,12 @@ DUFMech's 8,296 rows describe 6,127 unknown candidates, 373 historical DUFs and
 describe metadata and naming history, not functional validation. All families
 remain UNSCORED. Native family records with schema, evidence and history do
 not replace the worklist in this census. AIMech counts 442 imported AIO concepts
-and 1,487 maintained concepts; their NOT_REVIEWED/DRAFT states do not imply
+and 1,490 maintained concepts; their NOT_REVIEWED/DRAFT states do not imply
 scientific review. CofactorMech contributes 14 cofactor records (six coenzymes,
 five metal ions and three prosthetic groups) and AssayMech contributes 9 assay
 records (six METPO concepts and three operational assays). The aggregate label includes records, seed families and concepts.
-PathwayMech contributes 282 records,
-14,838 mechanistic edges and 105 taxa. Its KGX and SSSOM products are available in
+PathwayMech contributes 285 records,
+14,871 mechanistic edges and 106 taxa. Its KGX and SSSOM products are available in
 the repository; their existence does not establish ingestion into kg-microbe.
 
 CellStructureMech's pin contains 1,022 records, 873 GO-grounded, and TraitMech's
@@ -498,7 +485,7 @@ Follow client-side meta refreshes from site roots to `pages/` or `app/`. Read
 JavaScript-backed figures from their data files: MediaIngredientMech uses
 `data/ingredients.json` (2,956 ingredients; 2,611 MAPPED), and ProteinTraitsMech
 uses `data/facets.json` (429,421 records; 34 source labels). ProteinTraitsMech's
-static HTML states 429,291 while runtime `data/facets.json` and the YAML corpus have 429,421.
+landing page, runtime `data/facets.json` and the YAML corpus agree on 429,421.
 
 Reviewed-record counts are reported only where the measured corpus has a
 schema-defined status that can mark a record REVIEWED. DUFMech's seed worklist has no such field even
@@ -507,7 +494,7 @@ REVIEWED-bearing status still receives its merged-PR count and pinned
 provenance, rather than an invented zero reviewed count. All sixteen repositories
 participate in statistics collection.
 
-The CLAW governance snapshot at aed6275 declares 17 public members (sixteen corpus
+The CLAW governance snapshot at 763a4e1 declares 17 public members (sixteen corpus
 Mechs plus EdgeMech curation infrastructure), 26 governed artifacts and 29 capabilities,
 including record-review declarations. The added evidence-reference validation contract is
 enabled for MediaIngredientMech, CellStructureMech and HabitatMech; the other fourteen
@@ -516,8 +503,8 @@ The capability table preserves CLAW's full
 catalogue and recorded reasons. Capability adoption does not establish that all
 CLAW workflows execute unattended.
 
-The fifteen microbial Mechs license project-authored data under CC BY 4.0
-and code under BSD-3-Clause. AIMech's LICENSE-DATA explicitly covers AIO source
+The microbial Mechs license project-authored data under CC BY 4.0.
+CofactorMech and AssayMech use CC0 for their code and schemas. AIMech's LICENSE-DATA explicitly covers AIO source
 data and derived `data/aio` imports under CC BY 4.0; it does not specify a
 data-license grant for maintained `data/curated` concepts. AIMech code is
 BSD-3-Clause. Redistributed source material retains its applicable terms.
@@ -550,14 +537,13 @@ and blob hashes with `git ls-tree` at the pin. It never treats a README's
 hand-maintained list as the live corpus size.
 
 AIMech uses the same complete-tree count checker over its two canonical record
-directories. Its 1,929 unique concept IDs are split across AIConcept imports and
+directories. Its 1,932 unique concept IDs are split across AIConcept imports and
 CuratedAIConcept records. There is no REVIEWED-bearing field. Its website
 first deployed on October 12, 2026, and has its own website-feature row. Pinned source links preserve the
 directory and filename for each
 record, with labels distinguishing imports from maintained concepts.
 CofactorMech (`data/cofactors/*.yaml`) and AssayMech (`data/assays/*.yaml`) also use
-the complete-tree count checker and pinned repository record links; neither deploys a
-GitHub Pages browser yet.
+the complete-tree count checker and pinned repository record links. Both also publish GitHub Pages browsers.
 
 All sixteen corpora were rescanned at their refresh pins. CELEX, AIO,
 arXiv and the registry aliases apply consistently to every row. The November 11

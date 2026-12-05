@@ -1,0 +1,234 @@
+{
+  "mech": "TraitMech",
+  "baseline": "1db07d7456e55572546e2215fed19b0b870f911b",
+  "revision": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+  "changed_published_paths": [],
+  "baseline_pages_tree": "209519620158b6bdfd67cbbc004404b375e2cce9",
+  "current_pages_tree": "209519620158b6bdfd67cbbc004404b375e2cce9",
+  "baseline_evidence": "_fleet/reviews/site-features-20261119/root/proposals.json",
+  "resources": {
+    "https://culturebotai.github.io/TraitMech/pages/browse.html": {
+      "path": "pages/browse.html",
+      "git_blob": "62aceeb11bfaebc346994eeadb27464065c1ea98",
+      "bytes": 537833
+    },
+    "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html": {
+      "path": "pages/traits/ecology/animal_pathogen.html",
+      "git_blob": "c17c08260685fa6af2c13875ae2d5d95610368c4",
+      "bytes": 76796
+    },
+    "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html": {
+      "path": "pages/traits/metabolism/aerobic_respiration.html",
+      "git_blob": "bdc0009b15490e64b6577bed4065f2d56b24e2a7",
+      "bytes": 61002
+    },
+    "https://culturebotai.github.io/TraitMech/pages/umap.html": {
+      "path": "pages/umap.html",
+      "git_blob": "594a542b0b6b45ae7398544cafe0c3a1f428e775",
+      "bytes": 83775
+    },
+    "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/wood_ljungdahl_pathway.html": {
+      "path": "pages/traits/metabolism/wood_ljungdahl_pathway.html",
+      "git_blob": "1f4579d1b9210683c5cc408ff0dc9dfdbd128206",
+      "bytes": 80111
+    },
+    "https://culturebotai.github.io/TraitMech/pages/index.html": {
+      "path": "pages/index.html",
+      "git_blob": "f55797b137c3d4bf57d45be9930e38d1b5519e68",
+      "bytes": 9959
+    },
+    "https://culturebotai.github.io/TraitMech/pages/map.html": {
+      "path": "pages/map.html",
+      "git_blob": "133be933b0f32471f34f98c096fe56806f96bab4",
+      "bytes": 12671
+    }
+  },
+  "features": {
+    "search": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/actions"
+      ]
+    },
+    "facets": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/actions"
+      ]
+    },
+    "result_counts": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/actions"
+      ]
+    },
+    "sorting": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/actions"
+      ]
+    },
+    "shareable_state": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/actions"
+      ]
+    },
+    "full_catalogue": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/actions",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/source_inventory",
+        "_fleet/reviews/site-features-20261119/root/trait-supplement.json"
+      ]
+    },
+    "record_pages": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1ecology~1animal_pathogen.html"
+      ]
+    },
+    "term_links": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1metabolism~1aerobic_respiration.html"
+      ]
+    },
+    "evidence": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1ecology~1animal_pathogen.html"
+      ]
+    },
+    "review_status": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1ecology~1animal_pathogen.html"
+      ]
+    },
+    "curation_history": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1ecology~1animal_pathogen.html"
+      ]
+    },
+    "source_link": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1ecology~1animal_pathogen.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/source_inventory"
+      ]
+    },
+    "domain_view": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/umap.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages",
+        "_fleet/reviews/site-features-20261119/root/trait-supplement.json"
+      ]
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/wood_ljungdahl_pathway.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1traits~1metabolism~1wood_ljungdahl_pathway.html",
+        "_fleet/reviews/site-features-20261119/root/trait-supplement.json"
+      ]
+    },
+    "corpus_stats": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    },
+    "category_browse": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    },
+    "suite_nav": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    },
+    "downloads": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1index.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/source_inventory",
+        "_fleet/reviews/site-features-20261119/root/trait-supplement.json"
+      ]
+    },
+    "schema_docs": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages",
+        "_fleet/reviews/site-features-20261119/root/trait-supplement.json"
+      ]
+    },
+    "license": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/license_sources"
+      ]
+    },
+    "build_provenance": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages/https:~1~1culturebotai.github.io~1TraitMech~1pages~1index.html",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/source_inventory",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    },
+    "theme_toggle": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    },
+    "responsive": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/map.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    },
+    "load_failure": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/TraitMech/pages/umap.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/failures",
+        "_fleet/reviews/site-features-20261119/root/trait-auditor.json.gz#/pages"
+      ]
+    }
+  }
+}

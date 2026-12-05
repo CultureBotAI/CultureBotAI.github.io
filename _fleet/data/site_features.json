@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-11-19",
-  "scope": "All sixteen published corpus Mech sites were rechecked against the existing 24 criteria on November 19, 2026 (America/Los_Angeles; evidence timestamps are UTC). Every verdict had an auditor and an independent skeptic, followed by a cross-site comparison of each criterion. Live Chrome/Playwright checks exercised identifier and label search, filters/reset, sorting and URL restoration where offered, populated record views, scientific links and downloads, persisted themes, fresh and resized 390-pixel layouts, and failed data requests with recovery. Complete published indexes, manifests or deployed source inventories support catalogue coverage; record rendering was sampled except for all CofactorMech and AssayMech records. Successful deployment statuses and served Last-Modified dates were verified before and after each pass. Redeployment alone did not change a rating. These observations are separate from the retained corpus census and its pins. EdgeMech remains separately listed infrastructure; its proposed sample browser is not a published-site audit.",
+  "scope": "The November 19, 2026 audit covered all sixteen corpus sites and all 24 criteria. Each verdict had an auditor and an independent reviewer. Chrome checks exercised search, filters, sorting, URL restoration, record pages, downloads, theme persistence, 390-pixel layouts and data-load recovery. December 4 rechecks are described on the nine affected rows. Other observations retain their November dates. EdgeMech publishes a separate infrastructure browser for KG-Microbe release-edge samples.",
   "groups": [
     {
       "title": "Find records",
@@ -173,7 +173,9 @@
     "AntibioticMech": {
       "site": "https://culturebotai.github.io/AntibioticMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/AntibioticMech",
-      "deployed_revision": "6ec4c26ca0b650f895b4e3d7d642e5d9eb22dda7",
+      "deployed_revision": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+      "checked_on": "2026-12-04",
+      "scope": "The complete published pages directory matches the November revision, and all six feature evidence URLs served byte-identical HTML. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
       "features": {
         "search": {
           "status": "partial",
@@ -300,7 +302,9 @@
     "CellStructureMech": {
       "site": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/CellStructureMech",
-      "deployed_revision": "7a5ef9e01fe8e8bc44f649d94b61b4b2bab5ef2b",
+      "deployed_revision": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+      "checked_on": "2026-12-04",
+      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered both JSON downloads, the updated build footer, the record links and recovery after a blocked map request.",
       "features": {
         "search": {
           "status": "present",
@@ -404,7 +408,7 @@
         },
         "build_provenance": {
           "status": "present",
-          "note": "Main pages display the corpus date 2026-11-03 05:55:11 UTC, digest d7c5fef867d9, record count and generation script.",
+          "note": "The footer gives the corpus timestamp of December 1, 2026 at 05:43:16 UTC, digest 74dca7bfc39c, the record count and the generation script.",
           "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
         },
         "theme_toggle": {
@@ -681,7 +685,9 @@
     "DUFMech": {
       "site": "https://culturebotai.github.io/DUFMech/",
       "repository": "https://github.com/CultureBotAI/DUFMech",
-      "deployed_revision": "a030cca0dae2771e961ae12474c24c47a32b1363",
+      "deployed_revision": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+      "checked_on": "2026-12-04",
+      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the family index, individual records, the site-build identifier, fallback catalogue and map recovery.",
       "features": {
         "search": {
           "status": "present",
@@ -785,7 +791,7 @@
         },
         "build_provenance": {
           "status": "present",
-          "note": "Reviewed footers identify site build c8350f3d911e6c4b, corpus source ea54567e804a and dated frozen inputs.",
+          "note": "The footer identifies site build a793ed074a90e23f, corpus source e196664d3b49 and dated frozen inputs.",
           "url": "https://culturebotai.github.io/DUFMech/"
         },
         "theme_toggle": {
@@ -808,7 +814,9 @@
     "HabitatMech": {
       "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/HabitatMech",
-      "deployed_revision": "61edb3d0ae912e8f041378e669928051fbbd509e",
+      "deployed_revision": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+      "checked_on": "2026-12-04",
+      "scope": "All eight feature evidence URLs served byte-identical HTML. The only published page to change was the separate term-request report. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
       "features": {
         "search": {
           "status": "partial",
@@ -935,7 +943,9 @@
     "MediaIngredientMech": {
       "site": "https://culturebotai.github.io/MediaIngredientMech/",
       "repository": "https://github.com/CultureBotAI/MediaIngredientMech",
-      "deployed_revision": "fa7e877c42b87a641990c304a2ead008fb93065e",
+      "deployed_revision": "865c13d8e6be03144d555babcc4e916ba98eef68",
+      "checked_on": "2026-12-04",
+      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the catalogue and detail views, the permanent NaCl URL, the build manifest, and catalogue and map recovery.",
       "features": {
         "search": {
           "status": "present",
@@ -969,12 +979,12 @@
         },
         "record_pages": {
           "status": "present",
-          "note": "NaCl, GYPS and rejected glucose have stable, populated individual record pages with mapping, evidence and history.",
+          "note": "The published NaCl record declares the permanent URL ingredient/MIM_0001837. Opening it resolves to the populated NaCl detail page. The sampled GYPS and glucose detail URLs also load.",
           "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
         },
         "term_links": {
           "status": "present",
-          "note": "Sampled grounding and component sections show readable labels beside ontology resolver links; local registry identities remain literal identifiers.",
+          "note": "Sampled grounding and component sections show readable labels beside ontology resolver links. NaCl, GYPS and glucose pages also link their permanent MIM identifiers.",
           "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
         },
         "evidence": {
@@ -1039,7 +1049,7 @@
         },
         "build_provenance": {
           "status": "present",
-          "note": "The record index and individual records display generated timestamps on 2026-11-17 and link a SHA-256 build receipt.",
+          "note": "The record index and sampled records give December 5, 2026 UTC generation times and link the SHA-256 build manifest.",
           "url": "https://culturebotai.github.io/MediaIngredientMech/records/index.html"
         },
         "theme_toggle": {
@@ -1062,7 +1072,9 @@
     "NaturalProductMech": {
       "site": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/NaturalProductMech",
-      "deployed_revision": "bb763332f46c3d041b4481ad2ec642a3ea4475a3",
+      "deployed_revision": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+      "checked_on": "2026-12-04",
+      "scope": "The complete published pages directory matches the November revision, and all seven feature evidence URLs served byte-identical HTML. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
       "features": {
         "search": {
           "status": "present",
@@ -1189,11 +1201,13 @@
     "PathwayMech": {
       "site": "https://culturebotai.github.io/PathwayMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/PathwayMech",
-      "deployed_revision": "d2f73822d650851193ce541d68c8ebd8ffac4907",
+      "deployed_revision": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "checked_on": "2026-12-04",
+      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the updated pathway index and KGX manifest and reproduced the light background under the manual dark setting.",
       "features": {
         "search": {
           "status": "present",
-          "note": "MetaCyc:PWY-6543 finds one pathway and trehalose finds three of the 283 published pathways; all matches have directly reachable record links.",
+          "note": "MetaCyc:PWY-6543 returns one pathway and trehalose returns three of the 285 published pathways.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
         },
         "facets": {
@@ -1218,7 +1232,7 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "Browse contains 283 distinct stable record links, matching the complete downloadable index with 283 distinct identifiers and detail URLs.",
+          "note": "The browser lists 285 pathways. The downloadable pathway index contains 285 distinct record identifiers.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
         },
         "record_pages": {
@@ -1253,7 +1267,7 @@
         },
         "domain_view": {
           "status": "present",
-          "note": "Populated pathway pages render directed SVG networks. The text map renders 270 pathways and the sequence map 216 pathway centroids; both are subsets of the current 283-record corpus.",
+          "note": "Sampled pathway pages render directed SVG networks. The text map covers 270 pathways and the sequence map covers 216 pathway centroids in the 285-record corpus.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
         },
         "cross_mech_links": {
@@ -1263,7 +1277,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing reports 283 pathway records, 105 taxa, 14,841 mechanistic edges and 5,927 distinct references.",
+          "note": "The landing page lists 285 pathway records, 106 taxa, 14,871 mechanistic edges and 5,948 distinct references.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
         },
         "category_browse": {
@@ -1278,7 +1292,7 @@
         },
         "downloads": {
           "status": "present",
-          "note": "The landing links KGX node/edge TSV exports and a complete 283-record pathway index. All downloads succeed; the checksum manifest identifies 5,476 nodes and 14,841 edges.",
+          "note": "The landing page links the 285-record pathway index and the KGX exports. The checksum manifest lists 5,491 node rows and 14,871 edge rows.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
         },
         "schema_docs": {
@@ -1570,7 +1584,9 @@
     "TraitMech": {
       "site": "https://culturebotai.github.io/TraitMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/TraitMech",
-      "deployed_revision": "1db07d7456e55572546e2215fed19b0b870f911b",
+      "deployed_revision": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+      "checked_on": "2026-12-04",
+      "scope": "The complete published pages directory matches the November revision, and all seven feature evidence URLs served byte-identical HTML. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
       "features": {
         "search": {
           "status": "present",
@@ -1824,21 +1840,23 @@
     "AIMech": {
       "site": "https://culturebotai.github.io/AIMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/AIMech",
-      "deployed_revision": "2d9910fad1acb4a193122b9418d910a8a72f7b8a",
+      "deployed_revision": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+      "checked_on": "2026-12-04",
+      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the concept inventory, graph and map counts, the 404 at the proposed schema documentation URL and the 412-pixel imported-record layout.",
       "features": {
         "search": {
           "status": "present",
-          "note": "AIMech:KernelPCA returns one linked concept, Adam returns 131 matches and SoftDTW returns one across the 1,930-record catalogue. Literal-markup and unmatched queries return zero.",
+          "note": "The browser searches 1,932 concepts. AIMech:KernelPCA returns one match, Adam returns 131 and an unmatched query returns zero.",
           "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
         },
         "facets": {
           "status": "present",
-          "note": "Origin, concept kind and AIO branch filters have Reset. Curated selects 1,488 records, algorithm selects 1,047 and Layer selects 168. Combining attention, Curated and architecture selects 48; Reset restores 1,930.",
+          "note": "Origin, kind and AIO branch filters are available. The AIO selection shows 442 concepts. The saved attention search with Curated and architecture shows 48. Reset restores all 1,932.",
           "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
         },
         "result_counts": {
           "status": "present",
-          "note": "The matching count changes to one for AIMech:KernelPCA, 131 for Adam and zero for an unmatched query, separately from the 1,930 total.",
+          "note": "The browser displays one match for AIMech:KernelPCA, 131 for Adam and zero for an unmatched query alongside the 1,932-concept total.",
           "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
         },
         "sorting": {
@@ -1853,7 +1871,7 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "The complete browser and downloaded index contain 1,930 records, matching 1,930 canonical YAML records and 1,930 static record pages in the untruncated deployed-revision inventory. Sampled links open populated records.",
+          "note": "The browser exposes 1,932 concepts. Its downloadable index contains 1,932 distinct identifiers and 1,932 distinct record page paths.",
           "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
         },
         "record_pages": {
@@ -1868,7 +1886,7 @@
         },
         "evidence": {
           "status": "present",
-          "note": "Sampled curated claims link source rows and primary evidence URLs; the landing distinguishes 5,151 claims from 3,271 evidence citations.",
+          "note": "Sampled curated claims link source rows and primary evidence URLs. The landing page lists 5,155 claims and 3,273 evidence citations.",
           "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
         },
         "review_status": {
@@ -1888,7 +1906,7 @@
         },
         "domain_view": {
           "status": "present",
-          "note": "The graph renders 1,950 nodes and 4,258 edges; the text map contains 1,259 concepts, a subset of the 1,930-record catalogue. KernelPCA and unmatched queries exercise both maps, with reset restoring their respective totals.",
+          "note": "The graph shows 1,952 nodes and 4,262 edges. The published text map covers 1,259 of the 1,932 concepts.",
           "url": "https://culturebotai.github.io/AIMech/pages/graph.html"
         },
         "cross_mech_links": {
@@ -1898,7 +1916,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing reports 1,930 concepts (1,488 curated and 442 AIO), 5,151 curated claims and 3,271 evidence citations.",
+          "note": "The landing page lists 1,932 concepts, including 1,490 curated concepts and 442 AIO classes, alongside 5,155 curated claims and 3,273 evidence citations.",
           "url": "https://culturebotai.github.io/AIMech/pages/index.html"
         },
         "category_browse": {
@@ -1913,7 +1931,7 @@
         },
         "downloads": {
           "status": "partial",
-          "note": "Linked index.json contains all 1,930 concepts as listing metadata with claim/source counts; it omits complete claims and evidence. The downloaded corpus_map.json contains 1,259 map points. Per-record YAML sources are also linked.",
+          "note": "The linked index.json contains 1,932 concept summaries with claim and source counts. The corpus_map.json download contains 1,259 points. Individual record pages link their YAML sources.",
           "url": "https://culturebotai.github.io/AIMech/pages/index.html"
         },
         "schema_docs": {
@@ -1928,7 +1946,7 @@
         },
         "build_provenance": {
           "status": "present",
-          "note": "Page footers identify the project snapshot date 2026-11-16 and digest 62a5ad9f4862, separately from upstream AIO import provenance.",
+          "note": "Page footers identify the December 1, 2026 project snapshot and digest 29ad7be774a7.",
           "url": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html"
         },
         "theme_toggle": {

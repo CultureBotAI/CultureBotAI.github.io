@@ -1,0 +1,224 @@
+{
+  "mech": "HabitatMech",
+  "baseline_revision": "61edb3d0ae912e8f041378e669928051fbbd509e",
+  "deployment_before": {
+    "id": 8244298902,
+    "sha": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+    "created_at": "2026-12-03T02:08:56Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T02:09:26Z",
+    "http_status": 200,
+    "last_modified": "Thu, 03 Dec 2026 02:09:15 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:03 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/HabitatMech/pages/index.html": {
+      "http": 200,
+      "title": "HabitatMech \u2014 microbial habitats, harmonized",
+      "body_length": 3550,
+      "counts": [
+        "3209 HABITAT RECORDS",
+        "2143 ONTOLOGY-GROUNDED",
+        "175 CORROBORATED BY 2+ SOURCES",
+        "1301 REVIEWED STATUS",
+        "2678 CONCEPTS ENVO HAS NO TERM FOR",
+        "2061 NAMED BY NO VENDORED ONTOLOGY"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 35,
+      "visible_rows": 22,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/browse.html": {
+      "http": 200,
+      "title": "Browse \u2014 HabitatMech",
+      "body_length": 1091,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 16,
+      "visible_rows": 8,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "browse-grounding",
+        "browse-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/category/aquatic.html": {
+      "http": 200,
+      "title": "AQUATIC \u2014 HabitatMech",
+      "body_length": 25556,
+      "counts": [
+        "Showing 300 of 468. The filter searches all 468, not just this page."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 310,
+      "visible_rows": 300,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "grounding-filter",
+        "source-filter",
+        "sort-select"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html": {
+      "http": 200,
+      "title": "marine sediment \u2014 HabitatMech",
+      "body_length": 13794,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 38,
+      "visible_rows": 49,
+      "svg_shapes": 15,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/text-map/": {
+      "http": 200,
+      "title": "Semantic text map \u2014 HabitatMech",
+      "body_length": 505,
+      "counts": [
+        "3,209 matching records. Showing the first 20 links; narrow the search to find a record."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 10,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/text-map-source/index.html": {
+      "http": 200,
+      "title": "Semantic text map",
+      "body_length": 1229,
+      "counts": [
+        "Select a point to open its record.",
+        "3,209 matching records. Showing the first 20 links; narrow the search to find a record."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 21,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 1,
+      "suite_links": 0,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html": {
+      "http": 200,
+      "title": "aquatic macrophyte-associated environment \u2014 HabitatMech",
+      "body_length": 5674,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 38,
+      "visible_rows": 26,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 404
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/category/host-associated.html": {
+      "http": 200,
+      "title": "HOST_ASSOCIATED \u2014 HabitatMech",
+      "body_length": 19023,
+      "counts": [
+        "Showing 300 of 1655. The filter searches all 1655, not just this page."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause \u00b7 LinkML Schema \u00b7 Downloads. Third-party terms apply. Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; treat any record marked SEEDED as a starting point, not a citable claim. Current workflow counts.",
+      "links": 314,
+      "visible_rows": 300,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "grounding-filter",
+        "source-filter",
+        "sort-select"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:43:03.051505+00:00",
+  "actions": {
+    "initial": {
+      "counts": [],
+      "visible_rows": 8
+    },
+    "known_identifier": {
+      "counts": [
+        "Showing 1 of 1 matching habitats"
+      ],
+      "visible_rows": 9
+    },
+    "no_match": {
+      "counts": [
+        "Showing 0 of 0 matching habitats"
+      ],
+      "visible_rows": 8
+    },
+    "filter": {
+      "counts": [
+        "Showing 12 of 12 matching habitats"
+      ],
+      "visible_rows": 20
+    },
+    "sort": {
+      "counts": [
+        "Showing 12 of 12 matching habitats"
+      ],
+      "visible_rows": 20
+    },
+    "reset": {
+      "counts": [],
+      "visible_rows": 8
+    }
+  },
+  "deployment_after": {
+    "id": 8244298902,
+    "sha": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+    "created_at": "2026-12-03T02:08:56Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T02:09:26Z",
+    "http_status": 200,
+    "last_modified": "Thu, 03 Dec 2026 02:09:15 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:25 GMT"
+  }
+}

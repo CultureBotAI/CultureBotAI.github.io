@@ -1,0 +1,279 @@
+{
+  "mech": "MediaIngredientMech",
+  "baseline_revision": "fa7e877c42b87a641990c304a2ead008fb93065e",
+  "deployment_before": {
+    "id": 8303363419,
+    "sha": "865c13d8e6be03144d555babcc4e916ba98eef68",
+    "created_at": "2026-12-05T03:39:23Z",
+    "state": "success",
+    "status_created_at": "2026-12-05T03:40:55Z",
+    "http_status": 200,
+    "last_modified": "Sat, 05 Dec 2026 03:40:48 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:03 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/MediaIngredientMech/": {
+      "http": 200,
+      "title": "MediaIngredientMech \u2014 ingredient mappings",
+      "body_length": 866,
+      "counts": [
+        "2,956 INGREDIENTS",
+        "2,956",
+        "2,611 MAPPED",
+        "2,611",
+        "88% COVERAGE",
+        "88%"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "All Mech projects \u00b7 Schema Reference \u00b7 Build Provenance (SHA-256 Receipt) \u00b7 Data: CC BY 4.0 / Code: BSD-3-Clause KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO",
+      "links": 14,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/browser.html": {
+      "http": 200,
+      "title": "MediaIngredientMech Browser",
+      "body_length": 645340,
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "2956 Currently Showing",
+        "Showing 2956 of 2956 ingredients"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "MediaIngredientMech Browser | Generated from LinkML schema | Schema Documentation | Data Downloads | Build Manifest",
+      "links": 5912,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "filter-status",
+        "filter-source",
+        "filter-quality",
+        "sort-by"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/index.html": {
+      "http": 200,
+      "title": "MIM \u2014 Ingredient index",
+      "body_length": 103434,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated 2026-12-05T03:40:20+00:00 \u00b7 Build provenance (SHA-256 manifest) \u00b7 LinkML Schema \u00b7 CC BY 4.0",
+      "links": 2968,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html": {
+      "http": 200,
+      "title": "NaCl \u2014 MIM",
+      "body_length": 7736,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated 2026-12-05T03:40:16+00:00 from data/ingredients/mapped/Nacl.yaml \u00b7 Schema \u00b7 Build Manifest \u00b7 Licensed under CC BY 4.0 (data) / BSD-3-Clause (code)",
+      "links": 14,
+      "visible_rows": 43,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html": {
+      "http": 200,
+      "title": "GYPS \u2014 MIM",
+      "body_length": 7288,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated 2026-12-05T03:40:13+00:00 from data/ingredients/mapped/GYPS.yaml \u00b7 Schema \u00b7 Build Manifest \u00b7 Licensed under CC BY 4.0 (data) / BSD-3-Clause (code)",
+      "links": 12,
+      "visible_rows": 14,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Glucose_2.html": {
+      "http": 200,
+      "title": "glucose \u2014 MIM",
+      "body_length": 5593,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated 2026-12-05T03:40:13+00:00 from data/ingredients/mapped/Glucose_2.yaml \u00b7 Schema \u00b7 Build Manifest \u00b7 Licensed under CC BY 4.0 (data) / BSD-3-Clause (code)",
+      "links": 10,
+      "visible_rows": 23,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html": {
+      "http": 200,
+      "title": "Ingredient Embedding Space - MediaIngredientMech",
+      "body_length": 873,
+      "counts": [
+        "Select a point to inspect its ingredient record. Points also support Enter or Space.",
+        "2,337"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 0,
+      "visible_rows": 2337,
+      "svg_shapes": 2362,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "color-by",
+        "size-by"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/schema/index.html": {
+      "http": 200,
+      "title": "Schema reference \u2014 MediaIngredientMech schema",
+      "body_length": 3782,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "",
+      "links": 262,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:43:03.270104+00:00",
+  "actions": {
+    "initial": {
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "2956 Currently Showing",
+        "Showing 2956 of 2956 ingredients"
+      ],
+      "visible_rows": 0
+    },
+    "known_identifier": {
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "1 Currently Showing",
+        "1",
+        "Showing 1 of 2956 ingredients"
+      ],
+      "visible_rows": 0
+    },
+    "no_match": {
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 0 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "0 Currently Showing",
+        "0",
+        "Showing 0 of 2956 ingredients"
+      ],
+      "visible_rows": 0
+    },
+    "filter": {
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 262 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "262 Currently Showing",
+        "Showing 262 of 2956 ingredients"
+      ],
+      "visible_rows": 0
+    },
+    "sort": {
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 262 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "262 Currently Showing",
+        "Showing 262 of 2956 ingredients"
+      ],
+      "visible_rows": 0
+    },
+    "reset": {
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies",
+        "2611",
+        "262 Unmapped",
+        "262",
+        "2956 Currently Showing",
+        "Showing 2956 of 2956 ingredients"
+      ],
+      "visible_rows": 0
+    }
+  },
+  "deployment_after": {
+    "id": 8303363419,
+    "sha": "865c13d8e6be03144d555babcc4e916ba98eef68",
+    "created_at": "2026-12-05T03:39:23Z",
+    "state": "success",
+    "status_created_at": "2026-12-05T03:40:55Z",
+    "http_status": 200,
+    "last_modified": "Sat, 05 Dec 2026 03:40:48 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:26 GMT"
+  }
+}

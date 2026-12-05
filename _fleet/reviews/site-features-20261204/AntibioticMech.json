@@ -1,0 +1,179 @@
+{
+  "mech": "AntibioticMech",
+  "baseline_revision": "6ec4c26ca0b650f895b4e3d7d642e5d9eb22dda7",
+  "deployment_before": {
+    "id": 8078847579,
+    "sha": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+    "created_at": "2026-11-26T07:11:22Z",
+    "state": "success",
+    "status_created_at": "2026-11-26T07:11:55Z",
+    "http_status": 200,
+    "last_modified": "Thu, 26 Nov 2026 07:11:41 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:42:56 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/AntibioticMech/pages/index.html": {
+      "http": 200,
+      "title": "AntibioticMech \u2014 antimicrobial chemical structures",
+      "body_length": 3338,
+      "counts": [
+        "3125 COMPOUND RECORDS",
+        "2782 ONTOLOGY-GROUNDED",
+        "281 CHEBI AND ARO",
+        "174 REVIEWED STATUS"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) \u00b7 LinkML schema. Project-authored data: CC BY 4.0; code: BSD-3-Clause. Upstream terms and attribution apply. Most of this corpus is machine-generated and unreviewed. Identity, structure and cross-references come from ChEBI and CARD\u2019s own data; the mechanism layer \u2014 molecular_targets, mode_of_action, causal_graphs \u2014 is curated incrementally. Treat any record marked SEEDED as a starting point, not a fully reviewed claim. CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech \u00b7 AntibioticMech \u00b7 CellStructureMech kg-microbe \u00b7 METPO All Mech projects",
+      "links": 19,
+      "visible_rows": 17,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/AntibioticMech/pages/browse.html": {
+      "http": 200,
+      "title": "Browse \u2014 AntibioticMech",
+      "body_length": 1723,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) \u00b7 LinkML schema. Project-authored data: CC BY 4.0; code: BSD-3-Clause. Upstream terms and attribution apply. Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer \u2014 molecular_targets, mode_of_action, causal_graphs \u2014 is curated incrementally. Treat any record marked SEEDED as a starting point, not a fully reviewed claim. Current workflow counts. CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech \u00b7 AntibioticMech \u00b7 CellStructureMech kg-microbe \u00b7 METPO All Mech projects",
+      "links": 8,
+      "visible_rows": 7,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [
+        "facet-class",
+        "facet-grounding",
+        "facet-status",
+        "facet-source",
+        "facet-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html": {
+      "http": 200,
+      "title": "amikacin \u2014 AntibioticMech",
+      "body_length": 26604,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) \u00b7 LinkML schema. Project-authored data: CC BY 4.0; code: BSD-3-Clause. Upstream terms and attribution apply. Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer \u2014 molecular_targets, mode_of_action, causal_graphs \u2014 is curated incrementally. Treat any record marked SEEDED as a starting point, not a fully reviewed claim. Current workflow counts. CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech \u00b7 AntibioticMech \u00b7 CellStructureMech kg-microbe \u00b7 METPO All Mech projects",
+      "links": 280,
+      "visible_rows": 130,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/avibactam.html": {
+      "http": 200,
+      "title": "avibactam \u2014 AntibioticMech",
+      "body_length": 7773,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) \u00b7 LinkML schema. Project-authored data: CC BY 4.0; code: BSD-3-Clause. Upstream terms and attribution apply. Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer \u2014 molecular_targets, mode_of_action, causal_graphs \u2014 is curated incrementally. Treat any record marked SEEDED as a starting point, not a fully reviewed claim. Current workflow counts. CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech \u00b7 AntibioticMech \u00b7 CellStructureMech kg-microbe \u00b7 METPO All Mech projects",
+      "links": 29,
+      "visible_rows": 15,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html": {
+      "http": 200,
+      "title": "Chemical structure map \u2014 AntibioticMech",
+      "body_length": 1165,
+      "counts": [
+        "Showing 3125 of 3125 compounds."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) \u00b7 LinkML schema. Project-authored data: CC BY 4.0; code: BSD-3-Clause. Upstream terms and attribution apply. Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer \u2014 molecular_targets, mode_of_action, causal_graphs \u2014 is curated incrementally. Treat any record marked SEEDED as a starting point, not a fully reviewed claim. Current workflow counts. CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech \u00b7 AntibioticMech \u00b7 CellStructureMech kg-microbe \u00b7 METPO All Mech projects",
+      "links": 0,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 1,
+      "suite_links": 2,
+      "selects": [
+        "map-class",
+        "map-color"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/AntibioticMech/pages/antimycobacterial/d-cycloserine.html": {
+      "http": 200,
+      "title": "D-cycloserine \u2014 AntibioticMech",
+      "body_length": 10462,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) \u00b7 LinkML schema. Project-authored data: CC BY 4.0; code: BSD-3-Clause. Upstream terms and attribution apply. Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer \u2014 molecular_targets, mode_of_action, causal_graphs \u2014 is curated incrementally. Treat any record marked SEEDED as a starting point, not a fully reviewed claim. Current workflow counts. CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech \u00b7 AntibioticMech \u00b7 CellStructureMech kg-microbe \u00b7 METPO All Mech projects",
+      "links": 60,
+      "visible_rows": 18,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 2,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:42:56.864508+00:00",
+  "actions": {
+    "initial": {
+      "counts": [],
+      "visible_rows": 7
+    },
+    "known_identifier": {
+      "counts": [
+        "1 of 3125 compounds match."
+      ],
+      "visible_rows": 8
+    },
+    "no_match": {
+      "counts": [
+        "0 of 3125 compounds match."
+      ],
+      "visible_rows": 7
+    },
+    "filter": {
+      "counts": [
+        "472 of 3125 compounds match."
+      ],
+      "visible_rows": 479
+    },
+    "sort": {
+      "counts": [
+        "472 of 3125 compounds match."
+      ],
+      "visible_rows": 479
+    },
+    "reset": {
+      "counts": [],
+      "visible_rows": 7
+    }
+  },
+  "deployment_after": {
+    "id": 8078847579,
+    "sha": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+    "created_at": "2026-11-26T07:11:22Z",
+    "state": "success",
+    "status_created_at": "2026-11-26T07:11:55Z",
+    "http_status": 200,
+    "last_modified": "Thu, 26 Nov 2026 07:11:41 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:16 GMT"
+  }
+}

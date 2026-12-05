@@ -1,0 +1,895 @@
+{
+  "mech": "DUFMech",
+  "revision": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+  "deployment_id": 8240036615,
+  "began_utc": "2026-12-05T07:47:38.910621+00:00",
+  "completed_utc": "2026-12-05T07:51:37.152305+00:00",
+  "deployment_after": {
+    "id": 8240036615,
+    "sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+    "created_at": "2026-12-02T22:17:43Z",
+    "state": "success",
+    "status_created_at": "2026-12-02T22:18:18Z",
+    "http_status": 200,
+    "last_modified": "Wed, 02 Dec 2026 22:18:01 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:51:37 GMT"
+  },
+  "separate_postflight": true,
+  "raw_sha256": "5a5bd32bf8c5eb0bfb06fe3ac154f60f7bc27e44c0aecc8e53076435ee31e914",
+  "baseline_capture": "_fleet/reviews/site-features-20261119/group-b/dufmech.json.gz",
+  "routes": {
+    "https://culturebotai.github.io/DUFMech/": {
+      "text_indicators": [
+        "review_status",
+        "attribution",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 3,
+        "record_yaml": 10,
+        "schema": 0,
+        "category": 4,
+        "other_mech_records": 10
+      },
+      "sibling_record_examples": [
+        "https://github.com/CultureBotAI/AntibioticMech/blob/2c4fe6b21c927e9f93d402296e209ccebd1a4ae0/data/antibiotics/antifungal/fluconazole.yaml",
+        "https://github.com/CultureBotAI/CellStructureMech/blob/55c4e773da4e6638a17ccc68780b3005f9f94e67/data/structures/other/mic10_subcomplex.yaml"
+      ],
+      "http": 200,
+      "body_length": 11056,
+      "body_sha256": "c2a801df8e16e8affb1e10f24b892507364d88776ccfec3e29b42ece9bddb8f0",
+      "body_without_footer_sha256": "a828a5085490b3b7abbd7dd9ab3713bddd2a81dab6347828aa910fe8bc5d26d1",
+      "rendered_links_sha256": "670ef5eb83656bb9c419e0edebdda0c3163df8b8092847cbf8c3e7f0c75e950f",
+      "observed_links": 252,
+      "suite_links": 1,
+      "visible_rows": 70,
+      "unique_record_links": 58,
+      "counts": [
+        [
+          "8,296"
+        ],
+        [
+          "8,238"
+        ],
+        [
+          "1,906"
+        ],
+        [
+          "8,242"
+        ],
+        [
+          "17,971,301"
+        ],
+        [
+          "19,768,727"
+        ],
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(246, 248, 250)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 1,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/families/PF18141.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 10,
+        "record_yaml": 3,
+        "schema": 0,
+        "category": 2,
+        "other_mech_records": 1
+      },
+      "sibling_record_examples": [
+        "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/sequence/domain/pfam/upf1-1b-dom-pf18141.yaml"
+      ],
+      "http": 200,
+      "body_length": 6200,
+      "body_sha256": "1cebc83dc24189bb528b148e49755352907d37fa6a77e051ef796d779ed39ed6",
+      "body_without_footer_sha256": "bb02021be156ef150c72c41a970445e42d1fa5f27319c4fc24fcf0f42e80e38f",
+      "rendered_links_sha256": "2894b2b1015d65af52ca36ba8770ca58f094f00e81087b2fb106451d1b9eb0f6",
+      "observed_links": 28,
+      "suite_links": 1,
+      "visible_rows": 6,
+      "unique_record_links": 6,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/families/PF04149.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 14,
+        "record_yaml": 13,
+        "schema": 0,
+        "category": 2,
+        "other_mech_records": 2
+      },
+      "sibling_record_examples": [
+        "https://github.com/CultureBotAI/proteintraitsmech/blob/71499ae52aa05d60c781991df5cbf8dcc20eca10/data/traits/sequence/domain/interpro/domain-of-unknown-function-duf397-ipr007278.yaml",
+        "https://github.com/CultureBotAI/proteintraitsmech/blob/71499ae52aa05d60c781991df5cbf8dcc20eca10/data/traits/sequence/domain/pfam/duf397-pf04149.yaml"
+      ],
+      "http": 200,
+      "body_length": 13902,
+      "body_sha256": "ab1280e5c626dce64a04de68d3cc638541c1457e1d3c9b60c982a6477877a0f5",
+      "body_without_footer_sha256": "8799fe76e5c3682b3788ef48ac597db2070fc6f37148b49fefc8275f7c1d0601",
+      "rendered_links_sha256": "0be588535d639c9f76b9f264c368218488475f96cd03ad0504d320adefa74ae7",
+      "observed_links": 50,
+      "suite_links": 1,
+      "visible_rows": 8,
+      "unique_record_links": 15,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/families/PF02698.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 14,
+        "record_yaml": 16,
+        "schema": 0,
+        "category": 2,
+        "other_mech_records": 14
+      },
+      "sibling_record_examples": [
+        "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/function/pathway/go/gram-negative-bacterium-type-cell-wall-biogenesis-go0043164.yaml",
+        "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/function/protein_family/ncbifam/envelope-biogenesis-factor-elyc-nf007794.yaml"
+      ],
+      "http": 200,
+      "body_length": 7577,
+      "body_sha256": "f2abd52a46ab5fe3503fda171b96c3a0b838d8b55dec3de7a0542b6b7d3bf723",
+      "body_without_footer_sha256": "7bcea40212515416fd5d3b62cd9a6f55d7d98645b3074df40f1832efe0560722",
+      "rendered_links_sha256": "bdfeffef3fb71ddc00934c122a9533cabb7be94c4c30c20658b1aefeef4af64a",
+      "observed_links": 47,
+      "suite_links": 1,
+      "visible_rows": 21,
+      "unique_record_links": 20,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/categories.html": {
+      "text_indicators": [
+        "review_status",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 5,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 2599,
+      "body_sha256": "e80b30c626510b851e815f7c47d6f8dfad7568945bd0075be67b20dddcfa7cb4",
+      "body_without_footer_sha256": "261bf8c7ea5f466fc27e2bc4a9beedbdb4f9aa73e7bd8e56e520b268b2e31365",
+      "rendered_links_sha256": "16c516a69f1ac9ce1592b00568b60eb45636de0765bea59275037875fb803479",
+      "observed_links": 16,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/sources.html": {
+      "text_indicators": [
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 2,
+        "record_yaml": 284,
+        "schema": 3,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 72758,
+      "body_sha256": "bbed7a3c86f8814517fc375ba2065331e39cf4c444b87b8c38fe2159c537763e",
+      "body_without_footer_sha256": "b59970fde874f717ae63511fb511e044fc27ae96967363fe48cc33bc473af4c3",
+      "rendered_links_sha256": "2ef93d14688a1e34c304a8ca6e90e08411761d3cba64729fcd6bd39e37096e44",
+      "observed_links": 317,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": false,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/schema.html": {
+      "text_indicators": [
+        "review_status",
+        "attribution",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 2,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 18690,
+      "body_sha256": "5007425305b8f492bb4391f79919f9ee8a2475b30b4ed7194f589c847ecbf52e",
+      "body_without_footer_sha256": "449e67a70f2b80903eaccdd658566d86a2411677d848bc140cf858c53ef2c448",
+      "rendered_links_sha256": "95a84c9ccb3d3243439db12ecd2f3f4d109c39ca9801bb440f747f3a66e2558d",
+      "observed_links": 14,
+      "suite_links": 1,
+      "visible_rows": 199,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/map.html": {
+      "text_indicators": [
+        "review_status",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3380,
+      "body_sha256": "f16bdc2de56daddc9df59c659e3afe5e178a8a0f5a6bafcb5b2783abe6886882",
+      "body_without_footer_sha256": "944fa51f22955d53230c1c8d12f08930c1ee7a0f3df8f881f6b91512bd054b32",
+      "rendered_links_sha256": "e0f846b653f334b1550e95c27ee1b4065d856a508464f47488b51e28ff98d39f",
+      "observed_links": 14,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 1,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/sequence-map.html": {
+      "text_indicators": [
+        "review_status",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3545,
+      "body_sha256": "1b16633ba5e9e31bd4ce4bb9ea11abd84188f22b42576282c23684f2e3211c44",
+      "body_without_footer_sha256": "ee6b80402ee80fe03ca4f2c618cbb967548c11b68464d5d303d023d9494d4ee9",
+      "rendered_links_sha256": "3c4702ef0683f5d51318ab4a7ca1db62df9eb692bbdd25af6c502607c1650393",
+      "observed_links": 14,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "634",
+          "634",
+          "660"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(21, 25, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 1,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    }
+  },
+  "actions": {
+    "initial": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "query:PF04149": {
+      "counts": [
+        [
+          "1",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 21,
+      "url": "https://culturebotai.github.io/DUFMech/?q=PF04149&seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "query:Domain of unknown function (DUF397)": {
+      "counts": [
+        [
+          "1",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 21,
+      "url": "https://culturebotai.github.io/DUFMech/?q=Domain+of+unknown+function+%28DUF397%29&seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "query:IPR007278": {
+      "counts": [
+        [
+          "1",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 21,
+      "url": "https://culturebotai.github.io/DUFMech/?q=IPR007278&seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "query:no-such-record-nov19-feature-audit": {
+      "counts": [
+        [
+          "0",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 20,
+      "url": "https://culturebotai.github.io/DUFMech/?q=no-such-record-nov19-feature-audit&seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "clear_query": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "sort:proteins-desc": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "sort:proteins-asc": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=proteins-asc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "sort:pfam_id-asc": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=pfam_id-asc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "sort:name-asc": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=name-asc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "sort:structures-desc": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "facet:#seed-filter": {
+      "counts": [
+        [
+          "1,796",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=EX_DUF&sort=structures-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "facet:#characterization-filter": {
+      "counts": [
+        [
+          "1,796",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=EX_DUF&sort=structures-desc&page=1&characterization=UNSCORED#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "facet:#curation-filter": {
+      "counts": [
+        [
+          "127",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=EX_DUF&sort=structures-desc&page=1&characterization=UNSCORED&curation=IN_PROGRESS#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "combined_query": {
+      "counts": [
+        [
+          "0",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 20,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=EX_DUF&sort=structures-desc&page=1&characterization=UNSCORED&curation=IN_PROGRESS&q=IPR007278#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "reload_state": {
+      "counts": [
+        [
+          "0",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 20,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=EX_DUF&sort=structures-desc&page=1&characterization=UNSCORED&curation=IN_PROGRESS&q=IPR007278#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "cold_url": {
+      "counts": [
+        [
+          "0",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 20,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=EX_DUF&sort=structures-desc&page=1&characterization=UNSCORED&curation=IN_PROGRESS&q=IPR007278#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    },
+    "reset": {
+      "counts": [
+        [
+          "8,296",
+          "8,296"
+        ]
+      ],
+      "visible_rows": 70,
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=proteins-desc&page=1#families",
+      "leading_rows_sha256": "39623ca591e0c65aedf53f332da7505aec1330ee8d66b88be88fcd96b3d6ca57"
+    }
+  },
+  "failures": {
+    "https://culturebotai.github.io/DUFMech/": {
+      "blocked": 1,
+      "failed": {
+        "counts": [
+          [
+            "8,296"
+          ],
+          [
+            "8,238"
+          ],
+          [
+            "1,906"
+          ],
+          [
+            "8,242"
+          ],
+          [
+            "17,971,301"
+          ],
+          [
+            "19,768,727"
+          ],
+          [
+            "8,296",
+            "8,296",
+            "1",
+            "166"
+          ]
+        ],
+        "message_indicators": [
+          "unavailable",
+          "retry"
+        ]
+      },
+      "recovered": {
+        "counts": [
+          [
+            "8,296"
+          ],
+          [
+            "8,238"
+          ],
+          [
+            "1,906"
+          ],
+          [
+            "8,242"
+          ],
+          [
+            "17,971,301"
+          ],
+          [
+            "19,768,727"
+          ],
+          [
+            "8,296",
+            "8,296"
+          ]
+        ],
+        "message_indicators": [
+          "unavailable"
+        ]
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/map.html": {
+      "blocked": 1,
+      "failed": {
+        "counts": [],
+        "message_indicators": [
+          "unavailable",
+          "retry"
+        ]
+      },
+      "recovered": {
+        "counts": [
+          [
+            "8,296",
+            "8,296"
+          ]
+        ],
+        "message_indicators": [
+          "unavailable"
+        ]
+      }
+    },
+    "https://culturebotai.github.io/DUFMech/sequence-map.html": {
+      "blocked": 1,
+      "failed": {
+        "counts": [],
+        "message_indicators": [
+          "unavailable",
+          "retry"
+        ]
+      },
+      "recovered": {
+        "counts": [
+          [
+            "634",
+            "634",
+            "660"
+          ]
+        ],
+        "message_indicators": [
+          "unavailable"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "https://culturebotai.github.io/DUFMech/index.json": {
+      "http_status": 200,
+      "bytes": 24685846,
+      "sha256": "fc84a3109c3bbe22b1b8e99e6da0527f357c7a0bdc07e68f8c7525948e3f62f1"
+    },
+    "https://culturebotai.github.io/DUFMech/catalogue.json": {
+      "http_status": 200,
+      "bytes": 1834740,
+      "sha256": "1c0df3f3feb91b830283a7b4b2c86549ffe3958feedfd8bec77d31d99357ba60"
+    }
+  },
+  "source_inventory": {},
+  "license_files": [
+    "LICENSE",
+    "LICENSE-CODE",
+    "LICENSE-DATA"
+  ],
+  "features": {
+    "search": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "actions"
+    },
+    "facets": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "actions"
+    },
+    "result_counts": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "actions"
+    },
+    "sorting": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "actions"
+    },
+    "shareable_state": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "actions"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "downloads"
+    },
+    "record_pages": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF18141.html",
+      "observations": "route"
+    },
+    "term_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF04149.html",
+      "observations": "route"
+    },
+    "evidence": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF02698.html",
+      "observations": "route"
+    },
+    "review_status": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF18141.html",
+      "observations": "route"
+    },
+    "curation_history": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF04149.html",
+      "observations": "route"
+    },
+    "source_link": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF04149.html",
+      "observations": "route"
+    },
+    "domain_view": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF04149.html",
+      "observations": "route"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF04149.html",
+      "observations": "route"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "route"
+    },
+    "category_browse": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/categories.html",
+      "observations": "route"
+    },
+    "suite_nav": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "route"
+    },
+    "downloads": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/sources.html",
+      "observations": "downloads"
+    },
+    "schema_docs": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/schema.html",
+      "observations": "route"
+    },
+    "license": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/sources.html",
+      "observations": "route"
+    },
+    "build_provenance": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "route"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "routes"
+    },
+    "responsive": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/families/PF04149.html",
+      "observations": "routes"
+    },
+    "load_failure": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/DUFMech/",
+      "observations": "failures"
+    }
+  }
+}

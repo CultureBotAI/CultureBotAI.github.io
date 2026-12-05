@@ -3,12 +3,12 @@
   "members": {
     "EdgeMech": {
       "repository": "CultureBotAI/EdgeMech",
-      "description": "Curation infrastructure under development for exact KG-Microbe release-edge accounting and inherited native-review scope, with bulk rows and histories in external Parquet artifacts.",
-      "scope_note": "No published scientific corpus or Pages browser is included in this audit. Edge occurrences and inherited-review matches are not independent scientific approvals. The sixteen-corpus census, record totals, graph and historical repository statistics exclude this infrastructure project.",
+      "description": "EdgeMech tracks edge occurrences in KG-Microbe releases and the scope of inherited native reviews. Its public browser provides a sample of 10,000 occurrences.",
+      "scope_note": "The sixteen-corpus census, website-feature matrix and historical repository statistics exclude this infrastructure project. Edge occurrences and inherited-review matches are not independent scientific approvals.",
       "corpus": null,
       "site": null,
-      "checked_on": "2026-11-11",
-      "evidence_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/7233987c85dcae9c248c7a2dbd445065e5a6c1b8/src/kg_microbe_fleet/fleet.yaml"
+      "checked_on": "2026-12-05",
+      "evidence_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/763a4e1cb723300911f0ae217d97b5e07e4ad7f5/src/kg_microbe_fleet/fleet.yaml"
     }
   }
 }

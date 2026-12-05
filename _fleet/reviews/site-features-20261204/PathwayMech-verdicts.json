@@ -1,0 +1,776 @@
+{
+  "mech": "PathwayMech",
+  "revision": "042226f2b11c1442665c11e9089bb985acff9a61",
+  "deployment_id": 8246624487,
+  "began_utc": "2026-12-05T07:47:36.701799+00:00",
+  "completed_utc": "2026-12-05T07:48:44.169862+00:00",
+  "deployment_after": {
+    "id": 8246624487,
+    "sha": "042226f2b11c1442665c11e9089bb985acff9a61",
+    "created_at": "2026-12-03T04:32:03Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T04:34:06Z",
+    "log_url": "https://github.com/CultureBotAI/PathwayMech/actions/runs/47035944965/job/144012079234",
+    "site": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+    "http_status": 200,
+    "last_modified": "Thu, 03 Dec 2026 04:33:58 GMT",
+    "verified": true
+  },
+  "separate_postflight": false,
+  "raw_sha256": "4f186e04d6b54f3af1d950ee9e9f0bff9b4f73e2045c9b84f0fcf7ad0f76f6f8",
+  "baseline_capture": "_fleet/reviews/site-features-20261119/group-a/PathwayMech/audit-2/raw.json.gz",
+  "routes": {
+    "https://culturebotai.github.io/PathwayMech/pages/index.html": {
+      "text_indicators": [
+        "curation_history",
+        "data_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 4,
+        "schema": 3,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 1985,
+      "body_sha256": "f2e253a813a2fbb20fc02ebc7fab50d99079d56dbf6590bc63d5bc9af9afa7c3",
+      "body_without_footer_sha256": "e338bb6c5491cef930c4d5ded7991108fbb7e69257cc86d462c5c3ac6483f424",
+      "rendered_links_sha256": "9d2cbc70cea35a622e7ffb66ff4689d437f57966cdc566afa960100590fe41e5",
+      "observed_links": 20,
+      "suite_links": 2,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/browse.html": {
+      "text_indicators": [
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 28882,
+      "body_sha256": "5e4c8c5e4ef7c0bb5c7567f01c5b172853e55bac59944235de6200fd6b065f0a",
+      "body_without_footer_sha256": "5e4c8c5e4ef7c0bb5c7567f01c5b172853e55bac59944235de6200fd6b065f0a",
+      "rendered_links_sha256": "475a72c6a17f4b6a76cef1126caba5d125b8edf64cfda1c8acf74c6e5f8cd6f1",
+      "observed_links": 293,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 285,
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=glycolysis": {
+      "text_indicators": [],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 5852,
+      "body_sha256": "fe773cc9babc6e033e66fc1e593bb94bc0ced753ec5a9257d3b2a1610421ca73",
+      "body_without_footer_sha256": "fe773cc9babc6e033e66fc1e593bb94bc0ced753ec5a9257d3b2a1610421ca73",
+      "rendered_links_sha256": "d1c565407f8f5ab35995ca5b02f6d7e782665e920b8d26aa126841706274eb17",
+      "observed_links": 293,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 285,
+      "counts": [
+        [
+          "1",
+          "285"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "attribution",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 2,
+        "resolver": 4,
+        "record_yaml": 5,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 12282,
+      "body_sha256": "640b504b06a23f6d352190096076b82cc564e6d0b19c7c07f4710c20ecb402ce",
+      "body_without_footer_sha256": "640b504b06a23f6d352190096076b82cc564e6d0b19c7c07f4710c20ecb402ce",
+      "rendered_links_sha256": "b5bb9f121cf8f5210cfe9f20845b6e42b9058337fbfec1f92dc4faba7574dfe7",
+      "observed_links": 66,
+      "suite_links": 1,
+      "visible_rows": 33,
+      "unique_record_links": 15,
+      "counts": [
+        [
+          "16",
+          "16",
+          "59"
+        ]
+      ],
+      "svg": 5,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/records/GO_0036040.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 3,
+        "record_yaml": 4,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 15017,
+      "body_sha256": "a851d6a05ae0f3fbcb97c147eaa09c83c0381e298bbd142f03e2d846766ad741",
+      "body_without_footer_sha256": "a851d6a05ae0f3fbcb97c147eaa09c83c0381e298bbd142f03e2d846766ad741",
+      "rendered_links_sha256": "abb001825b5460592ac83195f23be89c85dab5546d4032de577f9c35e8e29e09",
+      "observed_links": 61,
+      "suite_links": 1,
+      "visible_rows": 29,
+      "unique_record_links": 14,
+      "counts": [
+        [
+          "12",
+          "17",
+          "48"
+        ]
+      ],
+      "svg": 6,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/map.html": {
+      "text_indicators": [
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3974,
+      "body_sha256": "bd5d6df5eb06a614e11909a5949abf3566d3e30ea6d11d6615efb22e64dc563c",
+      "body_without_footer_sha256": "bd5d6df5eb06a614e11909a5949abf3566d3e30ea6d11d6615efb22e64dc563c",
+      "rendered_links_sha256": "956a34ef03904424165929b994a3c5274a50c69afa9eb3f9df568ce91bfd62de",
+      "observed_links": 8,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "270",
+          "270"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html": {
+      "text_indicators": [
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3677,
+      "body_sha256": "aed88943673c1be8ba14c70f11128abf0c43d98b90d65e52a4b7c4cf00485b9b",
+      "body_without_footer_sha256": "aed88943673c1be8ba14c70f11128abf0c43d98b90d65e52a4b7c4cf00485b9b",
+      "rendered_links_sha256": "2995da57afaeed91b0c81a53919144db93a3d2fb642c1d27f2cb20c12bc5f37a",
+      "observed_links": 8,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "216",
+          "216"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/records/MIBiG_BGC0000194.html": {
+      "text_indicators": [
+        "curation_history",
+        "attribution",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 1,
+        "resolver": 1,
+        "record_yaml": 3,
+        "schema": 0,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 6809,
+      "body_sha256": "841d11737bd46d080e1d12af564f957567cad789a02fc16001af4ccc94c66019",
+      "body_without_footer_sha256": "841d11737bd46d080e1d12af564f957567cad789a02fc16001af4ccc94c66019",
+      "rendered_links_sha256": "562a6972c97d7643b63bd0b19823a66f7a5408f3884bea963bcf8aa0b89ab97a",
+      "observed_links": 26,
+      "suite_links": 1,
+      "visible_rows": 7,
+      "unique_record_links": 7,
+      "counts": [
+        [
+          "4",
+          "3",
+          "100"
+        ]
+      ],
+      "svg": 3,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(248, 250, 252)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    }
+  },
+  "actions": {
+    "initial": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "leading_rows_sha256": "e804a8dc96cc280be4e8a708820e8752774e6015964e1e36196e345d37ff29d0"
+    },
+    "search:MetaCyc:PWY-6543": {
+      "counts": [
+        [
+          "1",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=MetaCyc%3APWY-6543",
+      "leading_rows_sha256": "4d069a39c554eeb0618fd15aed3861cfec673df62988a89ab805cf553d77f65a"
+    },
+    "search:trehalose": {
+      "counts": [
+        [
+          "3",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=trehalose",
+      "leading_rows_sha256": "d6fed8ff058399611bf6bcfcdeb322c6bc840cd55629a0adf98a570c5d2f8b43"
+    },
+    "search:no-such-record-nov19-audit": {
+      "counts": [
+        [
+          "0",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=no-such-record-nov19-audit",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "query_before_reload": {
+      "counts": [
+        [
+          "1",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=MetaCyc%3APWY-6543",
+      "leading_rows_sha256": "4d069a39c554eeb0618fd15aed3861cfec673df62988a89ab805cf553d77f65a"
+    },
+    "query_after_reload": {
+      "counts": [
+        [
+          "1",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=MetaCyc%3APWY-6543",
+      "leading_rows_sha256": "4d069a39c554eeb0618fd15aed3861cfec673df62988a89ab805cf553d77f65a"
+    },
+    "query_clear": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "leading_rows_sha256": "e804a8dc96cc280be4e8a708820e8752774e6015964e1e36196e345d37ff29d0"
+    },
+    "sort:label-asc": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "leading_rows_sha256": "e804a8dc96cc280be4e8a708820e8752774e6015964e1e36196e345d37ff29d0"
+    },
+    "sort:label-desc": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=label-desc",
+      "leading_rows_sha256": "404a428f5a2954a0aa59fe55a9a67f58817f342137131a8e473560139f51ebd3"
+    },
+    "sort:edges-desc": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=edges-desc",
+      "leading_rows_sha256": "b360e5a9f9bf43bf24990d1dccbba8dc3f46dd9c538dbcae6460dc38b3b32544"
+    },
+    "sort:edges-asc": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=edges-asc",
+      "leading_rows_sha256": "9b5fc86045e48cb855b48b2fecbbecf8456f6259d879d5c1cd23b2a22ede037c"
+    },
+    "sort:id-asc": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=id-asc",
+      "leading_rows_sha256": "50f10a8697fe4a8314888faa876d7501cf8d374c30e684beb35a12fb0ea436ed"
+    },
+    "sort:type-asc": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc",
+      "leading_rows_sha256": "6393b93dd6d46123139ea93a1bf466214d4e9bc4595b396780d75b901cd426fd"
+    },
+    "facet:#pathway-type": {
+      "counts": [
+        [
+          "1",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&type=10+mechanistic+edges",
+      "leading_rows_sha256": "ba614337baff95a9f50d8a506e24de8524b95e467a53e5dc8a0c6dbd3fed27a1"
+    },
+    "facet:#pathway-taxon": {
+      "counts": [
+        [
+          "0",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&type=10+mechanistic+edges&taxon=Saccharomyces+cerevisiae+S288C",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "facet:#pathway-grounding": {
+      "counts": [
+        [
+          "0",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&type=10+mechanistic+edges&taxon=Saccharomyces+cerevisiae+S288C&grounding=protein-grounded",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "facets_before_reload": {
+      "counts": [
+        [
+          "0",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&type=10+mechanistic+edges&taxon=Saccharomyces+cerevisiae+S288C&grounding=protein-grounded",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "facets_after_reload": {
+      "counts": [
+        [
+          "0",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&type=10+mechanistic+edges&taxon=Saccharomyces+cerevisiae+S288C&grounding=protein-grounded",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "keyboard_reset": {
+      "counts": [
+        [
+          "285",
+          "285"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "leading_rows_sha256": "e804a8dc96cc280be4e8a708820e8752774e6015964e1e36196e345d37ff29d0"
+    }
+  },
+  "failures": {
+    "https://culturebotai.github.io/PathwayMech/pages/browse.html": {
+      "blocked": 0,
+      "initial_failure": {
+        "counts": [
+          [
+            "285",
+            "285"
+          ]
+        ],
+        "message_indicators": []
+      },
+      "after_search": {
+        "counts": [
+          [
+            "1",
+            "285"
+          ]
+        ],
+        "message_indicators": []
+      },
+      "recovered_on_reload": {
+        "counts": [
+          [
+            "1",
+            "285"
+          ]
+        ],
+        "message_indicators": []
+      }
+    }
+  },
+  "downloads": {
+    "https://culturebotai.github.io/PathwayMech/pages/downloads/nodes.tsv": {
+      "status": 200,
+      "bytes": 2619307,
+      "sha256": "1ff7aea5beb1045ce969fe3fc4bd37b19b766170a621d061560c1cf04a284b81",
+      "lines": 5492
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/downloads/edges.tsv": {
+      "status": 200,
+      "bytes": 20135994,
+      "sha256": "a744c454d55a40e64e030a13e3c95896c29b8db05a2540cc281a9f69864284fa",
+      "lines": 14872
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/pathway_index.json": {
+      "status": 200,
+      "bytes": 338771,
+      "sha256": "7952084bba21d8d5a912a0ed52f3d9c42ee325f35deff08f85c2bbbcceb4e3f2"
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/downloads/manifest.json": {
+      "status": 200,
+      "bytes": 508,
+      "sha256": "3189d6bdf24bd83bf33d780336e50d8cc4926b7ea7bbe445ee91fe2fed5a4cb9"
+    }
+  },
+  "source_inventory": {},
+  "license_files": [
+    "LICENSE",
+    "LICENSE-CODE",
+    "LICENSE-DATA"
+  ],
+  "features": {
+    "search": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "facets": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "result_counts": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "sorting": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "shareable_state": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=glycolysis",
+      "observations": "actions"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "downloads"
+    },
+    "record_pages": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "term_links": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "evidence": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "review_status": {
+      "status": "missing",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "curation_history": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0036040.html",
+      "observations": "route"
+    },
+    "source_link": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "domain_view": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+      "observations": "route"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observations": "route"
+    },
+    "category_browse": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "route"
+    },
+    "suite_nav": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observations": "route"
+    },
+    "downloads": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observations": "downloads"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observations": "route"
+    },
+    "license": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observations": "route"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observations": "route"
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "routes"
+    },
+    "responsive": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "routes"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "primary_route": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+      "observations": "failures"
+    }
+  }
+}

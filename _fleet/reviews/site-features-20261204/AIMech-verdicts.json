@@ -1,0 +1,811 @@
+{
+  "mech": "AIMech",
+  "revision": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+  "deployment_id": 8243881109,
+  "began_utc": "2026-12-05T07:46:26.016930+00:00",
+  "completed_utc": "2026-12-05T07:47:26.675419+00:00",
+  "deployment_after": {
+    "id": 8243881109,
+    "sha": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+    "created_at": "2026-12-03T01:43:14Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T01:43:44Z",
+    "http_status": 200,
+    "url": "https://culturebotai.github.io/AIMech/pages/index.html",
+    "last_modified": "Thu, 03 Dec 2026 01:43:36 GMT",
+    "github_request_id": "128C:1E0BAE:D09C0:F07A3:6B13A273"
+  },
+  "separate_postflight": false,
+  "raw_sha256": "d359915d9f7575377510a34ca8154d0ef71d693e793855bc213ce02817fff522",
+  "baseline_capture": "_fleet/reviews/site-features-20261119/root/aimech-auditor-v2.json.gz",
+  "routes": {
+    "https://culturebotai.github.io/AIMech/pages/index.html": {
+      "text_indicators": [
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 2,
+        "schema": 2,
+        "category": 20,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 6889,
+      "body_sha256": "600347c414e738b72b0e0763c8677ba72ba2fd7b0074c4355458e62d47cf50b1",
+      "body_without_footer_sha256": "75935a0ac904477bb6fc82ba5f3fc47fd3e1949a6be63cd8e484f70407cd7917",
+      "rendered_links_sha256": "afe64dce4137e8002349b20e057053520c38ced37fc2a2a943407316f33d6056",
+      "observed_links": 62,
+      "suite_links": 3,
+      "visible_rows": 0,
+      "unique_record_links": 12,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/browse.html": {
+      "text_indicators": [
+        "review_status",
+        "attribution",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 0,
+        "category": 10,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 564884,
+      "body_sha256": "6626d8d8109642efea21f131b12c2c54289d9d071eea4476343d11d5614617c5",
+      "body_without_footer_sha256": "cdc42cabc8772130e1ce7463e7e1eab577723018f59418889e13c8a726adee6f",
+      "rendered_links_sha256": "e63c1974f833c1ffe72815faf590f56ca85d71cf95b561b856bdc343e9ee4731",
+      "observed_links": 163,
+      "suite_links": 2,
+      "visible_rows": 1932,
+      "unique_record_links": 1932,
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/curated/Adam.html": {
+      "text_indicators": [
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 2,
+        "resolver": 0,
+        "record_yaml": 3,
+        "schema": 2,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3787,
+      "body_sha256": "f0d745fcec0d92498ee9b0d5561b88b5f34d1aa7c46472dd67d1762bbf92bec9",
+      "body_without_footer_sha256": "1335f6cd932b2caaadbc4866ce85bb182fb5091050fec1c285071a0ca90f2b29",
+      "rendered_links_sha256": "28045cb1655eeec281290e0b157e154ef9f493cee0f736777e939adf0519777c",
+      "observed_links": 39,
+      "suite_links": 3,
+      "visible_rows": 3,
+      "unique_record_links": 4,
+      "counts": [],
+      "svg": 1,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/curated/KernelPCA.html": {
+      "text_indicators": [
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 3,
+        "schema": 2,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 7614,
+      "body_sha256": "d1bcff06b478d0ec806094860a4452f7086b748a2f4b8e2b2919efb8110f2d35",
+      "body_without_footer_sha256": "c4508c84ee8a5b2d06761472a7f6f971b9a7135ad43e5736343f8928461e9e61",
+      "rendered_links_sha256": "a4810dfd7fbe18ee8376506e4d4ecb56f2202450d8eafc6ecce276433e5d1fa8",
+      "observed_links": 37,
+      "suite_links": 3,
+      "visible_rows": 2,
+      "unique_record_links": 3,
+      "counts": [],
+      "svg": 1,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/graph.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 1261,
+      "body_sha256": "7ed7ac5c99d53c9466cdb028f762017692d0ac83bcde52e69ba8c0a253a4f579",
+      "body_without_footer_sha256": "2e4ecee9b5a9228305951e6ae4b0fc43fdff22ba2756e188252f1d1da0538aeb",
+      "rendered_links_sha256": "c7600b62c9e94418f71d4ed84b4a9cc2737c812bfa4172cfee8d0713c700e16a",
+      "observed_links": 29,
+      "suite_links": 2,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "1952",
+          "1952",
+          "4262"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html": {
+      "text_indicators": [
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 1,
+        "record_yaml": 2,
+        "schema": 1,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 18352,
+      "body_sha256": "149d8d4121133b8ec8c7b018b7713274ef1d42c4a927f83d9103f8d0da22d20a",
+      "body_without_footer_sha256": "611879f3a6158d0943b7d76f34ee5babf248603eb38cd6cb0a6e83ba7c756eb3",
+      "rendered_links_sha256": "afeb589b5fb75f6b7265ae33af9e4006f52875461af9616c0be40c8b98bb9f38",
+      "observed_links": 84,
+      "suite_links": 3,
+      "visible_rows": 50,
+      "unique_record_links": 52,
+      "counts": [],
+      "svg": 1,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 412,
+      "fresh_width": 412,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/map.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 1683,
+      "body_sha256": "a5deb971c7a6f8edf2ceef5921adcb8711322e53dc69f5e0d9e11da7e8314c96",
+      "body_without_footer_sha256": "d907c189993d6229bbb3c2016ab5f117480ad60baa6d3961c0a0d36ec2258778",
+      "rendered_links_sha256": "c7600b62c9e94418f71d4ed84b4a9cc2737c812bfa4172cfee8d0713c700e16a",
+      "observed_links": 29,
+      "suite_links": 2,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "1259"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/AIMech/pages/schema.html": {
+      "error": "AssertionError: HTTP 404"
+    },
+    "https://culturebotai.github.io/AIMech/pages/curated/SoftDTW.html": {
+      "text_indicators": [
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 3,
+        "schema": 2,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 4140,
+      "body_sha256": "33ee184b93b9d433ae0064f7927eda4e59ef8fccf8633269087ab99020ab74d8",
+      "body_without_footer_sha256": "e00a998773e4499f68776dde3c2fca603885ff12e9e0ebda28c8bff0ddb307d1",
+      "rendered_links_sha256": "e1c85e17f79dded1bb0fdc362e06207cd1281c08e3c325607504aa1b039fc0e6",
+      "observed_links": 39,
+      "suite_links": 3,
+      "visible_rows": 3,
+      "unique_record_links": 4,
+      "counts": [],
+      "svg": 1,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": null,
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    }
+  },
+  "actions": {
+    "initial": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "query:AIMech:KernelPCA": {
+      "counts": [
+        [
+          "1"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=aimech%3Akernelpca",
+      "leading_rows_sha256": "b0ff9b398f4f9c8f817b710a9080a84eac9c0b876d21b4f0d65033e8dff6417d"
+    },
+    "query:Adam": {
+      "counts": [
+        [
+          "131"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 131,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=adam",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "query:SoftDTW": {
+      "counts": [
+        [
+          "1"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=softdtw",
+      "leading_rows_sha256": "2fc9a6fdb90ec4f304278003cc74a28e101ee0dfb281f033afca8c2f084e2064"
+    },
+    "query:no-such-record-20261119": {
+      "counts": [
+        [
+          "0"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=no-such-record-20261119",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "query:<b>literal markup</b>": {
+      "counts": [
+        [
+          "0"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=%3Cb%3Eliteral+markup%3C%2Fb%3E",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "clear_query": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "sort:name-asc": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "sort:name-desc": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?sort=name-desc",
+      "leading_rows_sha256": "3d4b68f5a7539eca2f9aedd3c9592ac2bc952dc79fc7b840303b4ab84c54d3ad"
+    },
+    "sort:id-asc": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?sort=id-asc",
+      "leading_rows_sha256": "b85c22e9f43f639403d519ac2c0e0ba3c953230d75440675f82d98896464a385"
+    },
+    "before_facet_reset:#originSelect": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "facet:#originSelect": {
+      "counts": [
+        [
+          "1490"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1490,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?origin=curated",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "before_facet_reset:#kindSelect": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "facet:#kindSelect": {
+      "counts": [
+        [
+          "1047"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1047,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?kind=algorithm",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "before_facet_reset:#branchSelect": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "facet:#branchSelect": {
+      "counts": [
+        [
+          "168"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 168,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?branch=Layer",
+      "leading_rows_sha256": "e7ec8b6a3120efe7da1e798b0b0516bd27f8f3f67ba1b2a87ca69ce4ccd820d8"
+    },
+    "combined_reset": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "combined:#originSelect": {
+      "counts": [
+        [
+          "1490"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1490,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?origin=curated",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    },
+    "combined:#kindSelect": {
+      "counts": [
+        [
+          "121"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 121,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?origin=curated&kind=architecture",
+      "leading_rows_sha256": "142d33544da40259eec4644e76dc0dfbfc4aa4b805895b4ba4028b8a0b8fa985"
+    },
+    "combined_query": {
+      "counts": [
+        [
+          "48"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 48,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=attention&origin=curated&kind=architecture",
+      "leading_rows_sha256": "62a58ca93cc4a54e5deb3afa7168de8d6c0a1f597dea4530d0c187dc9fcd4f38"
+    },
+    "reload_filtered": {
+      "counts": [
+        [
+          "48"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 48,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=attention&origin=curated&kind=architecture",
+      "leading_rows_sha256": "62a58ca93cc4a54e5deb3afa7168de8d6c0a1f597dea4530d0c187dc9fcd4f38"
+    },
+    "cold_filtered": {
+      "counts": [
+        [
+          "48"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 48,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=attention&origin=curated&kind=architecture",
+      "leading_rows_sha256": "62a58ca93cc4a54e5deb3afa7168de8d6c0a1f597dea4530d0c187dc9fcd4f38"
+    },
+    "keyboard_reset": {
+      "counts": [
+        [
+          "1932"
+        ],
+        [
+          "1932"
+        ]
+      ],
+      "visible_rows": 1932,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "leading_rows_sha256": "d4469ad142bdb0acf4153b4f9a31355383b1555c618340b49089599d1872a37b"
+    }
+  },
+  "failures": {},
+  "downloads": {},
+  "source_inventory": {
+    "revision": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+    "truncated": false,
+    "records": 1932,
+    "record_html": 1932,
+    "record_paths_sha256": "129a77f30d38e1b6d32ace5be1052a8d7aebab3074497407cc5f3246cde7b6a4"
+  },
+  "license_files": [
+    "LICENSE",
+    "LICENSE-DATA"
+  ],
+  "features": {
+    "search": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "facets": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "result_counts": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "sorting": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "shareable_state": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "downloads"
+    },
+    "record_pages": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+      "observations": "route"
+    },
+    "term_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/KernelPCA.html",
+      "observations": "route"
+    },
+    "evidence": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+      "observations": "route"
+    },
+    "review_status": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+      "observations": "route"
+    },
+    "curation_history": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+      "observations": "route"
+    },
+    "source_link": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+      "observations": "route"
+    },
+    "domain_view": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/graph.html",
+      "observations": "route"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+      "observations": "route"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "route"
+    },
+    "category_browse": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "route"
+    },
+    "suite_nav": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "route"
+    },
+    "downloads": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "downloads"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "route"
+    },
+    "license": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "route"
+    },
+    "build_provenance": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html",
+      "observations": "route"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observations": "routes"
+    },
+    "responsive": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html",
+      "observations": "routes"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "primary_route": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "observations": "failures"
+    }
+  }
+}

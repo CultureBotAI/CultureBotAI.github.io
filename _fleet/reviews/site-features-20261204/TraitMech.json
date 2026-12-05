@@ -1,0 +1,225 @@
+{
+  "mech": "TraitMech",
+  "baseline_revision": "1db07d7456e55572546e2215fed19b0b870f911b",
+  "deployment_before": {
+    "id": 8140211553,
+    "sha": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+    "created_at": "2026-11-29T04:32:06Z",
+    "state": "success",
+    "status_created_at": "2026-11-29T04:32:26Z",
+    "http_status": 200,
+    "last_modified": "Sun, 29 Nov 2026 04:32:17 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:08 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/TraitMech/pages/index.html": {
+      "http": 200,
+      "title": "TraitMech \u2014 microbial traits",
+      "body_length": 565,
+      "counts": [
+        "1130 TRAIT RECORDS",
+        "10 CATEGORIES",
+        "100.0% EMBEDDED"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech\u00b7MediaIngredientMech\u00b7CommunityMech\u00b7TraitMech\u00b7ProteinTraitsMech kg-microbe\u00b7METPO\u00b7traits.json\u00b7LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Corpus as of 2026-11-05 08:45 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords All Mech projects",
+      "links": 8,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/browse.html": {
+      "http": 200,
+      "title": "Record browser \u2014 TraitMech",
+      "body_length": 259960,
+      "counts": [
+        "1130 of 1130 records shown"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Corpus as of 2026-11-05 08:45 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 1141,
+      "visible_rows": 1130,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "record-category",
+        "record-kind",
+        "record-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/browse.html?q=pathogen&category=ECOLOGY&kind=CLASS": {
+      "http": 200,
+      "title": "Record browser \u2014 TraitMech",
+      "body_length": 2662,
+      "counts": [
+        "8 of 1130 records shown"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Corpus as of 2026-11-05 08:45 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 1141,
+      "visible_rows": 8,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "record-category",
+        "record-kind",
+        "record-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html": {
+      "http": 200,
+      "title": "animal pathogen \u2014 ECOLOGY \u2014 TraitMech",
+      "body_length": 22372,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Record as of 2026-08-26 03:23 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 59,
+      "visible_rows": 0,
+      "svg_shapes": 17,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html": {
+      "http": 200,
+      "title": "Aerobic respiration \u2014 METABOLISM \u2014 TraitMech",
+      "body_length": 17276,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Record as of 2026-10-22 01:35 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 56,
+      "visible_rows": 1,
+      "svg_shapes": 12,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/umap.html": {
+      "http": 200,
+      "title": "Trait embedding space \u2014 TraitMech",
+      "body_length": 628,
+      "counts": [
+        "1,130",
+        "1130 visible",
+        "1130 records loaded."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Corpus as of 2026-11-05 08:45 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 1132,
+      "visible_rows": 1130,
+      "svg_shapes": 1130,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/wood_ljungdahl_pathway.html": {
+      "http": 200,
+      "title": "Wood-Ljungdahl pathway \u2014 METABOLISM \u2014 TraitMech",
+      "body_length": 21752,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Record as of 2026-10-23 16:05 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 66,
+      "visible_rows": 1,
+      "svg_shapes": 21,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/TraitMech/pages/map.html": {
+      "http": 200,
+      "title": "Full-corpus text embedding map \u2014 TraitMech",
+      "body_length": 643,
+      "counts": [
+        "1,130",
+        "1130 visible",
+        "1130 records loaded."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "KG-Microbe Mechs: CultureMech \u00b7 MediaIngredientMech \u00b7 CommunityMech \u00b7 TraitMech \u00b7 ProteinTraitsMech kg-microbe \u00b7 METPO \u00b7 traits.json \u00b7 LinkML schema Project data: CC BY 4.0 \u00b7 code: BSD-3-Clause \u00b7 third-party source terms apply Corpus as of 2026-11-05 08:45 UTC \u00b7 Ontology baseline: METPO 2026-06-12 \u00b7 1130 TraitRecords \u00b7 embedding coverage 100.0% (kg-microbe deepwalk 512-D, 2026-04-25) All Mech projects",
+      "links": 1132,
+      "visible_rows": 1130,
+      "svg_shapes": 1130,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 793
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:43:08.174061+00:00",
+  "actions": {
+    "initial": {
+      "counts": [
+        "1130 of 1130 records shown"
+      ],
+      "visible_rows": 1130
+    },
+    "known_identifier": {
+      "counts": [
+        "1 of 1130 records shown"
+      ],
+      "visible_rows": 1
+    },
+    "no_match": {
+      "counts": [
+        "0 of 1130 records shown"
+      ],
+      "visible_rows": 0
+    },
+    "filter": {
+      "counts": [
+        "8 of 1130 records shown"
+      ],
+      "visible_rows": 8
+    },
+    "sort": {
+      "counts": [
+        "8 of 1130 records shown"
+      ],
+      "visible_rows": 8
+    },
+    "reset": {
+      "counts": [
+        "1130 of 1130 records shown"
+      ],
+      "visible_rows": 1130
+    }
+  },
+  "deployment_after": {
+    "id": 8140211553,
+    "sha": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+    "created_at": "2026-11-29T04:32:06Z",
+    "state": "success",
+    "status_created_at": "2026-11-29T04:32:26Z",
+    "http_status": 200,
+    "last_modified": "Sun, 29 Nov 2026 04:32:17 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:33 GMT"
+  }
+}

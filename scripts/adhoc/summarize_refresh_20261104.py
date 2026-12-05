@@ -20,6 +20,8 @@ from card_markup import card_figures
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', default='56ec3db204095e425e2ed7481d4f97b997906815')
+    parser.add_argument('--output-dir', type=Path, default=ROOT / '_fleet/reviews/refresh-20261104')
+    parser.add_argument('--date', default='November 4, 2026')
     args = parser.parse_args()
     def before(path):
         return subprocess.check_output(['git', '-C', str(ROOT), 'show', f'{args.base}:{path}'])
@@ -66,7 +68,7 @@ def main():
                                       'sha256': hashlib.sha256(current).hexdigest()}
         if not result['methodology'][path]['unchanged']:
             raise ValueError(f'methodology changed: {path}')
-    lines = ['# Refresh comparison — November 4, 2026', '', f'Base: `{args.base}`.', '',
+    lines = [f'# Refresh comparison — {args.date}', '', f'Base: `{args.base}`.', '',
              '| Measure | Previous | Refreshed | Delta |', '| --- | ---: | ---: | ---: |']
     for name, row in result['totals'].items():
         lines.append(f"| {name} | {row['old']:,} | {row['new']:,} | {row['delta']:+,} |")
@@ -81,7 +83,8 @@ def main():
     for name in ('cells', 'edges'):
         row = result[name]
         lines.append(f"{name}: {row['old_count']} → {row['new_count']}; {len(row['changed'])} metadata entries changed, {len(row['added'])} added, {len(row['removed'])} removed.")
-    out = ROOT / '_fleet/reviews/refresh-20261104'
+    out = args.output_dir
+    out.mkdir(parents=True, exist_ok=True)
     (out / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
     (out / 'comparison.md').write_text('\n'.join(lines) + '\n')
     print(json.dumps(result['totals'], indent=2))
