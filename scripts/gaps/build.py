@@ -15,7 +15,8 @@ import re
 import tempfile
 
 from analytics import build_analytics_document, normalize_attach_layer
-from roots import public_members, validate_infrastructure_site
+from infrastructure import validate_infrastructure_site
+from roots import public_members
 from snapshot import (ROOT, ORDER, contains_unlisted_mech, digest, is_withheld, json_bytes,
                       load_exporter, matches, publication_allowed, validate_public_sources,
                       write_atomic)

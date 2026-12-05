@@ -7,9 +7,10 @@ from pathlib import Path
 import re
 
 from card_markup import card_figures, card_names, markup_problems
+from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
 from refresh_manifest import validate
-from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld, validate_infrastructure_site
+from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld
 
 REPO = Path(__file__).resolve().parents[2]
 FLEET = REPO / "_fleet"
