@@ -498,8 +498,18 @@ def infrastructure_markup(document, snapshot):
         member = snapshot["mechs"].get(name)
         if member is not None and member["github"] != repository:
             raise ValueError("Infrastructure repository differs from canonical membership")
-        if item["corpus"] is not None or item["site"] is not None:
-            raise ValueError("Infrastructure corpus or website requires a separate reviewed admission")
+        if item["corpus"] is not None:
+            raise ValueError("Infrastructure corpus requires a separate reviewed admission")
+        site_link = ""
+        site = item["site"]
+        if site is not None:
+            owner, project = repository.rstrip("/").split("/")
+            pages_root = f"https://{owner.lower()}.github.io/{project}"
+            # Permit the project root or a canonical browser path beneath it.
+            path = r"(?:/(?!\.{1,2}(?:/|$))[\w.~-]+)*/?"
+            if not isinstance(site, str) or not re.fullmatch(re.escape(pages_root) + path, site, re.ASCII):
+                raise ValueError("Infrastructure site must be a GitHub Pages URL for its repository")
+            site_link = f'<p><a href="{escape(site, quote=True)}">Open the {escape(name)} browser</a></p>'
         if not _text(item["description"]) or not _text(item["scope_note"]):
             raise ValueError("Infrastructure description and scope must be explicit")
         _audit_date(item["checked_on"], "infrastructure checked_on")
@@ -511,8 +521,9 @@ def infrastructure_markup(document, snapshot):
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
             f'<p><span class="badge">{badge}</span> {escape(item["description"])}</p>'
             f'<p>{escape(item["scope_note"])}</p>'
+            f'{site_link}'
             f'<p><small>Infrastructure scope checked {escape(item["checked_on"])}. '
-            f'<a href="{escape(item["evidence_url"], quote=True)}">Pinned fleet declaration</a>'
+            f'<a href="{escape(item["evidence_url"], quote=True)}">Infrastructure scope evidence</a>'
             '</small></p></article>'
         )
     return "\n".join(rows)

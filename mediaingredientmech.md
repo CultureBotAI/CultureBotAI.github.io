@@ -23,11 +23,11 @@ The published browser contains **2,956 ingredients: 2,611 MAPPED, 262 UNMAPPED, 
 
 Five most recently added ingredient records in the pinned repository snapshot ([`865c13d`](https://github.com/CultureBotAI/MediaIngredientMech/tree/865c13d8e6be03144d555babcc4e916ba98eef68)):
 
-1. **[2,5-didehydro-D-gluconate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/25-didehydro-D-gluconate.yaml)** (`CHEBI:11449`, added 2026-11-02)
-2. **[Na2MoO4 x H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Na2moo4_X_H2o.yaml)** (`UNMAPPED_0851`, added 2026-11-01)
-3. **[Trisodium citrate x 3 H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml)** (`UNMAPPED_0852`, added 2026-11-01)
-4. **[Na2-citrate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml)** (`cas:144-33-2`, added 2026-09-24)
-5. **[Nitrilotriacetic acid, trisodium salt](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml)** (`CHEBI:132766`, added 2026-09-22)
+1. **[2,5-didehydro-D-gluconate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/25-didehydro-D-gluconate.yaml)** (`MIM:0000104`, added 2026-11-02)
+2. **[Na2MoO4 x H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Na2moo4_X_H2o.yaml)** (`MIM:0002864`, added 2026-11-01)
+3. **[Trisodium citrate x 3 H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml)** (`MIM:0002928`, added 2026-11-01)
+4. **[Na2-citrate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml)** (`MIM:0001790`, added 2026-09-24)
+5. **[Nitrilotriacetic acid, trisodium salt](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml)** (`MIM:0001903`, added 2026-09-22)
 
 See recent additions across all 16 Mechs on the [X-Mech Suite overview](/mechs/#recent-additions).
 

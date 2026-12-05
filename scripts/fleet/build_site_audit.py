@@ -224,8 +224,10 @@ def build(pins: dict, notes: dict, template: str, stats: dict, fetch, shower, cl
         "notes": notes["notes"][CLAW],
     })
     repositories.sort(key=lambda r: r["repo"].lower())
+    checked_at = now.astimezone(datetime.timezone.utc).isoformat(timespec="seconds")
     result = {
-        "checked_at_utc": now.astimezone(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "checked_at_utc": checked_at,
+        "membership_checked_at_utc": checked_at,
         # The local date of that same moment, not a typed one (#178).
         "local_date": now.astimezone().date().isoformat(),
         "pinned_at_utc": pins["pinned_at_utc"],

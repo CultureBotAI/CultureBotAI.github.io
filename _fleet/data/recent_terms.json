@@ -579,7 +579,7 @@
       "source_revision": "865c13d8e6be03144d555babcc4e916ba98eef68",
       "records": [
         {
-          "id": "CHEBI:11449",
+          "id": "MIM:0000104",
           "label": "2,5-didehydro-D-gluconate",
           "url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/25-didehydro-D-gluconate.yaml",
           "path": "data/ingredients/mapped/25-didehydro-D-gluconate.yaml",
@@ -588,7 +588,7 @@
           "added_date": "2026-11-02"
         },
         {
-          "id": "UNMAPPED_0851",
+          "id": "MIM:0002864",
           "label": "Na2MoO4 x H2O",
           "url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Na2moo4_X_H2o.yaml",
           "path": "data/ingredients/unmapped/Na2moo4_X_H2o.yaml",
@@ -597,7 +597,7 @@
           "added_date": "2026-11-01"
         },
         {
-          "id": "UNMAPPED_0852",
+          "id": "MIM:0002928",
           "label": "Trisodium citrate x 3 H2O",
           "url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml",
           "path": "data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml",
@@ -606,7 +606,7 @@
           "added_date": "2026-11-01"
         },
         {
-          "id": "cas:144-33-2",
+          "id": "MIM:0001790",
           "label": "Na2-citrate",
           "url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml",
           "path": "data/ingredients/mapped/Na2-citrate.yaml",
@@ -615,7 +615,7 @@
           "added_date": "2026-09-24"
         },
         {
-          "id": "CHEBI:132766",
+          "id": "MIM:0001903",
           "label": "Nitrilotriacetic acid, trisodium salt",
           "url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml",
           "path": "data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml",

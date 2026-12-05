@@ -34,7 +34,7 @@ Base: `8effb4aac3dbac2561c11677aba3285a332b1f92`.
 | culturebotai-claw | 288 | 307 |
 | CultureBotAI.github.io | 77 | 89 |
 
-Counting code, record globs, prefix normalization, graph extraction and the kg-microbe release comparison are byte-identical to the base.
+The graph builder has the same Python syntax tree as the base. Its link-destination comment was updated. All other measured pipeline sources and the kg-microbe release comparison are byte-identical.
 
 cells: 357 → 357; 54 metadata entries changed, 0 added, 0 removed.
 edges: 79 → 79; 6 metadata entries changed, 0 added, 0 removed.

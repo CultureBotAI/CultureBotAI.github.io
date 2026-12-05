@@ -274,8 +274,6 @@ The corpus cards and their historical census above measure scientific records, s
 
 <!--FLEET_INFRASTRUCTURE-->
 
-[Browse EdgeMech’s KG-Microbe release-edge samples](https://culturebotai.github.io/EdgeMech/).
-
 ## Orchestration: culturebotai-claw
 {: .fleet-section-target}
 

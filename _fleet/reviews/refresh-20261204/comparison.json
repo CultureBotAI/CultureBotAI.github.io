@@ -231,8 +231,9 @@
       "sha256": "769afe043bf5c5ef821cb1b3ffe353e8cb382fa0f88e1b1dba7259924407a979"
     },
     "scripts/fleet/build_subsets.py": {
-      "unchanged": true,
-      "sha256": "e2405da5dde67d56f6622952776eef0ffc6c34164d9fef3948af334a3eebabc7"
+      "unchanged": false,
+      "sha256": "af38111eb3ffeb271695def358b34571d0867294e616bc3e2703f8b39834ab7f",
+      "same_syntax_tree": true
     },
     "scripts/fleet/build_cells.py": {
       "unchanged": true,

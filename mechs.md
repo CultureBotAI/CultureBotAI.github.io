@@ -1540,11 +1540,11 @@ The five most recently added records in each Mech at its pinned revision, derive
 <article class="fleet-recent-card" data-recent-mech="MediaIngredientMech" style="--c: var(--mech-mediaingredientmech); --ci: var(--mech-mediaingredientmech-ink)">
   <header><h3>MediaIngredientMech</h3><span><a href="https://github.com/CultureBotAI/MediaIngredientMech/tree/865c13d8e6be03144d555babcc4e916ba98eef68">865c13d</a> · latest 5</span></header>
   <ol class="fleet-recent-list">
-    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/25-didehydro-D-gluconate.yaml">2,5-didehydro-D-gluconate</a> <code>CHEBI:11449</code> <time datetime="2026-11-02">(2026-11-02)</time></li>
-    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Na2moo4_X_H2o.yaml">Na2MoO4 x H2O</a> <code>UNMAPPED_0851</code> <time datetime="2026-11-01">(2026-11-01)</time></li>
-    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml">Trisodium citrate x 3 H2O</a> <code>UNMAPPED_0852</code> <time datetime="2026-11-01">(2026-11-01)</time></li>
-    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml">Na2-citrate</a> <code>cas:144-33-2</code> <time datetime="2026-09-24">(2026-09-24)</time></li>
-    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml">Nitrilotriacetic acid, trisodium salt</a> <code>CHEBI:132766</code> <time datetime="2026-09-22">(2026-09-22)</time></li>
+    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/25-didehydro-D-gluconate.yaml">2,5-didehydro-D-gluconate</a> <code>MIM:0000104</code> <time datetime="2026-11-02">(2026-11-02)</time></li>
+    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Na2moo4_X_H2o.yaml">Na2MoO4 x H2O</a> <code>MIM:0002864</code> <time datetime="2026-11-01">(2026-11-01)</time></li>
+    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml">Trisodium citrate x 3 H2O</a> <code>MIM:0002928</code> <time datetime="2026-11-01">(2026-11-01)</time></li>
+    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml">Na2-citrate</a> <code>MIM:0001790</code> <time datetime="2026-09-24">(2026-09-24)</time></li>
+    <li><a href="https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml">Nitrilotriacetic acid, trisodium salt</a> <code>MIM:0001903</code> <time datetime="2026-09-22">(2026-09-22)</time></li>
   </ol>
 </article>
 <article class="fleet-recent-card" data-recent-mech="CultureMech" style="--c: var(--mech-culturemech); --ci: var(--mech-culturemech-ink)">
@@ -1713,9 +1713,7 @@ Beyond shared vocabulary, Mechs name one another directly, in record fields, in 
 
 The corpus cards and their historical census above measure scientific records, seed families and concepts. Infrastructure membership is listed separately and contributes no record total or biological graph node.
 
-<article class="fleet-infrastructure" data-infrastructure="EdgeMech"><h3><a href="https://github.com/CultureBotAI/EdgeMech">EdgeMech</a></h3><p><span class="badge">in fleet manifest</span> EdgeMech tracks edge occurrences in KG-Microbe releases and the scope of inherited native reviews. Its public browser provides a sample of 10,000 occurrences.</p><p>The sixteen-corpus census, website-feature matrix and historical repository statistics exclude this infrastructure project. Edge occurrences and inherited-review matches are not independent scientific approvals.</p><p><small>Infrastructure scope checked 2026-12-05. <a href="https://github.com/CultureBotAI/culturebotai-claw/blob/763a4e1cb723300911f0ae217d97b5e07e4ad7f5/src/kg_microbe_fleet/fleet.yaml">Pinned fleet declaration</a></small></p></article>
-
-[Browse EdgeMech’s KG-Microbe release-edge samples](https://culturebotai.github.io/EdgeMech/).
+<article class="fleet-infrastructure" data-infrastructure="EdgeMech"><h3><a href="https://github.com/CultureBotAI/EdgeMech">EdgeMech</a></h3><p><span class="badge">in fleet manifest</span> EdgeMech tracks edge occurrences in KG-Microbe releases and the scope of inherited native reviews. Its public browser provides a sample of 10,000 occurrences.</p><p>The sixteen-corpus census, website-feature matrix and historical repository statistics exclude this infrastructure project. Edge occurrences and inherited-review matches are not independent scientific approvals.</p><p><a href="https://culturebotai.github.io/EdgeMech/">Open the EdgeMech browser</a></p><p><small>Infrastructure scope checked 2026-12-05. <a href="https://github.com/CultureBotAI/EdgeMech/blob/a81a9a29e2d5eda1cf705d7336aed6d2515c80b4/docs/public-sample-browser.md">Infrastructure scope evidence</a></small></p></article>
 
 ## Orchestration: culturebotai-claw
 {: .fleet-section-target}

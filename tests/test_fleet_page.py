@@ -1072,7 +1072,9 @@ class SiteAuditBuilderTests(unittest.TestCase):
     def test_the_whole_audit_is_derived_in_order(self):
         # #266: build() itself, not just build_entry().
         audit = self.whole_build()
-        self.assertEqual(list(audit), ["checked_at_utc", "local_date", "pinned_at_utc", "scope", "repositories"])
+        self.assertEqual(list(audit), ["checked_at_utc", "membership_checked_at_utc", "local_date",
+                                       "pinned_at_utc", "scope", "repositories"])
+        self.assertEqual(audit["membership_checked_at_utc"], audit["checked_at_utc"])
         self.assertEqual(audit["checked_at_utc"], "2026-09-25T19:00:00+00:00")
         self.assertEqual((audit["pinned_at_utc"], audit["scope"]), ("2026-09-25T02:06:03+00:00", "Scope."))
         repos = audit["repositories"]
@@ -1725,6 +1727,24 @@ class SubsetDeterminismTests(unittest.TestCase):
 
 class RecentTermsAndCardLinksTests(unittest.TestCase):
     """Tests for DUFMech card cleanup, Mech card map/graph/embedding links, and Recent additions."""
+
+    def test_recent_ingredient_prefers_native_id_anywhere_in_the_record(self):
+        from recent_terms import _display_identity
+
+        record = (
+            "identifier: CHEBI:11449\npreferred_term: gluconate\n"
+            "history:\n  mim_id: MIM:0000999\n  note: " + "x" * 4500
+            + "\nmim_id: 'MIM:0000104'\n"
+        )
+        self.assertEqual(_display_identity("MediaIngredientMech", "example.yaml", record),
+                         ("MIM:0000104", "gluconate"))
+
+    def test_recent_ingredient_without_native_id_keeps_mapping_id(self):
+        from recent_terms import _display_identity
+
+        record = "identifier: UNMAPPED_0851\npreferred_term: example\nhistory:\n  mim_id: MIM:0000999\n"
+        self.assertEqual(_display_identity("MediaIngredientMech", "example.yaml", record),
+                         ("UNMAPPED_0851", "example"))
 
     def test_dufmech_card_omits_redundant_worklist_paragraph(self):
         html = (ROOT / "mechs.md").read_text(encoding="utf-8")

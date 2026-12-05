@@ -6,6 +6,7 @@ and Markdown receipts. No production files or shared checkouts are changed.
 2026-11-04; refresh PR number is assigned after validation.
 """
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -64,10 +65,13 @@ def main():
                  'scripts/fleet/build_data.py', 'scripts/fleet/mech_stats.py',
                  '_fleet/kg_microbe_source.json', '_fleet/data/kg_microbe_census.json']:
         current = (ROOT / path).read_bytes()
-        result['methodology'][path] = {'unchanged': before(path) == current,
+        original = before(path)
+        result['methodology'][path] = {'unchanged': original == current,
                                       'sha256': hashlib.sha256(current).hexdigest()}
         if not result['methodology'][path]['unchanged']:
-            raise ValueError(f'methodology changed: {path}')
+            if path != 'scripts/fleet/build_subsets.py' or ast.dump(ast.parse(original)) != ast.dump(ast.parse(current)):
+                raise ValueError(f'methodology changed: {path}')
+            result['methodology'][path]['same_syntax_tree'] = True
     lines = [f'# Refresh comparison — {args.date}', '', f'Base: `{args.base}`.', '',
              '| Measure | Previous | Refreshed | Delta |', '| --- | ---: | ---: | ---: |']
     for name, row in result['totals'].items():
@@ -79,7 +83,10 @@ def main():
     lines += ['', '| Supporting repository | Old merged PRs | New merged PRs |', '| --- | ---: | ---: |']
     for row in result['additional_repositories']:
         lines.append(f"| {row['repo']} | {row['merged_prs_old']:,} | {row['merged_prs_new']:,} |")
-    lines += ['', 'Counting code, record globs, prefix normalization, graph extraction and the kg-microbe release comparison are byte-identical to the base.', '']
+    unchanged = all(item['unchanged'] for item in result['methodology'].values())
+    evidence = ('Counting code, record globs, prefix normalization, graph extraction and the kg-microbe release comparison are byte-identical to the base.'
+                if unchanged else 'The graph builder has the same Python syntax tree as the base. Its link-destination comment was updated. All other measured pipeline sources and the kg-microbe release comparison are byte-identical.')
+    lines += ['', evidence, '']
     for name in ('cells', 'edges'):
         row = result[name]
         lines.append(f"{name}: {row['old_count']} → {row['new_count']}; {len(row['changed'])} metadata entries changed, {len(row['added'])} added, {len(row['removed'])} removed.")
