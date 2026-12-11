@@ -261,11 +261,11 @@ Each X-Mech is an **autonomous knowledge factory** that curates, validates, and 
 
   /* ---- Mech cards ---- */
   .mech-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0 1.6rem; }
-  @media (max-width: 720px) { .mech-cards { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .mech-cards { grid-template-columns: minmax(0, 1fr); } }
   .mech-card { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.2rem 1.1rem 1.35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: box-shadow .15s ease, transform .15s ease; }
   .mech-card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0 4px 4px 0; background: var(--c); }
   .mech-card:hover, .mech-card.lit { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-  .mech-card header { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+  .mech-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; }
   .mech-card h3 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; color: var(--ci); }
   .mech-card .scale { font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
   .mech-card .tag { margin: 0; font-size: .93rem; color: var(--ink); }
@@ -296,13 +296,13 @@ Each X-Mech is an **autonomous knowledge factory** that curates, validates, and 
   .fleet-recent-suite li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .55rem; font-size: .88rem; }
   .fleet-recent-pill { font-size: .72rem; font-weight: 750; padding: .15em .55em; border-radius: 999px; background: var(--card); border: 1px solid var(--c); color: var(--ci); }
   .fleet-recent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 1.6rem; }
-  @media (max-width: 720px) { .fleet-recent-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .fleet-recent-grid { grid-template-columns: minmax(0, 1fr); } }
   .fleet-recent-card { position: relative; padding: .9rem 1rem .9rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
   .fleet-recent-card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
-  .fleet-recent-card header { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .45rem; }
+  .fleet-recent-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .45rem; }
   .fleet-recent-card h3 { margin: 0; padding: 0; border: 0; font-size: 1rem; color: var(--ci); }
   .fleet-recent-card header span { font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .page-content .fleet-recent-list { margin: 0; padding-left: 1.15rem; font-size: .83rem; line-height: 1.4; }
+  .page-content .fleet-recent-list { margin: 0; padding-left: 1.15rem; font-size: .83rem; line-height: 1.4; overflow-wrap: anywhere; }
   .page-content .fleet-recent-list > li { margin-bottom: .32rem; }
   .fleet-recent-list code, .fleet-recent-suite code { font-size: .76em; color: var(--muted); }
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
