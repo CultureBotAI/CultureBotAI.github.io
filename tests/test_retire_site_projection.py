@@ -56,6 +56,7 @@ class CleanupProcessTests(unittest.TestCase):
         self.assertTrue(path.exists(), f"Timed out waiting for fixture file {path.name}")
 
     def assert_child_stopped(self):
+        self.assertTrue(self.ready.exists(), "Real child must have started before the stop")
         # Release the child's write only after run() has returned or raised.
         self.release.touch()
         time.sleep(0.8)
@@ -64,10 +65,10 @@ class CleanupProcessTests(unittest.TestCase):
     def test_timeout_stops_delayed_child_before_returning(self):
         communicate = subprocess.Popen.communicate
 
-        def communicate_after_start(process, *args, **kwargs):
-            if kwargs.get("timeout") is not None:
+        def communicate_after_start(process, input=None, timeout=None):
+            if timeout is not None:
                 self.wait_for_file(self.ready)
-            return communicate(process, *args, **kwargs)
+            return communicate(process, input, timeout)
 
         with mock.patch.object(subprocess.Popen, "communicate", communicate_after_start):
             with self.assertRaises(subprocess.TimeoutExpired):
