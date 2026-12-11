@@ -13,6 +13,25 @@ ROOT = Path(__file__).resolve().parents[2]
 CELL = '#fleet-heat button[data-mech="CofactorMech"][data-voc="CHEBI"]'
 
 
+def scroll_to_census_cell(cell):
+    # Scroll across the table, then bring the cell into the visible area beside the sticky row label.
+    start, end, hit = cell.evaluate("""button => {
+        const wrap = button.closest('.fleet-heat-wrap');
+        wrap.scrollTo({left: wrap.scrollWidth, behavior: 'instant'});
+        const start = wrap.scrollLeft;
+        const box = button.getBoundingClientRect();
+        const visibleLeft = button.closest('tr').querySelector('th').getBoundingClientRect().right;
+        const visibleRight = wrap.getBoundingClientRect().right;
+        wrap.scrollBy({left: box.x + box.width / 2 - (visibleLeft + visibleRight) / 2, behavior: 'instant'});
+        window.scrollBy({top: box.y + box.height / 2 - innerHeight / 2, behavior: 'instant'});
+        const target = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(target.x + target.width / 2, target.y + target.height / 2);
+        return [start, wrap.scrollLeft, button.contains(hit)];
+    }""")
+    print(f"Heatmap scrollLeft {start} → {end}; target center hit: {hit}", flush=True)
+    assert 0 < end < start and hit, "Census cell is not exposed after horizontal scrolling"
+
+
 def check(browser, url, width, local_styles):
     portable = width < 600
     page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=portable)
@@ -49,6 +68,8 @@ def check(browser, url, width, local_styles):
         other_cell = page.locator('#fleet-heat button[data-mech="CofactorMech"]:not([data-voc="CHEBI"])').first
         pointer_ok = True
         for action in ([cell.click, cell.tap] if portable else [cell.click]):
+            if portable:
+                scroll_to_census_cell(cell)
             try:
                 action(timeout=5000)
                 records.first.wait_for(timeout=5000)
@@ -58,6 +79,8 @@ def check(browser, url, width, local_styles):
                 print(str(exc)[-1200:], flush=True)
             other_cell.press("Enter")
             assert cell.get_attribute("aria-pressed") == "false"
+        if portable:
+            scroll_to_census_cell(cell)
         cell.press("Enter")
         assert cell.get_attribute("aria-pressed") == "true"
         records.first.wait_for(timeout=10000)
