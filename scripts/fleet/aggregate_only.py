@@ -64,6 +64,8 @@ def introduced(root):
     """Differentiate a complete older checkout from removal of the entire cohort."""
     def git(*args):
         return subprocess.check_output(["git", "-C", root, *args], text=True).strip()
+    if Path(git("rev-parse", "--show-toplevel")).resolve() != Path(root).resolve():
+        raise ValueError("Aggregate-only membership requires the source checkout's own history")
     if any(digest(sha) == INTRODUCTION for sha in git("rev-list", "HEAD").splitlines()):
         return True
     if git("rev-parse", "--is-shallow-repository") == "true":

@@ -1667,6 +1667,13 @@ class SubsetDeterminismTests(unittest.TestCase):
         pages = root / "HabitatMech/pages/habitats"
         pages.mkdir(parents=True)
         (pages / "record-habitatmech-0001.html").write_text("<html></html>")
+        # The aggregate-only policy uses local history to recognize an older
+        # TraitMech snapshot. Give this fixture its own pre-cohort commit.
+        trait = root / "TraitMech"
+        subprocess.run(["git", "init", "-q"], cwd=trait, check=True)
+        subprocess.run(["git", "add", "data"], cwd=trait, check=True)
+        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test",
+                        "commit", "-qm", "Synthetic trait snapshot"], cwd=trait, check=True)
 
     def run_once(self, fixture, out, seed):
         driver = ("import build_subsets as b, os; b.OUT=os.environ['OUT']; b.DATA=os.environ['DATA']; "
@@ -1676,6 +1683,7 @@ class SubsetDeterminismTests(unittest.TestCase):
                   "summary={'_revisions':{m:'a'*40 for m in b.ORDER},'cells':{k:{'records':d['total'],'occurrences':d['occurrences'],'sha256':hashlib.sha256(c.encoded(d)).hexdigest()} for k,d in docs.items()}}; "
                   "c.write_outputs(summary,docs)")
         env = dict(os.environ, MECHS_ROOT=str(fixture), PYTHONPATH=str(ROOT / "scripts/fleet"),
+                   GIT_CEILING_DIRECTORIES=str(fixture.parent),
                    PYTHONHASHSEED=str(seed), OUT=str(out / "fleet"), DATA=str(out / "data"))
         done = subprocess.run([sys.executable, "-c", driver], env=env, capture_output=True, text=True, timeout=120)
         self.assertEqual(done.returncode, 0, done.stderr[-2000:])

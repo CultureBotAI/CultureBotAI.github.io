@@ -3,6 +3,7 @@ from collections import defaultdict, Counter
 from contextlib import ExitStack
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -120,3 +121,11 @@ class AggregateOnlyTests(unittest.TestCase):
                   mock.patch.object(recent_terms, "unchanged")):
                 with self.assertRaisesRegex(ValueError, "aggregate-only"):
                     recent_terms.recent_for_mech("DUFMech", count=1)
+
+    def test_history_rejects_an_enclosing_repository(self):
+        with tempfile.TemporaryDirectory() as checkout:
+            subprocess.run(["git", "init", "-q", checkout], check=True)
+            nested = Path(checkout) / "nested"
+            nested.mkdir()
+            with self.assertRaisesRegex(ValueError, "source checkout's own history"):
+                policy.introduced(nested)
