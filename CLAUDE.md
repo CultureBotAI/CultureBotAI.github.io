@@ -77,12 +77,12 @@ Content pages use Jekyll front matter with `layout`, `title`, `description` and
 
 ### The X-Mech Suite page
 
-The December 5, 2026 UTC snapshot covers all sixteen corpus Mechs. The website
+The December 11, 2026 UTC snapshot covers all sixteen corpus Mechs. The website
 feature table records its own baseline and the dates of later browser checks.
 The suite has sixteen corpus Mechs, all under https://github.com/CultureBotAI,
 plus the orchestrator `culturebotai-claw` and separately declared infrastructure.
 The refresh pins `culturebotai-claw` at
-`763a4e1cb723300911f0ae217d97b5e07e4ad7f5`. EdgeMech publishes a separate
+`952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. EdgeMech publishes a separate
 browser for KG-Microbe release-edge samples.
 Its checked infrastructure scope is in `_fleet/infrastructure.json`.
 The sixteen scientific corpora supply the record and website-feature tables.
@@ -170,12 +170,13 @@ Sources, refreshed differently:
   date and other sites unchanged. Schema-documentation prose reflects the
   website verdict, never an inference about whether a repository has a schema.
 
-The December 5, 2026 (UTC) refresh pins all sixteen Mechs (common acquisition bound
-2026-12-05 07:42 UTC). All participate in the census, overlap assets and
-repository statistics, including PathwayMech's 285 records, DUFMech's 8,296
-seed families, CofactorMech's 14 cofactor records, CMMMech's 713 material records,
-AssayMech's 9 assay records and AIMech's 1,932 concepts.
-TraitMech has 1,130 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in
+The December 11, 2026 (UTC) refresh pins CLAW, all sixteen corpus Mechs and EdgeMech (common acquisition bound
+2026-12-11 06:03 UTC). The sixteen corpus Mechs supply the census, overlap assets and
+per-Mech repository statistics. CLAW and the hub also contribute to the merged-PR total.
+The corpus includes PathwayMech's 330 records, DUFMech's 8,296
+seed families, CofactorMech's 122 cofactor records, CMMMech's 713 material records,
+AssayMech's 10 assay records and AIMech's 1,932 concepts.
+TraitMech has 1,162 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in
 #87. Shared identifiers draw vocabulary chords; direct-reference arrows require
 committed evidence as described in `_fleet/README.md`. DUFMech's retained
 cross-Mech evidence adds seven directed imports, with source pins and link
@@ -197,7 +198,7 @@ maintained concepts without a source that states it.
 - **CellStructureMech** (https://culturebotai.github.io/CellStructureMech/) - microbial cell structures, between the trait and protein layers.
 - **ProteinTraitsMech** (https://culturebotai.github.io/proteintraitsmech/) - protein sequence, structure and function trait classes.
 - **DUFMech** (https://culturebotai.github.io/DUFMech/, repository https://github.com/CultureBotAI/DUFMech) - unknown and formerly unknown domains and protein families, with evidence gathering and triage worklists.
-- **CofactorMech** (https://culturebotai.github.io/CofactorMech/) - microbial enzyme cofactors, coenzymes, prosthetic groups and catalytic metal ions grounded in ChEBI, with cross-corpus links to MediaIngredientMech, ProteinTraitsMech and PathwayMech.
+- **CofactorMech** (https://culturebotai.github.io/CofactorMech/) - ChEBI-grounded enzyme cofactors across microbes and non-plant eukaryotic models, with cross-corpus links to MediaIngredientMech, ProteinTraitsMech and PathwayMech.
 - **NaturalProductMech** (https://culturebotai.github.io/NaturalProductMech/) - one record per natural product structure with producer, gene cluster and bioactivity; grounded in ChEBI, MIBiG and NCBI Taxonomy. NPAtlas is a cross-reference target only: its CC BY-NC licence (from release 2024_09) bars ingestion into a CC BY 4.0 corpus.
 - **AntibioticMech** (https://culturebotai.github.io/AntibioticMech/) - one record per antimicrobial structure, harmonizing ChEBI and CARD/ARO; record content is CC BY 4.0.
 - **CMMMech** (https://culturebotai.github.io/CMMMech/, repository https://github.com/CultureBotAI/CMMMech) - critical-material microbial extraction, transformation and recovery, with 713 material records: 462 mineral species, 111 secondary resources, 66 elements, 36 commodities, 31 primary resources and seven mineral groups. Its website first deployed on October 12, 2026; heatmap record links point to pinned repository files.

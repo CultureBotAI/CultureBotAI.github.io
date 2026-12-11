@@ -11,7 +11,7 @@ permalink: /communitymech/
 
 **CommunityMech** is an autonomous knowledge factory for microbial community composition, ecological interactions, cultivation conditions, environments, and supporting evidence, with human oversight. Canonical YAML records feed schema validation, static browsing, and graph exports. [Repository overview](https://github.com/CultureBotAI/CommunityMech/blob/a8b26a5196e7652b88009087750fd0b594fdbaca/README.md).
 
-The repository contains **512 community records** and **thirty-seven additional isolate records**. The published browser lists **512 communities across 16 categories**, matching the landing page checked on December 5, 2026 (UTC). Its landing page also advertises **512-dimensional v3 embeddings**; the embedding views are separate derived artifacts and can cover a different set of records from the current browser. [Published site](https://culturebotai.github.io/CommunityMech/).
+The repository contains **512 community records** and **thirty-seven additional isolate records**. The published browser lists **512 communities across 16 categories**, matching the landing page checked on December 11, 2026 (UTC). Its landing page also advertises **512-dimensional v3 embeddings**; the embedding views are separate derived artifacts and can cover a different set of records from the current browser. [Published site](https://culturebotai.github.io/CommunityMech/).
 
 ## Explore the Published Site
 
@@ -118,7 +118,7 @@ Community records can refer to [CultureMech](/culturemech/) media by `culturemec
 - **[CellStructureMech](https://culturebotai.github.io/CellStructureMech/)** - Microbial cell structures, between the trait and protein layers
 - **[ProteinTraitsMech](https://culturebotai.github.io/proteintraitsmech/)** - Protein sequence, structure, and function traits
 - **[DUFMech](https://culturebotai.github.io/DUFMech/)** - Domains and protein families of unknown function, with evidence gathering and triage worklists
-- **[CofactorMech](https://culturebotai.github.io/CofactorMech/)** - Microbial enzyme cofactors, coenzymes, prosthetic groups and catalytic metal ions grounded in ChEBI
+- **[CofactorMech](https://culturebotai.github.io/CofactorMech/)** - ChEBI-grounded enzyme cofactors in microbes and non-plant eukaryotic model organisms
 - **[NaturalProductMech](https://culturebotai.github.io/NaturalProductMech/)** - Natural product structures with their producer organisms and gene clusters
 - **[AntibioticMech](https://culturebotai.github.io/AntibioticMech/)** - Antimicrobial structures harmonizing ChEBI and CARD/ARO
 - **[CMMMech](https://culturebotai.github.io/CMMMech/)** - Evidence-backed microbial extraction, transformation and recovery of critical materials

@@ -448,8 +448,8 @@ def recent_terms_markup(recent, suite_order, stats=None):
             f'<time datetime="{escape(rec["added_date"], quote=True)}">({escape(rec["added_date"])})</time></li>'
         )
     suite_box = (
-        '<div class="fleet-recent-suite" role="region" aria-label="Five most recent additions across the X-Mech suite">\n'
-        '  <h3>Latest 5 additions across the suite</h3>\n'
+        '<div class="fleet-recent-suite" role="region" aria-labelledby="fleet-recent-highlights">\n'
+        '  <h3 id="fleet-recent-highlights">Recent additions from five Mechs</h3>\n'
         '  <ol>\n    ' + "\n    ".join(suite_items) + '\n  </ol>\n'
         '</div>'
     )

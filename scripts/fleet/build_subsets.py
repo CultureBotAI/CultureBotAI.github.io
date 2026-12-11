@@ -10,6 +10,7 @@ import os
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(REPO, "_fleet", "data")
 import collections
+import aggregate_only
 import glob
 import itertools
 import json
@@ -164,6 +165,8 @@ def _json_strict_votes(obj, m=None, votes=None):
                         raw,i=ms.group(1),ms.group(2)
                         p=NORM.get(raw,raw)
                         t=TERM_SPACE.get(raw,p)+":"+i
+                        if not aggregate_only.public_text(lab):
+                            continue
                         strict[t][lab]+=1
                         if votes is not None and m in AUTH.get(p,[]):
                             votes[t][lab]+=1
@@ -187,6 +190,8 @@ def prepare():
     Everything here reads the filesystem, which is why it is not at import.
     """
     MECHS.update({name: dict(root=mech_root(name), base=SITE_BASE[name]) for name in ORDER})
+    if "TraitMech" in ORDER:
+        aggregate_only.prepare(MECHS["TraitMech"]["root"], record_documents("TraitMech"), record_identity)
     # Every record link names the scanned commit, so it matches the census pin
     # even where the Mech's website serves a later revision.
     for name, directory in (
@@ -273,11 +278,15 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
     cfg=MECHS[m]; root=cfg["root"]; terms=collections.defaultdict(list); cells=collections.defaultdict(lambda:[0,[]]); votes=collections.defaultdict(collections.Counter); own={}; nfiles=0; nolink=0
     for f,txt in record_documents(m):
         nfiles+=1
+        if aggregate_only.counts_only(m, txt):
+            continue
         doc_id,doc_label,has_label=record_identity(f,txt,m)
+        aggregate_only.check_public_text(doc_label)
         # A TaxonMech record's own label names the taxon it is keyed by (#163).
         if m=="TaxonMech" and doc_id and has_label: own[doc_id]=doc_label
         slug=slug_for(m,f,doc_id,doc_label)
         if slug is None: nolink+=1; continue
+        aggregate_only.check_public_text(cfg["base"] + slug)
         assert re.fullmatch(r"[A-Za-z0-9_.~%\-/]+",slug), (m,slug)
         # Cells count every mention, like the census; overlap terms only what the
         # record cites outside prose fields (#254).
@@ -306,7 +315,9 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
                             ml2=LAB.match(lines[k])
                             if ml2:
                                 v=unq(ml2.group(1))
-                                if v and not v.startswith("http") and "#" not in v: strict[t][v]+=1
+                                if v and not v.startswith("http") and "#" not in v:
+                                    if aggregate_only.public_text(v):
+                                        strict[t][v]+=1
                                 break
             if any(m in AUTH.get(p,[]) for p in PREF):
                 for j,l in enumerate(lines):
@@ -315,18 +326,25 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
                         if m not in AUTH.get(p,[]): continue
                         t=TERM_SPACE.get(raw,p)+":"+i
                         mm=re.search(re.escape(t)+r"\s*\((.+?)\)",l)
-                        if mm: votes[t][mm.group(1).strip()]+=1; continue
+                        if mm:
+                            label = mm.group(1).strip()
+                            if aggregate_only.public_text(label):
+                                votes[t][label]+=1
+                            continue
                         for k in (j,j+1):
                             if k<len(lines):
                                 ml2=LAB.match(lines[k])
                                 if ml2:
                                     v=unq(ml2.group(1))
-                                    if v and not v.startswith("http") and "#" not in v: votes[t][v]+=1
+                                    if v and not v.startswith("http") and "#" not in v:
+                                        if aggregate_only.public_text(v):
+                                            votes[t][v]+=1
                                     break
     print(m,"files",nfiles,"unlinked",nolink,"terms",len(terms),flush=True)
     return dict(terms=terms,cells=cells,votes=votes,own=own)
 def main():
     prepare()
+    strict.clear()
     # Recorded like the census's, so a test can check both passes read the same
     # commits (#126); taken before the scans and checked after (#122).
     revisions={m: revision(m) for m in ORDER}
@@ -362,6 +380,8 @@ def main():
             if c:
                 l,n=c.most_common(1)[0]
                 if n/sum(c.values())>=0.6 and l.count("'")%2==0: labels[t]=l; break
+    for label in labels.values():
+        aggregate_only.check_public_text(label)
     os.makedirs(f"{OUT}/edges",exist_ok=True)
     summary={"_revisions":revisions,"edges":{},"cells":{}}
     for a,b in itertools.combinations(ORDER,2):

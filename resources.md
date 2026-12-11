@@ -131,7 +131,7 @@ The CultureBotAI toolkit consists of interconnected projects organized into a da
 
 ## 🤖 AI Curation Tools
 
-The **[X-Mech Suite](/mechs/)** brings together sixteen ontology-grounded autonomous knowledge factories: HabitatMech, CommunityMech, TaxonMech, TraitMech, PathwayMech, CellStructureMech, ProteinTraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech, CMMMech, AssayMech, MediaIngredientMech, CultureMech and AIMech. Their curation workflows turn microbial-science and AI evidence into structured, machine-readable records. The [suite overview and relationship graph](/mechs/) show their shared vocabularies and documented connections. The [culturebotai-claw](https://github.com/CultureBotAI/culturebotai-claw) manifest declares all sixteen members. The figures below were refreshed on December 5, 2026 (UTC); DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.
+The **[X-Mech Suite](/mechs/)** brings together sixteen ontology-grounded autonomous knowledge factories: HabitatMech, CommunityMech, TaxonMech, TraitMech, PathwayMech, CellStructureMech, ProteinTraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech, CMMMech, AssayMech, MediaIngredientMech, CultureMech and AIMech. Their curation workflows turn microbial-science and AI evidence into structured, machine-readable records. The [suite overview and relationship graph](/mechs/) show their shared vocabularies and documented connections. The [culturebotai-claw](https://github.com/CultureBotAI/culturebotai-claw) manifest declares all sixteen members. The figures below were refreshed on December 11, 2026 (UTC); DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.
 
 ### Pipeline Overview
 
@@ -169,9 +169,9 @@ AIMech extends the suite's curation workflow to artificial intelligence concepts
 CMMMech curates evidence-backed microbial extraction, transformation and recovery mechanisms for critical materials. Its 713 material records cover 462 mineral species, 111 secondary resources, 66 elements, 36 commodities, 31 primary resources and seven mineral groups. 500 records describe 609 mechanisms with cited evidence, assay context and limitations; 213 remain identity and characterization records without assigned microbial mechanisms. Its [website](https://culturebotai.github.io/CMMMech/pages/browse.html) browses its current records by material kind and by microbial process; the records, the LinkML schema and review artifacts are in the [repository](https://github.com/CultureBotAI/CMMMech).
 
 ### AssayMech
-**[Browse](https://culturebotai.github.io/AssayMech/)** | **[GitHub Repository](https://github.com/CultureBotAI/AssayMech)** | **[Records at Pin](https://github.com/CultureBotAI/AssayMech/tree/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays)** | CC BY 4.0 data · CC0 1.0 code and schemas; upstream terms apply
+**[Browse](https://culturebotai.github.io/AssayMech/)** | **[GitHub Repository](https://github.com/CultureBotAI/AssayMech)** | **[Records at Pin](https://github.com/CultureBotAI/AssayMech/tree/e4894a6be09f702de690858cd67af2602a45c418/data/assays)** | CC BY 4.0 data · CC0 1.0 code and schemas; upstream terms apply
 
-AssayMech curates microbiological diagnostic and operational analytical assays, connecting METPO assay concepts to operational protocols, readouts, controls and limitations. Its [pinned repository](https://github.com/CultureBotAI/AssayMech/tree/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays) contains **9 assay records across four categories: six METPO-grounded diagnostic assay concepts and three operational analytical assays** (ferrozine Fe(II), TEM-EDS intracellular bismuth and ICP-MS neodymium bioleaching) linked through four `MEASURES_PROCESS` cross-references to four [CMMMech](https://culturebotai.github.io/CMMMech/) material records. Its public browser presents these records with source provenance and scoped relationships; the suite's website feature audit records the deployed revision separately from these corpus pins.
+AssayMech curates microbiological diagnostic and operational analytical assays, connecting METPO assay concepts to operational protocols, readouts, controls and limitations. Its [pinned repository](https://github.com/CultureBotAI/AssayMech/tree/e4894a6be09f702de690858cd67af2602a45c418/data/assays) contains **10 assay records across four categories**, including six METPO-grounded concepts and four operational assays. Three operational assays carry four evidence-linked `MEASURES_PROCESS` references to four [CMMMech](https://culturebotai.github.io/CMMMech/) material records. Its public browser presents these records with source provenance and scoped relationships; the suite's website feature audit records the deployed revision separately from these corpus pins.
 
 ### MediaIngredientMech - LLM-Assisted Ingredient Curation
 **[Dedicated Page](/mediaingredientmech/)** | **[GitHub Repository](https://github.com/CultureBotAI/MediaIngredientMech)** | **[Web Interface](https://culturebotai.github.io/MediaIngredientMech/)** | CC BY 4.0 data · BSD-3-Clause code
@@ -198,7 +198,7 @@ AssayMech curates microbiological diagnostic and operational analytical assays, 
 ### TraitMech - Microbial Ecophysiological Traits
 **[GitHub Repository](https://github.com/CultureBotAI/TraitMech)** | **[Web Interface](https://culturebotai.github.io/TraitMech/)** | CC BY 4.0 data · BSD-3-Clause code
 
-Autonomous knowledge factory for microbial ecophysiological traits, seeded from METPO and curated incrementally — 1,130 trait records across 10 categories; 427 are marked REVIEWED and 769 carry causal graphs.
+Autonomous knowledge factory for microbial ecophysiological traits, seeded from METPO and curated incrementally — 1,162 trait records across 10 categories; 427 are marked REVIEWED and 801 carry causal graphs.
 
 **What it does**: Standardizes the trait vocabulary used to describe microbial growth and ecology, and links traits to their evidence and, where a match exists, to kg-microbe.
 
@@ -207,12 +207,12 @@ Autonomous knowledge factory for microbial ecophysiological traits, seeded from 
 ### PathwayMech - Microbial Pathway Mechanisms
 **[GitHub Repository](https://github.com/CultureBotAI/PathwayMech)** | **[Web Interface](https://culturebotai.github.io/PathwayMech/)** | CC BY 4.0 data · BSD-3-Clause code
 
-Curates 285 pathway-level microbial mechanisms across 106 taxa, with explicit participants, reactions, 14,871 causal edges, and reference-backed evidence. Its KGX graph and SSSOM source mappings support reuse of pathway assertions and normalized identifiers. See the [repository overview](https://github.com/CultureBotAI/PathwayMech/blob/042226f2b11c1442665c11e9089bb985acff9a61/README.md).
+Curates 330 pathway-level microbial mechanisms across 130 taxa, with explicit participants, reactions, 16,450 causal edges, and reference-backed evidence. Its KGX graph and SSSOM source mappings support reuse of pathway assertions and normalized identifiers. See the [repository overview](https://github.com/CultureBotAI/PathwayMech/blob/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/README.md).
 
 ---
 
 ### ProteinTraitsMech - Protein Sequence & Structure Traits
-**[GitHub Repository](https://github.com/CultureBotAI/proteintraitsmech)** | **[Web Interface](https://culturebotai.github.io/proteintraitsmech/)** | CC BY 4.0 data · BSD-3-Clause code (upstream sources retain their own terms)
+**[GitHub Repository](https://github.com/CultureBotAI/proteintraitsmech)** | **[Web Interface](https://culturebotai.github.io/proteintraitsmech/)** | CC BY 4.0 project data · BSD-3-Clause code · [CC BY-SA 4.0 for TIGRFAMs-derived material](https://github.com/CultureBotAI/proteintraitsmech/blob/b9b0b3836dde9fa7731f1f21c1c04421041f1697/LICENSE#L21)
 
 Autonomous knowledge factory for protein sequence, structure, and function traits — 429,421 LinkML-validated records grouped under 34 browser source labels, one YAML per trait. These labels include imported sources and curation groupings; most records are imported and not yet reviewed. Reviewed records carry evidence-backed causal graphs.
 
@@ -227,10 +227,10 @@ Provides a seed worklist of 8,296 Pfam families: 6,127 unknown candidates, 373 h
 
 ---
 
-### CofactorMech - Microbial Enzyme Cofactors
-**[Browse](https://culturebotai.github.io/CofactorMech/)** | **[GitHub Repository](https://github.com/CultureBotAI/CofactorMech)** | **[Records at Pin](https://github.com/CultureBotAI/CofactorMech/tree/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors)** | CC BY 4.0 data · CC0 1.0 code and schemas; upstream terms apply
+### CofactorMech - Enzyme Cofactors
+**[Browse](https://culturebotai.github.io/CofactorMech/)** | **[GitHub Repository](https://github.com/CultureBotAI/CofactorMech)** | **[Records at Pin](https://github.com/CultureBotAI/CofactorMech/tree/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors)** | CC BY 4.0 data · CC0 1.0 code and schemas; upstream terms apply
 
-Curates microbial enzyme cofactors, coenzymes, prosthetic groups and catalytic metal ions grounded in ChEBI. Its [pinned repository](https://github.com/CultureBotAI/CofactorMech/tree/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors) contains **14 cofactor records: six coenzymes, five metal ions and three prosthetic groups**, with 57 cross-corpus links connecting cofactors to 25 [MediaIngredientMech](/mediaingredientmech/) ingredients, 17 [ProteinTraitsMech](https://culturebotai.github.io/proteintraitsmech/) cofactor-requirement and enzyme records, and 10 [PathwayMech](https://culturebotai.github.io/PathwayMech/) pathways while preserving conjugate-form and precursor distinctions. Its public browser presents these records with source provenance and scoped relationships; the suite's website feature audit records the deployed revision separately from these corpus pins.
+Curates ChEBI-grounded enzyme cofactors across microbes and non-plant eukaryotic model organisms. Its [pinned repository](https://github.com/CultureBotAI/CofactorMech/tree/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors) contains **122 cofactor records**. Five records have two categories, yielding 81 prosthetic groups, 30 coenzymes and 16 metal ions. The corpus has 39 provisional links to 38 [MediaIngredientMech](/mediaingredientmech/) source records, 154 verified links to 150 [ProteinTraitsMech](https://culturebotai.github.io/proteintraitsmech/) records, and 52 verified links to 37 [PathwayMech](https://culturebotai.github.io/PathwayMech/) records. Its public browser presents these records with source provenance and scoped relationships; the suite's website feature audit records the deployed revision separately from these corpus pins.
 
 ---
 

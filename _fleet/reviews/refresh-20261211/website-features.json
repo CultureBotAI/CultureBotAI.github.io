@@ -1,0 +1,5709 @@
+{
+  "observed_on": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "observed_utc_date": "2026-12-11",
+  "criteria": [
+    "search",
+    "facets",
+    "result_counts",
+    "sorting",
+    "shareable_state",
+    "full_catalogue",
+    "record_pages",
+    "term_links",
+    "evidence",
+    "review_status",
+    "curation_history",
+    "source_link",
+    "domain_view",
+    "cross_mech_links",
+    "corpus_stats",
+    "category_browse",
+    "suite_nav",
+    "downloads",
+    "schema_docs",
+    "license",
+    "build_provenance",
+    "theme_toggle",
+    "responsive",
+    "load_failure"
+  ],
+  "baseline_review": "_fleet/reviews/site-features-20261119",
+  "december_followup": "_fleet/reviews/site-features-20261204",
+  "method": "Current successful deployments were checked before and after Chrome observations. The prior study supplies the earlier detailed records for cells carried forward. Each cell lists its new observations or identifies the earlier evidence used. HTTP checks of record destinations establish reachability. Mobile widths refer to the sampled pages. Seven sites deployed again on December 11 Pacific. Their latest receipts record the new measurements and identify earlier checks carried forward. Numbers within aggregated counters follow the order of the displayed matching, total or shown values. Earlier measurements are dated in the previous_observation object.",
+  "sites": {
+    "AntibioticMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-04",
+      "site": "https://culturebotai.github.io/AntibioticMech/pages/index.html",
+      "prior_sha": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+      "current_sha": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+      "deployment_before": 8078847579,
+      "deployment_after": 8078847579,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:06:26.836640+00:00",
+      "last_modified": "Thu, 26 Nov 2026 07:11:41 GMT",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence and the November 19 behavior checks on unchanged assets.",
+      "html_route_count": 6,
+      "http_only_route_count": 0,
+      "resized_390_max_width": 390,
+      "search_and_filter_counts": {
+        "initial": [],
+        "identifier": [
+          "1 of 3125 compounds match."
+        ],
+        "label": [
+          "1 of 3125 compounds match."
+        ],
+        "unmatched": [
+          "0 of 3125 compounds match."
+        ],
+        "restored": [
+          "1 of 3125 compounds match."
+        ],
+        "filter #facet-class": [
+          "472 of 3125 compounds match."
+        ],
+        "filter #facet-grounding": [
+          "0 of 3125 compounds match."
+        ],
+        "reset": []
+      },
+      "sort_choices_checked": [
+        "name-asc",
+        "grounding"
+      ],
+      "load_test": {
+        "blocked_requests": 0,
+        "errors_observed": false,
+        "reload_counts": []
+      },
+      "judgments": {
+        "search": {
+          "status": "partial",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "build_provenance": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "load_failure": {
+          "status": "partial",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        }
+      }
+    },
+    "CellStructureMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-04",
+      "site": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "prior_sha": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+      "current_sha": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+      "deployment_before": 8244426493,
+      "deployment_after": 8244426493,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:06:26.984411+00:00",
+      "last_modified": "Thu, 03 Dec 2026 02:16:57 GMT",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
+      "html_route_count": 5,
+      "http_only_route_count": 2,
+      "resized_390_max_width": 390,
+      "search_and_filter_counts": {
+        "initial": [
+          "1022 of 1022 records shown"
+        ],
+        "identifier": [
+          "1 of 1022 records shown"
+        ],
+        "label": [
+          "1 of 1022 records shown"
+        ],
+        "unmatched": [
+          "0 of 1022 records shown"
+        ],
+        "restored": [
+          "1 of 1022 records shown"
+        ],
+        "filter #record-category": [
+          "23 of 1022 records shown"
+        ],
+        "filter #record-kind": [
+          "94 of 1022 records shown"
+        ],
+        "reset": [
+          "1022 of 1022 records shown"
+        ]
+      },
+      "sort_choices_checked": [
+        "",
+        "status-asc"
+      ],
+      "load_test": {
+        "blocked_requests": 0,
+        "errors_observed": false,
+        "reload_counts": [
+          "1022 of 1022 records shown"
+        ]
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "downloads": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        }
+      }
+    },
+    "CommunityMech": {
+      "prior_observation_date": "2026-11-19",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/CommunityMech/",
+      "prior_sha": "6097f1ad3d47424b3cc092fc24cdb869aee5b539",
+      "current_sha": "7f44cde795b83ff29dd5de119e75a3229385a7ba",
+      "deployment_before": 8466375802,
+      "deployment_after": 8466375802,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:01.937579+00:00",
+      "last_modified": "Fri, 11 Dec 2026 08:38:55 GMT",
+      "scope": "December 11 Pacific. The published source blob behind every feature evidence route matches the preceding deployment. Chrome exercised known and unmatched searches, query restoration, five sort choices and catalogue layout at 390 pixels. Other controls and record observations retain the November 19 detailed evidence.",
+      "latest_run": "https://github.com/CultureBotAI/CommunityMech/actions/runs/48746665760",
+      "distinct_changed_files": 11,
+      "changed_files_by_directory": {
+        "docs": 5,
+        "scripts": 1,
+        "src": 4,
+        "tests": 1
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 2
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            0,
+            512
+          ],
+          [
+            0
+          ]
+        ],
+        "label": [
+          [
+            1,
+            512
+          ],
+          [
+            1
+          ]
+        ],
+        "unmatched": [
+          [
+            0,
+            512
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "filter_counters": {},
+      "sort_choices_exercised": 5,
+      "query_restored": true,
+      "catalogue_failure_probe": {
+        "blocked_requests": 0,
+        "error_text_detected": false,
+        "blocked_counters": [
+          [
+            512,
+            512
+          ],
+          [
+            512
+          ]
+        ],
+        "reloaded_counters": [
+          [
+            512,
+            512
+          ],
+          [
+            512
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": "dark",
+        "restored": "dark"
+      },
+      "additional_observations": {},
+      "previous_observation": {
+        "prior_observation_date": "2026-11-19",
+        "detailed_evidence_date": "2026-11-19",
+        "site": "https://culturebotai.github.io/CommunityMech/",
+        "prior_sha": "6097f1ad3d47424b3cc092fc24cdb869aee5b539",
+        "current_sha": "6097f1ad3d47424b3cc092fc24cdb869aee5b539",
+        "deployment_before": 7797876073,
+        "deployment_after": 7797876073,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:06:25.957712+00:00",
+        "last_modified": "Sun, 15 Nov 2026 03:22:31 GMT",
+        "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, sort order, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the November 19 browser receipt. Other feature observations retain their November 19 evidence.",
+        "html_route_count": 6,
+        "http_only_route_count": 3,
+        "resized_390_max_width": 1321,
+        "search_and_filter_counts": {
+          "initial": [
+            "Showing 512 of 512 communities",
+            "512"
+          ],
+          "identifier": [
+            "Showing 0 of 512 communities",
+            "0"
+          ],
+          "label": [
+            "Showing 0 of 512 communities",
+            "0"
+          ],
+          "unmatched": [
+            "Showing 0 of 512 communities",
+            "0"
+          ],
+          "restored": [
+            "Showing 0 of 512 communities",
+            "0"
+          ]
+        },
+        "sort_choices_checked": [
+          "name-asc",
+          "category-asc"
+        ],
+        "load_test": {
+          "blocked_requests": 0,
+          "errors_observed": false,
+          "reload_counts": [
+            "Showing 512 of 512 communities",
+            "512"
+          ]
+        }
+      },
+      "judgments": {
+        "search": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "review_status": {
+          "status": "missing",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "curation_history": {
+          "status": "missing",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "cross_mech_links": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "schema_docs": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "build_provenance": {
+          "status": "missing",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "theme_toggle": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        }
+      }
+    },
+    "CultureMech": {
+      "prior_observation_date": "2026-11-19",
+      "detailed_evidence_date": "2026-11-19",
+      "site": "https://culturebotai.github.io/CultureMech/app/",
+      "prior_sha": "13c710defa9eddf17dab531f40b915e449f68663",
+      "current_sha": "13c710defa9eddf17dab531f40b915e449f68663",
+      "deployment_before": 8175995245,
+      "deployment_after": 8175995245,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:06:59.801407+00:00",
+      "last_modified": "Mon, 30 Nov 2026 19:24:55 GMT",
+      "scope": "On December 10, Chrome checked catalogue controls, the landing page, schema, map and sampled 390-pixel layouts. The deployed source revision and public bulk catalogue SHA-256 match the November 19 evidence. The later deployment used the same site-builder code. Detailed checks of the individual recipes and review page retain their November 19 observation date.",
+      "identical_bulk_responses": {
+        "app/recipes.json": "f25722ad935662943b01d5b1416e711ce326aa2b61bb6dfa33d7c42810930ed5"
+      },
+      "html_route_count": 6,
+      "http_only_route_count": 5,
+      "resized_390_max_width": 390,
+      "search_and_filter_counts": {
+        "initial": [
+          "15915 recipes"
+        ],
+        "identifier": [
+          "1 recipe"
+        ],
+        "label": [
+          "4 recipes"
+        ],
+        "unmatched": [
+          "0 recipes"
+        ],
+        "restored": [
+          "1 recipe"
+        ],
+        "reset": [
+          "15915 recipes"
+        ]
+      },
+      "sort_choices_checked": [],
+      "load_test": {
+        "blocked_requests": 0,
+        "errors_observed": false,
+        "reload_counts": [
+          "15915 recipes"
+        ]
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "sorting": {
+          "status": "missing",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "full_catalogue": {
+          "status": "partial",
+          "basis": [
+            "catalogue control",
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "evidence": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "review_status": {
+          "status": "missing",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "source_link": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "schema_docs": {
+          "status": "present",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "build_provenance": {
+          "status": "missing",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "theme_toggle": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue"
+          ]
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "same build inputs and catalogue",
+            "sampled page"
+          ]
+        }
+      }
+    },
+    "DUFMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/DUFMech/",
+      "prior_sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+      "current_sha": "949a82228cd25b2d03fbc6616860b79c849d743a",
+      "deployment_before": 8466052925,
+      "deployment_after": 8466052925,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:02.628414+00:00",
+      "last_modified": "Fri, 11 Dec 2026 08:21:38 GMT",
+      "scope": "December 11 Pacific. Chrome rechecked catalogue search, the three combined filters, all sort choices, reset, query and theme restoration, a blocked catalogue request, both maps, navigation and 390-pixel layouts. The complete 8,296-row export and the landing match current main. Individual record observations retain their December 4 detailed evidence. The published record renderer and build stamp changed.",
+      "latest_run": "https://github.com/CultureBotAI/DUFMech/actions/runs/48743653863",
+      "distinct_changed_files": 8643,
+      "changed_files_by_directory": {
+        "pages": 8638,
+        "scripts": 1,
+        "src": 2,
+        "tests": 2
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            1,
+            8296
+          ]
+        ],
+        "label": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            1,
+            8296
+          ]
+        ],
+        "unmatched": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            0,
+            8296
+          ]
+        ]
+      },
+      "filter_counters": {
+        "facet_#seed-filter": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            1796,
+            8296
+          ]
+        ],
+        "facet_#characterization-filter": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            1796,
+            8296
+          ]
+        ],
+        "facet_#curation-filter": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            127,
+            8296
+          ]
+        ],
+        "reset": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            8296,
+            8296
+          ]
+        ]
+      },
+      "sort_choices_exercised": 5,
+      "query_restored": true,
+      "catalogue_failure_probe": {
+        "blocked_requests": 1,
+        "error_text_detected": true,
+        "blocked_counters": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            8296,
+            8296,
+            1,
+            166
+          ]
+        ],
+        "reloaded_counters": [
+          [
+            8296
+          ],
+          [
+            8238
+          ],
+          [
+            1906
+          ],
+          [
+            8242
+          ],
+          [
+            17971301
+          ],
+          [
+            19768727
+          ],
+          [
+            8296,
+            8296
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": "dark",
+        "restored": "dark"
+      },
+      "additional_observations": {
+        "categories": {
+          "http": 200,
+          "width": 390,
+          "suite": 1,
+          "counts": [],
+          "shapes": 0
+        },
+        "schema": {
+          "http": 200,
+          "width": 390,
+          "suite": 1,
+          "counts": [],
+          "shapes": 0
+        },
+        "sources": {
+          "http": 200,
+          "width": 390,
+          "suite": 1,
+          "counts": [],
+          "shapes": 0
+        },
+        "map": {
+          "http": 200,
+          "width": 390,
+          "suite": 1,
+          "counts": [
+            [
+              8296,
+              8296
+            ]
+          ],
+          "shapes": 1
+        },
+        "sequence_map": {
+          "http": 200,
+          "width": 390,
+          "suite": 1,
+          "counts": [
+            [
+              634,
+              634,
+              660
+            ]
+          ],
+          "shapes": 1
+        }
+      },
+      "previous_observation": {
+        "prior_observation_date": "2026-12-04",
+        "detailed_evidence_date": "2026-12-04",
+        "site": "https://culturebotai.github.io/DUFMech/",
+        "prior_sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+        "current_sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+        "deployment_before": 8240036615,
+        "deployment_after": 8240036615,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:06:47.415056+00:00",
+        "last_modified": "Wed, 02 Dec 2026 22:18:01 GMT",
+        "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
+        "html_route_count": 7,
+        "http_only_route_count": 0,
+        "resized_390_max_width": 390,
+        "search_and_filter_counts": {
+          "initial": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "8,296 of 8,296 families match."
+          ],
+          "identifier": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "1 of 8,296 families match."
+          ],
+          "label": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "1 of 8,296 families match."
+          ],
+          "unmatched": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "0 of 8,296 families match."
+          ],
+          "restored": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "1 of 8,296 families match."
+          ],
+          "filter #seed-filter": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "6,127 of 8,296 families match."
+          ],
+          "filter #characterization-filter": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "8,296 of 8,296 families match."
+          ],
+          "reset": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "8,296 of 8,296 families match."
+          ]
+        },
+        "sort_choices_checked": [
+          "proteins-desc",
+          "structures-desc"
+        ],
+        "load_test": {
+          "blocked_requests": 1,
+          "errors_observed": true,
+          "reload_counts": [
+            "8,296 Families",
+            "8,238 Families with InterPro IDs",
+            "1,906 Families with structures",
+            "8,242 Families with AlphaFold models",
+            "17,971,301 Per-family protein total",
+            "19,768,727 Per-family match total",
+            "8,296 of 8,296 families match."
+          ]
+        }
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "downloads": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "schema_docs": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        }
+      }
+    },
+    "HabitatMech": {
+      "prior_observation_date": "2026-12-10",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_sha": "39384059ac5cb99733be91b58f54c837d5dc6c85",
+      "current_sha": "b90814a97d97d8af3400946348e5fba1d577c9a4",
+      "deployment_before": 8465252362,
+      "deployment_after": 8465252362,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:14.405934+00:00",
+      "last_modified": "Fri, 11 Dec 2026 07:37:20 GMT",
+      "scope": "December 11 Pacific. Chrome checked catalogue searches, the exact-grounding filter, five sort choices, reset, query restoration, an interrupted load, 390-pixel layouts, categories and the semantic map. The eight category indexes were counted independently. The earlier sampled record pages retain identical blobs. Other historical observations are identified in the December 10 receipt.",
+      "latest_run": "https://github.com/CultureBotAI/HabitatMech/actions/runs/48736969290",
+      "distinct_changed_files": 495,
+      "changed_files_by_directory": {
+        "other": 7,
+        "data": 197,
+        "docs": 1,
+        "history": 3,
+        "pages": 284,
+        "src": 1,
+        "tests": 2
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 2
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            1,
+            1
+          ]
+        ],
+        "label": [
+          [
+            3,
+            3
+          ]
+        ],
+        "unmatched": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "filter_counters": {
+        "facet_#browse-grounding": [
+          [
+            200,
+            1046
+          ]
+        ],
+        "reset": [],
+        "water": [
+          [
+            200,
+            310
+          ]
+        ],
+        "water_exact": [
+          [
+            84,
+            84
+          ]
+        ],
+        "water_exact_restored": [
+          [
+            84,
+            84
+          ]
+        ]
+      },
+      "sort_choices_exercised": 5,
+      "query_restored": true,
+      "catalogue_failure_probe": {
+        "blocked_requests": 8,
+        "error_text_detected": false,
+        "blocked_counters": [
+          [
+            0,
+            0
+          ]
+        ],
+        "reloaded_counters": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": "light",
+        "restored": "light"
+      },
+      "additional_observations": {
+        "category_routes": 8,
+        "linked_json_shapes": [
+          1655,
+          488,
+          468,
+          364,
+          175,
+          59,
+          7,
+          4
+        ],
+        "unique_category_rows": 3220,
+        "aquatic": {
+          "http": 200,
+          "counts": [
+            [
+              300,
+              468,
+              468
+            ]
+          ],
+          "width": 390
+        },
+        "host_category": {
+          "http": 200,
+          "counts": [
+            [
+              300,
+              1655,
+              1655
+            ]
+          ],
+          "width": 390
+        },
+        "map": {
+          "http": 200,
+          "counts": [
+            [
+              3220,
+              20
+            ]
+          ],
+          "width": 390
+        },
+        "map_counts": [
+          3220
+        ],
+        "map_claims_full": false
+      },
+      "previous_observation": {
+        "prior_observation_date": "2026-12-04",
+        "detailed_evidence_date": "2026-12-10",
+        "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+        "prior_sha": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+        "current_sha": "39384059ac5cb99733be91b58f54c837d5dc6c85",
+        "deployment_before": 8378735525,
+        "deployment_after": 8378735525,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:06:45.893018+00:00",
+        "last_modified": "Tue, 08 Dec 2026 12:52:02 GMT",
+        "scope": "Chrome checked eight routes, including catalogue controls, category pages, the standalone semantic map and record-page widths. Only the separate term-request report changed in the published pages tree since the last detailed browser audit.",
+        "same_evidence_paths": 8,
+        "html_route_count": 8,
+        "http_only_route_count": 0,
+        "resized_390_max_width": 404,
+        "search_and_filter_counts": {
+          "initial": [],
+          "identifier": [
+            "Showing 1 of 1 matching habitats"
+          ],
+          "label": [
+            "Showing 3 of 3 matching habitats"
+          ],
+          "unmatched": [
+            "Showing 0 of 0 matching habitats"
+          ],
+          "restored": [
+            "Showing 1 of 1 matching habitats"
+          ],
+          "filter #browse-grounding": [
+            "Showing 12 of 12 matching habitats"
+          ],
+          "reset": []
+        },
+        "sort_choices_checked": [
+          "assertions-desc",
+          "grounding-asc"
+        ],
+        "load_test": {
+          "blocked_requests": 0,
+          "errors_observed": false,
+          "reload_counts": []
+        }
+      },
+      "judgments": {
+        "search": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "evidence": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "cross_mech_links": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "build_provenance": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "theme_toggle": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "load_failure": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged page blob"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        }
+      }
+    },
+    "MediaIngredientMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-04",
+      "site": "https://culturebotai.github.io/MediaIngredientMech/",
+      "prior_sha": "865c13d8e6be03144d555babcc4e916ba98eef68",
+      "current_sha": "865c13d8e6be03144d555babcc4e916ba98eef68",
+      "deployment_before": 8303363419,
+      "deployment_after": 8303363419,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:09:16.506060+00:00",
+      "last_modified": "Sat, 05 Dec 2026 03:40:47 GMT",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
+      "html_route_count": 8,
+      "http_only_route_count": 0,
+      "resized_390_max_width": 390,
+      "search_and_filter_counts": {
+        "initial": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "2956 Currently Showing",
+          "Showing 2956 of 2956 ingredients"
+        ],
+        "identifier": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "1 Currently Showing",
+          "1",
+          "Showing 1 of 2956 ingredients"
+        ],
+        "label": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "1 Currently Showing",
+          "1",
+          "Showing 1 of 2956 ingredients"
+        ],
+        "unmatched": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 0 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "0 Currently Showing",
+          "0",
+          "Showing 0 of 2956 ingredients"
+        ],
+        "restored": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "1 Currently Showing",
+          "1",
+          "Showing 1 of 2956 ingredients"
+        ],
+        "filter #filter-status": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 262 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "262 Currently Showing",
+          "Showing 262 of 2956 ingredients"
+        ],
+        "filter #filter-source": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 156 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "156 Currently Showing",
+          "156",
+          "Showing 156 of 2956 ingredients"
+        ],
+        "reset": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "2956 Currently Showing",
+          "Showing 2956 of 2956 ingredients"
+        ]
+      },
+      "sort_choices_checked": [
+        "",
+        "synonyms-desc"
+      ],
+      "load_test": {
+        "blocked_requests": 1,
+        "errors_observed": true,
+        "reload_counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies",
+          "2611",
+          "262 Unmapped",
+          "262",
+          "2956 Currently Showing",
+          "Showing 2956 of 2956 ingredients"
+        ]
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "evidence": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "source_link": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "schema_docs": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        }
+      }
+    },
+    "NaturalProductMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_sha": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+      "current_sha": "d9bf61621272ecc00cef5d1c4bc7ef82393a30d2",
+      "deployment_before": 8465959938,
+      "deployment_after": 8465959938,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:15.719449+00:00",
+      "last_modified": "Fri, 11 Dec 2026 08:16:39 GMT",
+      "scope": "December 11 Pacific. Every prior feature evidence route has the same source blob. The new publication changes one additional record page. Chrome checked search, combined filters, six sort choices, reset, query and theme restoration and the catalogue at 390 pixels. Earlier map and record observations retain their December 4 and November 19 evidence.",
+      "latest_run": "https://github.com/CultureBotAI/NaturalProductMech/actions/runs/48743309387",
+      "distinct_changed_files": 6,
+      "changed_files_by_directory": {
+        "pages": 1,
+        "scripts": 2,
+        "src": 2,
+        "tests": 1
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            1,
+            3136
+          ]
+        ],
+        "label": [
+          [
+            1,
+            3136
+          ]
+        ],
+        "unmatched": [
+          [
+            0,
+            3136
+          ]
+        ]
+      },
+      "filter_counters": {
+        "facet_#facet-pathway": [
+          [
+            512,
+            3136
+          ]
+        ],
+        "facet_#facet-claim": [
+          [
+            141,
+            3136
+          ]
+        ],
+        "reset": [
+          [
+            3136,
+            3136
+          ]
+        ]
+      },
+      "sort_choices_exercised": 6,
+      "query_restored": true,
+      "catalogue_failure_probe": {
+        "blocked_requests": 0,
+        "error_text_detected": false,
+        "blocked_counters": [
+          [
+            1,
+            3136
+          ]
+        ],
+        "reloaded_counters": [
+          [
+            1,
+            3136
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": "dark",
+        "restored": "dark"
+      },
+      "additional_observations": {},
+      "previous_observation": {
+        "prior_observation_date": "2026-12-04",
+        "detailed_evidence_date": "2026-12-04",
+        "site": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+        "prior_sha": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+        "current_sha": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+        "deployment_before": 8141634385,
+        "deployment_after": 8141634385,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:07:06.042098+00:00",
+        "last_modified": "Sun, 29 Nov 2026 07:06:49 GMT",
+        "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence and the November 19 behavior checks on unchanged assets.",
+        "html_route_count": 3,
+        "http_only_route_count": 4,
+        "resized_390_max_width": 390,
+        "search_and_filter_counts": {
+          "initial": [
+            "3136 of 3136 compounds match"
+          ],
+          "identifier": [
+            "1 of 3136 compounds match"
+          ],
+          "label": [
+            "1 of 3136 compounds match"
+          ],
+          "unmatched": [
+            "0 of 3136 compounds match"
+          ],
+          "restored": [
+            "1 of 3136 compounds match"
+          ],
+          "filter #facet-pathway": [
+            "626 of 3136 compounds match"
+          ],
+          "filter #facet-claim": [
+            "2351 of 3136 compounds match"
+          ],
+          "reset": [
+            "3136 of 3136 compounds match"
+          ]
+        },
+        "sort_choices_checked": [
+          "label-asc",
+          "id-asc"
+        ],
+        "load_test": {
+          "blocked_requests": 0,
+          "errors_observed": false,
+          "reload_counts": [
+            "3136 of 3136 compounds match"
+          ]
+        }
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "evidence": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "curation_history": {
+          "status": "missing",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "build_provenance": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "load_failure": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        }
+      }
+    },
+    "PathwayMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-10",
+      "site": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "prior_sha": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "current_sha": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
+      "deployment_before": 8460691308,
+      "deployment_after": 8460691308,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:07:18.085943+00:00",
+      "last_modified": "Fri, 11 Dec 2026 02:51:46 GMT",
+      "scope": "Chrome checked catalogue controls, saved searches, two pathway diagrams, both maps, theme behavior and 390-pixel layouts. The index and KGX manifest supplied download counts. Map record destinations were compared with the deployed file tree and sampled over HTTP.",
+      "map_destinations": {
+        "map.html": {
+          "urls": 270,
+          "current_tree_matches": 0,
+          "http": "404",
+          "served_blob": "4b0c050a42498f1e6e8f53157fb66bef9237a1c6"
+        },
+        "sequence-map.html": {
+          "urls": 216,
+          "current_tree_matches": 0,
+          "http": "404",
+          "served_blob": "839694e2128cdc1b0f6ad87baeb84d2eb23cd86f"
+        }
+      },
+      "same_evidence_paths": 4,
+      "html_route_count": 5,
+      "http_only_route_count": 0,
+      "resized_390_max_width": 390,
+      "search_and_filter_counts": {
+        "initial": [
+          "330 of 330 pathways match"
+        ],
+        "identifier": [
+          "1 of 330 pathways match"
+        ],
+        "label": [
+          "3 of 330 pathways match"
+        ],
+        "unmatched": [
+          "0 of 330 pathways match"
+        ],
+        "restored": [
+          "1 of 330 pathways match"
+        ],
+        "filter #pathway-type": [
+          "2 of 330 pathways match"
+        ],
+        "filter #pathway-taxon": [
+          "1 of 330 pathways match"
+        ],
+        "reset": [
+          "330 of 330 pathways match"
+        ]
+      },
+      "sort_choices_checked": [
+        "label-asc",
+        "type-asc"
+      ],
+      "load_test": {
+        "blocked_requests": 0,
+        "errors_observed": false,
+        "reload_counts": [
+          "330 of 330 pathways match"
+        ]
+      },
+      "supplemental_observations": {
+        "download_counts": {
+          "rows": 330,
+          "distinct": 330,
+          "export_rows": {
+            "nodes.tsv": 6124,
+            "edges.tsv": 16450
+          }
+        },
+        "map.html": {
+          "counts": [
+            "270 of 270 pathways visible"
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "sequence-map.html": {
+          "counts": [
+            "216 of 216 pathway centroids visible"
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "search_and_sort_restored": true
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "review_status": {
+          "status": "missing",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "map destination audit",
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "missing",
+          "basis": [
+            "sampled page",
+            "unchanged page blob"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "downloads": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "build_provenance": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "theme_toggle": {
+          "status": "partial",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        }
+      }
+    },
+    "ProteinTraitsMech": {
+      "prior_observation_date": "2026-12-10",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/proteintraitsmech/",
+      "prior_sha": "b9b0b3836dde9fa7731f1f21c1c04421041f1697",
+      "current_sha": "0de12c57b21f20aaa83021718e19a85e69448500",
+      "deployment_before": 8468225539,
+      "deployment_after": 8468225539,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:26.385229+00:00",
+      "last_modified": "Fri, 11 Dec 2026 10:12:40 GMT",
+      "scope": "December 11 Pacific. Chrome waited for populated catalogue results for known and unmatched searches, checked five sort controls, query and theme restoration, the expanded category panel at 390 pixels and a blocked request. Published facet and map manifests confirm aggregate coverage. Other record, map and five-axis interactions retain the December 10 observations on the preceding deployment.",
+      "latest_run": "https://github.com/CultureBotAI/proteintraitsmech/actions/runs/48758354871",
+      "distinct_changed_files": 19476,
+      "changed_files_by_directory": {
+        "other": 4,
+        "data": 19446,
+        "docs": 4,
+        "history": 2,
+        "scripts": 8,
+        "src": 1,
+        "tests": 11
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 2
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 2
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "label": [
+          [
+            16
+          ],
+          [
+            16
+          ]
+        ],
+        "unmatched": [
+          [
+            0
+          ]
+        ]
+      },
+      "filter_counters": {},
+      "sort_choices_exercised": 5,
+      "query_restored": true,
+      "catalogue_failure_probe": {
+        "blocked_requests": 1,
+        "error_text_detected": true,
+        "blocked_counters": [],
+        "reloaded_counters": [
+          [
+            429421
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": "dark",
+        "restored": "dark"
+      },
+      "additional_observations": {
+        "catalogue_search": {
+          "id": {
+            "counters": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            "anchors": 5
+          },
+          "label": {
+            "counters": [
+              [
+                16
+              ],
+              [
+                16
+              ]
+            ],
+            "anchors": 80
+          },
+          "unmatched": {
+            "counters": [
+              [
+                0
+              ]
+            ],
+            "anchors": 0
+          }
+        },
+        "total": 429421,
+        "axes_categories_sources": {
+          "axis": 5,
+          "cat": 63,
+          "src": 34,
+          "sta": 3
+        },
+        "shards": 73,
+        "reviewed": 39591,
+        "map_numeric_fields": {
+          "plotted": 344797,
+          "browser_total": 429421,
+          "current_plotted": 344797,
+          "not_plotted": 84624,
+          "outside_current": 0
+        }
+      },
+      "previous_observation": {
+        "prior_observation_date": "2026-11-19",
+        "detailed_evidence_date": "2026-12-10",
+        "site": "https://culturebotai.github.io/proteintraitsmech/",
+        "prior_sha": "543f453c598f97aee686440dfaab51732614d57a",
+        "current_sha": "b9b0b3836dde9fa7731f1f21c1c04421041f1697",
+        "deployment_before": 8462187930,
+        "deployment_after": 8462187930,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:07:20.173464+00:00",
+        "last_modified": "Fri, 11 Dec 2026 04:21:20 GMT",
+        "scope": "Chrome waited for subjects and result shards to load before checking searches, sorting, all five axes, three record views, three map layers, saved state and the expanded category panel at 390 pixels. Counts come from populated views and the live facet manifest.",
+        "identical_bulk_responses": {
+          "https://culturebotai.github.io/proteintraitsmech/data/facets.json": "db13109fe39b8f1dd682187bb4abef11fd4d1c2df2a7d7962e0cc619a3bfb90f",
+          "https://culturebotai.github.io/proteintraitsmech/data/map-coverage.json": "c95d72bf8fe8f458c27a94899136c57a1055448ed608c19ba3049012cb077f31"
+        },
+        "html_route_count": 4,
+        "http_only_route_count": 0,
+        "resized_390_max_width": 390,
+        "search_and_filter_counts": {
+          "initial": [
+            "429,421 records"
+          ],
+          "identifier": [
+            "429,421 records"
+          ],
+          "label": [
+            "429,421 records"
+          ],
+          "unmatched": [
+            "429,421 records"
+          ],
+          "restored": [
+            "429,421 records"
+          ]
+        },
+        "sort_choices_checked": [
+          "id",
+          "source"
+        ],
+        "load_test": {
+          "blocked_requests": 1,
+          "errors_observed": true,
+          "reload_counts": [
+            "429,421 records"
+          ]
+        },
+        "supplemental_observations": {
+          "map.html": {
+            "counts": [
+              "Total344,797",
+              "Visible344,797"
+            ],
+            "resized_390": 390,
+            "fresh_390": 390
+          },
+          "map.html#proteins": {
+            "counts": [
+              "Total68,657",
+              "Visible68,657"
+            ],
+            "resized_390": 390,
+            "fresh_390": 390
+          },
+          "map.html#sequences": {
+            "counts": [
+              "Total12,705",
+              "Visible12,705"
+            ],
+            "resized_390": 390,
+            "fresh_390": 390
+          },
+          "populated_search_counts": [
+            [
+              "1 record",
+              "1 record"
+            ],
+            [
+              "16 records",
+              "16 records"
+            ],
+            [
+              "0 records"
+            ]
+          ],
+          "five_axes": [
+            "429,421 records",
+            "429,421 records"
+          ],
+          "cold_and_restored": [
+            [
+              "9 records",
+              "9 records"
+            ],
+            [
+              "9 records",
+              "9 records"
+            ]
+          ],
+          "expanded_390_width": 400
+        }
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page",
+            "unchanged data bytes"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page",
+            "unchanged data bytes"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page",
+            "unchanged data bytes"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "missing",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page",
+            "unchanged data bytes"
+          ]
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page",
+            "unchanged data bytes"
+          ]
+        },
+        "schema_docs": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page"
+          ]
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page"
+          ]
+        },
+        "build_provenance": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page"
+          ]
+        },
+        "theme_toggle": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        }
+      }
+    },
+    "TaxonMech": {
+      "prior_observation_date": "2026-11-19",
+      "detailed_evidence_date": "2026-11-19",
+      "site": "https://culturebotai.github.io/TaxonMech/pages/index.html",
+      "prior_sha": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
+      "current_sha": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
+      "deployment_before": 7848764604,
+      "deployment_after": 7848764604,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:07:32.009602+00:00",
+      "last_modified": "Tue, 17 Nov 2026 09:08:24 GMT",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the November 19 browser receipt. Other feature observations retain their November 19 evidence.",
+      "html_route_count": 4,
+      "http_only_route_count": 2,
+      "resized_390_max_width": 390,
+      "search_and_filter_counts": {
+        "initial": [
+          "626048 of 626048 records match · page 1 of 3131."
+        ],
+        "identifier": [
+          "32 of 626048 records match · page 1 of 1."
+        ],
+        "label": [
+          "26 of 626048 records match · page 1 of 1."
+        ],
+        "unmatched": [
+          "0 of 626048 records match · page 1 of 1."
+        ],
+        "restored": [
+          "32 of 626048 records match · page 1 of 1."
+        ],
+        "filter #taxon-domain-filter": [
+          "9 of 626048 records match · page 1 of 1."
+        ],
+        "filter #taxon-rank-filter": [
+          "4926 of 626048 records match · page 1 of 25."
+        ],
+        "reset": [
+          "626048 of 626048 records match · page 1 of 3131."
+        ]
+      },
+      "sort_choices_checked": [
+        "",
+        "sources_desc"
+      ],
+      "load_test": {
+        "blocked_requests": 1,
+        "errors_observed": false,
+        "reload_counts": [
+          "626048 of 626048 records match · page 1 of 3131."
+        ]
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "shareable_state": {
+          "status": "partial",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "unchanged deployment"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "missing",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "build_provenance": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        }
+      }
+    },
+    "TraitMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-10",
+      "site": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "prior_sha": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+      "current_sha": "7e2fc591a322e19a40533d136323c3d3f1cb97e3",
+      "deployment_before": 8461316580,
+      "deployment_after": 8461316580,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:07:36.223228+00:00",
+      "last_modified": "Fri, 11 Dec 2026 03:26:48 GMT",
+      "scope": "Chrome checked catalogue counts and order, saved search state, full-record downloads, categories and two trait pages. Separate checks measured four map views, failed data loads, dark-mode navigation and fresh and resized 390-pixel layouts.",
+      "same_evidence_paths": 0,
+      "html_route_count": 6,
+      "http_only_route_count": 2,
+      "resized_390_max_width": 793,
+      "search_and_filter_counts": {
+        "initial": [
+          "1162 of 1162 records shown"
+        ],
+        "identifier": [
+          "1 of 1162 records shown"
+        ],
+        "label": [
+          "14 of 1162 records shown"
+        ],
+        "unmatched": [
+          "0 of 1162 records shown"
+        ],
+        "restored": [
+          "1 of 1162 records shown"
+        ],
+        "filter #record-category": [
+          "8 of 1162 records shown"
+        ],
+        "filter #record-kind": [
+          "94 of 1162 records shown"
+        ],
+        "reset": [
+          "1162 of 1162 records shown"
+        ]
+      },
+      "sort_choices_checked": [
+        "label-asc",
+        "synonyms-desc"
+      ],
+      "load_test": {
+        "blocked_requests": 0,
+        "errors_observed": false,
+        "reload_counts": [
+          "1162 of 1162 records shown"
+        ]
+      },
+      "supplemental_observations": {
+        "download_counts": {
+          "rows": 1162
+        },
+        "map.html": {
+          "counts": [
+            "1,130",
+            "1130 visible",
+            "1130 records loaded."
+          ],
+          "resized_390": 793,
+          "fresh_390": 553
+        },
+        "sequence-map.html": {
+          "counts": [
+            "156",
+            "156 visible",
+            "156 proteins loaded."
+          ],
+          "resized_390": 793,
+          "fresh_390": 553
+        },
+        "graph.html": {
+          "counts": [
+            "1,130",
+            "1130 visible",
+            "1130 records loaded."
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "umap.html": {
+          "counts": [
+            "1,130",
+            "1130 visible",
+            "1130 records loaded."
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "../app/discussions/index.html": {
+          "counts": [
+            "957 of 957 shown"
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "category/ecology.html": {
+          "counts": [
+            "40 of 40 records shown"
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "category/quantitative_property.html": {
+          "counts": [
+            "7 of 7 records shown"
+          ],
+          "resized_390": 390,
+          "fresh_390": 390
+        },
+        "map_recovery": {
+          "retry_button": true,
+          "restored_counts": [
+            "1,130",
+            "1130 visible",
+            "1130 records loaded."
+          ]
+        },
+        "search_and_sort_restored": true
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "downloads": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "sampled page"
+          ]
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "focused browser check",
+            "sampled page"
+          ]
+        },
+        "load_failure": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "focused browser check",
+            "sampled page"
+          ]
+        }
+      }
+    },
+    "CMMMech": {
+      "prior_observation_date": "2026-11-19",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/CMMMech/pages/index.html",
+      "prior_sha": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+      "current_sha": "6257b48f3ae8db21a88dac49a9b6e32c3c64f812",
+      "deployment_before": 8465581382,
+      "deployment_after": 8465581382,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:05.181109+00:00",
+      "last_modified": "Fri, 11 Dec 2026 07:56:01 GMT",
+      "scope": "December 11 Pacific. The public landing and catalogue HTML match the preceding checked deployment. Chrome exercised search, all three property filters, sorting, reset, query and theme restoration and the catalogue at 390 pixels. The changed generator also adds record diagram presentation. Other record observations retain their November 19 detailed evidence.",
+      "latest_run": "https://github.com/CultureBotAI/CMMMech/actions/runs/48740357900",
+      "distinct_changed_files": 220,
+      "changed_files_by_directory": {
+        "pages": 212,
+        "scripts": 2,
+        "src": 4,
+        "tests": 2
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 2
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 2
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            1,
+            713
+          ]
+        ],
+        "label": [
+          [
+            24,
+            713
+          ]
+        ],
+        "unmatched": [
+          [
+            0,
+            713
+          ]
+        ]
+      },
+      "filter_counters": {
+        "facet_#record-kind": [
+          [
+            66,
+            713
+          ]
+        ],
+        "facet_#record-mechanism": [
+          [
+            15,
+            713
+          ]
+        ],
+        "facet_#record-criticality": [
+          [
+            15,
+            713
+          ]
+        ],
+        "reset": [
+          [
+            713,
+            713
+          ]
+        ]
+      },
+      "sort_choices_exercised": 6,
+      "query_restored": true,
+      "catalogue_failure_probe": {
+        "blocked_requests": 0,
+        "error_text_detected": false,
+        "blocked_counters": [
+          [
+            1,
+            713
+          ]
+        ],
+        "reloaded_counters": [
+          [
+            1,
+            713
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": "dark",
+        "restored": "dark"
+      },
+      "additional_observations": {},
+      "previous_observation": {
+        "prior_observation_date": "2026-11-19",
+        "detailed_evidence_date": "2026-11-19",
+        "site": "https://culturebotai.github.io/CMMMech/pages/index.html",
+        "prior_sha": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+        "current_sha": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+        "deployment_before": 7837290729,
+        "deployment_after": 7837290729,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:07:38.670923+00:00",
+        "last_modified": "Mon, 16 Nov 2026 21:46:45 GMT",
+        "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the November 19 browser receipt. Other feature observations retain their November 19 evidence.",
+        "html_route_count": 6,
+        "http_only_route_count": 0,
+        "resized_390_max_width": 669,
+        "search_and_filter_counts": {
+          "initial": [
+            "713 of 713 materials shown"
+          ],
+          "identifier": [
+            "1 of 713 materials shown"
+          ],
+          "label": [
+            "1 of 713 materials shown"
+          ],
+          "unmatched": [
+            "0 of 713 materials shown"
+          ],
+          "restored": [
+            "1 of 713 materials shown"
+          ],
+          "filter #record-kind": [
+            "7 of 713 materials shown"
+          ],
+          "filter #record-mechanism": [
+            "160 of 713 materials shown"
+          ],
+          "reset": [
+            "713 of 713 materials shown"
+          ]
+        },
+        "sort_choices_checked": [
+          "name-asc",
+          "crit-desc"
+        ],
+        "load_test": {
+          "blocked_requests": 0,
+          "errors_observed": false,
+          "reload_counts": [
+            "713 of 713 materials shown"
+          ]
+        }
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "review_status": {
+          "status": "missing",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "cross_mech_links": {
+          "status": "missing",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": false
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "same published evidence-route Git blob as previous observation",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ],
+          "previous_evidence_route_bytes_identical": true
+        }
+      }
+    },
+    "AIMech": {
+      "prior_observation_date": "2026-12-04",
+      "detailed_evidence_date": "2026-12-04",
+      "site": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "prior_sha": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+      "current_sha": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+      "deployment_before": 8243881109,
+      "deployment_after": 8243881109,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:07:53.992059+00:00",
+      "last_modified": "Thu, 03 Dec 2026 01:43:36 GMT",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
+      "html_route_count": 7,
+      "http_only_route_count": 0,
+      "resized_390_max_width": 412,
+      "search_and_filter_counts": {
+        "initial": [
+          "1932"
+        ],
+        "identifier": [
+          "1",
+          "1932"
+        ],
+        "label": [
+          "131",
+          "1932"
+        ],
+        "unmatched": [
+          "0",
+          "1932"
+        ],
+        "restored": [
+          "1",
+          "1932"
+        ],
+        "filter #originSelect": [
+          "442",
+          "1932"
+        ],
+        "filter #kindSelect": [
+          "1",
+          "1932"
+        ],
+        "reset": [
+          "1932"
+        ]
+      },
+      "sort_choices_checked": [
+        "name-asc",
+        "id-asc"
+      ],
+      "load_test": {
+        "blocked_requests": 0,
+        "errors_observed": false,
+        "reload_counts": [
+          "1932"
+        ]
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "sorting": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "shareable_state": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "term_links": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "review_status": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "curation_history": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "missing",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "category_browse": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "license": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "theme_toggle": {
+          "status": "present",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "responsive": {
+          "status": "partial",
+          "basis": [
+            "sampled page",
+            "unchanged deployment"
+          ]
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "basis": [
+            "catalogue control",
+            "sampled page",
+            "unchanged deployment"
+          ]
+        }
+      }
+    },
+    "CofactorMech": {
+      "prior_observation_date": "2026-11-19",
+      "detailed_evidence_date": "2026-12-10",
+      "site": "https://culturebotai.github.io/CofactorMech/",
+      "prior_sha": "1af737829b74a619610a7ee81972357d7fe178fd",
+      "current_sha": "1dda7641a8b00bed85e67435c209917c3895a172",
+      "deployment_before": 8461406949,
+      "deployment_after": 8461406949,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T06:07:16.523672+00:00",
+      "last_modified": "Fri, 11 Dec 2026 03:31:35 GMT",
+      "scope": "Chrome searched and filtered the catalogue, opened the biotin record, and checked the catalogue and biotin at 390 pixels and with data requests blocked. All 122 catalogue record URLs responded successfully. The manifest supplies corpus totals and file listings.",
+      "relationship_template": {
+        "source_file_sha_matches_public_manifest": true,
+        "same_relationship_renderer": true,
+        "same_related_links": true,
+        "sha256": "af76873b1ecc81247341e1d3e959536d18d073ea298f3a21e48ad4872f64075e",
+        "target_count": 3
+      },
+      "catalogue_count": 122,
+      "http_200_record_destinations": 122,
+      "category_counts": {
+        "COENZYME": 30,
+        "METAL_ION": 16,
+        "PROSTHETIC_GROUP": 81
+      },
+      "record_kind_counts": {},
+      "known_id_and_label_rows": [
+        1,
+        1
+      ],
+      "unmatched_rows": 0,
+      "catalogue_no_js_rows": 122,
+      "layout_widths": {
+        "": 390,
+        "records/biotin/index.html": 390
+      },
+      "focus_after_reset": "query",
+      "served_license_matches_source": true,
+      "schema_http": 200,
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "sorting": {
+          "status": "missing",
+          "basis": [
+            "catalogue"
+          ]
+        },
+        "shareable_state": {
+          "status": "partial",
+          "basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "linked_record_http",
+            "manifest",
+            "no_js"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "linked_record_http",
+            "record"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "record"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "record"
+          ]
+        },
+        "review_status": {
+          "status": "missing",
+          "basis": [
+            "record"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "record"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "record"
+          ]
+        },
+        "domain_view": {
+          "status": "missing",
+          "basis": [
+            "catalogue",
+            "record"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "unchanged renderer and references"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "manifest"
+          ]
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "catalogue"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "record"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "catalogue",
+            "manifest",
+            "record"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "record",
+            "schema_http"
+          ]
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "license",
+            "record"
+          ]
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "manifest",
+            "record"
+          ]
+        },
+        "theme_toggle": {
+          "status": "missing",
+          "basis": [
+            "catalogue",
+            "cold_390"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "catalogue",
+            "cold_390",
+            "record"
+          ]
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "basis": [
+            "blocked_data_lookup",
+            "catalogue",
+            "no_js",
+            "record",
+            "requests"
+          ]
+        }
+      }
+    },
+    "AssayMech": {
+      "prior_observation_date": "2026-12-10",
+      "detailed_evidence_date": "2026-12-11",
+      "site": "https://culturebotai.github.io/AssayMech/",
+      "prior_sha": "e4894a6be09f702de690858cd67af2602a45c418",
+      "current_sha": "7e9a82fd9d503730501eb8a1cd8e2aeef074c4b5",
+      "deployment_before": 8465498231,
+      "deployment_after": 8465498231,
+      "state": "success",
+      "checked_at_utc": "2026-12-11T20:54:00.082959+00:00",
+      "last_modified": "Fri, 11 Dec 2026 07:50:51 GMT",
+      "scope": "December 11 Pacific. The catalogue’s search script matches the preceding deployment. Chrome rechecked search, both facets, reset, zero and unfiltered counts, URL state, ten destinations, the no-JavaScript listing, the mobile concept and its new labelled diagram. Other record details use the December 10 measurements.",
+      "latest_run": "https://github.com/CultureBotAI/AssayMech/actions/runs/48739591737",
+      "distinct_changed_files": 7,
+      "changed_files_by_directory": {
+        "scripts": 1,
+        "src": 5,
+        "tests": 1
+      },
+      "checked_routes": {
+        "landing": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        },
+        "catalogue": {
+          "http": 200,
+          "resized390": 390,
+          "fresh390": 390,
+          "suite_links": 1
+        }
+      },
+      "search_counters": {
+        "id": [
+          [
+            1,
+            10
+          ]
+        ],
+        "label": [
+          [
+            1,
+            10
+          ]
+        ],
+        "unmatched": [
+          [
+            0,
+            10
+          ]
+        ]
+      },
+      "filter_counters": {
+        "facet_#category": [
+          [
+            1,
+            10
+          ]
+        ],
+        "facet_#kind": [
+          [
+            0,
+            10
+          ]
+        ],
+        "reset": [
+          [
+            10,
+            10
+          ]
+        ]
+      },
+      "sort_choices_exercised": 0,
+      "query_restored": false,
+      "catalogue_failure_probe": {
+        "blocked_requests": 0,
+        "error_text_detected": false,
+        "blocked_counters": [
+          [
+            1,
+            10
+          ]
+        ],
+        "reloaded_counters": [
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "catalogue_theme": {
+        "before": null,
+        "after": null,
+        "restored": null
+      },
+      "additional_observations": {
+        "categories": [
+          1,
+          1,
+          1,
+          7
+        ],
+        "kinds": [
+          4,
+          6
+        ],
+        "all_links_http200": 10,
+        "kind_separately": [
+          6,
+          4
+        ],
+        "sample_http": 200,
+        "sample_width": 390,
+        "concept_graphics": {
+          "svg": 1,
+          "shapes": 6,
+          "labeled": 1,
+          "lists": 9,
+          "graph_figures": 1
+        },
+        "nojs_records": 10
+      },
+      "previous_observation": {
+        "prior_observation_date": "2026-11-19",
+        "detailed_evidence_date": "2026-12-10",
+        "site": "https://culturebotai.github.io/AssayMech/",
+        "prior_sha": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+        "current_sha": "e4894a6be09f702de690858cd67af2602a45c418",
+        "deployment_before": 8463027029,
+        "deployment_after": 8463027029,
+        "state": "success",
+        "checked_at_utc": "2026-12-11T06:04:46.899933+00:00",
+        "last_modified": "Fri, 11 Dec 2026 05:16:29 GMT",
+        "scope": "Chrome searched and filtered the catalogue, opened the catalase concept, and checked the catalogue and concept at 390 pixels and with data requests blocked. All ten catalogue record URLs responded successfully. The manifest supplies corpus totals and file listings.",
+        "relationship_template": {
+          "source_file_sha_matches_public_manifest": true,
+          "same_relationship_renderer": true,
+          "same_related_links": true,
+          "sha256": "7117414cad68f4dc0be8f669338f9bc72bf88bd4921dbdd1ff6e00f17e393d30",
+          "target_count": 2
+        },
+        "catalogue_count": 10,
+        "http_200_record_destinations": 10,
+        "category_counts": {
+          "BIOACCUMULATION": 1,
+          "BIOPROCESSING": 1,
+          "BIOTRANSFORMATION": 1,
+          "MICROBIAL_CHARACTERIZATION": 7
+        },
+        "record_kind_counts": {
+          "ONTOLOGY_ASSAY_CONCEPT": 6,
+          "OPERATIONAL_ASSAY": 4
+        },
+        "known_id_and_label_rows": [
+          1,
+          1
+        ],
+        "unmatched_rows": 0,
+        "catalogue_no_js_rows": 10,
+        "layout_widths": {
+          "": 390,
+          "records/catalase-test/index.html": 390
+        },
+        "focus_after_reset": "query",
+        "served_license_matches_source": true,
+        "schema_http": 200
+      },
+      "judgments": {
+        "search": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "facets": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "result_counts": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "sorting": {
+          "status": "missing",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue"
+          ]
+        },
+        "shareable_state": {
+          "status": "partial",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "catalogue control"
+          ]
+        },
+        "full_catalogue": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "linked_record_http",
+            "manifest",
+            "no_js"
+          ]
+        },
+        "record_pages": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "linked_record_http",
+            "record"
+          ]
+        },
+        "term_links": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "record"
+          ]
+        },
+        "evidence": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "record"
+          ]
+        },
+        "review_status": {
+          "status": "missing",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "record"
+          ]
+        },
+        "curation_history": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "record"
+          ]
+        },
+        "source_link": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "record"
+          ]
+        },
+        "domain_view": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "record"
+          ]
+        },
+        "cross_mech_links": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "unchanged renderer and references"
+          ]
+        },
+        "corpus_stats": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "manifest"
+          ]
+        },
+        "category_browse": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue"
+          ]
+        },
+        "suite_nav": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "record"
+          ]
+        },
+        "downloads": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "manifest",
+            "record"
+          ]
+        },
+        "schema_docs": {
+          "status": "partial",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "record",
+            "schema_http"
+          ]
+        },
+        "license": {
+          "status": "present",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "license",
+            "record"
+          ]
+        },
+        "build_provenance": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "manifest",
+            "record"
+          ]
+        },
+        "theme_toggle": {
+          "status": "missing",
+          "basis": [
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "cold_390"
+          ]
+        },
+        "responsive": {
+          "status": "present",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "catalogue",
+            "cold_390",
+            "record"
+          ]
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "basis": [
+            "December 11 catalogue, route or aggregate measurement",
+            "previous detailed observation for unexercised behavior"
+          ],
+          "previous_basis": [
+            "blocked_data_lookup",
+            "catalogue",
+            "no_js",
+            "record",
+            "requests"
+          ]
+        }
+      }
+    }
+  },
+  "followup_on": "2026-12-11"
+}

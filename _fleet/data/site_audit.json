@@ -1,9 +1,9 @@
 {
- "checked_at_utc": "2026-12-05T08:02:03+00:00",
- "membership_checked_at_utc": "2026-12-05T08:02:03+00:00",
- "local_date": "2026-12-05",
- "pinned_at_utc": "2026-12-05T07:42:10.825384+00:00",
- "scope": "All sixteen public corpus Mechs were pinned on December 5, 2026 UTC. Counts were checked against the published sites or record inventories, with separate dates for browser-feature observations. The vocabulary comparison uses the pinned kg-microbe release.",
+ "checked_at_utc": "2026-12-11T20:49:12+00:00",
+ "membership_checked_at_utc": "2026-12-11T20:49:12+00:00",
+ "local_date": "2026-12-11",
+ "pinned_at_utc": "2026-12-11T06:03:34.364483+00:00",
+ "scope": "The sixteen corpus Mechs, EdgeMech infrastructure and CLAW were pinned on December 11, 2026 UTC. Counts were checked against the published sites or record inventories, with separate dates for browser-feature observations. The vocabulary comparison uses the pinned kg-microbe release.",
  "repositories": [
   {
    "repo": "AIMech",
@@ -34,17 +34,17 @@
   },
   {
    "repo": "AssayMech",
-   "sha": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
-   "commit_date": "2026-11-14T08:35:20Z",
-   "readme_url": "https://github.com/CultureBotAI/AssayMech/blob/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/README.md",
-   "card_records": 9,
-   "figure_at_pin": 9,
-   "merged_prs": 5,
-   "site": "https://github.com/CultureBotAI/AssayMech/tree/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays",
+   "sha": "e4894a6be09f702de690858cd67af2602a45c418",
+   "commit_date": "2026-12-11T05:15:53Z",
+   "readme_url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/README.md",
+   "card_records": 10,
+   "figure_at_pin": 10,
+   "merged_prs": 7,
+   "site": "https://github.com/CultureBotAI/AssayMech/tree/e4894a6be09f702de690858cd67af2602a45c418/data/assays",
    "data_url": "https://api.github.com/repos/CultureBotAI/AssayMech/git/trees/main?recursive=1",
-   "data_sha256": "7ecf8aa357510151682d7cc0abcce3de82e1e29b99ad373c2f2b3889ac3a7411",
-   "data_sha256_at_pin": "7ecf8aa357510151682d7cc0abcce3de82e1e29b99ad373c2f2b3889ac3a7411",
-   "notes": "9 canonical data/assays records at the pin across four categories (six microbial characterization, one biotransformation, one bioaccumulation and one bioprocessing): six ONTOLOGY_ASSAY_CONCEPT records grounded in METPO and three OPERATIONAL_ASSAY records with explicit method summaries, measurement targets, readouts, units, interpretations, controls and limitations. Two operational assays also carry METPO groundings (eight METPO-grounded records in total), and the three operational assays carry four MEASURES_PROCESS cross-corpus links to four CMMMech material records. The LinkML AssayRecord schema has no top-level REVIEWED-bearing status slot, so review-status statistics are null. Counts and record links use the complete pinned Git tree inventory of data/assays YAML files; website publication is recorded separately in the dated site-feature audit. Original project code and schemas are CC0 1.0 and curated data is CC BY 4.0, retaining upstream ontology terms. The live assays inventory is byte-identical to data/assays inventory at the pin."
+   "data_sha256": "1e6054b161525b68a6f7803e5a4796bf429fa0d4d02e2001710a226e124f77d6",
+   "data_sha256_at_pin": "1e6054b161525b68a6f7803e5a4796bf429fa0d4d02e2001710a226e124f77d6",
+   "notes": "The ten canonical data/assays records include six ontology assay concepts and four operational assays. Seven are categorized as microbial characterization and one each as biotransformation, bioaccumulation and bioprocessing. Nine have METPO groundings. Three operational assays contribute four evidence-linked MEASURES_PROCESS links to four CMMMech records. AssayRecord has no top-level REVIEWED-bearing status slot. The complete pinned YAML inventory supplies the headline and record links. Curated data uses CC BY 4.0, and original code and schemas use CC0 1.0. The live assays inventory is byte-identical to data/assays inventory at the pin."
   },
   {
    "repo": "CellStructureMech",
@@ -75,17 +75,17 @@
   },
   {
    "repo": "CofactorMech",
-   "sha": "1af737829b74a619610a7ee81972357d7fe178fd",
-   "commit_date": "2026-11-14T09:46:15Z",
-   "readme_url": "https://github.com/CultureBotAI/CofactorMech/blob/1af737829b74a619610a7ee81972357d7fe178fd/README.md",
-   "card_records": 14,
-   "figure_at_pin": 14,
-   "merged_prs": 4,
-   "site": "https://github.com/CultureBotAI/CofactorMech/tree/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors",
+   "sha": "1dda7641a8b00bed85e67435c209917c3895a172",
+   "commit_date": "2026-12-11T03:30:47Z",
+   "readme_url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/README.md",
+   "card_records": 122,
+   "figure_at_pin": 122,
+   "merged_prs": 6,
+   "site": "https://github.com/CultureBotAI/CofactorMech/tree/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors",
    "data_url": "https://api.github.com/repos/CultureBotAI/CofactorMech/git/trees/main?recursive=1",
-   "data_sha256": "ae5a2d475d46eccdd340d1ebbbeef50a79ec594a45d0019f18dfa407e66d9b8d",
-   "data_sha256_at_pin": "ae5a2d475d46eccdd340d1ebbbeef50a79ec594a45d0019f18dfa407e66d9b8d",
-   "notes": "14 canonical data/cofactors records at the pin, each grounded to a primary ChEBI chemical identity: six coenzymes, five metal ions and three prosthetic groups. The records carry 57 cross-corpus related_records links to MediaIngredientMech (28 links across 14 cofactors to 25 ingredients), ProteinTraitsMech (17 links across 14 cofactors to 17 cofactor-requirement and enzyme records) and PathwayMech (12 links across 12 cofactors to 10 pathways). The LinkML CofactorRecord schema has no top-level REVIEWED-bearing status slot, so review-status statistics are null. Counts and record links use the complete pinned Git tree inventory of data/cofactors YAML files; website publication is recorded separately in the dated site-feature audit. Original project code and schemas are CC0 1.0 and curated data is CC BY 4.0, retaining upstream ontology terms. The live cofactors inventory is byte-identical to data/cofactors inventory at the pin."
+   "data_sha256": "b30706608b7de31894700432a076c5bc920dddca3d6fb1c46e90cd82290b0b5b",
+   "data_sha256_at_pin": "b30706608b7de31894700432a076c5bc920dddca3d6fb1c46e90cd82290b0b5b",
+   "notes": "The 122 canonical data/cofactors records each have a primary ChEBI identity. They include 81 prosthetic groups, 30 coenzymes and 16 metal ions, with five records assigned to two categories. The records carry 245 cross-corpus links. Twenty cofactors have 39 provisional ingredient links across 38 MediaIngredientMech source paths and 34 target IDs. One hundred cofactors have 154 verified links to 150 ProteinTraitsMech records. Forty-eight cofactors have 52 verified links to 37 PathwayMech records. CofactorRecord has no top-level REVIEWED-bearing status slot. The complete pinned YAML inventory supplies the headline and record links. Curated data uses CC BY 4.0, and original code and schemas use CC0 1.0. The live cofactors inventory is byte-identical to data/cofactors inventory at the pin."
   },
   {
    "repo": "CommunityMech",
@@ -102,10 +102,10 @@
   },
   {
    "repo": "culturebotai-claw",
-   "sha": "763a4e1cb723300911f0ae217d97b5e07e4ad7f5",
-   "commit_date": "2026-12-03T01:39:02Z",
-   "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/763a4e1cb723300911f0ae217d97b5e07e4ad7f5/README.md",
-   "notes": "The canonical public projection at 763a4e1cb723300911f0ae217d97b5e07e4ad7f5 declares 17 members and 26 applicable governed artifacts. The sixteen corpus Mechs supply the scientific records and EdgeMech supplies release-edge accounting infrastructure."
+   "sha": "952f1c614e083a4ba7fbec8d47fe3fa22399b53c",
+   "commit_date": "2026-12-06T11:14:35Z",
+   "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/952f1c614e083a4ba7fbec8d47fe3fa22399b53c/README.md",
+   "notes": "The canonical public projection at 952f1c614e083a4ba7fbec8d47fe3fa22399b53c declares 17 members and 26 applicable governed artifacts. The sixteen corpus Mechs supply the scientific records and EdgeMech supplies release-edge accounting infrastructure."
   },
   {
    "repo": "CultureMech",
@@ -136,16 +136,17 @@
   },
   {
    "repo": "HabitatMech",
-   "sha": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
-   "commit_date": "2026-12-03T01:38:22Z",
-   "readme_url": "https://github.com/CultureBotAI/HabitatMech/blob/cb7e16bb2ff939306cced3a618deeb3ed50cd035/README.md",
+   "sha": "39384059ac5cb99733be91b58f54c837d5dc6c85",
+   "commit_date": "2026-12-08T11:44:39Z",
+   "readme_url": "https://github.com/CultureBotAI/HabitatMech/blob/39384059ac5cb99733be91b58f54c837d5dc6c85/README.md",
    "card_records": 3209,
    "figure_at_pin": 3209,
-   "merged_prs": 1132,
+   "merged_prs": 1133,
    "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
-   "site_html_sha256": "a0f31ab813bc51cf00f74256388a6248d3adee06d553ead6828a7e9dc833f0e4",
+   "site_html_sha256": "537ee39dac6f28c1bf62c293d61eb3e33109c09b030674cfb1e0f7383a8d377e",
    "site_html_sha256_at_pin": "a0f31ab813bc51cf00f74256388a6248d3adee06d553ead6828a7e9dc833f0e4",
-   "notes": "3,209 data/habitats records at the pin, equal to the stat tiles: 1,301 REVIEWED, 1,908 SEEDED and 2,143 ontology-grounded by the site’s grounding-status measure. REVIEWED is a recorded status, not proof of human review. The README and corpus contain 175 records attested by at least two distinct sources. The live index.html is byte-identical to pages/index.html at the pin."
+   "notes": "3,209 data/habitats records at the pin, equal to the stat tiles: 1,301 REVIEWED, 1,908 SEEDED and 2,143 ontology-grounded by the site’s grounding-status measure. REVIEWED is a recorded status, not proof of human review. The README and corpus contain 175 records attested by at least two distinct sources. The live index.html had moved past the pin when this audit was written; site_html_sha256 is the live copy and site_html_sha256_at_pin is pages/index.html at the pin. The site moved past the pin during the refresh and showed 3,220 when this audit was written; the card keeps the pinned figure, 3,209.",
+   "site_figure_at_check": 3220
   },
   {
    "repo": "MediaIngredientMech",
@@ -154,7 +155,7 @@
    "readme_url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/README.md",
    "card_records": 2956,
    "figure_at_pin": 2956,
-   "merged_prs": 566,
+   "merged_prs": 568,
    "site": "https://culturebotai.github.io/MediaIngredientMech/",
    "site_html_sha256": "7b4e80b7e1b29ca02543c666fcabdf54bd2a8134838fd97c377f780c9b9c7335",
    "data_url": "https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json",
@@ -177,28 +178,28 @@
   },
   {
    "repo": "PathwayMech",
-   "sha": "042226f2b11c1442665c11e9089bb985acff9a61",
-   "commit_date": "2026-12-03T04:09:14Z",
-   "readme_url": "https://github.com/CultureBotAI/PathwayMech/blob/042226f2b11c1442665c11e9089bb985acff9a61/README.md",
-   "card_records": 285,
-   "figure_at_pin": 285,
-   "merged_prs": 358,
+   "sha": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
+   "commit_date": "2026-12-11T02:11:39Z",
+   "readme_url": "https://github.com/CultureBotAI/PathwayMech/blob/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/README.md",
+   "card_records": 330,
+   "figure_at_pin": 330,
+   "merged_prs": 362,
    "site": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
-   "site_html_sha256": "5dce5dfa5c511e6f9496d6f2f50c0ee586d5f94a05443e332d35a09811f847ce",
-   "site_html_sha256_at_pin": "5dce5dfa5c511e6f9496d6f2f50c0ee586d5f94a05443e332d35a09811f847ce",
-   "notes": "285 data/pathways records at the pin, matching 285 links in its committed browser. They contain 14,871 mechanistic edges across 106 taxa, with 5,948 distinct reference IDs. The corpus contains 22,227 structured source assertions and 911 quoted evidence items. Current complete KGX downloads under pages/downloads match all 285 records; separate SSSOM source mappings remain available in the repository. Export availability does not establish kg-microbe ingestion. The optional curation_history schema retains its explicit TaxonMech CurationEvent reference; 106 YAML records contain 129 inline events, with additional canonical history stored separately. PathwayMech is measured by the common census, subset and statistics pipeline. The live browse.html is byte-identical to pages/browse.html at the pin."
+   "site_html_sha256": "6ddfef8a1ffe5bdd8f88921606b71d362d9ea4a5639834fe946fbefe29445412",
+   "site_html_sha256_at_pin": "6ddfef8a1ffe5bdd8f88921606b71d362d9ea4a5639834fe946fbefe29445412",
+   "notes": "330 data/pathways records at the pin, matching 330 links in its committed browser. They contain 16,450 mechanistic edges across 130 taxa, with 6,554 distinct reference IDs. The corpus contains 23,722 structured source assertions and 1,458 quoted evidence items. Current complete KGX downloads under pages/downloads match all 330 records; separate SSSOM source mappings remain available in the repository. Export availability does not establish kg-microbe ingestion. The optional curation_history schema retains its explicit TaxonMech CurationEvent reference; 151 YAML records contain 189 inline events, with additional canonical history stored separately. PathwayMech is measured by the common census, subset and statistics pipeline. The live browse.html is byte-identical to pages/browse.html at the pin."
   },
   {
    "repo": "proteintraitsmech",
-   "sha": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
-   "commit_date": "2026-11-30T01:30:05Z",
-   "readme_url": "https://github.com/CultureBotAI/proteintraitsmech/blob/8ba82ad064765b47a6002ed2899f5e40e64c326a/README.md",
+   "sha": "b9b0b3836dde9fa7731f1f21c1c04421041f1697",
+   "commit_date": "2026-12-11T03:35:45Z",
+   "readme_url": "https://github.com/CultureBotAI/proteintraitsmech/blob/b9b0b3836dde9fa7731f1f21c1c04421041f1697/README.md",
    "card_records": 429421,
-   "merged_prs": 509,
+   "merged_prs": 519,
    "site": "https://culturebotai.github.io/proteintraitsmech/",
-   "site_html_sha256": "261fb7d6d548ff822a24df8ef17942b514604f26461845395a38a9bda4781a34",
+   "site_html_sha256": "03becb5785490af7573613b3bf34d03b916cad3ea50c8441a101815e04aff482",
    "data_url": "https://culturebotai.github.io/proteintraitsmech/data/facets.json",
-   "data_sha256": "db13109fe39b8f1dd682187bb4abef11fd4d1c2df2a7d7962e0cc619a3bfb90f",
+   "data_sha256": "9769edc12044ae4a9cc171921cf49eb768dad1529964f7a373fab6cb304bd521",
    "notes": "The landing page, browser index and YAML corpus each contain 429,421 records. The index lists 34 source labels. The source-label fallback manual groups several imported sources; it is not a distinct evidence source. The retained corpus map covers 344,797 current records, with 84,624 outside that snapshot. The protein map covers 68,657 Swiss-Prot proteins and the sequence map covers 12,705; these derived views are distinct from the complete record browser. The committed cross-Mech snapshot scans thirteen sibling repositories and retains 16,082 recognized UniProt mentions from six of them, including structured fields and prose references. These discovery records are separate from the measured data/traits corpus. Its protein inventory distinguishes 958 proteins with qualified examples, 648 with legacy examples only and 996 discovery-only proteins; those qualifications are not whole-record REVIEWED statuses, and sibling assertions alone do not qualify examples. The served file is built in CI rather than committed, so there is no copy at the pin to compare."
   },
   {
@@ -216,16 +217,16 @@
   },
   {
    "repo": "TraitMech",
-   "sha": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
-   "commit_date": "2026-11-29T04:13:25Z",
-   "readme_url": "https://github.com/CultureBotAI/TraitMech/blob/664f5de69dcfc2125e84653a9ca1ebd835436b36/README.md",
-   "card_records": 1130,
-   "figure_at_pin": 1130,
-   "merged_prs": 1129,
+   "sha": "7e2fc591a322e19a40533d136323c3d3f1cb97e3",
+   "commit_date": "2026-12-11T03:06:10Z",
+   "readme_url": "https://github.com/CultureBotAI/TraitMech/blob/7e2fc591a322e19a40533d136323c3d3f1cb97e3/README.md",
+   "card_records": 1162,
+   "figure_at_pin": 1162,
+   "merged_prs": 1130,
    "site": "https://culturebotai.github.io/TraitMech/pages/index.html",
-   "site_html_sha256": "9b4359051b5cfee843169f59b5054e97952dbb5a85d1846634d5fe47d817078d",
-   "site_html_sha256_at_pin": "9b4359051b5cfee843169f59b5054e97952dbb5a85d1846634d5fe47d817078d",
-   "notes": "1,130 data/traits records at the pin: 427 REVIEWED, 615 PROPOSED, 50 DEPRECATED and 38 SEEDED. The README and corpus contain 769 records with causal graphs. The pinned page shows 10 populated categories and 100.0% embedded (1,130 of 1,130). The live index.html is byte-identical to pages/index.html at the pin."
+   "site_html_sha256": "e796d144d7bfc077c94a3343dc64632ede48d03d556126170da34ed90c902d9f",
+   "site_html_sha256_at_pin": "e796d144d7bfc077c94a3343dc64632ede48d03d556126170da34ed90c902d9f",
+   "notes": "1,162 data/traits records at the pin: 427 REVIEWED, 647 PROPOSED, 50 DEPRECATED and 38 SEEDED. The README and corpus contain 801 records with causal graphs. The pinned page shows 10 populated categories and 97.2% embedded (1,130 of 1,162). The live index.html is byte-identical to pages/index.html at the pin."
   }
  ]
 }
