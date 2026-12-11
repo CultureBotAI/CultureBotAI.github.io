@@ -21,22 +21,24 @@ class CleanupProcessTests(unittest.TestCase):
         root = Path(self.directory.name)
         self.ready = root / "ready"
         self.marker = root / "late-side-effect"
+        self.release = root / "release-child"
         self.parent_pid = root / "parent-pid"
         self.child = root / "child.py"
         self.child.write_text(
             "import os, sys, time\nfrom pathlib import Path\n"
             "Path(sys.argv[1]).write_text(str(os.getpid()))\n"
-            "time.sleep(0.6)\nPath(sys.argv[2]).write_text('survived')\n"
+            "while not Path(sys.argv[3]).exists(): time.sleep(0.01)\n"
+            "Path(sys.argv[2]).write_text('survived')\n"
         )
         self.parent = root / "parent.py"
         self.parent.write_text(
             "import os, subprocess, sys, time\nfrom pathlib import Path\n"
             "Path(sys.argv[4]).write_text(str(os.getpid()))\n"
-            "subprocess.Popen([sys.executable, sys.argv[1], sys.argv[2], sys.argv[3]])\n"
+            "subprocess.Popen([sys.executable, sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[5]])\n"
             "time.sleep(60)\n"
         )
         self.command = (sys.executable, str(self.parent), str(self.child),
-                        str(self.ready), str(self.marker), str(self.parent_pid))
+                        str(self.ready), str(self.marker), str(self.parent_pid), str(self.release))
         self.addCleanup(self.stop_fixture)
 
     def stop_fixture(self):
@@ -46,15 +48,29 @@ class CleanupProcessTests(unittest.TestCase):
             except ProcessLookupError:
                 pass
 
+    def wait_for_child(self):
+        deadline = time.monotonic() + 10
+        while not self.ready.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertTrue(self.ready.exists(), "Child startup timed out")
+
     def assert_child_stopped(self):
-        self.assertTrue(self.ready.exists(), "Real child must have started before the stop")
-        # Past the child's delayed effect: a killed shell alone cannot pass.
+        # Release the child's write only after run() has returned or raised.
+        self.release.touch()
         time.sleep(0.8)
         self.assertFalse(self.marker.exists(), "Child survived and wrote after command failure")
 
     def test_timeout_stops_delayed_child_before_returning(self):
-        with self.assertRaises(subprocess.TimeoutExpired):
-            run(*self.command, timeout=0.4)
+        communicate = subprocess.Popen.communicate
+
+        def communicate_after_start(process, *args, **kwargs):
+            if kwargs.get("timeout") is not None:
+                self.wait_for_child()
+            return communicate(process, *args, **kwargs)
+
+        with mock.patch.object(subprocess.Popen, "communicate", communicate_after_start):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                run(*self.command, timeout=0.4)
         self.assert_child_stopped()
 
     def test_interruption_stops_delayed_child_before_returning(self):
@@ -65,10 +81,7 @@ class CleanupProcessTests(unittest.TestCase):
             nonlocal interrupted
             if not interrupted:
                 interrupted = True
-                deadline = time.monotonic() + 5
-                while not self.ready.exists() and time.monotonic() < deadline:
-                    time.sleep(0.01)
-                self.assertTrue(self.ready.exists(), "Child startup timed out")
+                self.wait_for_child()
                 raise KeyboardInterrupt
             return communicate(process, *args, **kwargs)
 
