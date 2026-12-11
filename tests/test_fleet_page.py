@@ -805,6 +805,22 @@ class CardCheckTests(unittest.TestCase):
             self.site["AMech"] = urllib.error.HTTPError("u", code, "x", {}, None)
             self.assertEqual(self.statuses()["AMech"], "GONE", code)
 
+    def test_github_quota_403_is_unread_and_permission_403_is_gone(self):
+        import io
+        import urllib.error
+        api = "https://api.github.com/repos/CultureBotAI/CofactorMech/git/trees/main"
+        for reason, headers, message, expected in [
+            ("rate limit exceeded", {}, "", "unread"),
+            ("Forbidden", {"x-ratelimit-remaining": "0"}, "", "unread"),
+            ("Forbidden", {"retry-after": "60"}, "", "unread"),
+            ("Forbidden", {}, "You have exceeded a secondary rate limit.", "unread"),
+            ("Forbidden", {"x-ratelimit-remaining": "59"}, "Resource not accessible", "GONE"),
+        ]:
+            with self.subTest(reason=reason, headers=headers, message=message):
+                body = io.BytesIO(json.dumps({"message": message}).encode())
+                self.site["AMech"] = urllib.error.HTTPError(api, 403, reason, headers, body)
+                self.assertEqual(self.statuses()["AMech"], expected)
+
     def test_a_body_cut_short_is_unread_not_a_traceback(self):
         # #220
         import http.client

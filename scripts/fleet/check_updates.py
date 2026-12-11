@@ -481,7 +481,7 @@ def dead_links(urls: list[str], opener=urllib.request.urlopen) -> tuple[list[str
             opener(urllib.request.Request(url, method="HEAD",
                                           headers={"User-Agent": "culturebotai-update-check"}), timeout=30)
         except urllib.error.HTTPError as error:
-            if 400 <= error.code < 500 and error.code not in check_cards.THROTTLES:
+            if check_cards.source_is_gone(error):
                 dead.append(f"{url} ({error.code})")
             else:
                 unchecked.append(f"{url} ({error.code})")
