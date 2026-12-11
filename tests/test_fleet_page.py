@@ -805,6 +805,22 @@ class CardCheckTests(unittest.TestCase):
             self.site["AMech"] = urllib.error.HTTPError("u", code, "x", {}, None)
             self.assertEqual(self.statuses()["AMech"], "GONE", code)
 
+    def test_github_quota_403_is_unread_and_permission_403_is_gone(self):
+        import io
+        import urllib.error
+        api = "https://api.github.com/repos/CultureBotAI/CofactorMech/git/trees/main"
+        for reason, headers, message, expected in [
+            ("rate limit exceeded", {}, "", "unread"),
+            ("Forbidden", {"x-ratelimit-remaining": "0"}, "", "unread"),
+            ("Forbidden", {"retry-after": "60"}, "", "unread"),
+            ("Forbidden", {}, "You have exceeded a secondary rate limit.", "unread"),
+            ("Forbidden", {"x-ratelimit-remaining": "59"}, "Resource not accessible", "GONE"),
+        ]:
+            with self.subTest(reason=reason, headers=headers, message=message):
+                body = io.BytesIO(json.dumps({"message": message}).encode())
+                self.site["AMech"] = urllib.error.HTTPError(api, 403, reason, headers, body)
+                self.assertEqual(self.statuses()["AMech"], expected)
+
     def test_a_body_cut_short_is_unread_not_a_traceback(self):
         # #220
         import http.client
@@ -1220,9 +1236,27 @@ class UpdateCheckTests(unittest.TestCase):
                 raise urllib.error.HTTPError(url, codes[url], "x", {}, None)
             if url == "https://x/down":
                 raise urllib.error.URLError("no route")
+            return io.BytesIO()
         dead, unchecked = self.c.dead_links(sorted(codes) + ["https://x/down", "https://x/ok"], opener)
         self.assertEqual(dead, ["https://x/404 (404)"])
         self.assertEqual(len(unchecked), 3)
+
+    def test_api_link_check_can_read_a_body_only_quota_response(self):
+        import urllib.error
+        api = "https://api.github.com/repos/CultureBotAI/CofactorMech"
+        site = "https://culturebotai.github.io/CofactorMech/"
+        calls = []
+        success = io.BytesIO()
+        def opener(request, timeout):
+            calls.append((request.full_url, request.get_method()))
+            if request.full_url == site:
+                return success
+            message = b'{"message":"You have exceeded a secondary rate limit."}'
+            body = io.BytesIO(message if request.get_method() == "GET" else b"")
+            raise urllib.error.HTTPError(api, 403, "Forbidden", {}, body)
+        self.assertEqual(self.c.dead_links([api, site], opener), ([], [f"{api} (403)"]))
+        self.assertEqual(calls, [(api, "GET"), (site, "HEAD")])
+        self.assertTrue(success.closed)
 
     def test_pages_check_compares_the_deployed_commit_with_main(self):
         head = "a" * 40

@@ -37,7 +37,8 @@ What fails and what only warns (#148, #115, #176, #217):
            missing, cannot be read as a time, or is in the future, or a
            source's figure_at_pin is missing or not a whole number.
   unread   the fetch did not arrive: DNS, timeout, a dropped connection, a
-           5xx, or a 408, 425 or 429 throttle. A warning, because the network is
+           5xx, a 408, 425 or 429 throttle, or a GitHub API rate-limit 403.
+           A warning, because the network is
            not the site's fault, unless more than half the sources are unread,
            when the run has verified too little to call itself a pass and fails
            as UNCHECKED.
@@ -173,6 +174,26 @@ NO_PIN_COPY = ("ProteinTraitsMech",)
 
 # 4xx answers that mean "not now" rather than "not here" (#219).
 THROTTLES = (408, 425, 429)
+
+
+def source_is_gone(error: urllib.error.HTTPError) -> bool:
+    """Distinguish a source's permanent client error from a transient throttle."""
+    if not 400 <= error.code < 500 or error.code in THROTTLES:
+        return False
+    if error.code != 403 or not error.geturl().startswith("https://api.github.com/"):
+        return True
+    headers = error.headers or {}
+    if headers.get("x-ratelimit-remaining") == "0" or headers.get("retry-after"):
+        return False
+    # Some secondary limits identify themselves only in the response message.
+    message = str(error.reason).lower()
+    try:
+        body = json.loads(error.read(8192))
+        if isinstance(body, dict):
+            message += " " + str(body.get("message", "")).lower()
+    except (ValueError, OSError, http.client.HTTPException):
+        pass
+    return "rate limit exceeded" not in message and "secondary rate limit" not in message
 
 
 def source_url(path: str) -> str:
@@ -350,7 +371,7 @@ def read_source(mech: str, kind: str, path: str, selector: str, fetcher=None) ->
     except urllib.error.HTTPError as error:
         # HTTPError is a URLError, so it is caught first. A 4xx is the source
         # telling us it is not there, unless it is asking us to come back later.
-        gone = 400 <= error.code < 500 and error.code not in THROTTLES
+        gone = source_is_gone(error)
         return ("GONE" if gone else "unread"), f"fetch failed: {error}"
     except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as error:
         # HTTPException covers a body cut short (IncompleteRead) and a garbled

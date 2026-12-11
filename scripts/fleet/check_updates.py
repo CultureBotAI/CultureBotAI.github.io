@@ -478,10 +478,13 @@ def dead_links(urls: list[str], opener=urllib.request.urlopen) -> tuple[list[str
     dead, unchecked = [], []
     for url in urls:
         try:
-            opener(urllib.request.Request(url, method="HEAD",
-                                          headers={"User-Agent": "culturebotai-update-check"}), timeout=30)
+            # A GitHub API quota message can be available only in the GET body.
+            method = "GET" if url.startswith("https://api.github.com/") else "HEAD"
+            request = urllib.request.Request(url, method=method, headers={"User-Agent": "culturebotai-update-check"})
+            with opener(request, timeout=30):
+                pass
         except urllib.error.HTTPError as error:
-            if 400 <= error.code < 500 and error.code not in check_cards.THROTTLES:
+            if check_cards.source_is_gone(error):
                 dead.append(f"{url} ({error.code})")
             else:
                 unchecked.append(f"{url} ({error.code})")
