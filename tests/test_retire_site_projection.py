@@ -34,7 +34,8 @@ class CleanupProcessTests(unittest.TestCase):
         self.parent.write_text(
             "import os, subprocess, sys, time\nfrom pathlib import Path\n"
             "Path(sys.argv[4]).write_text(str(os.getpid()))\n"
-            "subprocess.Popen([sys.executable, sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[5]])\n"
+            "subprocess.Popen([sys.executable, sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[5]],\n"
+            "                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
             "time.sleep(60)\n"
         )
         self.command = (sys.executable, str(self.parent), str(self.child),
@@ -48,11 +49,11 @@ class CleanupProcessTests(unittest.TestCase):
             except ProcessLookupError:
                 pass
 
-    def wait_for_child(self):
+    def wait_for_file(self, path):
         deadline = time.monotonic() + 10
-        while not self.ready.exists() and time.monotonic() < deadline:
+        while not path.exists() and time.monotonic() < deadline:
             time.sleep(0.01)
-        self.assertTrue(self.ready.exists(), "Child startup timed out")
+        self.assertTrue(path.exists(), f"Timed out waiting for fixture file {path.name}")
 
     def assert_child_stopped(self):
         # Release the child's write only after run() has returned or raised.
@@ -65,13 +66,29 @@ class CleanupProcessTests(unittest.TestCase):
 
         def communicate_after_start(process, *args, **kwargs):
             if kwargs.get("timeout") is not None:
-                self.wait_for_child()
+                self.wait_for_file(self.ready)
             return communicate(process, *args, **kwargs)
 
         with mock.patch.object(subprocess.Popen, "communicate", communicate_after_start):
             with self.assertRaises(subprocess.TimeoutExpired):
                 run(*self.command, timeout=0.4)
         self.assert_child_stopped()
+
+    def test_surviving_fixture_child_can_write_after_its_parent_is_reaped(self):
+        # Negative control for the two group-cleanup tests. Kill only the fixture parent.
+        with subprocess.Popen(self.command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              start_new_session=True) as parent:
+            try:
+                self.wait_for_file(self.ready)
+                parent.kill()
+                parent.communicate(timeout=5)
+                self.release.touch()
+                self.wait_for_file(self.marker)
+            finally:
+                parent.kill()
+        # The parent was reaped and the child's final write completed. An old
+        # process-group ID must not be signalled later by the failure cleanup.
+        self.parent_pid.unlink()
 
     def test_interruption_stops_delayed_child_before_returning(self):
         communicate = subprocess.Popen.communicate
@@ -81,7 +98,7 @@ class CleanupProcessTests(unittest.TestCase):
             nonlocal interrupted
             if not interrupted:
                 interrupted = True
-                self.wait_for_child()
+                self.wait_for_file(self.ready)
                 raise KeyboardInterrupt
             return communicate(process, *args, **kwargs)
 
