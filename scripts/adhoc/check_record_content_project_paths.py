@@ -2,10 +2,12 @@
 
 For fleet issue #663. Pass candidate worktrees with built output, or the staged EdgeMech
 site with --edge. Requires Python, PyYAML, Playwright and an installed Chrome. Serves
-public artifacts on loopback and prints the verified route and corpus count for each.
+public artifacts on loopback by default. Use --origin to check an existing deployment
+against the same local source fixtures. Prints verified routes and corpus counts.
 """
 
 import argparse
+import hashlib
 import json
 import runpy
 import tempfile
@@ -14,6 +16,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.request import urlopen
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -194,13 +197,86 @@ def check_edge(origin, site):
     )
 
 
+def check_assets(origin, project, reference, route):
+    """Compare published standalone or inline assets with the exact local release."""
+    inline = route.endswith(".html")
+    document = None
+    if inline:
+        with urlopen(f"{origin}/{project}/{route}", timeout=60) as response:
+            document = response.read()
+    for name in ("record-facets.js", "record-facets.css"):
+        expected = (reference / name).read_bytes()
+        assert expected, f"empty reference asset {project}/{name}"
+        if inline:
+            assert document.count(expected) == 1, f"{project} embedded {name} differs"
+        else:
+            with urlopen(f"{origin}/{project}/{route}{name}", timeout=60) as response:
+                assert response.read() == expected, f"{project} published {name} differs"
+        print(f"{project} {name} SHA-256 {hashlib.sha256(expected).hexdigest()}")
+
+
+def check_selected(args, origin):
+    for project, source, route in (
+        ("AssayMech", args.assay, "assets/"),
+        ("CofactorMech", args.cofactor, "assets/"),
+        ("CommunityMech", args.community, "browser.html"),
+        ("CultureMech", args.culture, "app/"),
+        ("EdgeMech", args.edge, ""),
+    ):
+        if source:
+            reference = (
+                source if project == "EdgeMech"
+                else source / "src" / project.lower() / "claw_facets"
+            )
+            check_assets(origin, project, reference, route)
+    if args.assay:
+        check_table(
+            origin,
+            "AssayMech",
+            args.assay,
+            "assays",
+            ("linked-records", "ontology", "publications", "licences"),
+        )
+    if args.cofactor:
+        check_table(
+            origin,
+            "CofactorMech",
+            args.cofactor,
+            "cofactors",
+            ("linked-records", "publications", "gaps"),
+        )
+    if args.community:
+        check_community(origin, args.community)
+    if args.culture:
+        check_culture(origin, args.culture)
+    if args.edge:
+        check_edge(origin, args.edge)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("assay", "cofactor", "community", "culture", "edge"):
         parser.add_argument("--" + name, type=Path)
+    parser.add_argument("--origin", help="HTTP(S) origin serving the five project paths")
     args = parser.parse_args()
-    if not any(vars(args).values()):
+    if not any((args.assay, args.cofactor, args.community, args.culture, args.edge)):
         parser.error("provide at least one candidate")
+    if args.origin is not None:
+        origin = urlsplit(args.origin)
+        if (
+            origin.scheme not in ("http", "https")
+            or not origin.hostname
+            or origin.username is not None
+            or origin.password is not None
+            or origin.path not in ("", "/")
+            or origin.query
+            or origin.fragment
+        ):
+            parser.error(
+                "--origin requires an HTTP(S) origin such as https://culturebotai.github.io"
+            )
+        check_selected(args, f"{origin.scheme}://{origin.netloc}")
+        return
     with tempfile.TemporaryDirectory() as tmp:
         mounts = Path(tmp)
         for name, repo, output in (
@@ -227,28 +303,7 @@ def main():
             thread.start()
             origin = f"http://127.0.0.1:{server.server_port}"
             try:
-                if args.assay:
-                    check_table(
-                        origin,
-                        "AssayMech",
-                        args.assay,
-                        "assays",
-                        ("linked-records", "ontology", "publications", "licences"),
-                    )
-                if args.cofactor:
-                    check_table(
-                        origin,
-                        "CofactorMech",
-                        args.cofactor,
-                        "cofactors",
-                        ("linked-records", "publications", "gaps"),
-                    )
-                if args.community:
-                    check_community(origin, args.community)
-                if args.culture:
-                    check_culture(origin, args.culture)
-                if args.edge:
-                    check_edge(origin, args.edge)
+                check_selected(args, origin)
             finally:
                 server.shutdown()
                 thread.join()
