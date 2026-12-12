@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12T22:50:31.932885+00:00",
+  "date": "2026-12-12T23:06:55.821763+00:00",
   "device": "desktop",
   "chrome": "159.0.8154.58",
   "playwright": "1.66.0",
@@ -35,7 +35,7 @@
   "cells": 493,
   "nonempty_visible_cells": 0,
   "descendant_focus_targets": 0,
-  "native_disclosures": 0,
+  "in_region_disclosures": 0,
   "manifest_links": [
     {
       "text": "CLAW fleet manifest at 952f1c6",
@@ -48,8 +48,8 @@
     "declared_state": "disabled",
     "has_explanation": true,
     "role": "img",
-    "title_equals_accessible_name": true,
-    "name_in_chrome_accessibility_tree": true
+    "title_equals_aria_label": true,
+    "aria_label_in_chrome_snapshot": true
   },
   "reason_visible_before": false,
   "focus_before_tab": {

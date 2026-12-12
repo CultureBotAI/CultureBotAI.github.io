@@ -1,4 +1,4 @@
-"""Regression for hub #699: every displayed status occupies its own cell."""
+"""Regressions for support-matrix cell shape and required explanations."""
 
 import unittest
 
@@ -6,6 +6,25 @@ from scripts.adhoc.audit_repository_support_matrix_20261212 import inspect
 
 
 class SupportMatrixShapeTest(unittest.TestCase):
+    def test_disabled_and_inapplicable_cells_require_an_explanation(self):
+        for status, marker in (("disabled", "d"), ("not_applicable", "n")):
+            label = "First: " + status.replace("_", " ")
+            page = (
+                '<table class="fleet-caps"><thead><tr><th>Mech</th><th>First</th></tr></thead>'
+                f'<tbody><tr><th>Example</th><td><i class="{marker}" title="{label}" '
+                f'aria-label="{label}"></i></td></tr></tbody></table>'
+            )
+            declaration = {"status": status}
+            snapshot = {
+                "capability_catalogue": {"first": {}},
+                "mechs": {"Example": {"capabilities": {"first": declaration}}},
+            }
+            for reason in ({}, {"reason": None}, {"reason": "   "}):
+                with self.subTest(status=status, reason=reason):
+                    declaration.update(reason)
+                    with self.assertRaisesRegex(ValueError, "Missing reason"):
+                        inspect(page, snapshot)
+
     def test_adjacent_markers_cannot_share_one_cell(self):
         columns = ["first", "second"]
         snapshot = {

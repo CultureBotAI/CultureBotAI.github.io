@@ -58,9 +58,9 @@ def inspect(browser, device, url):
     column = heading.evaluate("header => header.cellIndex")
     icon = row.locator(":scope > :is(th,td)").nth(column).get_by_role("img")
     title = icon.get_attribute("title") or ""
-    accessible = icon.get_attribute("aria-label") or ""
+    aria_label = icon.get_attribute("aria-label") or ""
     # A promoted cell can give only its state and no explanation.
-    _, _, description = (title or accessible).partition(": ")
+    _, _, description = (title or aria_label).partition(": ")
     status, _, reason = description.partition(". ")
     # Count renderable cell content separately from DOM metadata and the accessibility tree.
     visible_cells = table.locator("tbody td").evaluate_all(
@@ -82,14 +82,14 @@ def inspect(browser, device, url):
         "rows": table.locator("tbody tr").count(), "cells": table.locator("tbody td").count(),
         "nonempty_visible_cells": visible_cells,
         "descendant_focus_targets": region.locator(FOCUSABLE).count(),
-        "native_disclosures": region.locator("details, [aria-expanded], [popover]").count(),
+        "in_region_disclosures": region.locator("details, [aria-expanded], [popover]").count(),
         "manifest_links": page.locator('a[href*="/src/kg_microbe_fleet/fleet.yaml"]').evaluate_all(
             "links => links.map(e => ({text: e.innerText, href: e.href}))"
         ),
         "sample_cell": {"repo": repository, "capability": capability, "declared_state": status,
                         "has_explanation": bool(reason), "role": icon.get_attribute("role"),
-                        "title_equals_accessible_name": title == accessible,
-                        "name_in_chrome_accessibility_tree": bool(accessible) and accessible in icon.aria_snapshot()},
+                        "title_equals_aria_label": title == aria_label,
+                        "aria_label_in_chrome_snapshot": bool(aria_label) and aria_label in icon.aria_snapshot()},
         "reason_visible_before": visible_explanation(),
     }
     if touch:

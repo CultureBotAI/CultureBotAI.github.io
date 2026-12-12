@@ -40,7 +40,13 @@ def inspect(page, snapshot):
             declaration = snapshot["mechs"][name]["capabilities"][column]
             status = statuses[marker.attrib["class"]]
             label = f"{heading}: {status.replace('_', ' ')}"
-            if reason := declaration.get("reason", "").strip():
+            reason = declaration.get("reason") or ""
+            if not isinstance(reason, str):
+                raise ValueError(f"Invalid reason for {name}/{column}")
+            reason = reason.strip()
+            if declaration["status"] in {"disabled", "not_applicable"} and not reason:
+                raise ValueError(f"Missing reason for {name}/{column}")
+            if reason:
                 label += ". " + reason
             if status != declaration["status"] or any(
                 marker.get(attr) != label for attr in ("title", "aria-label")
