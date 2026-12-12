@@ -17,6 +17,8 @@ The current shared projector operates on dense vectors with Euclidean distance a
 
 ## Which maps to carry forward
 
+The [record content facets and card design](record-content-facets.md) specifies how a reader can identify and filter records by the optional content they contain. A map and a catalogue can share record IDs while measuring coverage for their respective populations.
+
 The entries below guide migration. Before changing a site, capture all of its live modes, populations, filters, saved links and point destinations. The audit verified one principal map per site. A source or catalogue link for a secondary mode still needs a live acceptance check.
 
 | Mech | Sets and behaviour to preserve or evaluate |

@@ -55,6 +55,8 @@
 - The December 11 [causal diagram and map audit](reviews/maps-and-causal-diagrams-20261211/README.md)
   records coverage across 19 public repositories. Its [map unification plan](reviews/maps-and-causal-diagrams-20261211/map-unification-plan.md)
   identifies which embeddings each Mech should preserve and how to verify the shared viewer on Pages.
+  The companion [record content facets and card design](reviews/maps-and-causal-diagrams-20261211/record-content-facets.md)
+  describes how individual browsers filter and display the optional content of each record.
 - `audit_notes.json` — hand-checked explanations of each source and its counted
   entities. PathwayMech records, DUFMech seed families, CofactorMech cofactors
   and AssayMech assays use the same pinned census, statistics and site-audit
