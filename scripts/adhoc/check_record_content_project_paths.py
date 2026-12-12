@@ -26,33 +26,47 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def require_document(response, path):
-    assert (
-        response and urlsplit(response.url).path == path
-    ), f"No document response for {path}"
+def require_location(url, origin, path):
+    current, expected = urlsplit(url), urlsplit(origin)
+
+    def authority(parts):
+        port = parts.port
+        if port is None:
+            port = {"http": 80, "https": 443}.get(parts.scheme)
+        return parts.scheme, parts.hostname, port
+
+    assert authority(current) == authority(expected), f"Unexpected origin for {url}, expected {origin}"
+    assert current.path == path, f"Unexpected path for {url}, expected {path}"
+
+
+def require_document(response, origin, path):
+    assert response, f"No document response for {path}"
+    require_location(response.url, origin, path)
     assert response.status == 200, f"{path} returned HTTP {response.status}"
     assert "text/html" in response.headers.get(
         "content-type", ""
     ), f"Expected HTML for {path}"
 
 
-def follow_document(page, link, path):
-    assert link.evaluate("a => a.pathname") == path
+def follow_document(page, link, origin, path):
+    require_location(link.evaluate("a => a.href"), origin, path)
     with page.expect_response(
         lambda r: r.request.is_navigation_request() and urlsplit(r.url).path == path
     ) as document:
         link.click(timeout=120000)
-    require_document(document.value, path)
+    require_document(document.value, origin, path)
     page.wait_for_load_state("domcontentloaded", timeout=120000)
-    assert urlsplit(page.url).path == path
+    require_location(page.url, origin, path)
 
 
 def prove_missing_document(page, origin, name):
     path = f"/{name}/records/absent-project-smoke-fixture/index.html"
     response = page.goto(origin + path)
-    assert response and response.status == 404 and urlsplit(page.url).path == path
+    assert response and response.status == 404
+    require_location(response.url, origin, path)
+    require_location(page.url, origin, path)
     try:
-        require_document(response, path)
+        require_document(response, origin, path)
     except AssertionError as error:
         assert f"{path} returned HTTP 404" in str(error)
     else:
@@ -68,17 +82,17 @@ def check_table(origin, name, repo, source, keys):
         for width in (1280, 320):
             page = browser.new_page(viewport={"width": width, "height": 850})
             native["exercise"](page, url, rows, keys)
-            assert urlsplit(page.url).path == f"/{name}/index.html"
+            require_location(page.url, origin, f"/{name}/index.html")
             page.close()
         static = browser.new_page(java_script_enabled=False)
-        static.goto(url)
+        require_document(static.goto(url), origin, urlsplit(url).path)
         links = static.locator("[data-record] th a[href]")
         expect(links).to_have_count(len(rows))
         first_id = static.locator("[data-record] th small").first.inner_text()
         title = links.first.inner_text()
         detail = links.first.evaluate("a => a.pathname")
         assert detail.startswith(f"/{name}/records/") and first_id in rows
-        follow_document(static, links.first, detail)
+        follow_document(static, links.first, origin, detail)
         expect(static.locator("h1")).to_have_text(title)
         expect(static.locator(".identifiers code").first).to_have_text(first_id)
         prove_missing_document(static, origin, name)
@@ -96,12 +110,12 @@ def check_community(origin, repo):
         browser = pw.chromium.launch(channel="chrome")
         page = browser.new_page(java_script_enabled=False)
         url = origin + "/CommunityMech/browser.html"
-        require_document(page.goto(url), urlsplit(url).path)
+        require_document(page.goto(url), origin, urlsplit(url).path)
         card = page.locator(".community-card").first
         record = card.get_attribute("data-id")
         assert record in vectors
         name = card.locator("h2").inner_text()
-        follow_document(page, card, "/CommunityMech/communities/" + record + ".html")
+        follow_document(page, card, origin, "/CommunityMech/communities/" + record + ".html")
         expect(page.locator("h1")).to_have_text(name)
         expect(page.get_by_text("Community ID", exact=True)).to_be_visible()
         browser.close()
@@ -116,7 +130,7 @@ def check_culture(origin, repo):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         page = browser.new_page(viewport={"width": 390, "height": 840})
-        page.goto(url)
+        require_document(page.goto(url), origin, urlsplit(url).path)
         keys = page.evaluate(
             "window.culturemechContentProfile.features.map(feature => feature.key)"
         )
@@ -127,8 +141,8 @@ def check_culture(origin, repo):
         assert expected, "expected a nonempty publication-tag cohort"
         links = page.locator(".result-item .result-title")
         expect(links).to_have_count(len(expected))
-        assert set(links.evaluate_all("links => links.map(a => a.pathname)")) == {
-            "/CultureMech/pages/" + path for path in expected
+        assert set(links.evaluate_all("links => links.map(a => a.href)")) == {
+            origin + "/CultureMech/pages/" + path for path in expected
         }
         expect(
             page.locator(
@@ -141,15 +155,16 @@ def check_culture(origin, repo):
             for row in rows
             if "/CultureMech/pages/" + row["html_page"] == first_path
         )
-        follow_document(page, links.first, first_path)
+        follow_document(page, links.first, origin, first_path)
         expect(page.locator("header .curie")).to_have_text(identifier)
         page.go_back()
         expect(links).to_have_count(len(expected))
         static = browser.new_page(java_script_enabled=False)
-        static.goto(url)
+        require_document(static.goto(url), origin, urlsplit(url).path)
         follow_document(
             static,
             static.locator("noscript a"),
+            origin,
             "/CultureMech/pages/normalized/index.html",
         )
         expect(static.locator("h1")).to_have_text("CultureMech — Media index")
@@ -172,7 +187,7 @@ def check_edge(origin, site):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
         page = browser.new_page(viewport={"width": 390, "height": 840})
-        page.goto(url)
+        require_document(page.goto(url), origin, urlsplit(url).path)
         control = page.locator('[data-content-filter="review"]')
         control.select_option("unassessed")
         expect(page.locator("#result-count")).to_contain_text(f"{expected:,} matching")
@@ -182,10 +197,11 @@ def check_edge(origin, site):
         page.reload()
         expect(control).to_have_value("unassessed")
         static = browser.new_page(java_script_enabled=False)
-        static.goto(url)
+        require_document(static.goto(url), origin, urlsplit(url).path)
         follow_document(
             static,
             static.get_by_role("link", name="Browse without JavaScript"),
+            origin,
             "/EdgeMech/catalogue/1.html",
         )
         expect(static.locator("tbody .mech-content-strip")).to_have_count(
@@ -202,7 +218,9 @@ def check_assets(origin, project, reference, route):
     inline = route.endswith(".html")
     document = None
     if inline:
-        with urlopen(f"{origin}/{project}/{route}", timeout=60) as response:
+        path = f"/{project}/{route}"
+        with urlopen(origin + path, timeout=60) as response:
+            require_location(response.geturl(), origin, path)
             document = response.read()
     for name in ("record-facets.js", "record-facets.css"):
         expected = (reference / name).read_bytes()
@@ -210,7 +228,9 @@ def check_assets(origin, project, reference, route):
         if inline:
             assert document.count(expected) == 1, f"{project} embedded {name} differs"
         else:
-            with urlopen(f"{origin}/{project}/{route}{name}", timeout=60) as response:
+            path = f"/{project}/{route}{name}"
+            with urlopen(origin + path, timeout=60) as response:
+                require_location(response.geturl(), origin, path)
                 assert response.read() == expected, f"{project} published {name} differs"
         print(f"{project} {name} SHA-256 {hashlib.sha256(expected).hexdigest()}")
 
