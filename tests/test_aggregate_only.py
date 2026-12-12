@@ -37,7 +37,8 @@ class AggregateOnlyTests(unittest.TestCase):
             self.addCleanup(fn.cache_clear)
         self.blocked = self.record("blue_square", 701, "  - term: CHEBI:8\n    label: Hidden vote\n")
         self.blocked = (self.blocked[0].replace("/traits/", "/traits/group/"), self.blocked[1])
-        self.renamed = self.record("renamed_file", 702)
+        self.renamed = (f"{self.root}/data/traits/renamed_file.yaml",
+                        "identifier: TraitMech:702\nlabel: renamed-file trait\n")
         self.eligible = self.record("ordinary", 703, "term: CHEBI:9\nnotes: TraitMech:701\n")
         self.docs = [self.blocked, self.renamed, self.eligible]
         policy.prepare(self.root, self.docs, build_subsets.record_identity)
@@ -61,11 +62,16 @@ class AggregateOnlyTests(unittest.TestCase):
 
     def test_inbound_published_fields_and_votes(self):
         for val in ("Blue square", "Blue   square", "Blue\nsquare", "reported blue square suffix", "blue_square.html",
+                    "blue-square", "blue-square.html", "reported-blue-square-suffix", "Blue\u2010square", "Blue\u2013square",
+                    "Blue+square", "https://example.test/search?q=Blue+square", "Blue%252Bsquare",
+                    "renamed-file trait", "renamed-file-trait", "renamed file trait", "renamed_file_trait",
                     "data/traits/blue_square.yaml", "blue%5Fsquare.html", "Blue&#32;square",
-                    "Tr%61itMech%3A00701", "https://example.test/TraitMech/pages/traits/blue_square.html"):
+                    "Tr%61itMech%3A00701", "traitmech-000701", "traitmech/000701", "TraitMech 701",
+                    "https://example.test/TraitMech/pages/traits/blue_square.html"):
             with self.subTest(val=val), self.assertRaisesRegex(ValueError, "aggregate-only"):
                 policy.check_public_text(val)
         policy.check_public_text("TraitMech:703")
+        policy.check_public_text("traitmech-703")
         policy.check_public_text("Blue squarely")
         with mock.patch.object(build_subsets, "strict", defaultdict(Counter)):
             votes = defaultdict(Counter)

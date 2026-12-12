@@ -43,7 +43,7 @@ A single value means the figure held steady. A dash means the corpus has no comp
 
 ## Graph and cell assets
 
-- Graph pairs added 1, dropped 0 and changed 22 existing entries.
+- Graph pairs added 1, dropped 0 and changed 22 existing summary entries (37 existing edge asset files changed in total, including label and per-term count updates).
   Added AntibioticMech / CofactorMech.
 - Vocabulary cells added 5, dropped 0 and changed 29 existing entries.
   Added CofactorMech / GO, CofactorMech / PDB, CofactorMech / PMID, CofactorMech / Reactome, PathwayMech / PDB.

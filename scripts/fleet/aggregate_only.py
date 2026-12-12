@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import unquote
+from urllib.parse import unquote, unquote_plus
 
 # One commitment to the complete allocation of immutable numeric IDs. Its
 # width and digest suffice to verify membership without a published ID list.
@@ -15,8 +15,22 @@ ALLOCATION = "d247548dc017d28d6fa072b8b09043ec4f33048aa589f56e4501b220b85f341a"
 INTRODUCTION = "7c33c1960a538f0ba0d0025eefd14fc9f026a67887b591a61346b68127cd4784"
 OWNER = re.compile(r"""^(?:['"]?(?:identifier|id)['"]?)[ \t]*:[ \t]*([^\n]+)""", re.M)
 NATIVE = re.compile(r"traitmech:(\d+)", re.I)
-REFERENCE = re.compile(r"(?<![a-z0-9])traitmech[:_](\d+)(?![a-z0-9])", re.I)
+REFERENCE = re.compile(r"(?<![a-z0-9])traitmech(?:[:_/-]|\s+)(\d+)(?![a-z0-9])", re.I)
+SEPARATOR = re.compile(r"[-_\u2010-\u2015\u2212\s]+")
 _aliases = None
+
+
+def _normalize(value):
+    return SEPARATOR.sub(" ", value.casefold()).strip()
+
+
+def _decode(value, decode_url):
+    while "%" in value or "&" in value or (decode_url is unquote_plus and "+" in value):
+        decoded = decode_url(html.unescape(value))
+        if decoded == value:
+            break
+        value = decoded
+    return value
 
 
 def digest(value):
@@ -87,30 +101,37 @@ def prepare(root, documents, display_identity):
         members.add(number)
         stem = Path(path).relative_to(directory).with_suffix("").as_posix()
         _, label, _ = display_identity(path, text, "TraitMech")
-        aliases.update([stem.casefold(), Path(path).stem.casefold(), " ".join(label.casefold().split())])
+        for candidate in (stem, Path(path).stem, label):
+            folded = _normalize(candidate)
+            if folded:
+                aliases.add(folded)
     if len(members) != WIDTH and (members or introduced(root)):
         raise ValueError(f"Aggregate-only source membership is incomplete ({len(members)} of {WIDTH})")
     # Aliases exist only for outgoing-field checks in this process. Match whole
     # names or routes, including references embedded in another record's label.
     spellings = "|".join(re.escape(x) for x in sorted(aliases, key=len, reverse=True) if x)
-    _aliases = re.compile(r"(?<![\w-])(?:" + spellings + r")(?![\w-])") if spellings else None
+    _aliases = re.compile(r"(?<![a-z0-9])(?:" + spellings + r")(?![a-z0-9])") if spellings else None
 
 
 def public_text(value):
     """Screen just the fields which might reach a public detail or a label vote."""
     if not value:
         return True
-    while "%" in value or "&" in value:
-        decoded = unquote(html.unescape(value))
-        if decoded == value:
-            break
-        value = decoded
-    folded = " ".join(value.casefold().split())
-    if _aliases and _aliases.search(folded):
-        return False
-    return "traitmech" not in folded or not any(
-        protected_number(int(match[1])) for match in REFERENCE.finditer(folded)
-    )
+    candidates = [_decode(value, unquote)]
+    if "+" in value or "%" in value or "&" in value:
+        plus = _decode(value, unquote_plus)
+        if plus != candidates[0]:
+            candidates.append(plus)
+    for text in candidates:
+        folded = _normalize(text)
+        if _aliases and _aliases.search(folded):
+            return False
+        for variant in (" ".join(text.casefold().split()), folded):
+            if "traitmech" in variant and any(
+                protected_number(int(match[1])) for match in REFERENCE.finditer(variant)
+            ):
+                return False
+    return True
 
 
 def check_public_text(value):
