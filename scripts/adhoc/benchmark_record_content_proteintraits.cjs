@@ -27,8 +27,9 @@ module.exports = {
   statusSelector: '#results .results-header .summary',
   countPattern: '([\\d,]+)\\s+records?\\b',
   minReadyRows: 60,
+  expectedInitialMatches: 64,
   queries: [
-    { value: 'CATH:', expected: 43, firstIncludes: 'CATH:1.10' },
-    { value: 'ECOD:', expected: 21, firstIncludes: 'ECOD:A.a-b-barrels' },
+    { value: 'CATH:', expected: 43, firstIncludes: 'CATH:1.10', firstLinkIncludes: '#record=CATH%3A1.10' },
+    { value: 'ECOD:', expected: 21, firstIncludes: 'ECOD:A.a-b-barrels', firstLinkIncludes: '#record=ECOD%3AA.a-b-barrels' },
   ],
 };

@@ -23,6 +23,39 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def require_document(response, path):
+    assert (
+        response and urlsplit(response.url).path == path
+    ), f"No document response for {path}"
+    assert response.status == 200, f"{path} returned HTTP {response.status}"
+    assert "text/html" in response.headers.get(
+        "content-type", ""
+    ), f"Expected HTML for {path}"
+
+
+def follow_document(page, link, path):
+    assert link.evaluate("a => a.pathname") == path
+    with page.expect_response(
+        lambda r: r.request.is_navigation_request() and urlsplit(r.url).path == path
+    ) as document:
+        link.click(timeout=120000)
+    require_document(document.value, path)
+    page.wait_for_load_state("domcontentloaded", timeout=120000)
+    assert urlsplit(page.url).path == path
+
+
+def prove_missing_document(page, origin, name):
+    path = f"/{name}/records/absent-project-smoke-fixture/index.html"
+    response = page.goto(origin + path)
+    assert response and response.status == 404 and urlsplit(page.url).path == path
+    try:
+        require_document(response, path)
+    except AssertionError as error:
+        assert f"{path} returned HTTP 404" in str(error)
+    else:
+        raise AssertionError("The HTTP 404 passed the destination check")
+
+
 def check_table(origin, name, repo, source, keys):
     native = runpy.run_path(str(repo / "scripts/adhoc/profile_record_content.py"))
     rows = native["source_features"](repo / "data" / source)
@@ -38,11 +71,17 @@ def check_table(origin, name, repo, source, keys):
         static.goto(url)
         links = static.locator("[data-record] th a[href]")
         expect(links).to_have_count(len(rows))
-        links.first.click()
-        assert urlsplit(static.url).path.startswith(f"/{name}/records/")
+        first_id = static.locator("[data-record] th small").first.inner_text()
+        title = links.first.inner_text()
+        detail = links.first.evaluate("a => a.pathname")
+        assert detail.startswith(f"/{name}/records/") and first_id in rows
+        follow_document(static, links.first, detail)
+        expect(static.locator("h1")).to_have_text(title)
+        expect(static.locator(".identifiers code").first).to_have_text(first_id)
+        prove_missing_document(static, origin, name)
         browser.close()
     print(
-        f"{name}: {len(rows)} rows, desktop/mobile native acceptance and static detail navigation"
+        f"{name}: {len(rows)} rows, desktop/mobile native acceptance, static detail HTTP 200 with record ID and heading, expected-path HTTP 404 rejected"
     )
 
 
@@ -50,8 +89,21 @@ def check_community(origin, repo):
     native = runpy.run_path(str(repo / "scripts/adhoc/check_browser_content.py"))
     vectors = native["check"](repo / "docs")
     native["browser_check"](origin + "/CommunityMech/browser.html", vectors)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome")
+        page = browser.new_page(java_script_enabled=False)
+        url = origin + "/CommunityMech/browser.html"
+        require_document(page.goto(url), urlsplit(url).path)
+        card = page.locator(".community-card").first
+        record = card.get_attribute("data-id")
+        assert record in vectors
+        name = card.locator("h2").inner_text()
+        follow_document(page, card, "/CommunityMech/communities/" + record + ".html")
+        expect(page.locator("h1")).to_have_text(name)
+        expect(page.get_by_text("Community ID", exact=True)).to_be_visible()
+        browser.close()
     print(
-        f"CommunityMech: {len(vectors)} rows, desktop/mobile native acceptance and static detail navigation"
+        f"CommunityMech: {len(vectors)} rows, desktop/mobile native acceptance, static detail HTTP 200 with the matching heading and Community ID field"
     )
 
 
@@ -80,23 +132,30 @@ def check_culture(origin, repo):
                 '.result-item [data-feature="citations"][data-state="present"]'
             )
         ).to_have_count(len(expected))
-        links.first.click()
-        assert urlsplit(page.url).path.startswith("/CultureMech/pages/normalized/")
+        first_path = links.first.evaluate("a => a.pathname")
+        identifier = next(
+            row["id"]
+            for row in rows
+            if "/CultureMech/pages/" + row["html_page"] == first_path
+        )
+        follow_document(page, links.first, first_path)
+        expect(page.locator("header .curie")).to_have_text(identifier)
         page.go_back()
         expect(links).to_have_count(len(expected))
         static = browser.new_page(java_script_enabled=False)
         static.goto(url)
-        assert (
-            static.locator("noscript a").get_attribute("href")
-            == "../pages/normalized/index.html"
+        follow_document(
+            static,
+            static.locator("noscript a"),
+            "/CultureMech/pages/normalized/index.html",
         )
-        assert (
-            static.locator("noscript a").evaluate("a => a.pathname")
-            == "/CultureMech/pages/normalized/index.html"
+        expect(static.locator("h1")).to_have_text("CultureMech — Media index")
+        expect(static.locator(".medium-index .mech-content-strip")).to_have_count(
+            len(rows), timeout=120000
         )
         browser.close()
     print(
-        f"CultureMech: all {len(expected)} publication-tag matches, detail and back, static-index route"
+        f"CultureMech: {len(expected)} publication-tag matches, detail HTTP 200 with source ID and back, static index HTTP 200 with its heading and {len(rows)} strips"
     )
 
 
@@ -121,8 +180,11 @@ def check_edge(origin, site):
         expect(control).to_have_value("unassessed")
         static = browser.new_page(java_script_enabled=False)
         static.goto(url)
-        static.get_by_role("link", name="Browse without JavaScript").click()
-        static.wait_for_url("**/EdgeMech/catalogue/1.html")
+        follow_document(
+            static,
+            static.get_by_role("link", name="Browse without JavaScript"),
+            "/EdgeMech/catalogue/1.html",
+        )
         expect(static.locator("tbody .mech-content-strip")).to_have_count(
             min(100, len(rows))
         )

@@ -19,17 +19,19 @@ const adapters = {
     prefix: "/DUFMech/pages/", entry: "index.html", scope: "All 8,296 published family records", gitTracked: true,
     readySelector: "#family-controls:not([hidden])", rowsSelector: "#family-table tbody tr",
     querySelector: "#family-query", statusSelector: "#family-count", countPattern: "^([\\d,]+) of ",
-    minReadyRows: 50, queries: [{value: "PF28257", expected: 1, firstIncludes: "PF28257"},
-      {value: "DUF", expected: 6532}],
+    minReadyRows: 50, queries: [{value: "PF28257", expected: 1, firstLinkIncludes: "families/PF28257.html"},
+      {value: "DUF", expected: 6532, firstLinkIncludes: "families/PF04149.html"}],
   },
   taxon: {
     prefix: "/TaxonMech/pages/", entry: "browse.html", scope: "All 626,048 published taxon records", gitTracked: true,
     readySelector: "#taxon-dynamic-pages:not([hidden])", rowsSelector: "#taxon-results tbody tr",
     querySelector: "#taxon-query", statusSelector: "#taxon-status", countPattern: "^([\\d,]+) of ",
-    minReadyRows: 200, queries: [{value: "NCBITaxon:3796088", expected: 1, firstIncludes: "NCBITaxon:3796088"},
-      {value: "NCBITaxon:3", expected: 86718}],
+    minReadyRows: 200, queries: [{value: "NCBITaxon:3796088", expected: 1, firstLinkIncludes: "taxon.html?id=NCBITaxon:3796088"},
+      {value: "NCBITaxon:3", expected: 86718, firstLinkIncludes: "taxon.html?id=NCBITaxon:3879924"}],
   },
   proteintraits: {prefix: "/proteintraitsmech/", ...require("./benchmark_record_content_proteintraits.cjs")},
+  "proteintraits-global": {prefix: "/proteintraitsmech/",
+    ...require("./benchmark_record_content_proteintraits_global.cjs")},
 };
 const types = {".html": "text/html", ".css": "text/css", ".js": "application/javascript",
   ".json": "application/json", ".gz": "application/gzip", ".svg": "image/svg+xml",
@@ -84,7 +86,10 @@ function observe(config) {
       marks.firstResult = performance.now();
     }
     const ready = document.querySelector(config.readySelector);
-    if (ready && ready.getClientRects().length && !ready.disabled &&
+    const count = document.querySelector(config.statusSelector)?.textContent.match(new RegExp(config.countPattern))?.[1];
+    const correctInitialCount = config.expectedInitialMatches === undefined ||
+      (count !== undefined && Number(count.replaceAll(",", "")) === config.expectedInitialMatches);
+    if (ready && ready.getClientRects().length && !ready.disabled && correctInitialCount &&
         document.querySelectorAll(config.rowsSelector).length >= config.minReadyRows) {
       marks.ready = performance.now();
     }
@@ -96,24 +101,37 @@ function observe(config) {
 async function runQuery({config, query}) {
   const input = document.querySelector(config.querySelector);
   const matches = new RegExp(config.countPattern);
-  const nowMatches = () => {
+  const expectedRows = Math.min(query.expected, config.minReadyRows);
+  if (!query.firstLinkIncludes) throw Error("Missing expected first record link: " + query.value);
+  const anchors = row => row.matches("a[href]") ? [row] : [...row.querySelectorAll("a[href]")];
+  const observedBatch = () => {
     const summary = document.querySelector(config.statusSelector)?.textContent || "";
     const number = summary.match(matches)?.[1];
-    const first = document.querySelector(config.rowsSelector);
-    return number !== undefined && Number(number.replaceAll(",", "")) === query.expected && first &&
-      (!query.firstIncludes || first.textContent.includes(query.firstIncludes));
+    if (number === undefined || Number(number.replaceAll(",", "")) !== query.expected) return null;
+    const rows = [...document.querySelectorAll(config.rowsSelector)];
+    if (rows.length !== expectedRows || !rows.every(row => row.getClientRects().length && anchors(row).length)) return null;
+    if (query.firstIncludes && !rows[0].textContent.includes(query.firstIncludes)) return null;
+    for (const a of anchors(rows[0])) {
+      const url = new URL(a.href, location.href);
+      const target = url.pathname + url.search + url.hash;
+      if (decodeURIComponent(target).endsWith(decodeURIComponent(query.firstLinkIncludes))) {
+        return {renderedRows: rows.length, firstHref: target};
+      }
+    }
+    return null;
   };
-  if (nowMatches()) throw Error("Query outcome already present before dispatch: " + query.value);
+  if (observedBatch()) throw Error("Query outcome already present before dispatch: " + query.value);
   const started = performance.now();
   input.value = query.value;
   input.dispatchEvent(new Event(config.inputEvent || "input", {bubbles: true}));
-  while (!nowMatches()) {
-    if (performance.now() - started > 45000) throw Error("Expected count/detail not reached: " + query.value);
+  let batch;
+  while (!(batch = observedBatch())) {
+    if (performance.now() - started > 45000) throw Error("Expected full batch and first link not reached: " + query.value);
     await new Promise(requestAnimationFrame);
   }
   const matched = performance.now();
   await new Promise(requestAnimationFrame);
-  return {value: query.value, matched: query.expected, toMatchingDOM: matched - started,
+  return {value: query.value, matched: query.expected, ...batch, toMatchingDOM: matched - started,
     toNextFrame: performance.now() - started};
 }
 
@@ -155,6 +173,11 @@ async function trial(browser, server, config, root) {
       assert.ok(milestone.bytes > 0);
     }
     const queries = [];
+    if (config.expectedReadyFiles) {
+      const {pattern, count} = config.expectedReadyFiles;
+      const files = timings.ready.bodies.filter(file => new RegExp(pattern).test(file));
+      assert.equal(new Set(files).size, count, "Missing native listings at readiness");
+    }
     for (const query of config.queries) {
       const result = await page.evaluate(runQuery, {config, query});
       queries.push({...result, toMatchingDOM: round(result.toMatchingDOM), toNextFrame: round(result.toNextFrame)});
@@ -191,8 +214,13 @@ async function main() {
         records.push({round: round + 1, variant, ...run.timings, queries: run.queries});
       }
     }
-    if (config.gitTracked) for (const variant of variants) {
+    for (const variant of (args.canary ? [args.canary] : variants)) {
       const dir = path.resolve(args[variant]);
+      if (!config.gitTracked) {
+        require("./verify_record_content_proteintraits.cjs")({root: dir, variant, config,
+          revision: args[variant + "-ref"], resources: Object.values(resources[variant])});
+        continue;
+      }
       const git = (...parameters) => execFileSync("git", ["-C", dir, ...parameters], {encoding: "utf8"}).trim();
       const repo = git("rev-parse", "--show-toplevel");
       for (const asset of Object.values(resources[variant])) {
@@ -213,7 +241,7 @@ async function main() {
         firstResult: "First linked result in the DOM, including static HTML. Times are ms from navigationStart.",
         ready: "Visible native interactive controls and first result batch. Timings end at a DOM mutation checkpoint, before guaranteed paint.",
         bytes: "Encoded HTTP body sizes for the entire HTML shell plus same-origin resource responses complete by the milestone. Excludes headers, partial subresources, TLS and external traffic.",
-        query: "Native input event to expected visible cohort count and first result; async results are observed at animation-frame resolution. Timings in milliseconds."},
+        query: "Native input event to the expected cohort count, fully mounted linked first batch and expected first record URL. Async updates are polled at animation-frame resolution. Timings in milliseconds."},
       resources, trials: records};
     fs.mkdirSync(path.dirname(args.out), {recursive: true});
     fs.writeFileSync(args.out, JSON.stringify(result, null, 2) + "\n");
@@ -221,4 +249,5 @@ async function main() {
     console.log(args.out, records.length, "trials", records.map(row => row.ready.bytes).join(","));
   } finally { await browser.close(); await server.close(); }
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = {runQuery};
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
