@@ -61,8 +61,8 @@
 ## Membership and capability updates
 
 The site lists sixteen corpus Mechs and separate infrastructure members.
-The December 5, 2026 UTC refresh pins CLAW at
-`763a4e1cb723300911f0ae217d97b5e07e4ad7f5`. The canonical snapshot declares
+The December 11, 2026 UTC refresh pins CLAW at
+`952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. The canonical snapshot declares
 17 public members (all sixteen corpus Mechs plus EdgeMech infrastructure), 26 governed
 artifacts and 29 capabilities, including record-review declarations and the
 `evidence_reference_validation` contract (enabled for MediaIngredientMech,
@@ -237,8 +237,8 @@ The October 29 sweep over records, schemas, scripts, config, vendored data,
 curation decisions, docs and site generators records 59 directed references.
 The November 11 refresh rechecked those 59 references and the 4 cross-corpus
 references for CofactorMech and AssayMech (63 in total).
-TaxonMech supplies history machinery used by 106 PathwayMech records carrying
-129 events. PathwayMech's typed links and candidate reports, and
+TaxonMech supplies history machinery used by 151 PathwayMech records carrying
+189 events. PathwayMech's typed links and candidate reports, and
 ProteinTraitsMech's six-sibling protein-mention snapshot, add data relationships
 with their identity and validation limits stated. MediaIngredientMech's allowed
 sibling enums remain schema-only references: no native causal graphs populate
@@ -251,9 +251,9 @@ These evidence leads do not establish functional validation or kg-microbe ingest
 
 ## Vocabulary census updates
 
-The December 5, 2026 (UTC) census measures all sixteen Mechs. PathwayMech contributes
-285 pathway records. CofactorMech contributes 14 cofactor records and AssayMech
-contributes 9 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
+The December 11, 2026 (UTC) census measures all sixteen Mechs. PathwayMech contributes
+330 pathway records. CofactorMech contributes 122 cofactor records and AssayMech
+contributes 10 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
 JSON worklist, with Pfam and InterPro identifiers read from their typed fields.
 A worklist row is one measured family; the JSON container and its redundant TSV
 copy are not additional records. TaxonMech joined the census in #87; its 626,048 records are species-level and infraspecific taxa keyed by NCBI Taxonomy
@@ -313,6 +313,13 @@ shared-term summary; provenance checks reject a missing or inconsistent input.
 but writes only edge assets, so an overlap scan cannot overwrite complete
 heatmap lists.
 
+The December 11 snapshot includes 26 TraitMech records in aggregate counts only.
+They contribute to corpus totals, heatmap occurrences and distinct matching
+record counts. The graph excludes them before extracting shared terms, choosing
+labels or linking records. Heatmap lists and recent entries draw their links
+from the remaining records. A cell with withheld links reports their number in
+`aggregate_only` and displays up to 300 eligible links.
+
 The original ten-Mech benchmark took about eight minutes for the census and
 fourteen for `build_subsets.py`, both dominated by TaxonMech's ~626k and ProteinTraitsMech's
 ~430k records (#230); `build_subsets.py` scans each record's text twice since it
@@ -335,7 +342,7 @@ that deployment is stable (#223).
 CommunityMech's thirty-seven `data/isolates` records have no published page. They remain
 outside the shared-term overlaps, but the census and heatmap record lists count
 them; their cell-list links open the source file at the recorded Git revision.
-The same pinned-source fallback keeps any record without a published route in
+The same pinned-source fallback keeps any eligible record without a published route in
 its heatmap list. TaxonMech's record links open its taxon pages.
 
 MIBiG and NPAtlas are carried through the whole pipeline alongside the
@@ -425,13 +432,12 @@ defines the namespace and the same model/reaction identifiers carried by
 PathwayMech. The identifier namespace is counted separately from ontology
 terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
 
-## Published-site refresh (December 5, 2026 (UTC))
+## Published-site refresh (December 11, 2026 (UTC))
 
-The December refresh adds three AIMech concepts and three PathwayMech pathways
-to the card totals. Feature observations use the review dates in
+Since December 5, the cards gained 108 cofactors, 45 pathways, 32 traits and one assay. Feature observations use the review dates in
 `data/site_features.json`.
 
-All sixteen Mechs and `culturebotai-claw` were pinned at their published `main` revisions on December 5, 2026 (UTC) (common acquisition bound 2026-12-05 07:42 UTC). The census, shared-term subsets, heatmap record lists,
+All sixteen corpus Mechs, EdgeMech and `culturebotai-claw` were pinned at their published `main` revisions on December 11, 2026 (UTC) (common acquisition bound 2026-12-11 06:03 UTC). The census, shared-term subsets, heatmap record lists,
 repository statistics and `data/site_audit.json` record the same revisions across all sixteen Mechs; provenance checks reject a
 mixture of snapshots. The corpora are read from isolated snapshots of committed
 Git blobs, never from shared checkouts' uncommitted files.
@@ -459,15 +465,13 @@ describe metadata and naming history, not functional validation. All families
 remain UNSCORED. Native family records with schema, evidence and history do
 not replace the worklist in this census. AIMech counts 442 imported AIO concepts
 and 1,490 maintained concepts; their NOT_REVIEWED/DRAFT states do not imply
-scientific review. CofactorMech contributes 14 cofactor records (six coenzymes,
-five metal ions and three prosthetic groups) and AssayMech contributes 9 assay
-records (six METPO concepts and three operational assays). The aggregate label includes records, seed families and concepts.
-PathwayMech contributes 285 records,
-14,871 mechanistic edges and 106 taxa. Its KGX and SSSOM products are available in
+scientific review. CofactorMech contributes 122 cofactor records (81 prosthetic groups, 30 coenzymes and 16 metal ions, with five records in two categories). AssayMech contributes 10 assay records (six METPO concepts and four operational assays). The aggregate label includes records, seed families and concepts.
+PathwayMech contributes 330 records,
+16,450 mechanistic edges and 130 taxa. Its KGX and SSSOM products are available in
 the repository; their existence does not establish ingestion into kg-microbe.
 
 CellStructureMech's pin contains 1,022 records, 873 GO-grounded, and TraitMech's
-contains 1,130 records with 100.0% embedding coverage and 769 graph-bearing records.
+contains 1,162 records with 97.2% embedding coverage and 801 graph-bearing records.
 NaturalProductMech records 840 evidence-supported producer claims; 216 records
 describe biosynthetic pathways and 317 have causal graphs (815 individual
 graphs after resolving 246 referenced components). The census keeps its existing
@@ -494,7 +498,7 @@ REVIEWED-bearing status still receives its merged-PR count and pinned
 provenance, rather than an invented zero reviewed count. All sixteen repositories
 participate in statistics collection.
 
-The CLAW governance snapshot at 763a4e1 declares 17 public members (sixteen corpus
+The CLAW governance snapshot at 952f1c6 declares 17 public members (sixteen corpus
 Mechs plus EdgeMech curation infrastructure), 26 governed artifacts and 29 capabilities,
 including record-review declarations. The added evidence-reference validation contract is
 enabled for MediaIngredientMech, CellStructureMech and HabitatMech; the other fourteen
@@ -503,13 +507,13 @@ The capability table preserves CLAW's full
 catalogue and recorded reasons. Capability adoption does not establish that all
 CLAW workflows execute unattended.
 
-The microbial Mechs license project-authored data under CC BY 4.0.
+The microbial Mechs license project-authored data under CC BY 4.0. ProteinTraitsMech attributes TIGRFAMs material in NCBI PGAP-derived records under CC BY-SA 4.0.
 CofactorMech and AssayMech use CC0 for their code and schemas. AIMech's LICENSE-DATA explicitly covers AIO source
 data and derived `data/aio` imports under CC BY 4.0; it does not specify a
 data-license grant for maintained `data/curated` concepts. AIMech code is
 BSD-3-Clause. Redistributed source material retains its applicable terms.
 
-The kg-microbe integration was checked at `ba19536867b1d1e93fe14745dac6b232bffcd4d3`.
+The kg-microbe integration was checked at [`eea8742`](https://github.com/Knowledge-Graph-Hub/kg-microbe/tree/eea874265c1a08d02aa84ed55f61350b30eb4407).
 Its reviewed ingredient mappings and optional ingredient-context graph are
 candidate inputs; production promotion and a graph release remain separate
 review and validation steps. The graph and related pages preserve that

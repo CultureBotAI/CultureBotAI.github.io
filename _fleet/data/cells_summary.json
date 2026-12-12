@@ -1,11 +1,11 @@
 {
  "_revisions": {
-  "HabitatMech": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+  "HabitatMech": "39384059ac5cb99733be91b58f54c837d5dc6c85",
   "CommunityMech": "a8b26a5196e7652b88009087750fd0b594fdbaca",
-  "TraitMech": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
-  "PathwayMech": "042226f2b11c1442665c11e9089bb985acff9a61",
+  "TraitMech": "7e2fc591a322e19a40533d136323c3d3f1cb97e3",
+  "PathwayMech": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
   "CellStructureMech": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
-  "ProteinTraitsMech": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
+  "ProteinTraitsMech": "b9b0b3836dde9fa7731f1f21c1c04421041f1697",
   "DUFMech": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
   "NaturalProductMech": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
   "AntibioticMech": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
@@ -14,8 +14,8 @@
   "CultureMech": "13c710defa9eddf17dab531f40b915e449f68663",
   "TaxonMech": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
   "AIMech": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
-  "CofactorMech": "1af737829b74a619610a7ee81972357d7fe178fd",
-  "AssayMech": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e"
+  "CofactorMech": "1dda7641a8b00bed85e67435c209917c3895a172",
+  "AssayMech": "e4894a6be09f702de690858cd67af2602a45c418"
  },
  "cells": {
   "HabitatMech|BFO": {
@@ -244,9 +244,9 @@
    "sha256": "4d11da6a4288cf7e0d9a2f99cc355a63d41d1a887bbd4972eb9426abddef9346"
   },
   "TraitMech|DOI": {
-   "records": 1052,
-   "occurrences": 10708,
-   "sha256": "bb9de2ff98516a406db7971ea5291e13ccc588cef92f43d06b63cbd1891af70d"
+   "records": 1084,
+   "occurrences": 11099,
+   "sha256": "41516384061a24599b3aea37ab9f0459c561a4cc5abb1633447cd449e72a55a4"
   },
   "TraitMech|ENVO": {
    "records": 14,
@@ -259,9 +259,9 @@
    "sha256": "51eda99b59b1f2bb88ea0d2add6090f5c03a41f337079f75196e7b62699c3ac1"
   },
   "TraitMech|IAO": {
-   "records": 6,
-   "occurrences": 9,
-   "sha256": "9e69c402003d4faed950b6f396b629592c095780531f27fadfdf2540612e0ef7"
+   "records": 38,
+   "occurrences": 42,
+   "sha256": "c4b6a0ea7636e3a229be79c31a639e1199ce6928bed6bda64a3c22348a9b1049"
   },
   "TraitMech|InterPro": {
    "records": 106,
@@ -269,9 +269,9 @@
    "sha256": "edcd832a6f946910fce71038babc3d300ca2a7d55bfa0ca69336fdd2aa2bd2f5"
   },
   "TraitMech|METPO": {
-   "records": 1097,
-   "occurrences": 4406,
-   "sha256": "8bd7e93bf1e31a35ac11928ef5162be50910c5476961b5c658f4cff68cfb6708"
+   "records": 1129,
+   "occurrences": 4476,
+   "sha256": "210e3c946ca706d7aeb00bf785eb6c19ca8a12c8426244b6ce0356c410663896"
   },
   "TraitMech|MICRO": {
    "records": 6,
@@ -284,9 +284,9 @@
    "sha256": "c88a83e24aad46f43396ac4fe082f1e5b6e945f28404f55abd702c46b92cffd2"
   },
   "TraitMech|NCBITaxon": {
-   "records": 579,
-   "occurrences": 1407,
-   "sha256": "d813bb302735cf78c7638686a014afd19152411e761b1b61297fa989bf65c76e"
+   "records": 611,
+   "occurrences": 1460,
+   "sha256": "022ac6a63f53e1e0a2e7b362184fced9de8a733508dd70bec36d8754f3f6c632"
   },
   "TraitMech|OBI": {
    "records": 1,
@@ -304,14 +304,14 @@
    "sha256": "7884a455fc81818bfa01647a36397486caae5e96ed21e0b56d76652d03bd8a3d"
   },
   "TraitMech|PMID": {
-   "records": 390,
-   "occurrences": 1094,
-   "sha256": "413d66784cc588c6aa8b8edf0e880c2a4ff44e0441add46b61264909b9d92b39"
+   "records": 391,
+   "occurrences": 1096,
+   "sha256": "8df83de73ae1d9ceab329cff4d8b0c59cb9c95b4c2a07323099d99a425130092"
   },
   "TraitMech|RO": {
-   "records": 753,
-   "occurrences": 2993,
-   "sha256": "121c8eb643657ce2f8d8951c33d3b70be9bd54b538f151fd81b8e9593758dab1"
+   "records": 784,
+   "occurrences": 3050,
+   "sha256": "a0ebc74a0124a0d8fd34da895ce7f1002a6a5e7e1465894ac6f8f1fc39be08b1"
   },
   "TraitMech|SGD": {
    "records": 1,
@@ -339,29 +339,29 @@
    "sha256": "eaefd734e5077d294f70d58849bb50f2f09242cac3d0dc479073cf4e3ad3441f"
   },
   "PathwayMech|CHEBI": {
-   "records": 283,
-   "occurrences": 18882,
-   "sha256": "746f5f3191ed8e1df0cc5cf79fd7667459ae55babb92339e15d7c6285713611f"
+   "records": 328,
+   "occurrences": 21704,
+   "sha256": "b10ac6bedf6325ccb3e774f37b1ca8e42ce8dd9c25236ef9fb93d7fbeb5301e3"
   },
   "PathwayMech|DOI": {
-   "records": 40,
-   "occurrences": 217,
-   "sha256": "a0b3724b6a396d550bf6590327ddfd0cc9e61a3623aea47085d3d6ee211e6aa8"
+   "records": 81,
+   "occurrences": 404,
+   "sha256": "2b00f4e828bb981d48d7875a17768110dc47420ec39152a0ba353a2fc55eeff3"
   },
   "PathwayMech|EC": {
-   "records": 59,
-   "occurrences": 758,
-   "sha256": "93798774ee4333050fcb472cc201d6bd48e3b248def372b0c908ea6ff20026cb"
+   "records": 60,
+   "occurrences": 762,
+   "sha256": "17e6bd5c5c55c5d329c6aa93e0ac58cf170a4d6d04e36844d018162787d75096"
   },
   "PathwayMech|ECO": {
-   "records": 235,
-   "occurrences": 3435,
-   "sha256": "b9cf55822efb4d7cbb9ff89f67bb3167db223e0be344318ec7039c181e0514c7"
+   "records": 280,
+   "occurrences": 3858,
+   "sha256": "095503a99a019fc22f02d1051bd6442a89fdfad69d650a01ff6ed6aa494f0f87"
   },
   "PathwayMech|GO": {
-   "records": 187,
-   "occurrences": 2645,
-   "sha256": "e7eee5006def88728da1b65e4c23cadd7202a0519e0b127729d0514588b3222b"
+   "records": 232,
+   "occurrences": 3103,
+   "sha256": "363f8ea5cec04e95b372c0149753691137d91a5aba4660514259ace7c96da99d"
   },
   "PathwayMech|HMDB": {
    "records": 1,
@@ -384,19 +384,24 @@
    "sha256": "6a2e78697204acb8d7568524396af525238eae766700302fe8e586ae138db007"
   },
   "PathwayMech|MetaCyc": {
-   "records": 157,
-   "occurrences": 15173,
-   "sha256": "c3c4aecab5a89c76183362068ba90eb76ce358d2b50c6fe28ca0f8ba9f5eb007"
+   "records": 159,
+   "occurrences": 15177,
+   "sha256": "04b8074020a2d2d49b55874a699362c7f880c557f0c54d7a72a294b4c4483ba4"
   },
   "PathwayMech|NCBITaxon": {
-   "records": 284,
-   "occurrences": 2844,
-   "sha256": "0036c91060cd26f4628d6ab08a187ef1a7c6914e53edbad8d449b05fb8a1950b"
+   "records": 329,
+   "occurrences": 2891,
+   "sha256": "efec9401efaccdd1d0d50225b0b2187f03d1e6bea519414cbdfd251a37269496"
+  },
+  "PathwayMech|PDB": {
+   "records": 1,
+   "occurrences": 3,
+   "sha256": "f68c6a5ff5fa67e4d7c6759b858514a9d349844c91bf192a6555f9b7138c05a4"
   },
   "PathwayMech|PMID": {
-   "records": 253,
-   "occurrences": 5741,
-   "sha256": "34f13759712d24366e0b39655bd3a6aec8a4687c069af7488b738fcbc95e5183"
+   "records": 298,
+   "occurrences": 6943,
+   "sha256": "9e4689eab6e2aa2f64d1d3df2139083a236718e7e2518f84ade619426daa58c3"
   },
   "PathwayMech|PubChem": {
    "records": 10,
@@ -404,9 +409,9 @@
    "sha256": "cca2fff1b607375cd56b52d3334ef7197fb80f9532a9921f984d4af8878fe0d1"
   },
   "PathwayMech|RHEA": {
-   "records": 172,
-   "occurrences": 18312,
-   "sha256": "e9acdc090ef8a4057956f9e4d0ce7d77aa050f0f7dd688fad1f97e24f1271e97"
+   "records": 217,
+   "occurrences": 24008,
+   "sha256": "8eedf6fa504d0a6694f76b919eecfdfc9b9fe84f1592ce5b49bdac1fa7d8844d"
   },
   "PathwayMech|RO": {
    "records": 88,
@@ -424,9 +429,9 @@
    "sha256": "3e068c62a1b082ec889310b696bf6f0a645c62982f43720b92a4dcadba3557ae"
   },
   "PathwayMech|UniProt": {
-   "records": 263,
-   "occurrences": 12008,
-   "sha256": "c588bf7b8b0fe014caa0a65dc5e66e264c60f618f42920a8fc5dfb8448b7e311"
+   "records": 308,
+   "occurrences": 13809,
+   "sha256": "7a91ee43071622edbb88b71f00feb68199164f3f3df2695814b52cdc280f9444"
   },
   "PathwayMech|WikiPathways": {
    "records": 12,
@@ -774,9 +779,9 @@
    "sha256": "64af7107ee718c0c54287213e3c18af611d3fc6e31d1b8630deaedeb190cca5b"
   },
   "ProteinTraitsMech|NCBITaxon": {
-   "records": 108661,
-   "occurrences": 368787,
-   "sha256": "0720cf1e86b5fb4bad29a44cdae69e49ef578f095483b6a942df6bcee0a0117b"
+   "records": 108662,
+   "occurrences": 368788,
+   "sha256": "dd1189a81b6fa39bb28419209692de5af2dab36dfb0737611d19096d0221abf5"
   },
   "ProteinTraitsMech|NCBIfam": {
    "records": 56130,
@@ -825,8 +830,8 @@
   },
   "ProteinTraitsMech|PDB": {
    "records": 52180,
-   "occurrences": 250836,
-   "sha256": "a39a50bbde556b4e68177dbf7c2e7c1df60637c7c14b8258a8eb489737999406"
+   "occurrences": 250837,
+   "sha256": "3f7b76c58fb26f455440dd7ba6e01f35ec2c9c3a884beade37ba75dbcc73068d"
   },
   "ProteinTraitsMech|PMCID": {
    "records": 1,
@@ -959,9 +964,9 @@
    "sha256": "67baed84f5c34352c63dfe869a8e0a2df03e976c9fb018c8254baabb7ac1d578"
   },
   "ProteinTraitsMech|UniProt": {
-   "records": 169952,
-   "occurrences": 692125,
-   "sha256": "fc38326bf27acca8bff996abbe4ee2a55e49c81a9e5ced6f3fe126858523255e"
+   "records": 169953,
+   "occurrences": 692127,
+   "sha256": "7899aea522bb498461d79b1593265ed328be203afd7ba9b6c6250b9c6bf7c581"
   },
   "ProteinTraitsMech|Unimod": {
    "records": 757,
@@ -1754,54 +1759,74 @@
    "sha256": "13f463f4a367f85ebb9e520bcf306dfbf33f6b70c258be7b782930e47fe97feb"
   },
   "CofactorMech|CHEBI": {
-   "records": 14,
-   "occurrences": 303,
-   "sha256": "acd6c16a4703188e770c7d93fa7dfd733365d6b116162e3aafdad80bba5806c2"
+   "records": 122,
+   "occurrences": 1744,
+   "sha256": "9e3839d04167c5152d23470e9cb86f2660319d2a104ffa7081e1e7fcb287add9"
   },
   "CofactorMech|EC": {
-   "records": 3,
-   "occurrences": 6,
-   "sha256": "67fecf2b328a9f9e5b69b7f7ee218022d080ee1d92dc2b60d67beb76c20eca66"
+   "records": 67,
+   "occurrences": 149,
+   "sha256": "18a17255ca17d6b7f77596d214c7aab4bef9170451505d7577f74c975eb6d5f6"
   },
   "CofactorMech|ECO": {
+   "records": 96,
+   "occurrences": 216,
+   "sha256": "d7ce8c0b52dad4809f824149dc2cc9498398a94073bb11ab8875be6e21bbde98"
+  },
+  "CofactorMech|GO": {
    "records": 2,
-   "occurrences": 4,
-   "sha256": "2c26bb23616dc645cc33579474314fb86a2ee0321c031a3f0c4116c20fd7622e"
+   "occurrences": 2,
+   "sha256": "96dc1da527fbbc2c4fc7bfb98a45b71fe3ab4f384712d5213775988117b2055e"
   },
   "CofactorMech|MetaCyc": {
-   "records": 10,
-   "occurrences": 16,
-   "sha256": "1c0d8b9aa7409208a8ae7331d8b79071edc2c89edafb1749d3485429b24ea328"
+   "records": 42,
+   "occurrences": 62,
+   "sha256": "ffbb21ea9c5695a455d42733a34ffec86a73f2f81b563d7364500c8df54f2850"
   },
-  "CofactorMech|RHEA": {
-   "records": 6,
-   "occurrences": 12,
-   "sha256": "7f497be3a83ff3bfc4916b1a044d9e32e281287124bd76f54f2ab06cc9ec8a47"
-  },
-  "CofactorMech|SGD": {
+  "CofactorMech|PDB": {
    "records": 1,
    "occurrences": 2,
-   "sha256": "c2ff3ef0182c5580ce4a5df8a13cff6747310c0387173a499c8018c73fbcce58"
+   "sha256": "85438f12eaac31e64bba520c579990f9bb9b6832d013a2a25c27ed3a1ac9ae5a"
   },
-  "CofactorMech|UniProt": {
-   "records": 6,
-   "occurrences": 9,
-   "sha256": "14837328cda24387493a83d5fbcefe0daa92a5e6fa4b42725281e424b8a168f9"
+  "CofactorMech|PMID": {
+   "records": 2,
+   "occurrences": 3,
+   "sha256": "1e4848b4bb25b951884953549cd71248590811b883badb933e32bfe979bb5cba"
   },
-  "CofactorMech|WikiPathways": {
+  "CofactorMech|RHEA": {
+   "records": 26,
+   "occurrences": 51,
+   "sha256": "a8fddcf8ee7f0b33d08731c6b5306069de10f3dc7d6c60a14ad6684a6f21d566"
+  },
+  "CofactorMech|Reactome": {
    "records": 1,
    "occurrences": 3,
-   "sha256": "2516b96d6c066a87f6a7832f2c512216c78d569cf66afa31571c4901dfa6951d"
+   "sha256": "524590ca6434571ef24c0618225849b19ae98bd98622380bbaa077149f59fe1f"
+  },
+  "CofactorMech|SGD": {
+   "records": 3,
+   "occurrences": 6,
+   "sha256": "39533d89c0c582f860936c8856a98ef292d9bec05e58331610c02ce6dcc0babd"
+  },
+  "CofactorMech|UniProt": {
+   "records": 97,
+   "occurrences": 251,
+   "sha256": "ae58ec984ae0da38acdf9e73bbc57ebbab915f174a7d2de36beb49a972297c39"
+  },
+  "CofactorMech|WikiPathways": {
+   "records": 2,
+   "occurrences": 9,
+   "sha256": "500d7404a19246010fd034e0d9ad4b540465ac18f37d7c4e94852de508279ca7"
   },
   "CofactorMech|gomodel": {
-   "records": 1,
-   "occurrences": 1,
-   "sha256": "577680760c5f72972c5a09b5158bb22ff24188cc68151f35927bad4f5bcc851b"
+   "records": 6,
+   "occurrences": 8,
+   "sha256": "545b0c112a572e51bdf104da13b69d5a896684d1f1166ed8f23e2f64343e3272"
   },
   "AssayMech|METPO": {
-   "records": 8,
-   "occurrences": 8,
-   "sha256": "9d33689d91383c91f8907d8883fb8beef2caeafe3609c0bf559217821993abef"
+   "records": 9,
+   "occurrences": 10,
+   "sha256": "f96494d239f34048a875f5566e7d121bae176a059cf863e4eeb31981f767e093"
   }
  }
 }

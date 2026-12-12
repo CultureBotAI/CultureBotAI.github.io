@@ -2,14 +2,44 @@
   "count_per_mech": 5,
   "latest_across_suite": [
     {
-      "id": "GO:0019635",
-      "label": "2-aminoethylphosphonate catabolic process",
-      "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0019635.html",
-      "path": "data/pathways/2-aminoethylphosphonate-catabolic-process.yaml",
-      "commit": "042226f",
-      "added_at": "2026-12-03T04:09:14Z",
-      "added_date": "2026-12-03",
+      "id": "CofactorMech:adenosylpseudocobalamin",
+      "label": "adenosylpseudocobalamin (adenosylpseudocoenzyme B12)",
+      "url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors/adenosylpseudocobalamin.yaml",
+      "path": "data/cofactors/adenosylpseudocobalamin.yaml",
+      "commit": "1dda764",
+      "added_at": "2026-12-10T19:30:47-08:00",
+      "added_date": "2026-12-11",
+      "mech": "CofactorMech"
+    },
+    {
+      "id": "traitmech:000738",
+      "label": "LsoAB system",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/genomics/lsoab_system.html",
+      "path": "data/traits/genomics/lsoab_system.yaml",
+      "commit": "7e2fc59",
+      "added_at": "2026-12-11T03:06:10Z",
+      "added_date": "2026-12-11",
+      "mech": "TraitMech"
+    },
+    {
+      "id": "GO:0051144",
+      "label": "1,2-propanediol catabolic process",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0051144.html",
+      "path": "data/pathways/1-2-propanediol-catabolic-process.yaml",
+      "commit": "93e0c3e",
+      "added_at": "2026-12-11T02:11:39Z",
+      "added_date": "2026-12-11",
       "mech": "PathwayMech"
+    },
+    {
+      "id": "AssayMech:bacteriochlorophyll-carotenoid-hplc-pigment-assay",
+      "label": "Acetone-methanol extraction reversed-phase HPLC-DAD bacteriochlorophyll and carotenoid assay",
+      "url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/data/assays/bacteriochlorophyll-carotenoid-hplc-pigment-assay.yaml",
+      "path": "data/assays/bacteriochlorophyll-carotenoid-hplc-pigment-assay.yaml",
+      "commit": "1ae135b",
+      "added_at": "2026-12-10T17:48:37-08:00",
+      "added_date": "2026-12-11",
+      "mech": "AssayMech"
     },
     {
       "id": "AIMech:Sparsemax",
@@ -20,43 +50,13 @@
       "added_at": "2026-12-03T01:38:49Z",
       "added_date": "2026-12-03",
       "mech": "AIMech"
-    },
-    {
-      "id": "CommunityMech:000551",
-      "label": "Bacillus licheniformis A3 PAH Biofilm Isolate Baseline",
-      "url": "https://github.com/CultureBotAI/CommunityMech/blob/a8b26a5196e7652b88009087750fd0b594fdbaca/data/isolates/Bacillus_Licheniformis_A3_PAH_Biofilm_Isolate_Baseline.yaml",
-      "path": "data/isolates/Bacillus_Licheniformis_A3_PAH_Biofilm_Isolate_Baseline.yaml",
-      "commit": "ed7f2fc",
-      "added_at": "2026-11-11T06:52:13Z",
-      "added_date": "2026-11-11",
-      "mech": "CommunityMech"
-    },
-    {
-      "id": "cmmmech:batoniite",
-      "label": "Batoniite",
-      "url": "https://github.com/CultureBotAI/CMMMech/blob/b4266e6202ce391f5e96ba7e11662ae3e53469c1/data/records/batoniite.yaml",
-      "path": "data/records/batoniite.yaml",
-      "commit": "3508503",
-      "added_at": "2026-11-10T21:54:34Z",
-      "added_date": "2026-11-10",
-      "mech": "CMMMech"
-    },
-    {
-      "id": "CHEBI:81029",
-      "label": "alanylclavam",
-      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/alanylclavam.html",
-      "path": "data/antibiotics/antibacterial/alanylclavam.yaml",
-      "commit": "897d1d8",
-      "added_at": "2026-11-09T05:41:29Z",
-      "added_date": "2026-11-09",
-      "mech": "AntibioticMech"
     }
   ],
   "mechs": [
     {
       "mech": "HabitatMech",
       "repo": "HabitatMech",
-      "source_revision": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+      "source_revision": "39384059ac5cb99733be91b58f54c837d5dc6c85",
       "records": [
         {
           "id": "habitatmech:BACDIVE.0f078d72a7",
@@ -160,104 +160,104 @@
     {
       "mech": "TraitMech",
       "repo": "TraitMech",
-      "source_revision": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+      "source_revision": "7e2fc591a322e19a40533d136323c3d3f1cb97e3",
       "records": [
         {
-          "id": "traitmech:000735",
-          "label": "bacterial flagellar filament internalization",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/bacterial_flagellar_filament_internalization.html",
-          "path": "data/traits/physiology/bacterial_flagellar_filament_internalization.yaml",
-          "commit": "7235917",
-          "added_at": "2026-10-16T03:07:41Z",
-          "added_date": "2026-10-16"
+          "id": "traitmech:000738",
+          "label": "LsoAB system",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/genomics/lsoab_system.html",
+          "path": "data/traits/genomics/lsoab_system.yaml",
+          "commit": "7e2fc59",
+          "added_at": "2026-12-11T03:06:10Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "traitmech:000734",
-          "label": "eukaryotic flagellar axoneme internalization",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/eukaryotic_flagellar_axoneme_internalization.html",
-          "path": "data/traits/physiology/eukaryotic_flagellar_axoneme_internalization.yaml",
-          "commit": "aa5f955",
-          "added_at": "2026-10-15T21:56:45Z",
-          "added_date": "2026-10-15"
+          "id": "traitmech:000737",
+          "label": "Phd-Doc system",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/genomics/phd_doc_system.html",
+          "path": "data/traits/genomics/phd_doc_system.yaml",
+          "commit": "7e2fc59",
+          "added_at": "2026-12-11T03:06:10Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "traitmech:000733",
-          "label": "eukaryotic flagellar resorption",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/eukaryotic_flagellar_resorption.html",
-          "path": "data/traits/physiology/eukaryotic_flagellar_resorption.yaml",
-          "commit": "a1db3a4",
-          "added_at": "2026-10-15T18:01:24Z",
-          "added_date": "2026-10-15"
+          "id": "traitmech:000736",
+          "label": "toxin-antitoxin system",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/genomics/toxin_antitoxin_system.html",
+          "path": "data/traits/genomics/toxin_antitoxin_system.yaml",
+          "commit": "7e2fc59",
+          "added_at": "2026-12-11T03:06:10Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "traitmech:000732",
-          "label": "bacterial polar flagellar ejection",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/bacterial_polar_flagellar_ejection.html",
-          "path": "data/traits/physiology/bacterial_polar_flagellar_ejection.yaml",
-          "commit": "565b6ef",
-          "added_at": "2026-10-15T14:02:33Z",
-          "added_date": "2026-10-15"
+          "id": "traitmech:000740",
+          "label": "Lon-mediated antiviral defense",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/lon_mediated_antiviral_defense.html",
+          "path": "data/traits/physiology/lon_mediated_antiviral_defense.yaml",
+          "commit": "7e2fc59",
+          "added_at": "2026-12-11T03:06:10Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "traitmech:000731",
-          "label": "eukaryotic flagellar autotomy",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/eukaryotic_flagellar_autotomy.html",
-          "path": "data/traits/physiology/eukaryotic_flagellar_autotomy.yaml",
-          "commit": "616a975",
-          "added_at": "2026-10-15T09:35:05Z",
-          "added_date": "2026-10-15"
+          "id": "traitmech:000739",
+          "label": "O-antigen-mediated phage resistance",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/physiology/o_antigen_mediated_phage_resistance.html",
+          "path": "data/traits/physiology/o_antigen_mediated_phage_resistance.yaml",
+          "commit": "7e2fc59",
+          "added_at": "2026-12-11T03:06:10Z",
+          "added_date": "2026-12-11"
         }
       ]
     },
     {
       "mech": "PathwayMech",
       "repo": "PathwayMech",
-      "source_revision": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "source_revision": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
       "records": [
         {
-          "id": "GO:0019635",
-          "label": "2-aminoethylphosphonate catabolic process",
-          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0019635.html",
-          "path": "data/pathways/2-aminoethylphosphonate-catabolic-process.yaml",
-          "commit": "042226f",
-          "added_at": "2026-12-03T04:09:14Z",
-          "added_date": "2026-12-03"
+          "id": "GO:0051144",
+          "label": "1,2-propanediol catabolic process",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0051144.html",
+          "path": "data/pathways/1-2-propanediol-catabolic-process.yaml",
+          "commit": "93e0c3e",
+          "added_at": "2026-12-11T02:11:39Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "GO:0033611",
-          "label": "oxalate catabolic process",
-          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0033611.html",
-          "path": "data/pathways/oxalate-catabolic-process.yaml",
-          "commit": "1811506",
-          "added_at": "2026-12-03T02:06:05Z",
-          "added_date": "2026-12-03"
+          "id": "GO:1901852",
+          "label": "7,8-didemethyl-8-hydroxy-5-deazariboflavin biosynthetic process",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_1901852.html",
+          "path": "data/pathways/7-8-didemethyl-8-hydroxy-5-deazariboflavin-biosynthetic-process.yaml",
+          "commit": "93e0c3e",
+          "added_at": "2026-12-11T02:11:39Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "MIBiG:BGC0000194",
-          "label": "actinorhodin biosynthetic gene cluster",
-          "url": "https://culturebotai.github.io/PathwayMech/pages/records/MIBiG_BGC0000194.html",
-          "path": "data/pathways/actinorhodin-biosynthetic-gene-cluster.yaml",
-          "commit": "d2f7382",
-          "added_at": "2026-11-17T05:39:31Z",
-          "added_date": "2026-11-17"
+          "id": "GO:0019694",
+          "label": "alkanesulfonate metabolic process",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0019694.html",
+          "path": "data/pathways/alkanesulfonate-metabolic-process.yaml",
+          "commit": "93e0c3e",
+          "added_at": "2026-12-11T02:11:39Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "PathBank:SMP0002057",
-          "label": "Tetrahydromonapterin Biosynthesis",
-          "url": "https://culturebotai.github.io/PathwayMech/pages/records/PathBank_SMP0002057.html",
-          "path": "data/pathways/tetrahydromonapterin-biosynthesis-escherichia-coli.yaml",
-          "commit": "9584009",
-          "added_at": "2026-11-05T20:14:04Z",
-          "added_date": "2026-11-05"
+          "id": "GO:0019381",
+          "label": "atrazine catabolic process",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0019381.html",
+          "path": "data/pathways/atrazine-catabolic-process.yaml",
+          "commit": "93e0c3e",
+          "added_at": "2026-12-11T02:11:39Z",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "PathBank:SMP0002086",
-          "label": "Guanine and Guanosine Salvage",
-          "url": "https://culturebotai.github.io/PathwayMech/pages/records/PathBank_SMP0002086.html",
-          "path": "data/pathways/guanine-and-guanosine-salvage-escherichia-coli.yaml",
-          "commit": "b5960b1",
-          "added_at": "2026-11-05T10:22:13Z",
-          "added_date": "2026-11-05"
+          "id": "GO:1901088",
+          "label": "benzylpenicillin biosynthetic process",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_1901088.html",
+          "path": "data/pathways/benzylpenicillin-biosynthetic-process.yaml",
+          "commit": "93e0c3e",
+          "added_at": "2026-12-11T02:11:39Z",
+          "added_date": "2026-12-11"
         }
       ]
     },
@@ -316,7 +316,7 @@
     {
       "mech": "ProteinTraitsMech",
       "repo": "proteintraitsmech",
-      "source_revision": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
+      "source_revision": "b9b0b3836dde9fa7731f1f21c1c04421041f1697",
       "records": [
         {
           "id": "proteintraitsmech:MEMBRANE_FACING_CHANNEL_FENESTRATION",
@@ -784,64 +784,73 @@
     {
       "mech": "CofactorMech",
       "repo": "CofactorMech",
-      "source_revision": "1af737829b74a619610a7ee81972357d7fe178fd",
+      "source_revision": "1dda7641a8b00bed85e67435c209917c3895a172",
       "records": [
         {
-          "id": "CofactorMech:biotin",
-          "label": "biotin",
-          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors/biotin.yaml",
-          "path": "data/cofactors/biotin.yaml",
-          "commit": "2ee0149",
-          "added_at": "2026-11-08T17:43:42-08:00",
-          "added_date": "2026-11-09"
+          "id": "CofactorMech:adenosylpseudocobalamin",
+          "label": "adenosylpseudocobalamin (adenosylpseudocoenzyme B12)",
+          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors/adenosylpseudocobalamin.yaml",
+          "path": "data/cofactors/adenosylpseudocobalamin.yaml",
+          "commit": "1dda764",
+          "added_at": "2026-12-10T19:30:47-08:00",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "CofactorMech:cobalamin",
-          "label": "cobalamin",
-          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors/cobalamin.yaml",
-          "path": "data/cofactors/cobalamin.yaml",
-          "commit": "2ee0149",
-          "added_at": "2026-11-08T17:43:42-08:00",
-          "added_date": "2026-11-09"
+          "id": "CofactorMech:divinyl-chlorophyll-a-prime",
+          "label": "divinyl chlorophyll a'",
+          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors/divinyl-chlorophyll-a-prime.yaml",
+          "path": "data/cofactors/divinyl-chlorophyll-a-prime.yaml",
+          "commit": "1dda764",
+          "added_at": "2026-12-10T19:30:47-08:00",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "CofactorMech:cobalt",
-          "label": "cobalt(2+)",
-          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors/cobalt.yaml",
-          "path": "data/cofactors/cobalt.yaml",
-          "commit": "2ee0149",
-          "added_at": "2026-11-08T17:43:42-08:00",
-          "added_date": "2026-11-09"
+          "id": "CofactorMech:factor-iiim-cobamide",
+          "label": "5-methoxybenzimidazolylcob(I)amide (Factor IIIm)",
+          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors/factor-iiim-cobamide.yaml",
+          "path": "data/cofactors/factor-iiim-cobamide.yaml",
+          "commit": "1dda764",
+          "added_at": "2026-12-10T19:30:47-08:00",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "CofactorMech:coenzyme-a",
-          "label": "coenzyme A",
-          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors/coenzyme-a.yaml",
-          "path": "data/cofactors/coenzyme-a.yaml",
-          "commit": "2ee0149",
-          "added_at": "2026-11-08T17:43:42-08:00",
-          "added_date": "2026-11-09"
+          "id": "CofactorMech:geranylgeranyl-bacteriochlorophyll-a",
+          "label": "geranylgeranyl bacteriochlorophyll a",
+          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors/geranylgeranyl-bacteriochlorophyll-a.yaml",
+          "path": "data/cofactors/geranylgeranyl-bacteriochlorophyll-a.yaml",
+          "commit": "1dda764",
+          "added_at": "2026-12-10T19:30:47-08:00",
+          "added_date": "2026-12-11"
         },
         {
-          "id": "CofactorMech:coenzyme-m",
-          "label": "coenzyme M",
-          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1af737829b74a619610a7ee81972357d7fe178fd/data/cofactors/coenzyme-m.yaml",
-          "path": "data/cofactors/coenzyme-m.yaml",
-          "commit": "2ee0149",
-          "added_at": "2026-11-08T17:43:42-08:00",
-          "added_date": "2026-11-09"
+          "id": "CofactorMech:3-hydroxyechinenone",
+          "label": "3'-hydroxyechinenone",
+          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors/3-hydroxyechinenone.yaml",
+          "path": "data/cofactors/3-hydroxyechinenone.yaml",
+          "commit": "98e646d",
+          "added_at": "2026-12-10T14:55:10-08:00",
+          "added_date": "2026-12-10"
         }
       ]
     },
     {
       "mech": "AssayMech",
       "repo": "AssayMech",
-      "source_revision": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "source_revision": "e4894a6be09f702de690858cd67af2602a45c418",
       "records": [
+        {
+          "id": "AssayMech:bacteriochlorophyll-carotenoid-hplc-pigment-assay",
+          "label": "Acetone-methanol extraction reversed-phase HPLC-DAD bacteriochlorophyll and carotenoid assay",
+          "url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/data/assays/bacteriochlorophyll-carotenoid-hplc-pigment-assay.yaml",
+          "path": "data/assays/bacteriochlorophyll-carotenoid-hplc-pigment-assay.yaml",
+          "commit": "1ae135b",
+          "added_at": "2026-12-10T17:48:37-08:00",
+          "added_date": "2026-12-11"
+        },
         {
           "id": "AssayMech:ax17-extracted-feii-ferrozine",
           "label": "Oxalate-extracted Fe(II) ferrozine assay in Ax17 ferrihydrite cultures",
-          "url": "https://github.com/CultureBotAI/AssayMech/blob/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays/ax17-extracted-feii-ferrozine.yaml",
+          "url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/data/assays/ax17-extracted-feii-ferrozine.yaml",
           "path": "data/assays/ax17-extracted-feii-ferrozine.yaml",
           "commit": "f4a7ffb",
           "added_at": "2026-11-08T18:39:24-08:00",
@@ -850,7 +859,7 @@
         {
           "id": "AssayMech:catalase-test",
           "label": "catalase test",
-          "url": "https://github.com/CultureBotAI/AssayMech/blob/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays/catalase-test.yaml",
+          "url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/data/assays/catalase-test.yaml",
           "path": "data/assays/catalase-test.yaml",
           "commit": "f4a7ffb",
           "added_at": "2026-11-08T18:39:24-08:00",
@@ -859,7 +868,7 @@
         {
           "id": "AssayMech:fusarium-intracellular-bi-tem-eds",
           "label": "TEM-EDS localization assay for intracellular Bi in Fusarium sp. BI",
-          "url": "https://github.com/CultureBotAI/AssayMech/blob/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays/fusarium-intracellular-bi-tem-eds.yaml",
+          "url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/data/assays/fusarium-intracellular-bi-tem-eds.yaml",
           "path": "data/assays/fusarium-intracellular-bi-tem-eds.yaml",
           "commit": "f4a7ffb",
           "added_at": "2026-11-08T18:39:24-08:00",
@@ -868,17 +877,8 @@
         {
           "id": "AssayMech:indole-test",
           "label": "indole test",
-          "url": "https://github.com/CultureBotAI/AssayMech/blob/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays/indole-test.yaml",
+          "url": "https://github.com/CultureBotAI/AssayMech/blob/e4894a6be09f702de690858cd67af2602a45c418/data/assays/indole-test.yaml",
           "path": "data/assays/indole-test.yaml",
-          "commit": "f4a7ffb",
-          "added_at": "2026-11-08T18:39:24-08:00",
-          "added_date": "2026-11-09"
-        },
-        {
-          "id": "AssayMech:methyl-red-test",
-          "label": "methyl red test",
-          "url": "https://github.com/CultureBotAI/AssayMech/blob/2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e/data/assays/methyl-red-test.yaml",
-          "path": "data/assays/methyl-red-test.yaml",
           "commit": "f4a7ffb",
           "added_at": "2026-11-08T18:39:24-08:00",
           "added_date": "2026-11-09"

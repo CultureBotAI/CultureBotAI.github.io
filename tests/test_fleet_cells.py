@@ -264,7 +264,14 @@ class FullCellIntegrationTests(unittest.TestCase):
                 self.assertEqual(fleet["cells"][key.replace("|", "--")], asset["total"])
                 self.assertGreater(asset["total"], 0)
                 self.assertLessEqual(asset["total"], census[mech]["files"])
-                self.assertEqual(len(asset["records"]), min(300, asset["total"]))
+                aggregate_only = asset.get("aggregate_only", 0)
+                self.assertIs(type(aggregate_only), int)
+                if "aggregate_only" in asset:
+                    self.assertEqual(mech, "TraitMech")
+                    self.assertGreater(aggregate_only, 0)
+                    self.assertLessEqual(aggregate_only, 26)
+                self.assertLessEqual(aggregate_only, asset["total"])
+                self.assertEqual(len(asset["records"]), min(300, asset["total"] - aggregate_only))
                 self.assertTrue(asset["base"].startswith("https://"))
                 for row in asset["records"]:
                     self.assertIn(len(row), (2, 3))

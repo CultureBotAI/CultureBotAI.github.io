@@ -13,6 +13,7 @@ import re
 import tempfile
 from urllib.parse import quote
 
+import aggregate_only
 from build_subsets import MECHS, prepare, record_identity, slug_for
 from prefix_census import norm, rx
 from roots import ORDER, record_documents, record_paths, revision, unchanged
@@ -34,19 +35,25 @@ def _scan(mech, cap_cell=300, *, source_revision=None, paths=None):
     for path, text in record_documents(mech, paths):
         files += 1
         occurrences = Counter(norm.get(p, p) for p in rx.findall(text))
+        aggregate = aggregate_only.counts_only(mech, text)
         ref = None
         for prefix, count in occurrences.items():
             cell = cells.setdefault(prefix, {"mech": mech, "prefix": prefix,
                 "base": cfg["base"], "total": 0, "occurrences": 0, "records": []})
             cell["total"] += 1
             cell["occurrences"] += count
+            if aggregate:
+                cell["aggregate_only"] = cell.get("aggregate_only", 0) + 1
+                continue
             if len(cell["records"]) < cap_cell:
                 if ref is None:
                     doc_id, label, _ = record_identity(path, text, mech)
+                    aggregate_only.check_public_text(label)
                     slug = slug_for(mech, path, doc_id, label)
                     if slug:
                         if not re.fullmatch(r"[A-Za-z0-9_.~%\-/]+", slug):
                             raise ValueError(f"{mech}: unsafe record link {slug!r}")
+                        aggregate_only.check_public_text(cfg["base"] + slug)
                         ref = [slug, label]
                     else:
                         # Isolates and other records without a published page
@@ -58,6 +65,7 @@ def _scan(mech, cap_cell=300, *, source_revision=None, paths=None):
                         relative = Path(path).relative_to(cfg["root"]).as_posix()
                         repo = "proteintraitsmech" if mech == "ProteinTraitsMech" else mech
                         url = f"https://github.com/CultureBotAI/{repo}/blob/{source_revision}/{quote(relative, safe='/')}"
+                        aggregate_only.check_public_text(url)
                         ref = ["", label, url]
                 cell["records"].append(ref)
     return files, cells

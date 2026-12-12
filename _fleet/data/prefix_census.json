@@ -53,23 +53,23 @@
   }
  },
  "TraitMech": {
-  "files": 1130,
+  "files": 1162,
   "prefixes": {
-   "DOI": 10708,
-   "METPO": 4406,
-   "RO": 2993,
-   "NCBITaxon": 1407,
-   "PMID": 1094,
+   "DOI": 11099,
+   "METPO": 4476,
+   "RO": 3050,
+   "NCBITaxon": 1460,
+   "PMID": 1096,
    "GO": 989,
    "UniProt": 851,
    "CHEBI": 717,
    "InterPro": 253,
    "PATO": 99,
+   "IAO": 42,
    "PMCID": 24,
    "ENVO": 22,
    "MICRO": 20,
    "MetaCyc": 9,
-   "IAO": 9,
    "WikiPathways": 6,
    "gomodel": 4,
    "BFO": 3,
@@ -78,28 +78,29 @@
   }
  },
  "PathwayMech": {
-  "files": 285,
+  "files": 330,
   "prefixes": {
-   "CHEBI": 18882,
-   "RHEA": 18312,
+   "RHEA": 24008,
+   "CHEBI": 21704,
    "gomodel": 16210,
-   "MetaCyc": 15173,
-   "UniProt": 12008,
-   "PMID": 5741,
-   "ECO": 3435,
+   "MetaCyc": 15177,
+   "UniProt": 13809,
+   "PMID": 6943,
+   "ECO": 3858,
    "SGD": 3226,
+   "GO": 3103,
    "RO": 2915,
-   "NCBITaxon": 2844,
-   "GO": 2645,
+   "NCBITaxon": 2891,
    "WikiPathways": 1086,
    "BFO": 792,
-   "EC": 758,
+   "EC": 762,
    "Reactome": 668,
-   "DOI": 217,
+   "DOI": 404,
    "KEGG": 208,
    "PubChem": 55,
    "MIBiG": 39,
    "IAO": 23,
+   "PDB": 3,
    "HMDB": 1
   }
  },
@@ -136,7 +137,7 @@
   "files": 429421,
   "prefixes": {
    "InterPro": 1483520,
-   "UniProt": 692125,
+   "UniProt": 692127,
    "RHEA": 667868,
    "PMID": 658520,
    "CATH": 650535,
@@ -145,10 +146,10 @@
    "GO": 423202,
    "ARO": 397717,
    "CHEBI": 374760,
-   "NCBITaxon": 368787,
+   "NCBITaxon": 368788,
    "PROSITE": 330198,
    "RO": 278714,
-   "PDB": 250836,
+   "PDB": 250837,
    "DOI": 193873,
    "ECOD": 152324,
    "NCBIfam": 145701,
@@ -417,33 +418,37 @@
   }
  },
  "CofactorMech": {
-  "files": 14,
+  "files": 122,
   "prefixes": {
-   "CHEBI": 303,
-   "MetaCyc": 16,
-   "RHEA": 12,
-   "UniProt": 9,
-   "EC": 6,
-   "ECO": 4,
-   "WikiPathways": 3,
-   "SGD": 2,
-   "gomodel": 1
+   "CHEBI": 1744,
+   "UniProt": 251,
+   "ECO": 216,
+   "EC": 149,
+   "MetaCyc": 62,
+   "RHEA": 51,
+   "WikiPathways": 9,
+   "gomodel": 8,
+   "SGD": 6,
+   "PMID": 3,
+   "Reactome": 3,
+   "PDB": 2,
+   "GO": 2
   }
  },
  "AssayMech": {
-  "files": 9,
+  "files": 10,
   "prefixes": {
-   "METPO": 8
+   "METPO": 10
   }
  },
- "_as_of": "2026-12-04",
+ "_as_of": "2026-12-11",
  "_revisions": {
-  "HabitatMech": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+  "HabitatMech": "39384059ac5cb99733be91b58f54c837d5dc6c85",
   "CommunityMech": "a8b26a5196e7652b88009087750fd0b594fdbaca",
-  "TraitMech": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
-  "PathwayMech": "042226f2b11c1442665c11e9089bb985acff9a61",
+  "TraitMech": "7e2fc591a322e19a40533d136323c3d3f1cb97e3",
+  "PathwayMech": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
   "CellStructureMech": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
-  "ProteinTraitsMech": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
+  "ProteinTraitsMech": "b9b0b3836dde9fa7731f1f21c1c04421041f1697",
   "DUFMech": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
   "NaturalProductMech": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
   "AntibioticMech": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
@@ -452,7 +457,7 @@
   "CultureMech": "13c710defa9eddf17dab531f40b915e449f68663",
   "TaxonMech": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
   "AIMech": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
-  "CofactorMech": "1af737829b74a619610a7ee81972357d7fe178fd",
-  "AssayMech": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e"
+  "CofactorMech": "1dda7641a8b00bed85e67435c209917c3895a172",
+  "AssayMech": "e4894a6be09f702de690858cd67af2602a45c418"
  }
 }

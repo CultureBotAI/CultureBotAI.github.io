@@ -17,6 +17,7 @@ import urllib.parse
 
 import yaml
 
+import aggregate_only
 import build_subsets
 import duf_records
 from roots import ORDER, mech_root, record_paths, revision, unchanged
@@ -134,20 +135,7 @@ def _duf_recent(root: str, rev: str, paths: list[str], count: int = COUNT) -> li
     return items
 
 
-def recent_for_mech(mech: str, count: int = COUNT) -> dict:
-    root = mech_root(mech)
-    paths = record_paths(mech)
-    rev = _clean_revision(mech, paths=paths)
-    if mech == "DUFMech":
-        records = _duf_recent(os.path.realpath(root), rev, paths, count=count)
-        unchanged(mech, rev)
-        return {
-            "mech": mech,
-            "repo": GH_REPO.get(mech, mech),
-            "source_revision": rev,
-            "records": records,
-        }
-
+def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int) -> list[dict]:
     active_rel = {
         os.path.relpath(p, root).replace(os.sep, "/"): p
         for p in paths
@@ -175,6 +163,10 @@ def recent_for_mech(mech: str, count: int = COUNT) -> dict:
                 continue
             if line in active_rel and line not in seen_rel:
                 seen_rel.add(line)
+                if mech == "TraitMech" and aggregate_only.counts_only(
+                    mech, Path(active_rel[line]).read_text(encoding="utf-8")
+                ):
+                    continue
                 chosen.append((line, cur_sha, cur_iso))
                 if len(chosen) >= count:
                     break
@@ -197,6 +189,20 @@ def recent_for_mech(mech: str, count: int = COUNT) -> dict:
             "added_at": commit_iso,
             "added_date": added_date,
         })
+    return records
+
+
+def recent_for_mech(mech: str, count: int = COUNT) -> dict:
+    root = mech_root(mech)
+    paths = record_paths(mech)
+    rev = _clean_revision(mech, paths=paths)
+    if mech == "DUFMech":
+        records = _duf_recent(os.path.realpath(root), rev, paths, count=count)
+    else:
+        records = _history_recent(mech, root, rev, paths, count)
+    for record in records:
+        for field in ("id", "label", "url", "path"):
+            aggregate_only.check_public_text(record[field])
     unchanged(mech, rev)
     return {
         "mech": mech,

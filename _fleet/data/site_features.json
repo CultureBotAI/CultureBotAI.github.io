@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-11-19",
-  "scope": "The November 19, 2026 audit covered all sixteen corpus sites and all 24 criteria. Each verdict had an auditor and an independent reviewer. Chrome checks exercised search, filters, sorting, URL restoration, record pages, downloads, theme persistence, 390-pixel layouts and data-load recovery. December 4 rechecks are described on the nine affected rows. Other observations retain their November dates. EdgeMech publishes a separate infrastructure browser for KG-Microbe release-edge samples.",
+  "scope": "The November 19 audit covered all 384 feature verdicts. Nine sites had follow-up checks on December 4. On December 10 Pacific (December 11 UTC), Chrome checked all sixteen live catalogues and an independent reviewer reassessed the table. On December 11 Pacific, seven newer deployments received a further browser and asset check. Each row gives the date of its detailed evidence, the controls exercised in December, and the basis for carrying earlier observations forward. EdgeMech publishes a separate infrastructure browser.",
   "groups": [
     {
       "title": "Find records",
@@ -175,7 +175,7 @@
       "repository": "https://github.com/CultureBotAI/AntibioticMech",
       "deployed_revision": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
       "checked_on": "2026-12-04",
-      "scope": "The complete published pages directory matches the November revision, and all six feature evidence URLs served byte-identical HTML. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence and the November 19 behavior checks on unchanged assets.",
       "features": {
         "search": {
           "status": "partial",
@@ -304,7 +304,7 @@
       "repository": "https://github.com/CultureBotAI/CellStructureMech",
       "deployed_revision": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
       "checked_on": "2026-12-04",
-      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered both JSON downloads, the updated build footer, the record links and recovery after a blocked map request.",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
       "features": {
         "search": {
           "status": "present",
@@ -431,7 +431,7 @@
     "CommunityMech": {
       "site": "https://culturebotai.github.io/CommunityMech/",
       "repository": "https://github.com/CultureBotAI/CommunityMech",
-      "deployed_revision": "6097f1ad3d47424b3cc092fc24cdb869aee5b539",
+      "deployed_revision": "7f44cde795b83ff29dd5de119e75a3229385a7ba",
       "features": {
         "search": {
           "status": "partial",
@@ -553,7 +553,9 @@
           "note": "The eleven sampled landing, browser, record, schema and visualization routes use embedded data; no fetch/XHR data request was observed. Blocking fetch/XHR while exercising browser search intercepted no request.",
           "url": "https://culturebotai.github.io/CommunityMech/browser.html"
         }
-      }
+      },
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. The published source blob behind every feature evidence route matches the preceding deployment. Chrome exercised known and unmatched searches, query restoration, five sort choices and catalogue layout at 390 pixels. Other controls and record observations retain the November 19 detailed evidence."
     },
     "CultureMech": {
       "site": "https://culturebotai.github.io/CultureMech/app/",
@@ -680,14 +682,16 @@
           "note": "Blocking browser data.js shows Recipes could not be loaded with a retry control; unblocking and reloading restores 15,915 recipes.",
           "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
         }
-      }
+      },
+      "checked_on": "2026-11-19",
+      "scope": "On December 10, Chrome checked catalogue controls, the landing page, schema, map and sampled 390-pixel layouts. The deployed source revision and public bulk catalogue SHA-256 match the November 19 evidence. The later deployment used the same site-builder code. Detailed checks of the individual recipes and review page retain their November 19 observation date."
     },
     "DUFMech": {
       "site": "https://culturebotai.github.io/DUFMech/",
       "repository": "https://github.com/CultureBotAI/DUFMech",
-      "deployed_revision": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
-      "checked_on": "2026-12-04",
-      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the family index, individual records, the site-build identifier, fallback catalogue and map recovery.",
+      "deployed_revision": "949a82228cd25b2d03fbc6616860b79c849d743a",
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. Chrome rechecked catalogue search, the three combined filters, all sort choices, reset, query and theme restoration, a blocked catalogue request, both maps, navigation and 390-pixel layouts. The complete 8,296-row export and the landing match current main. Individual record observations retain their December 4 detailed evidence. The published record renderer and build stamp changed.",
       "features": {
         "search": {
           "status": "present",
@@ -791,7 +795,7 @@
         },
         "build_provenance": {
           "status": "present",
-          "note": "The footer identifies site build a793ed074a90e23f, corpus source e196664d3b49 and dated frozen inputs.",
+          "note": "The current footer identifies site build 4a2beab269955c1d and corpus source e196664d3b49. The previous detailed check also found dated frozen inputs.",
           "url": "https://culturebotai.github.io/DUFMech/"
         },
         "theme_toggle": {
@@ -806,7 +810,7 @@
         },
         "load_failure": {
           "status": "present",
-          "note": "Blocked catalogue data visibly falls back to a static paginated catalogue with an unavailable-search explanation; blocked map data shows an error, and reload recovers.",
+          "note": "Blocking the catalogue request displays an unavailable-search message and a static paginated fallback. After unblocking and reloading, the matching counter recovered. The generic text probe also matched error-related wording on that page. The December 4 check observed a visible map error and recovery after reload.",
           "url": "https://culturebotai.github.io/DUFMech/"
         }
       }
@@ -814,9 +818,9 @@
     "HabitatMech": {
       "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/HabitatMech",
-      "deployed_revision": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
-      "checked_on": "2026-12-04",
-      "scope": "All eight feature evidence URLs served byte-identical HTML. The only published page to change was the separate term-request report. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
+      "deployed_revision": "b90814a97d97d8af3400946348e5fba1d577c9a4",
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. Chrome checked catalogue searches, the exact-grounding filter, five sort choices, reset, query restoration, an interrupted load, 390-pixel layouts, categories and the semantic map. The eight category indexes were counted independently. The earlier sampled record pages retain identical blobs. Other historical observations are identified in the December 10 receipt.",
       "features": {
         "search": {
           "status": "partial",
@@ -825,7 +829,7 @@
         },
         "facets": {
           "status": "present",
-          "note": "The grounding filter reduces the water query from 310 to 86 matches. Keyboard activation of Reset filters restores the initial unfiltered category listing.",
+          "note": "The exact-grounding filter reduces the water query from 310 to 84 matches. A keyboard reset restores the initial unfiltered category listing.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
         },
         "result_counts": {
@@ -840,12 +844,12 @@
         },
         "shareable_state": {
           "status": "present",
-          "note": "The identifier query restores after reload. Combined water search, grounding=EXACT and grounding sort also restore the same controls and 86 matches.",
+          "note": "The identifier query restores after reload. The water search with exact grounding and grounding sort also restores the same 84 matches.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
         },
         "full_catalogue": {
           "status": "present",
-          "note": "Eight linked category indexes contain 3,209 distinct habitat slugs. Category pages expose paginated listings beyond the separate 200-result global-search cap.",
+          "note": "Eight linked category indexes contain 3,220 distinct habitat slugs. Category pages expose paginated listings beyond the separate 200-result global-search cap.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
         },
         "record_pages": {
@@ -865,7 +869,7 @@
         },
         "review_status": {
           "status": "present",
-          "note": "Record views show workflow status; the landing reports 1,301 REVIEWED records and explicitly distinguishes workflow status from human review.",
+          "note": "The landing reports 1,418 records with REVIEWED workflow status. The previously sampled record page showing workflow status is byte-identical. The landing distinguishes this status from human review.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
         },
         "curation_history": {
@@ -880,7 +884,7 @@
         },
         "domain_view": {
           "status": "present",
-          "note": "The semantic text map renders the 3,209-record projection, and the marine-sediment detail displays its directed causal graph.",
+          "note": "The semantic text map displays 3,220 matching records. The previously sampled habitat detail with a directed causal graph has the same committed page bytes.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/text-map/"
         },
         "cross_mech_links": {
@@ -890,7 +894,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing displays 3,209 habitats, 2,143 ontology-grounded records, 175 corroborated by at least two sources and 1,301 with REVIEWED workflow status.",
+          "note": "The landing displays 3,220 habitats, 2,067 ontology-grounded records, 166 corroborated by at least two sources and 1,418 with REVIEWED workflow status.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
         },
         "category_browse": {
@@ -905,7 +909,7 @@
         },
         "downloads": {
           "status": "partial",
-          "note": "The landing links all eight category JSON indexes and the complete semantic projection with its manifest. These retain 3,209 compact rows/points, rather than full habitat records.",
+          "note": "The landing links all eight category JSON indexes and the semantic projection with its manifest. The indexes contain 3,220 distinct compact rows and the live map reports 3,220 matching records.",
           "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
         },
         "schema_docs": {
@@ -945,7 +949,7 @@
       "repository": "https://github.com/CultureBotAI/MediaIngredientMech",
       "deployed_revision": "865c13d8e6be03144d555babcc4e916ba98eef68",
       "checked_on": "2026-12-04",
-      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the catalogue and detail views, the permanent NaCl URL, the build manifest, and catalogue and map recovery.",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
       "features": {
         "search": {
           "status": "present",
@@ -1072,9 +1076,9 @@
     "NaturalProductMech": {
       "site": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/NaturalProductMech",
-      "deployed_revision": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
-      "checked_on": "2026-12-04",
-      "scope": "The complete published pages directory matches the November revision, and all seven feature evidence URLs served byte-identical HTML. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
+      "deployed_revision": "d9bf61621272ecc00cef5d1c4bc7ef82393a30d2",
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. Every prior feature evidence route has the same source blob. The new publication changes one additional record page. Chrome checked search, combined filters, six sort choices, reset, query and theme restoration and the catalogue at 390 pixels. Earlier map and record observations retain their December 4 and November 19 evidence.",
       "features": {
         "search": {
           "status": "present",
@@ -1201,13 +1205,13 @@
     "PathwayMech": {
       "site": "https://culturebotai.github.io/PathwayMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/PathwayMech",
-      "deployed_revision": "042226f2b11c1442665c11e9089bb985acff9a61",
-      "checked_on": "2026-12-04",
-      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the updated pathway index and KGX manifest and reproduced the light background under the manual dark setting.",
+      "deployed_revision": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
+      "checked_on": "2026-12-10",
+      "scope": "Chrome checked catalogue controls, saved searches, two pathway diagrams, both maps, theme behavior and 390-pixel layouts. The index and KGX manifest supplied download counts. Map record destinations were compared with the deployed file tree and sampled over HTTP.",
       "features": {
         "search": {
           "status": "present",
-          "note": "MetaCyc:PWY-6543 returns one pathway and trehalose returns three of the 285 published pathways.",
+          "note": "The identifier MetaCyc:PWY-6543 matches one pathway. Searching for trehalose matches three of the 330 published pathways.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
         },
         "facets": {
@@ -1232,7 +1236,7 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "The browser lists 285 pathways. The downloadable pathway index contains 285 distinct record identifiers.",
+          "note": "The catalogue shows 330 pathways. Its downloadable index contains 330 rows with distinct record identifiers.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
         },
         "record_pages": {
@@ -1252,7 +1256,7 @@
         },
         "review_status": {
           "status": "missing",
-          "note": "The sampled MetaCyc, GO and actinorhodin pathway pages display pathway type and curation history, but no overall record curation/review status.",
+          "note": "The two sampled records display pathway type and curation history. Their record headers and sections have no overall curation or review status.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
         },
         "curation_history": {
@@ -1267,17 +1271,17 @@
         },
         "domain_view": {
           "status": "present",
-          "note": "Sampled pathway pages render directed SVG networks. The text map covers 270 pathways and the sequence map covers 216 pathway centroids in the 285-record corpus.",
+          "note": "The sampled pathway records render directed SVG diagrams. The text map plots 270 pathways and the sequence map plots 216 pathway centroids. Their record links still point to old filenames. None of the 270 text-map or 216 sequence-map destinations exists at the deployed revision, and sampled destinations returned HTTP 404.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
         },
         "cross_mech_links": {
           "status": "missing",
-          "note": "The sampled MetaCyc, GO and actinorhodin pages provide suite navigation and external source-authority links, but no direct links to specific sibling-Mech or kg-microbe records.",
+          "note": "The sampled MetaCyc and GO records link their repository sources and external authorities. Their record sections have no direct link to an individual sibling-Mech or kg-microbe record.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing page lists 285 pathway records, 106 taxa, 14,871 mechanistic edges and 5,948 distinct references.",
+          "note": "The landing page reports 330 pathways, 130 taxa, 16,450 mechanistic edges and 6,554 distinct references.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
         },
         "category_browse": {
@@ -1292,7 +1296,7 @@
         },
         "downloads": {
           "status": "present",
-          "note": "The landing page links the 285-record pathway index and the KGX exports. The checksum manifest lists 5,491 node rows and 14,871 edge rows.",
+          "note": "The landing links the pathway index and KGX downloads. The index has 330 distinct records. The download manifest lists 6,124 node rows and 16,450 edge rows.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
         },
         "schema_docs": {
@@ -1330,7 +1334,7 @@
     "ProteinTraitsMech": {
       "site": "https://culturebotai.github.io/proteintraitsmech/",
       "repository": "https://github.com/CultureBotAI/proteintraitsmech",
-      "deployed_revision": "543f453c598f97aee686440dfaab51732614d57a",
+      "deployed_revision": "0de12c57b21f20aaa83021718e19a85e69448500",
       "features": {
         "search": {
           "status": "present",
@@ -1452,7 +1456,9 @@
           "note": "Blocked facet/map requests show explicit failures and retry controls; unblocking and reloading restores populated content.",
           "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
         }
-      }
+      },
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. Chrome waited for populated catalogue results for known and unmatched searches, checked five sort controls, query and theme restoration, the expanded category panel at 390 pixels and a blocked request. Published facet and map manifests confirm aggregate coverage. Other record, map and five-axis interactions retain the December 10 observations on the preceding deployment."
     },
     "TaxonMech": {
       "site": "https://culturebotai.github.io/TaxonMech/pages/index.html",
@@ -1579,49 +1585,51 @@
           "note": "Blocked search indexes report Search is unavailable while preserving static pagination. Blocked taxon-detail shards and embedding-map data show explicit load errors; removing each fault and reloading restores populated content.",
           "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
         }
-      }
+      },
+      "checked_on": "2026-11-19",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the November 19 browser receipt. Other feature observations retain their November 19 evidence."
     },
     "TraitMech": {
       "site": "https://culturebotai.github.io/TraitMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/TraitMech",
-      "deployed_revision": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
-      "checked_on": "2026-12-04",
-      "scope": "The complete published pages directory matches the November revision, and all seven feature evidence URLs served byte-identical HTML. The December 4 comparison verified the November evidence underlying all 24 verdicts. Chrome also exercised the catalogue controls and 390-pixel layouts.",
+      "deployed_revision": "7e2fc591a322e19a40533d136323c3d3f1cb97e3",
+      "checked_on": "2026-12-10",
+      "scope": "Chrome checked catalogue counts and order, saved search state, full-record downloads, categories and two trait pages. Separate checks measured four map views, failed data loads, dark-mode navigation and fresh and resized 390-pixel layouts.",
       "features": {
         "search": {
           "status": "present",
-          "note": "Browse searches all 1,130 records: METPO:1004002 and traitmech:000616 each return one linked record; bipolar mating system returns two.",
+          "note": "Browse searches 1,162 records. METPO:1004002 returns one linked record and aerobic respiration returns 14. An unmatched search returns zero.",
           "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
         },
         "facets": {
           "status": "present",
-          "note": "Browse provides Category and Kind selectors plus Clear filters. Combining pathogen, ECOLOGY and CLASS gives eight records; reset restores all 1,130.",
+          "note": "Category and Kind filter the catalogue and Clear filters restores all 1,162 records. The sampled category and kind selections returned eight and 94 records respectively.",
           "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
         },
         "result_counts": {
           "status": "present",
-          "note": "The count responds to search and property filters: identifiers give 1 of 1,130 records shown; pathogen plus ECOLOGY and CLASS gives 8 of 1,130.",
+          "note": "The matching count updates as the reader types or selects a property. The identifier query returned one of 1,162, the label query 14 and the unmatched query zero.",
           "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
         },
         "sorting": {
           "status": "present",
-          "note": "Browse offers label, identifier, category, kind, kg-microbe node-count and synonym-count ordering. Reversing label order changes the first row from 2,3-butanediol fermentation to Zorya type III system.",
+          "note": "Browse offers label, identifier, category, kind, kg-microbe node-count and synonym-count orders. Reversing the label order changes the first records returned for aerobic respiration.",
           "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
         },
         "shareable_state": {
           "status": "present",
-          "note": "Search, category and kind are written to the URL. Reloading ?q=pathogen&category=ECOLOGY&kind=CLASS restores the controls and eight matches.",
-          "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?q=pathogen&category=ECOLOGY&kind=CLASS"
+          "note": "Search and sort are stored in the URL. Loading the saved aerobic respiration search with descending label order restores both controls and the same 14 matching records.",
+          "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?q=aerobic+respiration&sort=label-desc"
         },
         "full_catalogue": {
           "status": "present",
-          "note": "Browse exposes 1,130 distinct record links, matching the landing, bulk export and all 1,130 canonical records and record HTML paths in the untruncated deployed-revision inventory.",
+          "note": "Browse displays 1,162 of 1,162 records. The linked full-record download also contains 1,162 entries.",
           "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
         },
         "record_pages": {
           "status": "present",
-          "note": "All 1,130 traits have static pages under pages/traits/<category>/<slug>.html. Sampled animal pathogen, aerobic respiration and Wood–Ljungdahl pages show populated overview, grounding, curation and source sections.",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html"
+          "note": "Each trait has a stable page under its category. The sampled aerobic respiration and Wood–Ljungdahl pages show their grounding, curation history and individual source links.",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
         },
         "term_links": {
           "status": "partial",
@@ -1630,27 +1638,27 @@
         },
         "evidence": {
           "status": "present",
-          "note": "Animal pathogen and aerobic respiration link their trait and causal-edge DOI citations and display supporting text.",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html"
+          "note": "The aerobic respiration record links citations and displays their supporting evidence in the record view.",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
         },
         "review_status": {
           "status": "present",
-          "note": "Sampled record headers and Identifier cards show the record workflow status, including REVIEWED on animal pathogen. This is distinct from a claim that all records were manually reviewed.",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html"
+          "note": "Individual record headers and identifier sections display a workflow status. The sampled aerobic respiration and Wood–Ljungdahl pages also render dated curation history.",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
         },
         "curation_history": {
           "status": "present",
-          "note": "Sampled record pages display dated curation events, attributed curators and change summaries.",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html"
+          "note": "The aerobic respiration and Wood–Ljungdahl records display a Curation history section with dated, attributed changes.",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
         },
         "source_link": {
           "status": "present",
-          "note": "Record Source cards link View YAML on GitHub, Raw YAML and Edit on GitHub for the record’s own data/traits YAML.",
-          "url": "https://culturebotai.github.io/TraitMech/pages/traits/ecology/animal_pathogen.html"
+          "note": "The sampled metabolism records link their individual trait YAML on GitHub from the Source section.",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
         },
         "domain_view": {
           "status": "present",
-          "note": "Sampled record pages render causal SVG diagrams. PaCMAP, text and graph-layout maps each render 1,130 traits, and the sequence map renders 156 associated proteins; these are separately labeled views.",
+          "note": "Sampled trait pages have directed SVG diagrams. The text, PaCMAP and graph-layout views each show 1,130 traits. The sequence view shows 156 associated proteins.",
           "url": "https://culturebotai.github.io/TraitMech/pages/umap.html"
         },
         "cross_mech_links": {
@@ -1660,7 +1668,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing page shows 1,130 trait records, 10 categories and 100.0% embedding coverage. Reviewed and causal-graph totals are corpus-source statistics, not landing tiles.",
+          "note": "The landing page reports 1,162 trait records, ten categories and 97.2% embedding coverage.",
           "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
         },
         "category_browse": {
@@ -1675,7 +1683,7 @@
         },
         "downloads": {
           "status": "present",
-          "note": "Download traits.json provides 1,130 full records, including definitions, evidence, causal graphs and curation history. Downloaded map exports contain 1,130 traits or 156 proteins as labeled.",
+          "note": "The linked traits.json has 1,162 entries with definitions, evidence, causal graphs and curation history. The three trait projections show 1,130 records and the protein sequence view shows 156.",
           "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
         },
         "schema_docs": {
@@ -1700,12 +1708,12 @@
         },
         "responsive": {
           "status": "partial",
-          "note": "At 390px, the text and sequence maps overflow: 553px document width on fresh load and 793px after resizing from 1280px. The other ten sampled routes, including PaCMAP and graph layout, fit 390px.",
+          "note": "At a 390-pixel viewport, the text and sequence maps measure 553 pixels on fresh load and 793 pixels after resizing from desktop. The sampled trait pages, category pages, PaCMAP and graph layout fit.",
           "url": "https://culturebotai.github.io/TraitMech/pages/map.html"
         },
         "load_failure": {
           "status": "present",
-          "note": "Aborted JSON requests produce explicit map failure messages and Retry; retry after restoring requests recovers 1,130 traits or 156 proteins. Aborting discussion data shows Discussions could not be loaded; reload after restoring requests recovers 925 discussions.",
+          "note": "Blocking the text-map data request exposes Retry. Restoring the request and activating Retry loads the 1,130 plotted traits again.",
           "url": "https://culturebotai.github.io/TraitMech/pages/umap.html"
         }
       }
@@ -1713,7 +1721,7 @@
     "CMMMech": {
       "site": "https://culturebotai.github.io/CMMMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/CMMMech",
-      "deployed_revision": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+      "deployed_revision": "6257b48f3ae8db21a88dac49a9b6e32c3c64f812",
       "features": {
         "search": {
           "status": "present",
@@ -1835,14 +1843,16 @@
           "note": "Reviewed listings, records and visualizations embed their data; no fetch/XHR catalogue dependency was observed.",
           "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
         }
-      }
+      },
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. The public landing and catalogue HTML match the preceding checked deployment. Chrome exercised search, all three property filters, sorting, reset, query and theme restoration and the catalogue at 390 pixels. The changed generator also adds record diagram presentation. Other record observations retain their November 19 detailed evidence."
     },
     "AIMech": {
       "site": "https://culturebotai.github.io/AIMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/AIMech",
       "deployed_revision": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
       "checked_on": "2026-12-04",
-      "scope": "Chrome rechecked all 24 criteria on the December deployment, including catalogue controls, record and evidence links, narrow layouts, theme persistence and data-load behavior. The check covered the concept inventory, graph and map counts, the 404 at the proposed schema documentation URL and the 412-pixel imported-record layout.",
+      "scope": "On December 10, Chrome checked known and unmatched searches, query restoration, property filters, sort order, reset, blocked catalogue requests, and sampled desktop and 390-pixel layouts. The successful deployment ID and SHA match the December 4 browser receipt. Other feature observations retain their December 4 evidence.",
       "features": {
         "search": {
           "status": "present",
@@ -1969,21 +1979,21 @@
     "CofactorMech": {
       "site": "https://culturebotai.github.io/CofactorMech/",
       "repository": "https://github.com/CultureBotAI/CofactorMech",
-      "deployed_revision": "1af737829b74a619610a7ee81972357d7fe178fd",
+      "deployed_revision": "1dda7641a8b00bed85e67435c209917c3895a172",
       "features": {
         "search": {
           "status": "present",
-          "note": "The labelled catalogue search finds both CofactorMech:biotin and biotin, each showing one of 14 records with a working record link. Unmatched and literal-markup queries show zero matches.",
+          "note": "The labelled search finds one linked record for both CofactorMech:biotin and the label biotin. An unmatched query shows zero of 122 records.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "facets": {
           "status": "present",
-          "note": "The Category selector filters the complete listing; Coenzyme shows six records. Keyboard activation of Reset filters restores all 14 and returns focus to the search field.",
+          "note": "Selecting Coenzyme shows 30 records. Keyboard activation of Reset filters restores all 122 records and returns focus to the search field.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "result_counts": {
           "status": "present",
-          "note": "Showing N of 14 records responds to search, category filtering and reset; the empty state retains the total and explains how to recover.",
+          "note": "The matching count changes with search and property filters. An unmatched search shows zero of 122, and reset restores all 122.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "sorting": {
@@ -1998,12 +2008,12 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "All 14 records counted by the manifest have catalogue links and served record pages. The complete 14-record table remains visible with JavaScript disabled.",
+          "note": "The catalogue links all 122 records counted in the manifest. Every linked record URL returned HTTP 200. All 122 records remain listed with JavaScript disabled.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "record_pages": {
           "status": "present",
-          "note": "Every catalogue record has a stable records/<slug>/index.html page; all 14 pages rendered populated identity, relationship, gap and provenance sections.",
+          "note": "The complete catalogue links 122 individual records. The sampled biotin record opens at a stable URL with populated evidence, relationships and curation provenance sections.",
           "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
         },
         "term_links": {
@@ -2023,12 +2033,12 @@
         },
         "curation_history": {
           "status": "present",
-          "note": "Each record's Curation provenance table shows its recorded timestamp, action, curator and change summary, with a link to the history source.",
+          "note": "The biotin record includes a dated Curation provenance table and a link to its source history.",
           "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html#history"
         },
         "source_link": {
           "status": "present",
-          "note": "Each record links its own YAML on GitHub at the displayed repository revision and offers the same source YAML as a site download; the public source-file hashes match the manifest.",
+          "note": "The biotin record links its own pinned repository YAML and the corresponding site download. The corpus manifest lists individual source files.",
           "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
         },
         "domain_view": {
@@ -2043,7 +2053,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The generated landing page shows 14 records and category counts of six coenzymes, five metal ions and three prosthetic groups, matching its corpus manifest.",
+          "note": "The catalogue and manifest count 122 records. The category filters show 30 coenzymes, 16 metal ions and 81 prosthetic groups. A record can belong to more than one category.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "category_browse": {
@@ -2058,7 +2068,7 @@
         },
         "downloads": {
           "status": "partial",
-          "note": "Every record offers its YAML and the footer links a corpus manifest, but the site does not link a bulk export containing all record content.",
+          "note": "The biotin record offers an individual YAML download. The linked manifest inventories the record pages and source files. The published catalogue has no linked full-corpus export.",
           "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
         },
         "schema_docs": {
@@ -2068,12 +2078,12 @@
         },
         "license": {
           "status": "present",
-          "note": "Catalogue and record footers state CC-BY-4.0 for curated records and CC0 for original code and schemas, link the licence notice, and retain upstream attribution. These agree with the repository LICENSE.",
+          "note": "The catalogue and sampled record footers state CC-BY-4.0 for curated data and CC0 for code and schemas, retain upstream attribution and link the licence. The served licence matches the Git blob at the deployed revision.",
           "url": "https://culturebotai.github.io/CofactorMech/LICENSE.txt"
         },
         "build_provenance": {
           "status": "present",
-          "note": "Every page states the repository revision and corpus/schema SHA-256 stamps; the linked corpus manifest records the same deployed revision and per-file hashes.",
+          "note": "The catalogue and sampled record footers show the corpus and schema SHA-256 stamps and repository revision. The public corpus manifest identifies the same revision as the successful deployment.",
           "url": "https://culturebotai.github.io/CofactorMech/site-manifest.json"
         },
         "theme_toggle": {
@@ -2083,34 +2093,36 @@
         },
         "responsive": {
           "status": "present",
-          "note": "The catalogue and all 14 record pages have no document overflow at 390 pixels. Wide catalogue and history tables stay inside labelled, keyboard-focusable horizontal scroll regions.",
+          "note": "The catalogue and the biotin record fit a 390-pixel viewport on fresh loads. Their wide tables use a keyboard-focusable horizontal scroll region.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "load_failure": {
           "status": "not_applicable",
-          "note": "The catalogue and record content are server-rendered HTML. No fetch or XHR data requests occurred across the 15 pages; blocking those request types left search functional, and all records remain accessible without JavaScript.",
+          "note": "The catalogue and biotin record loaded with no fetch or XHR requests. With both request types blocked, the catalogue still found the requested label. Its full listing also remained visible with JavaScript disabled.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         }
-      }
+      },
+      "checked_on": "2026-12-10",
+      "scope": "Chrome searched and filtered the catalogue, opened the biotin record, and checked the catalogue and biotin at 390 pixels and with data requests blocked. All 122 catalogue record URLs responded successfully. The manifest supplies corpus totals and file listings."
     },
     "AssayMech": {
       "site": "https://culturebotai.github.io/AssayMech/",
       "repository": "https://github.com/CultureBotAI/AssayMech",
-      "deployed_revision": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "deployed_revision": "7e9a82fd9d503730501eb8a1cd8e2aeef074c4b5",
       "features": {
         "search": {
           "status": "present",
-          "note": "The labelled catalogue search finds both AssayMech:ax17-extracted-feii-ferrozine and its complete assay name, each showing one of nine records with a working record link. Unmatched and literal-markup queries show zero matches.",
+          "note": "The labelled search finds one linked record for both AssayMech:catalase-test and the label catalase test. An unmatched query shows zero of 10 records.",
           "url": "https://culturebotai.github.io/AssayMech/"
         },
         "facets": {
           "status": "present",
-          "note": "The Category and Record kind selectors filter the complete listing; Bioaccumulation shows one record and Operational assay shows three. Keyboard activation of Reset filters restores all nine and returns focus to the search field.",
+          "note": "Selecting Bioaccumulation shows one record. Selecting Operational assay gives four. Keyboard activation of Reset filters restores all 10 records and returns focus to the search field.",
           "url": "https://culturebotai.github.io/AssayMech/"
         },
         "result_counts": {
           "status": "present",
-          "note": "Showing N of 9 records responds to search, category, record kind and reset; the empty state retains the total and explains how to recover.",
+          "note": "The matching count changes with search and property filters. An unmatched search shows zero of 10, and reset restores all 10.",
           "url": "https://culturebotai.github.io/AssayMech/"
         },
         "sorting": {
@@ -2125,52 +2137,52 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "All nine records counted by the manifest have catalogue links and served record pages. The complete nine-record table remains visible with JavaScript disabled.",
+          "note": "The catalogue links all 10 records counted in the manifest. Every linked record URL returned HTTP 200. All 10 records remain listed with JavaScript disabled.",
           "url": "https://culturebotai.github.io/AssayMech/"
         },
         "record_pages": {
           "status": "present",
-          "note": "Every catalogue record has a stable records/<slug>/index.html page. All nine render populated identity, evidence, limitations, gap and provenance sections; method, measurement, controls and scoped relationships appear where recorded.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html"
+          "note": "The complete catalogue links 10 individual records. The sampled catalase test concept opens at a stable URL with populated evidence, relationships and curation provenance sections.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "term_links": {
           "status": "partial",
-          "note": "Ontology groundings show readable METPO labels, identifiers and relation roles, with a pinned ontology-source link. The term identifiers themselves are plain text, and the source link opens the complete ontology file rather than a term page.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html"
+          "note": "The catalase concept shows a readable METPO label and identifier and links the ontology source. Its grounding identifier is plain text.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "evidence": {
           "status": "present",
-          "note": "Record pages render recorded evidence URLs as Source reference links beside claim summaries, source locators and source licences. The Ax17 assay links the primary methods and results, its ontology grounding and its scoped CMM relationships.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html"
+          "note": "The catalase concept provides source references alongside the recorded evidence and its interpretation.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "review_status": {
           "status": "missing",
-          "note": "Ontology assay concept and Operational assay identify record kinds. The pages do not state a whole-record curation or review status.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html"
+          "note": "Record-kind labels distinguish ontology assay concepts and operational assays. The sampled concept has no whole-record review status.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "curation_history": {
           "status": "present",
-          "note": "Each record's Curation provenance table shows its recorded timestamp, action, curator and change summary, with a link to the history source.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html#history"
+          "note": "The catalase test concept includes a dated Curation provenance table and a link to its source history.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html#history"
         },
         "source_link": {
           "status": "present",
-          "note": "Each record links its own YAML on GitHub at the displayed repository revision and offers the same source YAML as a site download; the public source-file hashes match the manifest.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html"
+          "note": "The catalase test concept links its own pinned repository YAML and the corresponding site download. The corpus manifest lists individual source files.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "domain_view": {
-          "status": "missing",
-          "note": "The published catalogue and record pages provide text and tables; no assay workflow, measurement diagram or relationship visualization is offered.",
-          "url": "https://culturebotai.github.io/AssayMech/"
+          "status": "present",
+          "note": "The sampled ontology concept displays its causal measurement graph as a labelled SVG figure. Chrome found six shapes in the diagram and the accompanying list presentation remained available.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "cross_mech_links": {
           "status": "present",
-          "note": "The operational assay records link specific CMMMech source records at recorded revisions. The Ax17 assay links iron and ferrihydrite records with the mechanism locator, experimental scope and the distinction between an Fe(II) endpoint and mineral identification.",
+          "note": "The published Ax17 assay retains two links to pinned CMMMech records. The relationship targets and their HTML template section match the earlier browser audit. The deployed source file matches the public manifest hash.",
           "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html#relationships"
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing page shows nine records: six ontology assay concepts and three operational assays. Its category counts are six microbial-characterization records and one each for bioaccumulation, bioprocessing and biotransformation, matching the manifest.",
+          "note": "The catalogue and manifest count ten records, including six ontology assay concepts and four operational assays. Seven are microbial-characterization records. Bioaccumulation, bioprocessing and biotransformation each contain one.",
           "url": "https://culturebotai.github.io/AssayMech/"
         },
         "category_browse": {
@@ -2185,8 +2197,8 @@
         },
         "downloads": {
           "status": "partial",
-          "note": "Every record offers its YAML and the footer links a corpus manifest, but the site does not link a bulk export containing all record content.",
-          "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html"
+          "note": "The catalase test concept offers an individual YAML download. The linked manifest inventories the record pages and source files. The published catalogue has no linked full-corpus export.",
+          "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
         },
         "schema_docs": {
           "status": "partial",
@@ -2195,12 +2207,12 @@
         },
         "license": {
           "status": "present",
-          "note": "Catalogue and record footers state CC-BY-4.0 for curated records and CC0 for original code and schemas, link both licence and data-rights notices, and retain upstream attribution. These agree with the repository LICENSE.",
+          "note": "The catalogue and sampled record footers state CC-BY-4.0 for curated data and CC0 for code and schemas, retain upstream attribution and link the licence. The served licence matches the Git blob at the deployed revision.",
           "url": "https://culturebotai.github.io/AssayMech/LICENSE.txt"
         },
         "build_provenance": {
           "status": "present",
-          "note": "Every page states the repository revision and corpus/schema SHA-256 stamps; the linked corpus manifest records the same deployed revision and per-file hashes.",
+          "note": "The catalogue and sampled record footers show the corpus and schema SHA-256 stamps and repository revision. The public corpus manifest identifies the same revision as the successful deployment.",
           "url": "https://culturebotai.github.io/AssayMech/site-manifest.json"
         },
         "theme_toggle": {
@@ -2210,15 +2222,17 @@
         },
         "responsive": {
           "status": "present",
-          "note": "The catalogue and all nine record pages have no document overflow at 390 pixels. Wide catalogue and history tables stay inside labelled, keyboard-focusable horizontal scroll regions.",
+          "note": "The catalogue and the catalase test concept fit a 390-pixel viewport on fresh loads. Their wide tables use a keyboard-focusable horizontal scroll region.",
           "url": "https://culturebotai.github.io/AssayMech/"
         },
         "load_failure": {
           "status": "not_applicable",
-          "note": "The catalogue and record content are server-rendered HTML. No fetch or XHR data requests occurred across the ten pages; blocking those request types left search functional, and all records remain accessible without JavaScript.",
+          "note": "The catalogue and catalase test concept loaded with no fetch or XHR requests. With both request types blocked, the catalogue still found the requested label. Its full listing also remained visible with JavaScript disabled.",
           "url": "https://culturebotai.github.io/AssayMech/"
         }
-      }
+      },
+      "checked_on": "2026-12-11",
+      "scope": "December 11 Pacific. The catalogue’s search script matches the preceding deployment. Chrome rechecked search, both facets, reset, zero and unfiltered counts, URL state, ten destinations, the no-JavaScript listing, the mobile concept and its new labelled diagram. Other record details use the December 10 measurements."
     }
   }
 }
