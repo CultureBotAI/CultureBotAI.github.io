@@ -1,0 +1,618 @@
+{
+  "measured_at": "2026-12-12T05:25:09.929Z",
+  "adapter": "taxon",
+  "canary": null,
+  "scope": "All 626,048 published taxon records",
+  "route": "/TaxonMech/pages/browse.html",
+  "refs": {
+    "baseline": "6eda22d06bbe7133713428ec9ffa7118d7e61d0b",
+    "candidate": "48ea6cce26c26d40566e0b3dd924add227c701d5"
+  },
+  "provenance": "Served resource buffers were checked against the immutable Git blobs.",
+  "browser": "159.0.8154.58",
+  "playwright": "1.62.1",
+  "node": "v22.16.0",
+  "os": "darwin 25.6.0 arm64",
+  "viewport": [
+    1280,
+    850
+  ],
+  "method": {
+    "repetitions_per_variant": 5,
+    "cache": "Fresh Chromium context per trial, no-store, service worker disabled. Paired batches prewarm server assets and alternate order.",
+    "compression": "Same loopback HTTP server, gzip level 6 for text and identity for previously compressed files.",
+    "firstResult": "First linked result in the DOM, including static HTML. Times are ms from navigationStart.",
+    "ready": "Visible native interactive controls and first result batch. Timings end at a DOM mutation checkpoint, before guaranteed paint.",
+    "bytes": "Encoded HTTP body sizes for the entire HTML shell plus same-origin resource responses complete by the milestone. Excludes headers, partial subresources, TLS and external traffic.",
+    "query": "Native input event to the expected cohort count, fully mounted linked first batch and expected first record URL. Async updates are polled at animation-frame resolution. Timings in milliseconds."
+  },
+  "resources": {
+    "baseline": {
+      "/TaxonMech/pages/browse.html": {
+        "path": "/TaxonMech/pages/browse.html",
+        "encoding": "gzip",
+        "bytes": 5977,
+        "sha256": "480cb95aa2c05d8cce75e65e5d5cc1e13080d12069851a7eec236974c590df2e",
+        "git_blob": "868f4e7309470573252fdbfc1e67573f7efa021c"
+      },
+      "/TaxonMech/pages/style.css": {
+        "path": "/TaxonMech/pages/style.css",
+        "encoding": "gzip",
+        "bytes": 3244,
+        "sha256": "45ababed923d4d4ad94b8eb00f2d1f7bc91f5e99ba17489a3e084a04613b9fae",
+        "git_blob": "f9083bfbe747823cbb156a4d9376d603aa74b76b"
+      },
+      "/TaxonMech/pages/theme-toggle.js": {
+        "path": "/TaxonMech/pages/theme-toggle.js",
+        "encoding": "gzip",
+        "bytes": 1442,
+        "sha256": "8b34063c7251d55e81f74da73bf8ac872f294bfab96acd7095036c7764af4f72",
+        "git_blob": "c7c687dde605032554e221eb3d4e2e2e15039536"
+      },
+      "/TaxonMech/pages/vendor/fflate-0.8.2.js": {
+        "path": "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+        "encoding": "gzip",
+        "bytes": 12562,
+        "sha256": "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf",
+        "git_blob": "6b817937c0865f2411956a6934491ba35edbf5f4"
+      },
+      "/TaxonMech/pages/compressed-data.js": {
+        "path": "/TaxonMech/pages/compressed-data.js",
+        "encoding": "gzip",
+        "bytes": 1000,
+        "sha256": "9e276c777fdb46dcca0f40edc5c55362481788f4c1a46c88d6f7e2a5a7b7038f",
+        "git_blob": "de399f9c8a65c6ffc16f29115341808448e50fcf"
+      },
+      "/TaxonMech/pages/taxon-browser.js": {
+        "path": "/TaxonMech/pages/taxon-browser.js",
+        "encoding": "gzip",
+        "bytes": 2122,
+        "sha256": "47390c58f4babc05a3e14bda8b4a1750ac05c700885b9ceb1ea99ec31fb0c065",
+        "git_blob": "6217a031933a2e33d02a73260ff375d575b5ca3b"
+      },
+      "/TaxonMech/pages/index.json.gz": {
+        "path": "/TaxonMech/pages/index.json.gz",
+        "encoding": "identity",
+        "bytes": 8028105,
+        "sha256": "ed283ae2b34a61197af783e51b0a20147be656649f14394e62615577e62677df",
+        "git_blob": "fac7d9ba7c625c7e4c51e665ea1c58a366eff224"
+      }
+    },
+    "candidate": {
+      "/TaxonMech/pages/browse.html": {
+        "path": "/TaxonMech/pages/browse.html",
+        "encoding": "gzip",
+        "bytes": 6994,
+        "sha256": "3365fa7ee2dfca2eb0e8dd1b82aa4d044eff6d7dedcf6905885db84f9f9a0742",
+        "git_blob": "7adb505ed3952d1cb104069e74dddf81afcb8087"
+      },
+      "/TaxonMech/pages/style.css": {
+        "path": "/TaxonMech/pages/style.css",
+        "encoding": "gzip",
+        "bytes": 3282,
+        "sha256": "b28e893e2c12b163f1289cd8051908f88eca8a04ea6d81f8294a6d8c25b67a44",
+        "git_blob": "aee7ce1d38800eaf0b8c1e82a69e5b31ce7a1df0"
+      },
+      "/TaxonMech/pages/theme-toggle.js": {
+        "path": "/TaxonMech/pages/theme-toggle.js",
+        "encoding": "gzip",
+        "bytes": 1442,
+        "sha256": "8b34063c7251d55e81f74da73bf8ac872f294bfab96acd7095036c7764af4f72",
+        "git_blob": "c7c687dde605032554e221eb3d4e2e2e15039536"
+      },
+      "/TaxonMech/pages/vendor/fflate-0.8.2.js": {
+        "path": "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+        "encoding": "gzip",
+        "bytes": 12562,
+        "sha256": "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf",
+        "git_blob": "6b817937c0865f2411956a6934491ba35edbf5f4"
+      },
+      "/TaxonMech/pages/record-facets.css": {
+        "path": "/TaxonMech/pages/record-facets.css",
+        "encoding": "gzip",
+        "bytes": 450,
+        "sha256": "b0d2e6051703fb8c661b6f4bb123fff94c43fa96c600f7a39e36b2a40f4fff2f",
+        "git_blob": "4bc5232dfb40c18a9a934d427f60fcf2eda4e354"
+      },
+      "/TaxonMech/pages/compressed-data.js": {
+        "path": "/TaxonMech/pages/compressed-data.js",
+        "encoding": "gzip",
+        "bytes": 1000,
+        "sha256": "9e276c777fdb46dcca0f40edc5c55362481788f4c1a46c88d6f7e2a5a7b7038f",
+        "git_blob": "de399f9c8a65c6ffc16f29115341808448e50fcf"
+      },
+      "/TaxonMech/pages/record-facets.js": {
+        "path": "/TaxonMech/pages/record-facets.js",
+        "encoding": "gzip",
+        "bytes": 1721,
+        "sha256": "5e2b15e4652fcb191c5feee82ea6d15a80a48d18ec322671ca6e2aae59b82f5b",
+        "git_blob": "ffdc3ad63bbdc71b2e3941aaaf60d170f92d6bc0"
+      },
+      "/TaxonMech/pages/taxon-browser.js": {
+        "path": "/TaxonMech/pages/taxon-browser.js",
+        "encoding": "gzip",
+        "bytes": 2830,
+        "sha256": "0a840af2146b191f2f1b2b9863bc5d50dfd9d3ae5a3fbb5caf0dc1d192a12dba",
+        "git_blob": "1cca3c02dcfc429f6ac1e2ec9c9c0aaac8f162ef"
+      },
+      "/TaxonMech/pages/index.json.gz": {
+        "path": "/TaxonMech/pages/index.json.gz",
+        "encoding": "identity",
+        "bytes": 8107048,
+        "sha256": "013531f124dc754dabe4b66a659d32e9470b06cbd9fd9f452564df2ac5bb4b75",
+        "git_blob": "a0bcb7177a020b6ef3e67cec9cb34eece11dafa9"
+      }
+    }
+  },
+  "trials": [
+    {
+      "round": 1,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 22.5,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js"
+        ],
+        "bytes": 24225
+      },
+      "ready": {
+        "ms": 756,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8054452
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 39.8,
+          "toNextFrame": 39.9
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 40.4,
+          "toNextFrame": 40.5
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 22.5,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/compressed-data.js"
+        ],
+        "bytes": 25730
+      },
+      "ready": {
+        "ms": 761.3,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/record-facets.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8137329
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 39.3,
+          "toNextFrame": 39.4
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 47.1,
+          "toNextFrame": 47.3
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 19.7,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/record-facets.js",
+          "/TaxonMech/pages/taxon-browser.js"
+        ],
+        "bytes": 30281
+      },
+      "ready": {
+        "ms": 781.2,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/record-facets.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8137329
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 40.3,
+          "toNextFrame": 40.4
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 47,
+          "toNextFrame": 47.1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 18.9,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js"
+        ],
+        "bytes": 24225
+      },
+      "ready": {
+        "ms": 746.6,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8054452
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 39.6,
+          "toNextFrame": 39.6
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 40.6,
+          "toNextFrame": 40.7
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 19,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js"
+        ],
+        "bytes": 23225
+      },
+      "ready": {
+        "ms": 740.8,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8054452
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 36.9,
+          "toNextFrame": 37
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 41,
+          "toNextFrame": 41.3
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 14.4,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.css"
+        ],
+        "bytes": 25730
+      },
+      "ready": {
+        "ms": 749.2,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/record-facets.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8137329
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 38.9,
+          "toNextFrame": 39
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 46.7,
+          "toNextFrame": 46.7
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 19.1,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/theme-toggle.js"
+        ],
+        "bytes": 12168
+      },
+      "ready": {
+        "ms": 790.8,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/record-facets.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8137329
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 43,
+          "toNextFrame": 43
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 50.5,
+          "toNextFrame": 50.6
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 18.8,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js"
+        ],
+        "bytes": 10663
+      },
+      "ready": {
+        "ms": 772,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8054452
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 40.4,
+          "toNextFrame": 40.6
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 40.6,
+          "toNextFrame": 40.8
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 17.7,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js"
+        ],
+        "bytes": 23225
+      },
+      "ready": {
+        "ms": 752.1,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8054452
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 38,
+          "toNextFrame": 38.1
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 40.9,
+          "toNextFrame": 41
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 21.4,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/record-facets.css"
+        ],
+        "bytes": 12168
+      },
+      "ready": {
+        "ms": 782.2,
+        "bodies": [
+          "/TaxonMech/pages/browse.html",
+          "/TaxonMech/pages/style.css",
+          "/TaxonMech/pages/theme-toggle.js",
+          "/TaxonMech/pages/record-facets.css",
+          "/TaxonMech/pages/vendor/fflate-0.8.2.js",
+          "/TaxonMech/pages/compressed-data.js",
+          "/TaxonMech/pages/record-facets.js",
+          "/TaxonMech/pages/taxon-browser.js",
+          "/TaxonMech/pages/index.json.gz"
+        ],
+        "bytes": 8137329
+      },
+      "queries": [
+        {
+          "value": "NCBITaxon:3796088",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3796088",
+          "toMatchingDOM": 43.5,
+          "toNextFrame": 43.6
+        },
+        {
+          "value": "NCBITaxon:3",
+          "matched": 86718,
+          "renderedRows": 200,
+          "firstHref": "/TaxonMech/pages/taxon.html?id=NCBITaxon:3879924",
+          "toMatchingDOM": 49.3,
+          "toNextFrame": 49.6
+        }
+      ]
+    }
+  ]
+}

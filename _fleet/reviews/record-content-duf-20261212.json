@@ -1,0 +1,569 @@
+{
+  "measured_at": "2026-12-12T05:24:47.510Z",
+  "adapter": "duf",
+  "canary": null,
+  "scope": "All 8,296 published family records",
+  "route": "/DUFMech/pages/index.html",
+  "refs": {
+    "baseline": "949a82228cd25b2d03fbc6616860b79c849d743a",
+    "candidate": "882aeb62b8816304ce418b47468d714541348020"
+  },
+  "provenance": "Served resource buffers were checked against the immutable Git blobs.",
+  "browser": "159.0.8154.58",
+  "playwright": "1.62.1",
+  "node": "v22.16.0",
+  "os": "darwin 25.6.0 arm64",
+  "viewport": [
+    1280,
+    850
+  ],
+  "method": {
+    "repetitions_per_variant": 5,
+    "cache": "Fresh Chromium context per trial, no-store, service worker disabled. Paired batches prewarm server assets and alternate order.",
+    "compression": "Same loopback HTTP server, gzip level 6 for text and identity for previously compressed files.",
+    "firstResult": "First linked result in the DOM, including static HTML. Times are ms from navigationStart.",
+    "ready": "Visible native interactive controls and first result batch. Timings end at a DOM mutation checkpoint, before guaranteed paint.",
+    "bytes": "Encoded HTTP body sizes for the entire HTML shell plus same-origin resource responses complete by the milestone. Excludes headers, partial subresources, TLS and external traffic.",
+    "query": "Native input event to the expected cohort count, fully mounted linked first batch and expected first record URL. Async updates are polled at animation-frame resolution. Timings in milliseconds."
+  },
+  "resources": {
+    "baseline": {
+      "/DUFMech/pages/index.html": {
+        "path": "/DUFMech/pages/index.html",
+        "encoding": "gzip",
+        "bytes": 9169,
+        "sha256": "8db30ad1811a98231a2d09f91116c801fd49afbc612fc2c337ef835da2117a24",
+        "git_blob": "fff181950d96c49b70ef0535fa2b612eff84d4d1"
+      },
+      "/DUFMech/pages/theme.js": {
+        "path": "/DUFMech/pages/theme.js",
+        "encoding": "gzip",
+        "bytes": 469,
+        "sha256": "f294d352cdc6a20bc731056760c9b768c5d671203033cbddd006bf552a79d225",
+        "git_blob": "20e1173b5ba51596ab0412357676788850def781"
+      },
+      "/DUFMech/pages/style.css": {
+        "path": "/DUFMech/pages/style.css",
+        "encoding": "gzip",
+        "bytes": 2554,
+        "sha256": "b2ff735c6b58812b89d2a6368f4631dda2ecb2854240546bd7bb2b5a13ff4815",
+        "git_blob": "3ed72f40804ed49e36d15d3f8074b21bc9c847be"
+      },
+      "/DUFMech/pages/dashboard.js": {
+        "path": "/DUFMech/pages/dashboard.js",
+        "encoding": "gzip",
+        "bytes": 7006,
+        "sha256": "442c2c6ab87d4aacae701e3aea953eb09a309068357f0a1ff6108552f327bc96",
+        "git_blob": "ebcb3d1d1ebdb114a4338ecd8dbad1cbc9f01c6f"
+      },
+      "/DUFMech/pages/catalogue.json": {
+        "path": "/DUFMech/pages/catalogue.json",
+        "encoding": "gzip",
+        "bytes": 221560,
+        "sha256": "1c0df3f3feb91b830283a7b4b2c86549ffe3958feedfd8bec77d31d99357ba60",
+        "git_blob": "a47179428203daa01c5bf9e527a34677bd3d3bc0"
+      }
+    },
+    "candidate": {
+      "/DUFMech/pages/index.html": {
+        "path": "/DUFMech/pages/index.html",
+        "encoding": "gzip",
+        "bytes": 9673,
+        "sha256": "f73fa1b19e9529afd195b85c4cc47e519a90998f7f87cced2261322315052a7a",
+        "git_blob": "30eae62352ea60f5990aeebfc0a949c22258474d"
+      },
+      "/DUFMech/pages/theme.js": {
+        "path": "/DUFMech/pages/theme.js",
+        "encoding": "gzip",
+        "bytes": 469,
+        "sha256": "f294d352cdc6a20bc731056760c9b768c5d671203033cbddd006bf552a79d225",
+        "git_blob": "20e1173b5ba51596ab0412357676788850def781"
+      },
+      "/DUFMech/pages/style.css": {
+        "path": "/DUFMech/pages/style.css",
+        "encoding": "gzip",
+        "bytes": 2619,
+        "sha256": "ba07a525d2f65e6319a04a15cdd01b16c6e7d88fa399593e9a21c78e464702ac",
+        "git_blob": "e93be7a993ffe3b60d08793eaa5f0a518bc7a3f5"
+      },
+      "/DUFMech/pages/record-facets.css": {
+        "path": "/DUFMech/pages/record-facets.css",
+        "encoding": "gzip",
+        "bytes": 450,
+        "sha256": "b0d2e6051703fb8c661b6f4bb123fff94c43fa96c600f7a39e36b2a40f4fff2f",
+        "git_blob": "4bc5232dfb40c18a9a934d427f60fcf2eda4e354"
+      },
+      "/DUFMech/pages/record-facets.js": {
+        "path": "/DUFMech/pages/record-facets.js",
+        "encoding": "gzip",
+        "bytes": 1721,
+        "sha256": "5e2b15e4652fcb191c5feee82ea6d15a80a48d18ec322671ca6e2aae59b82f5b",
+        "git_blob": "ffdc3ad63bbdc71b2e3941aaaf60d170f92d6bc0"
+      },
+      "/DUFMech/pages/dashboard.js": {
+        "path": "/DUFMech/pages/dashboard.js",
+        "encoding": "gzip",
+        "bytes": 7459,
+        "sha256": "6beed67af2fb0b2b62425503a403e56704b8dd9d983e0361e73561a6b29d6af2",
+        "git_blob": "60022bed1859393e30e87de5a707bf4a3da8a134"
+      },
+      "/DUFMech/pages/catalogue.json": {
+        "path": "/DUFMech/pages/catalogue.json",
+        "encoding": "gzip",
+        "bytes": 224643,
+        "sha256": "9b104f96b5a6cc60148b201a358d995512b2a75549f3f4c1f69c59f5eeca5bf8",
+        "git_blob": "b0990f18fa29909e0aed63ac9258b549bbd9b368"
+      }
+    }
+  },
+  "trials": [
+    {
+      "round": 1,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 15.4,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 19198
+      },
+      "ready": {
+        "ms": 86.8,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 240758
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 3.1,
+          "toNextFrame": 3.2
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 6.1,
+          "toNextFrame": 13.9
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 17.7,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 22391
+      },
+      "ready": {
+        "ms": 90.2,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 247034
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 3.5,
+          "toNextFrame": 15.5
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 8,
+          "toNextFrame": 14.5
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 15.3,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 22391
+      },
+      "ready": {
+        "ms": 91.4,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 247034
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 3.7,
+          "toNextFrame": 6.8
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 8.2,
+          "toNextFrame": 13.6
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 14.1,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 19198
+      },
+      "ready": {
+        "ms": 83.9,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 240758
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 2.9,
+          "toNextFrame": 12.4
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 6.3,
+          "toNextFrame": 14.9
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 17.3,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 19198
+      },
+      "ready": {
+        "ms": 89.1,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 240758
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 3,
+          "toNextFrame": 6.7
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 6.1,
+          "toNextFrame": 14.5
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 18.3,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 22391
+      },
+      "ready": {
+        "ms": 97.3,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 247034
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 3.9,
+          "toNextFrame": 3.9
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 8.3,
+          "toNextFrame": 11.7
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 19,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.js"
+        ],
+        "bytes": 14932
+      },
+      "ready": {
+        "ms": 99,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 247034
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 3.8,
+          "toNextFrame": 14.2
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 7.7,
+          "toNextFrame": 15.2
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 17.9,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 19198
+      },
+      "ready": {
+        "ms": 94.5,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 240758
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 2.8,
+          "toNextFrame": 6.2
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 6.2,
+          "toNextFrame": 15.2
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 29.5,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css"
+        ],
+        "bytes": 12192
+      },
+      "ready": {
+        "ms": 100.2,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 240758
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 2.9,
+          "toNextFrame": 9.5
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 6.4,
+          "toNextFrame": 13.2
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 18.7,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js"
+        ],
+        "bytes": 22391
+      },
+      "ready": {
+        "ms": 101,
+        "bodies": [
+          "/DUFMech/pages/index.html",
+          "/DUFMech/pages/theme.js",
+          "/DUFMech/pages/style.css",
+          "/DUFMech/pages/record-facets.css",
+          "/DUFMech/pages/record-facets.js",
+          "/DUFMech/pages/dashboard.js",
+          "/DUFMech/pages/catalogue.json"
+        ],
+        "bytes": 247034
+      },
+      "queries": [
+        {
+          "value": "PF28257",
+          "matched": 1,
+          "renderedRows": 1,
+          "firstHref": "/DUFMech/pages/families/PF28257.html",
+          "toMatchingDOM": 4.1,
+          "toNextFrame": 4.1
+        },
+        {
+          "value": "DUF",
+          "matched": 6532,
+          "renderedRows": 50,
+          "firstHref": "/DUFMech/pages/families/PF04149.html",
+          "toMatchingDOM": 7.5,
+          "toNextFrame": 11.8
+        }
+      ]
+    }
+  ]
+}

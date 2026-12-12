@@ -1,0 +1,700 @@
+{
+  "measured_at": "2026-12-12T05:31:01.638Z",
+  "adapter": "proteintraits",
+  "canary": null,
+  "scope": "First 60 of 64 STRUCT_ARCHITECTURE records and two searches within that category. Both releases contain 429,421 records.",
+  "route": "/proteintraitsmech/browse.html#cat=STRUCT_ARCHITECTURE",
+  "refs": {
+    "baseline": "9417f9784445fd6683823daeadc3565e34161644",
+    "candidate": "dd9e6d558502f8dd0cb3d28cd63c0673c2957603"
+  },
+  "provenance": {
+    "baseline": {
+      "browserCommit": "9417f9784445fd6683823daeadc3565e34161644",
+      "publicDataRoot": "https://culturebotai.github.io/proteintraitsmech/data/",
+      "files": {
+        "facets.json": "9769edc12044ae4a9cc171921cf49eb768dad1529964f7a373fab6cb304bd521",
+        "records.STRUCTURE.STRUCT_ARCHITECTURE.json": "9eaaead468e17f4d9bd8e433371a4cd1054fe9c5ebbe7823a3bdfc7c650c5d28"
+      }
+    },
+    "candidate": {
+      "browserCommit": "dd9e6d558502f8dd0cb3d28cd63c0673c2957603",
+      "sourceTraitsTree": "47eda43e45c40963b11bf06e3a940b2b99a0c768",
+      "files": {
+        "facets.json": "b4f75ccb357d3ddab95f8b5f0771e8a188f7fbc99b8322915107abdb2b71586e",
+        "records.STRUCTURE.STRUCT_ARCHITECTURE.json": "5ead87893094e7d5a24f0232926b716589a428c5abb9941dd08e661047fabd9f"
+      }
+    }
+  },
+  "browser": "159.0.8154.58",
+  "playwright": "1.62.1",
+  "node": "v22.16.0",
+  "os": "darwin 25.6.0 arm64",
+  "viewport": [
+    1280,
+    850
+  ],
+  "method": {
+    "repetitions_per_variant": 5,
+    "cache": "Fresh Chromium context per trial, no-store, service worker disabled. Paired batches prewarm server assets and alternate order.",
+    "compression": "Same loopback HTTP server, gzip level 6 for text and identity for previously compressed files.",
+    "firstResult": "First linked result in the DOM, including static HTML. Times are ms from navigationStart.",
+    "ready": "Visible native interactive controls and first result batch. Timings end at a DOM mutation checkpoint, before guaranteed paint.",
+    "bytes": "Encoded HTTP body sizes for the entire HTML shell plus same-origin resource responses complete by the milestone. Excludes headers, partial subresources, TLS and external traffic.",
+    "query": "Native input event to the expected cohort count, fully mounted linked first batch and expected first record URL. Async updates are polled at animation-frame resolution. Timings in milliseconds."
+  },
+  "resources": {
+    "baseline": {
+      "/proteintraitsmech/browse.html": {
+        "path": "/proteintraitsmech/browse.html",
+        "encoding": "gzip",
+        "bytes": 1241,
+        "sha256": "850d1c9e1733ae12413928888381e883b3f4448adf655bed655cd0198ddf28a5",
+        "git_blob": "c5b3db6071a8c3eb6e710dbe242cfb17020c83fe"
+      },
+      "/proteintraitsmech/browse.css": {
+        "path": "/proteintraitsmech/browse.css",
+        "encoding": "gzip",
+        "bytes": 4991,
+        "sha256": "ace15226ea3724839ae5935beb5d8ec8fd75347a58dd40862777d843b048419a",
+        "git_blob": "437386cb17fe9d6aa8792fb70177c25256649ab7"
+      },
+      "/proteintraitsmech/shard-selection.js": {
+        "path": "/proteintraitsmech/shard-selection.js",
+        "encoding": "gzip",
+        "bytes": 992,
+        "sha256": "852794f17f48d2fa593a3203784864dffc21155eb95a93bbe228595e9a425c7c",
+        "git_blob": "ba3bfa7ab5d6bfa330a4706fe663159aa6ceab7d"
+      },
+      "/proteintraitsmech/facet-counts.js": {
+        "path": "/proteintraitsmech/facet-counts.js",
+        "encoding": "gzip",
+        "bytes": 2401,
+        "sha256": "17dcbd328939420e139e90c638d69a1ddf8e1c69c9381dd4b247bc3d82af04b6",
+        "git_blob": "443df25e0670d830acbe6d336fbfc502d4446086"
+      },
+      "/proteintraitsmech/theme-toggle.js": {
+        "path": "/proteintraitsmech/theme-toggle.js",
+        "encoding": "gzip",
+        "bytes": 1442,
+        "sha256": "8b34063c7251d55e81f74da73bf8ac872f294bfab96acd7095036c7764af4f72",
+        "git_blob": "c7c687dde605032554e221eb3d4e2e2e15039536"
+      },
+      "/proteintraitsmech/browse.js": {
+        "path": "/proteintraitsmech/browse.js",
+        "encoding": "gzip",
+        "bytes": 20467,
+        "sha256": "e7ced47fc3de74193f8c9ae9f5d893aaab2a0aace3fe5d58cb705f4a575692f5",
+        "git_blob": "4a8bc7306b890af8b240701ad1c01a2df59b640c"
+      },
+      "/proteintraitsmech/data/facets.json": {
+        "path": "/proteintraitsmech/data/facets.json",
+        "encoding": "gzip",
+        "bytes": 4477,
+        "sha256": "9769edc12044ae4a9cc171921cf49eb768dad1529964f7a373fab6cb304bd521",
+        "git_blob": "e726fff5266f7459e96a9e05e36d04bcc3665777"
+      },
+      "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json": {
+        "path": "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json",
+        "encoding": "gzip",
+        "bytes": 1643,
+        "sha256": "9eaaead468e17f4d9bd8e433371a4cd1054fe9c5ebbe7823a3bdfc7c650c5d28",
+        "git_blob": "7e230e08a88c6fe86e25398e6f2808763102c0f7"
+      }
+    },
+    "candidate": {
+      "/proteintraitsmech/browse.html": {
+        "path": "/proteintraitsmech/browse.html",
+        "encoding": "gzip",
+        "bytes": 1286,
+        "sha256": "d1a492b818e7ef9b4c7eaa8142c3867ccf53ba1769f31672c2b185f66193275a",
+        "git_blob": "1150df1fd73eb7a58a44ac1a7d1c36b596c78fc6"
+      },
+      "/proteintraitsmech/browse.css": {
+        "path": "/proteintraitsmech/browse.css",
+        "encoding": "gzip",
+        "bytes": 5122,
+        "sha256": "4606ab19ce021a533f685c4b60eac21a1a01dc65d0ea9b08bc30f05cd730f057",
+        "git_blob": "b870001a1aeca500576715bd25d73c3e1aa02682"
+      },
+      "/proteintraitsmech/record-content/record-facets.css": {
+        "path": "/proteintraitsmech/record-content/record-facets.css",
+        "encoding": "gzip",
+        "bytes": 450,
+        "sha256": "b0d2e6051703fb8c661b6f4bb123fff94c43fa96c600f7a39e36b2a40f4fff2f",
+        "git_blob": "4bc5232dfb40c18a9a934d427f60fcf2eda4e354"
+      },
+      "/proteintraitsmech/shard-selection.js": {
+        "path": "/proteintraitsmech/shard-selection.js",
+        "encoding": "gzip",
+        "bytes": 992,
+        "sha256": "852794f17f48d2fa593a3203784864dffc21155eb95a93bbe228595e9a425c7c",
+        "git_blob": "ba3bfa7ab5d6bfa330a4706fe663159aa6ceab7d"
+      },
+      "/proteintraitsmech/record-content/record-facets.js": {
+        "path": "/proteintraitsmech/record-content/record-facets.js",
+        "encoding": "gzip",
+        "bytes": 1721,
+        "sha256": "5e2b15e4652fcb191c5feee82ea6d15a80a48d18ec322671ca6e2aae59b82f5b",
+        "git_blob": "ffdc3ad63bbdc71b2e3941aaaf60d170f92d6bc0"
+      },
+      "/proteintraitsmech/facet-counts.js": {
+        "path": "/proteintraitsmech/facet-counts.js",
+        "encoding": "gzip",
+        "bytes": 2419,
+        "sha256": "24455f9f6b220f09c3c1a73ed6148c4625e5ffb5830d8263e9dbff5b1e75cac7",
+        "git_blob": "0aa093564df023bee7058f6cb635fdfd43da8451"
+      },
+      "/proteintraitsmech/theme-toggle.js": {
+        "path": "/proteintraitsmech/theme-toggle.js",
+        "encoding": "gzip",
+        "bytes": 1442,
+        "sha256": "8b34063c7251d55e81f74da73bf8ac872f294bfab96acd7095036c7764af4f72",
+        "git_blob": "c7c687dde605032554e221eb3d4e2e2e15039536"
+      },
+      "/proteintraitsmech/browse.js": {
+        "path": "/proteintraitsmech/browse.js",
+        "encoding": "gzip",
+        "bytes": 21848,
+        "sha256": "749af39c8ba8bf64b12017f082a4e3e137528d0b5f3a9644abb642ec6807e36c",
+        "git_blob": "2fb17d2cbd4a89fbc7790cfa6bb1f00274420f03"
+      },
+      "/proteintraitsmech/data/facets.json": {
+        "path": "/proteintraitsmech/data/facets.json",
+        "encoding": "gzip",
+        "bytes": 8108,
+        "sha256": "b4f75ccb357d3ddab95f8b5f0771e8a188f7fbc99b8322915107abdb2b71586e",
+        "git_blob": "2cdde3aa71a484ad29addda83b425513b10b6158"
+      },
+      "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json": {
+        "path": "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json",
+        "encoding": "gzip",
+        "bytes": 1658,
+        "sha256": "5ead87893094e7d5a24f0232926b716589a428c5abb9941dd08e661047fabd9f",
+        "git_blob": "51793de42ebe10090fd04f49158e8019abbe05a1"
+      }
+    }
+  },
+  "trials": [
+    {
+      "round": 1,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 67.7,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "ready": {
+        "ms": 73.4,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 140.4,
+          "toNextFrame": 155.2
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 133,
+          "toNextFrame": 148.4
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 73.2,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "ready": {
+        "ms": 79.4,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 140,
+          "toNextFrame": 153.5
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 133.7,
+          "toNextFrame": 147
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 69.5,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "ready": {
+        "ms": 75.3,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 139.8,
+          "toNextFrame": 153.3
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 133.2,
+          "toNextFrame": 148.1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 64.7,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "ready": {
+        "ms": 68.5,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 129.2,
+          "toNextFrame": 143.8
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 132.9,
+          "toNextFrame": 147.1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 70.1,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "ready": {
+        "ms": 74.1,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 128.4,
+          "toNextFrame": 142.5
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 132.8,
+          "toNextFrame": 149.7
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 73.5,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "ready": {
+        "ms": 79.5,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 126.2,
+          "toNextFrame": 137.6
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 133.3,
+          "toNextFrame": 147.8
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 69.3,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "ready": {
+        "ms": 75,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 129.4,
+          "toNextFrame": 144.4
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 132,
+          "toNextFrame": 148.5
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 73.7,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "ready": {
+        "ms": 77.4,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 126.3,
+          "toNextFrame": 140.9
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 134.1,
+          "toNextFrame": 148.7
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "variant": "baseline",
+      "firstResult": {
+        "ms": 68,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "ready": {
+        "ms": 72.1,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 37654
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 129.7,
+          "toNextFrame": 145.9
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 131.8,
+          "toNextFrame": 147.1
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "variant": "candidate",
+      "firstResult": {
+        "ms": 71.4,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "ready": {
+        "ms": 77.6,
+        "bodies": [
+          "/proteintraitsmech/browse.html",
+          "/proteintraitsmech/browse.css",
+          "/proteintraitsmech/record-content/record-facets.css",
+          "/proteintraitsmech/shard-selection.js",
+          "/proteintraitsmech/facet-counts.js",
+          "/proteintraitsmech/record-content/record-facets.js",
+          "/proteintraitsmech/theme-toggle.js",
+          "/proteintraitsmech/browse.js",
+          "/proteintraitsmech/data/facets.json",
+          "/proteintraitsmech/data/records.STRUCTURE.STRUCT_ARCHITECTURE.json"
+        ],
+        "bytes": 45046
+      },
+      "queries": [
+        {
+          "value": "CATH:",
+          "matched": 43,
+          "renderedRows": 43,
+          "firstHref": "/proteintraitsmech/browse.html#record=CATH%3A1.10",
+          "toMatchingDOM": 126.3,
+          "toNextFrame": 139.2
+        },
+        {
+          "value": "ECOD:",
+          "matched": 21,
+          "renderedRows": 21,
+          "firstHref": "/proteintraitsmech/browse.html#record=ECOD%3AA.a-b-barrels",
+          "toMatchingDOM": 133.3,
+          "toNextFrame": 148.7
+        }
+      ]
+    }
+  ]
+}
