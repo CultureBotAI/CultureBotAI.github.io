@@ -10,6 +10,8 @@ This is a feature of individual Mech catalogues. The existing X-Mech directory r
 - Measure each candidate on the full catalogue release. Select a short set, usually three to six, that splits the catalogue into useful groups. A rare feature can earn a slot if people seek it out. Leave invariant fields out of the strip. Keep the chosen order and meaning stable for that release across searches, filters, sorts and pages.
 - The Mech owns the data predicate, human-readable label and evidence in the detail view. Use a versioned profile with stable keys and explicit state rules. Build or index each record’s states once and feed both the filter and the card from them. On sharded sites, include these states in the search index or its compact sidecar. Fetching every detail page merely to fill its cells would make corpus-wide filtering unreliable.
 
+Use the second implementation to extract the reusable parts into CLAW: the ordered feature and state format, the visual strip, and fixtures for matching several positive and negative constraints. The native browser keeps its index, search, pagination and record predicates. A common fixture should give the same matching record IDs in a server-rendered table and a sharded card browser.
+
 | State | Example | Filter behaviour |
 |---|---|---|
 | Recorded | At least one qualifying citation appears on the record. | Matches “Recorded”. |
@@ -40,7 +42,7 @@ The 16 corpus catalogues expose different kinds of material. These are candidate
 | CellStructureMech, TraitMech | Check illustrations or evidence in a structure entry and synonyms or cross-references in a trait entry. In either catalogue, count a displayed diagram separately from a native graph field. |
 | AntibioticMech, NaturalProductMech | Check chemical depictions, cited sources and record cross-references. A depiction that appears on every card has little value as a filter. |
 | DUFMech, ProteinTraitsMech | For families, check linked datasets and documented assertions. For protein traits, consider linked domains, cited evidence and available diagrams. Determine these from a complete index or explicit assessment status. |
-| PathwayMech | The pilot selects four varying fields: a PMID or DOI publication identifier, a protein participant, a detailed reaction mechanism and a gene cluster. At the baseline, 321 of 330 records have protein participants, one has a detailed reaction mechanism, and four have gene clusters. All 330 have curated edges, so that legacy filter stays out of the strip. A protein participant may be identified by its type or accession and does not establish the availability of a sequence. |
+| PathwayMech | The pilot selects four varying fields. Of 330 records, 211 list a PMID or DOI publication identifier, 321 have protein participants, one has a detailed reaction mechanism, and four have biosynthetic gene clusters. All 330 have curated edges, so that legacy filter stays out of the strip. Participants can qualify by type or accession. Sequence availability is a separate property. [Working pilot and checks](https://github.com/CultureBotAI/PathwayMech/pull/903) |
 
 EdgeMech’s public sample browser would need an occurrence-specific profile for provenance and review. ScaleupMech can define its profile when it has curated entries to browse. GapMech can do so when it publishes a catalogue. [Scope of the 19-Mech audit](README.md)
 
