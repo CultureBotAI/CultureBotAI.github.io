@@ -28,18 +28,22 @@ def inspect(page, snapshot):
         name = tr.findtext("th")
         if name in counts or name not in snapshot["mechs"]:
             raise ValueError(f"Unexpected or repeated repository row: {name}")
-        cells = tr.findall("td/i")
+        cells = tr.findall("td")
         if len(cells) != len(columns):
             raise ValueError(f"Unexpected cell count for {name}: {len(cells)}")
         counts[name] = Counter()
         for column, heading, cell in zip(columns, headings[1:], cells):
+            markers = cell.findall("i")
+            if len(markers) != 1:
+                raise ValueError(f"Expected one status marker in {name}/{column}")
+            marker = markers[0]
             declaration = snapshot["mechs"][name]["capabilities"][column]
-            status = statuses[cell.attrib["class"]]
+            status = statuses[marker.attrib["class"]]
             label = f"{heading}: {status.replace('_', ' ')}"
             if reason := declaration.get("reason", "").strip():
                 label += ". " + reason
             if status != declaration["status"] or any(
-                cell.get(attr) != label for attr in ("title", "aria-label")
+                marker.get(attr) != label for attr in ("title", "aria-label")
             ):
                 raise ValueError(f"Published status or explanation differs for {name}/{column}")
             counts[name][status] += 1
