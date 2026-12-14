@@ -38,6 +38,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         before = deepcopy(self.inputs)
         page = self.render()
         self.assertIn('data-infrastructure="EdgeMech"', page)
+        self.assertIn("[EdgeMech](#shared-curation-infrastructure)", page)
         self.assertIn('<tr><th scope="row">EdgeMech</th>', page)
         self.assertIn("The manifest also declares one infrastructure member: EdgeMech.", page)
         site = self.infrastructure["members"]["EdgeMech"]["site"]
@@ -73,6 +74,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn("16 public CLAW members", page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertIn("All rows in the support matrix have a manifest declaration.", page)
+        self.assertNotIn("[EdgeMech](#shared-curation-infrastructure)", page)
 
     def test_omitted_infrastructure_representation_still_fails_closed(self):
         self.infrastructure["members"] = {}

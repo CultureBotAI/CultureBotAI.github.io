@@ -545,7 +545,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     # fail unless explicitly represented as infrastructure or a corpus.
     names = (set(ORDER) | members) - infrastructure_names
     matrix_names = names | infrastructure_names
-    directory_only = {name for name, url in DIRECTORY_LINKS.values()}
+    directory_only = {name for name, _ in DIRECTORY_LINKS.values()}
     if directory_only & matrix_names:
         raise ValueError("Move newly admitted projects out of the directory-only list")
     badges = re.findall(r"<!--FLEET_BADGE:([^>]+)-->", template)
@@ -629,6 +629,10 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     tokens = {
         "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | directory_only)),
         "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
+        "<!--FLEET_INFRASTRUCTURE_INTRO-->": (
+            " Shared curation infrastructure includes "
+            + ", ".join(f"[{name}](#shared-curation-infrastructure)" for name in sorted(infrastructure_names))
+            + "." if infrastructure_names else ""),
         "<!--FLEET_COUNT-->": str(len(names)),
         "<!--FLEET_COUNT_WORD-->": number_word(len(names)),
         "<!--FLEET_RECORDS_TOTAL-->": f"{sum(counts.values()):,}",

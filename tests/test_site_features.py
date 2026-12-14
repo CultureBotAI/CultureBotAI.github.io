@@ -143,12 +143,16 @@ class SiteFeatureTests(unittest.TestCase):
     def test_public_directory_links_do_not_present_the_corpus_count_as_the_fleet(self):
         count = len(self.names)
         count_pattern = rf"(?:{count}|{number_word(count)})"
-        for filename in ("index.md", "resources.md", "research.md", "_includes/footer.html"):
+        recent_pages = ("culturemech.md", "communitymech.md", "mediaingredientmech.md")
+        for filename in ("index.md", "resources.md", "research.md", "_includes/footer.html",
+                         "microgrowagents.md", *recent_pages):
             with self.subTest(filename=filename):
                 source = (ROOT / filename).read_text()
                 self.assertRegex(source, r'\[X-Mech directory\]\(/mechs/\)|/mechs/[^>\n]*>X-Mech directory')
                 self.assertNotRegex(source, rf"(?i)\ball {count_pattern}\s*(?:Mechs?\b|members\b|&rarr;)")
                 self.assertNotRegex(source, rf"(?i)\b(?:fleet|suite) of {count_pattern}\b(?! corpus projects)")
+                if filename in recent_pages:
+                    self.assertIn("[recent additions across the corpus catalogues](/mechs/#recent-additions)", source)
 
     def test_every_judged_site_is_linked_wherever_the_suite_is_listed(self):
         # #404, #425, #476: a Mech the table judges as a website has that site in

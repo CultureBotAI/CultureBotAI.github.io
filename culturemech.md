@@ -30,7 +30,7 @@ Five most recently added merged canonical media in the pinned repository snapsho
 4. **[METHANOCORPUSCULUM AGGREGANS MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/methanocorpusculum_aggregans_medium_jcm_1422.yaml)** (`CultureMech:015916`, added 2026-10-22)
 5. **[MODIFIED UREAPLASMA MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/modified_ureaplasma_medium.yaml)** (`CultureMech:015917`, added 2026-10-22)
 
-See recent additions across all 16 Mechs on the [X-Mech Suite overview](/mechs/#recent-additions).
+Browse [recent additions across the corpus catalogues](/mechs/#recent-additions).
 
 ## Data Architecture
 
@@ -100,7 +100,7 @@ For one recipe, use `just gen-page data/normalized_yaml/bacterial/lb_medium.yaml
 
 ## Related Tools
 
-- **[X-Mech Suite overview](/mechs/)** - All sixteen Mechs, their shared vocabulary and cross-references, and the culturebotai-claw orchestrator
+- **[X-Mech directory](/mechs/)** - Browse the public projects, their shared vocabularies and links between records.
 - **[HabitatMech](https://culturebotai.github.io/HabitatMech/)** - Habitats harmonized from GOLD, BacDive, PREGO and Madin et al. into ontology-grounded records
 - **[CommunityMech](/communitymech/)** - Microbial community interaction modeling
 - **[TaxonMech](https://culturebotai.github.io/TaxonMech/)** - Microbial taxa and strains grounded in NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive

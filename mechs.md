@@ -8,9 +8,9 @@ permalink: /mechs/
 # X-Mech directory of 19 public projects
 {: .fleet-title}
 
-The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [16 corpus catalogues](#the-sixteen-mechs) for evidence about microbes and artificial intelligence, or open [EdgeMech](#shared-curation-infrastructure) to explore evidence for edges in the KG-Microbe graph.
+The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [16 corpus catalogues](#the-sixteen-mechs) for evidence about microbes and artificial intelligence. Shared curation infrastructure includes [EdgeMech](#shared-curation-infrastructure).
 
-Two public projects are developed outside the CLAW fleet.
+These public projects are developed outside the CLAW fleet.
 
 - [ScaleupMech](https://culturebotai.github.io/ScaleupMech/) has a landing page describing how it documents microbial processes across changes in scale.
 - [GapMech](https://github.com/CultureBotAI/GapMech) has a GitHub repository for curating open questions across the Mechs.

@@ -30,7 +30,7 @@ Five most recently added community and isolate records in the pinned repository 
 4. **[Cupriavidus necator JMP134 2,4-Dibromophenol Hydroxylase Isolate Baseline](https://github.com/CultureBotAI/CommunityMech/blob/a8b26a5196e7652b88009087750fd0b594fdbaca/data/isolates/Cupriavidus_Necator_JMP134_24DBP_Hydroxylase_Isolate_Baseline.yaml)** (`CommunityMech:000555`, added 2026-11-11)
 5. **[Pelagerythrobacter sp. N7 Halophilic Pyrene Oxidation Isolate Baseline](https://github.com/CultureBotAI/CommunityMech/blob/a8b26a5196e7652b88009087750fd0b594fdbaca/data/isolates/Pelagerythrobacter_N7_Halophilic_Pyrene_Oxidation_Isolate_Baseline.yaml)** (`CommunityMech:000552`, added 2026-11-11)
 
-See recent additions across all 16 Mechs on the [X-Mech Suite overview](/mechs/#recent-additions).
+Browse [recent additions across the corpus catalogues](/mechs/#recent-additions).
 
 ## Data Architecture
 
@@ -110,7 +110,7 @@ Community records can refer to [CultureMech](/culturemech/) media by `culturemec
 
 ## Related Tools
 
-- **[X-Mech Suite overview](/mechs/)** - All sixteen Mechs, their shared vocabulary and cross-references, and the culturebotai-claw orchestrator
+- **[X-Mech directory](/mechs/)** - Browse the public projects, their shared vocabularies and links between records.
 - **[HabitatMech](https://culturebotai.github.io/HabitatMech/)** - Habitats harmonized from GOLD, BacDive, PREGO and Madin et al. into ontology-grounded records
 - **[TaxonMech](https://culturebotai.github.io/TaxonMech/)** - Microbial taxa and strains grounded in NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive
 - **[TraitMech](https://culturebotai.github.io/TraitMech/)** - Autonomous knowledge factory for microbial ecophysiological traits

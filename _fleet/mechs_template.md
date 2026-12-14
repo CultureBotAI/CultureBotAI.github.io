@@ -8,9 +8,9 @@ permalink: /mechs/
 # X-Mech directory of <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
 {: .fleet-title}
 
-The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs) for evidence about microbes and artificial intelligence, or open [EdgeMech](#shared-curation-infrastructure) to explore evidence for edges in the KG-Microbe graph.
+The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs) for evidence about microbes and artificial intelligence.<!--FLEET_INFRASTRUCTURE_INTRO-->
 
-Two public projects are developed outside the CLAW fleet.
+These public projects are developed outside the CLAW fleet.
 
 - <!--SCALE_TRANSFER_PROJECT--> has a landing page describing how it documents microbial processes across changes in scale.
 - <!--KNOWLEDGE_GAP_PROJECT--> has a GitHub repository for curating open questions across the Mechs.
