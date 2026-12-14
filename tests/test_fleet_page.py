@@ -193,6 +193,7 @@ class FleetPageTests(unittest.TestCase):
         self.data["cells"] = {k: v for k, v in self.data["cells"].items() if not k.startswith("TaxonMech--")}
         page = self.render()
         self.assertIn("census covers fifteen of the sixteen corpus catalogues", page)
+        self.assertNotIn("All sixteen corpus catalogues participate in the vocabulary census", page)
         self.assertNotIn("census covers all sixteen corpus catalogues", page)
 
     def test_number_word_falls_back_to_a_numeral_past_the_short_words(self):
