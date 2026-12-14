@@ -33,12 +33,13 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertGreater(figures["DUFMech"], 0)
         self.assertIn(f"<b>{sum(figures.values()):,}</b>", page)
         self.assertIn("records, seed families and concepts", page)
-        self.assertIn("all sixteen Mechs", page)
+        self.assertIn("all sixteen corpus catalogues", page)
         members = set(self.inputs[1]["mechs"])
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
                          len(set(figures) - members))
-        self.assertIn(f"The manifest declares {number_word(len(members & set(figures)))} of the sixteen projects", page)
+        declared = number_word(len(members & set(figures)))
+        self.assertIn(f"The manifest declares {declared} of the sixteen projects shown in the corpus cards.", page)
 
     def test_undeclared_duf_fixture_retains_a_seed_card_and_unknown_capabilities(self):
         self.inputs[1]["mechs"].pop("DUFMech", None)
@@ -66,8 +67,8 @@ class SuiteIntegrationTests(unittest.TestCase):
         page = self.render()
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(snapshot["mechs"]))
         self.assertNotIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("The manifest declares sixteen of the sixteen projects", page)
-        self.assertIn("All projects shown here have a manifest declaration.", page)
+        self.assertIn("The manifest declares sixteen of the sixteen projects shown in the corpus cards.", page)
+        self.assertIn("All rows in the support matrix have a manifest declaration.", page)
         self.assertNotIn("Separately listed projects without a declaration:", page)
         rows = capability_rows(snapshot, ["DUFMech"])
         self.assertNotIn('class="u"', rows)

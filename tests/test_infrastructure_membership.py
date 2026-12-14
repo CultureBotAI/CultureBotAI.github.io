@@ -51,15 +51,28 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertNotIn("EdgeMech", self.inputs[0]["order"])
         self.assertNotIn("EdgeMech", self.inputs[4]["mechs"])
         self.assertEqual(self.inputs, before)
-        self.assertIn("Across 18 repositories: the sixteen Mechs, CLAW and this website", page)
+        self.assertIn("Across 18 repositories: the sixteen corpus projects, CLAW and this website", page)
 
     def test_admission_is_not_inferred_from_infrastructure_description(self):
         self.inputs[1]["mechs"].pop("EdgeMech")
         page = self.render()
+        self.assertIn("# X-Mech directory of 19 public projects", page)
+        self.assertIn("16 public CLAW members", page)
+        self.assertIn("## The sixteen corpus catalogues", page)
         self.assertIn("Separately listed projects without a declaration: EdgeMech.", page)
         self.assertIn("No infrastructure member has a manifest declaration.", page)
         self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertNotIn("All projects shown here have a manifest declaration.", page)
+        self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
+
+    def test_removing_an_infrastructure_project_changes_only_the_relevant_totals(self):
+        self.inputs[1]["mechs"].pop("EdgeMech")
+        self.infrastructure["members"].pop("EdgeMech")
+        page = self.render()
+        self.assertIn("# X-Mech directory of 18 public projects", page)
+        self.assertIn("<b>18</b><span>public Mech projects</span>", page)
+        self.assertIn("16 public CLAW members", page)
+        self.assertEqual(len(card_names(page)), 16)
+        self.assertIn("All rows in the support matrix have a manifest declaration.", page)
 
     def test_omitted_infrastructure_representation_still_fails_closed(self):
         self.infrastructure["members"] = {}
@@ -128,7 +141,12 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
 
 class WithheldMechExclusionTests(unittest.TestCase):
-    """ScaleupMech must stay excluded from public view, pages, and all statistics."""
+    """Directory-only projects have public links and no canonical fleet statistics."""
+
+    directory_links = {
+        "ScaleupMech": "[ScaleupMech](https://culturebotai.github.io/ScaleupMech/)",
+        "GapMech": "[GapMech](https://github.com/CultureBotAI/GapMech)",
+    }
 
     def setUp(self):
         self.template = (ROOT / "_fleet/mechs_template.md").read_text()
@@ -292,7 +310,29 @@ class WithheldMechExclusionTests(unittest.TestCase):
                                    self.inputs[2], lambda _: b"", lambda *_: lambda _: None,
                                    "2026-11-09T12:00:00Z", datetime.datetime.now(datetime.timezone.utc))
 
-    def test_no_public_page_or_fleet_data_file_mentions_scaleupmech(self):
+    def test_directory_links_do_not_widen_the_canonical_allowlist(self):
+        template = self.template
+        for name, link in self.directory_links.items():
+            with self.subTest(project=name):
+                self.assertTrue(roots.is_withheld(name))
+                self.assertTrue(roots.contains_unlisted_mech(link))
+                for extra in (name, link):
+                    with self.subTest(extra=extra):
+                        self.template = template + "\n" + extra
+                        with self.assertRaises(ValueError):
+                            self.render()
+        self.template = template + "\nAdditionalMech"
+        with self.assertRaises(ValueError):
+            self.render()
+
+    def test_directory_placeholders_cannot_be_duplicated_in_the_graph_fragment(self):
+        for marker in ("<!--SCALE_TRANSFER_PROJECT-->", "<!--KNOWLEDGE_GAP_PROJECT-->"):
+            with self.subTest(marker=marker):
+                with mock.patch.object(self, "fragment", self.fragment + "\n" + marker):
+                    with self.assertRaisesRegex(ValueError, "directory link marker"):
+                        self.render()
+
+    def test_public_files_limit_directory_only_names_to_the_two_reviewed_links(self):
         checked_paths = (
             list(ROOT.glob("*.md"))
             + list(ROOT.glob("*.html"))
@@ -306,8 +346,15 @@ class WithheldMechExclusionTests(unittest.TestCase):
         )
         self.assertGreater(len(checked_paths), 100)
         for path in checked_paths:
-            text = path.read_text(encoding="utf-8")
-            self.assertIsNone(re.search(r"scaleupmech", text, re.I), f"{path.relative_to(ROOT)} mentions ScaleupMech")
+            with self.subTest(path=path.relative_to(ROOT)):
+                text = path.read_text(encoding="utf-8")
+                if path == ROOT / "mechs.md":
+                    for link in self.directory_links.values():
+                        self.assertEqual(text.count(link), 1, link)
+                        self.assertRegex(text, r"(?m)^- " + re.escape(link))
+                        text = text.replace(link, "", 1)
+                    self.assertFalse(roots.contains_unlisted_mech(text))
+                self.assertNotRegex(text, r"(?i)scaleupmech|gapmech")
 
 
 if __name__ == "__main__":

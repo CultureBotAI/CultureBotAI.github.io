@@ -1,25 +1,28 @@
 ---
 layout: default
 title: "X-Mech Suite"
-description: "A fleet of <!--FLEET_COUNT_WORD--> ontology-grounded autonomous knowledge factories for microbial science and AI, from taxon identity and habitat to culture medium, orchestrated by culturebotai-claw and connected through shared ontology terms and direct cross-references"
+description: "Browse <!--FLEET_PUBLIC_PROJECT_COUNT--> public X-Mech projects, including <!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members and <!--FLEET_COUNT--> corpus catalogues for microbial science and AI."
 permalink: /mechs/
 ---
 
-# X-Mech Suite: <!--FLEET_COUNT_WORD--> autonomous knowledge factories, one shared standard
+# X-Mech directory of <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
 {: .fleet-title}
 
-The X-Mech suite brings together <!--FLEET_COUNT_WORD--> autonomous knowledge factories. Its microbial projects describe a microbe at every scale: its taxon and strain identity, habitat, community, traits, pathways, cellular structures, protein functions and unresolved domains, cofactors, natural products, antibiotics, critical mineral recovery, assays, ingredients and culture media. AIMech applies the same evidence-based curation approach to artificial intelligence concepts.
+The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs) for evidence about microbes and artificial intelligence, or open [EdgeMech](#shared-curation-infrastructure) to explore evidence for edges in the KG-Microbe graph.
 
-Each X-Mech is an **autonomous knowledge factory** that curates, validates, and connects scientific evidence to enable discovery, with human oversight. Its knowledge base is the collection of structured records it produces and maintains.
+Two public projects are developed outside the CLAW fleet.
 
-[Browse knowledge gaps and open questions across the Mechs](/knowledge-gaps/), with source evidence, candidate discussions and explicit coverage for each corpus.
+- <!--SCALE_TRANSFER_PROJECT--> has a landing page describing how it documents microbial processes across changes in scale.
+- <!--KNOWLEDGE_GAP_PROJECT--> has a GitHub repository for curating open questions across the Mechs.
+
+The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions drawn from the corpus catalogues and links each one to its evidence.
 
 <!--FLEET_FRAGMENT-->
 
-## The <!--FLEET_COUNT_WORD--> Mechs
-{: .fleet-section-target}
+## The <!--FLEET_COUNT_WORD--> corpus catalogues
+{: #the-<!--FLEET_COUNT_WORD-->-mechs .fleet-section-target}
 
-Each card carries its Mech's identity color. Hover a card to trace its ties in the graph above; use "Show in graph" to select it. The small print under each headline number gives reviewed records and merged pull requests; a Mech whose measured corpus does not support a REVIEWED status shows only the pull-request count, rather than a zero that would claim more than it knows. Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and their published sites. All sixteen Mechs participate in the vocabulary census and repository statistics. DUFMech's 8,296 seed families are labeled separately from curated mechanism records; AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <!--FLEET_MANIFEST_SOURCE-->.
+Each card carries its Mech's identity color. Hover a card to trace its ties in the graph above; use "Show in graph" to select it. The small print under each headline number gives reviewed records and merged pull requests; a Mech whose measured corpus does not support a REVIEWED status shows only the pull-request count, rather than a zero that would claim more than it knows. Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and their published sites. All <!--FLEET_COUNT_WORD--> corpus catalogues participate in the vocabulary census and repository statistics. DUFMech's 8,296 seed families are labeled separately from curated mechanism records; AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <!--FLEET_MANIFEST_SOURCE-->.
 
 The corpus figures use the December 11, 2026 UTC snapshot. Each website-feature row gives the date its browser was reviewed.
 

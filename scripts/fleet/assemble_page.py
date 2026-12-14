@@ -14,6 +14,12 @@ from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld
 
 REPO = Path(__file__).resolve().parents[2]
 FLEET = REPO / "_fleet"
+# These reviewed links appear only in the directory introduction. Fleet data,
+# capability rows and repository requests still use CLAW's public manifest.
+DIRECTORY_LINKS = {
+    "<!--SCALE_TRANSFER_PROJECT-->": ("ScaleupMech", "https://culturebotai.github.io/ScaleupMech/"),
+    "<!--KNOWLEDGE_GAP_PROJECT-->": ("GapMech", "https://github.com/CultureBotAI/GapMech"),
+}
 # Words the capability keys abbreviate, spelled as the fleet writes them.
 ACRONYMS = {"id": "ID", "kgx": "KGX", "sssom": "SSSOM", "metpo": "METPO"}
 
@@ -538,6 +544,10 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     # biological graph node or historical audit row. Undeclared additions still
     # fail unless explicitly represented as infrastructure or a corpus.
     names = (set(ORDER) | members) - infrastructure_names
+    matrix_names = names | infrastructure_names
+    directory_only = {name for name, url in DIRECTORY_LINKS.values()}
+    if directory_only & matrix_names:
+        raise ValueError("Move newly admitted projects out of the directory-only list")
     badges = re.findall(r"<!--FLEET_BADGE:([^>]+)-->", template)
     cards = card_names(template)
     metadata = fragment.split("var MECHS = {", 1)[1].split("\n  };", 1)[0]
@@ -617,14 +627,16 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
                    'or the source release. This comparison does not add a Mech or scientific records '
                    'to the suite totals.</p>')
     tokens = {
+        "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | directory_only)),
+        "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
         "<!--FLEET_COUNT-->": str(len(names)),
         "<!--FLEET_COUNT_WORD-->": number_word(len(names)),
         "<!--FLEET_RECORDS_TOTAL-->": f"{sum(counts.values()):,}",
         "<!--FLEET_VOCAB_COUNT-->": f"{len(vocabularies):,}",
         "<!--FLEET_KG_CENSUS_NOTE-->": kg_note,
         # State coverage from the measured corpus and suite membership.
-        "<!--FLEET_CENSUS_COVERAGE-->": (f"all {number_word(len(names))} Mechs" if len(measured_mechs) == len(names)
-                                         else f"{number_word(len(measured_mechs))} of the {number_word(len(names))} Mechs"),
+        "<!--FLEET_CENSUS_COVERAGE-->": (f"all {number_word(len(names))} corpus catalogues" if len(measured_mechs) == len(names)
+                                         else f"{number_word(len(measured_mechs))} of the {number_word(len(names))} corpus catalogues"),
         # The scan's own run date, carried in the file it writes. Not the file's
         # mtime: git neither records nor restores those, so a fresh clone would
         # date the census to the day somebody cloned it.
@@ -642,7 +654,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_UNDECLARED_NOTE-->": (
             "Separately listed projects without a declaration: "
             + ", ".join(escape(name) for name in cards + sorted(infrastructure_names) if name not in members) + "."
-            if (names | infrastructure_names) - members else "All projects shown here have a manifest declaration."),
+            if matrix_names - members else "All rows in the support matrix have a manifest declaration."),
         "<!--FLEET_MANIFEST_SOURCE-->": f'<a href="{escape(source["url"], quote=True)}">CLAW fleet manifest at {escape(source["revision"][:7])}</a>',
         "<!--FLEET_CAPABILITIES-->": capability_rows(snapshot, cards + sorted(infrastructure_names)),
         "<!--FLEET_CAPABILITY_HEAD-->": capability_head(snapshot),
@@ -679,6 +691,12 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         raise ValueError("Liquid tags would be interpreted by Jekyll")
     if contains_unlisted_mech(page):
         raise ValueError("withheld Mech must not appear in public output")
+    # Substitute only the two approved links after checking all supplied prose
+    # and data. A second marker supplied by a data field cannot gain a link.
+    for marker, (name, url) in DIRECTORY_LINKS.items():
+        if template.count(marker) != 1 or page.count(marker) != 1:
+            raise ValueError(f"Expected one directory link marker {marker}")
+        page = page.replace(marker, f"[{name}]({url})")
     return page
 
 

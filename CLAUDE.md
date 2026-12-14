@@ -98,7 +98,9 @@ nor a website feature verdict implies admission.
 
 Public membership is projected by the committed CLAW `FleetManifest.public()`
 API before serialization and aggregation. The site uses that snapshot as its
-allowlist, including for repository requests; do not add a private-name denylist.
+allowlist for fleet data and repository requests. The directory introduction
+also links public projects outside CLAW, reviewed individually in
+`DIRECTORY_LINKS` in `scripts/fleet/assemble_page.py`.
 
 `mechs.md` (`/mechs/`) is **generated**. Edit its sources, never the page:
 `_fleet/mechs_template.md` (prose, cards, the cross-reference list),
@@ -130,9 +132,8 @@ Sources, refreshed differently:
   table come from a snapshot of culturebotai-claw's fleet manifest,
   `_fleet/data/manifest.json`, refreshed with
   `scripts/fleet/refresh_manifest.py --claw-root <claw checkout>`, separately
-  from the census. Its tooltips quote claw's reasons verbatim. The site lists
-  sixteen Mechs; the membership count and undeclared-project prose are derived
-  from the snapshot, not maintained as a separate count.
+  from the census. Its tooltips quote claw's reasons verbatim. The directory
+  counts all public projects, CLAW declarations and corpus catalogues separately.
 - **All sixteen corpora:** PathwayMech records, CofactorMech cofactors, AssayMech
   assays and DUFMech seed families use the
   common census, subset, statistics and site-audit pipeline. DUFMech's frozen
