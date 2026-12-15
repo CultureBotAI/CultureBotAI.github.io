@@ -656,7 +656,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             ': ' + ", ".join(escape(name) for name in sorted(members & infrastructure_names)) + '.'
             if members & infrastructure_names else "No infrastructure member has a manifest declaration."),
         "<!--FLEET_UNDECLARED_NOTE-->": (
-            "Separately listed projects without a declaration: "
+            "The support matrix has no CLAW declaration for "
             + ", ".join(escape(name) for name in cards + sorted(infrastructure_names) if name not in members) + "."
             if matrix_names - members else "All rows in the support matrix have a manifest declaration."),
         "<!--FLEET_MANIFEST_SOURCE-->": f'<a href="{escape(source["url"], quote=True)}">CLAW fleet manifest at {escape(source["revision"][:7])}</a>',

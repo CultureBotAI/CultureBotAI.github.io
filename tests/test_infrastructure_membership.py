@@ -60,7 +60,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn("# X-Mech directory of 19 public projects", page)
         self.assertIn("16 public CLAW members", page)
         self.assertIn("## The sixteen corpus catalogues", page)
-        self.assertIn("Separately listed projects without a declaration: EdgeMech.", page)
+        self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
         self.assertIn("No infrastructure member has a manifest declaration.", page)
         self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
         self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
