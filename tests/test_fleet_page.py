@@ -111,7 +111,7 @@ class FleetPageTests(unittest.TestCase):
         self.stats["merged_prs_total"] = mech_total + 303
         page = self.render()
         self.assertIn(f'<b>{mech_total + 303:,}</b><span>Merged PRs</span>', page)
-        self.assertIn('Across 18 repositories: the sixteen Mechs, CLAW and this website', page)
+        self.assertIn('Across 18 repositories: the sixteen corpus projects, CLAW and this website', page)
         self.assertIn('<b>1</b><span>orchestrator (claw)</span>', page)
         self.assertIn('<b>1</b><span>project website</span>', page)
         self.assertEqual(len(card_names(page)), 16)
@@ -163,15 +163,15 @@ class FleetPageTests(unittest.TestCase):
         self.assertIn('<tr><th scope="row">NaturalProductMech</th>', capability_rows(self.snapshot))
         self.assertIn('<tr><th scope="row">TaxonMech</th>', capability_rows(self.snapshot))
 
-    def test_fleet_size_reads_as_prose_but_the_tile_stays_a_numeral(self):
-        # The heading, intro and SVG title are sentences, and the rest of the
-        # site writes "ten" in prose; only the stat tile wants a figure (#93).
+    def test_directory_distinguishes_public_projects_claw_members_and_corpus_catalogues(self):
         page = self.render()
-        self.assertIn('# X-Mech Suite: sixteen autonomous knowledge factories', page)
-        self.assertIn('## The sixteen Mechs', page)
-        self.assertIn('census covers all sixteen Mechs', page)
-        self.assertIn('<b>16</b><span>autonomous knowledge factories</span>', page)
-        self.assertNotIn('The 10 Mechs', page)
+        self.assertIn('# X-Mech directory of 19 public projects', page)
+        self.assertIn('<b>19</b><span>public Mech projects</span>', page)
+        self.assertIn('17 public CLAW members', page)
+        self.assertIn('## The sixteen corpus catalogues', page)
+        self.assertIn('href="#the-sixteen-mechs"', page)
+        self.assertRegex(page, r'(?:id="the-sixteen-mechs"|\{:[^}\n]*#the-sixteen-mechs\b)')
+        self.assertIn('census covers all sixteen corpus catalogues', page)
 
     def test_the_meta_description_opens_like_a_sentence(self):
         # It is the snippet search engines show, and every other page's
@@ -192,8 +192,9 @@ class FleetPageTests(unittest.TestCase):
         self.data["vocab_edges"] = [e for e in self.data["vocab_edges"] if "TaxonMech" not in (e["a"], e["b"])]
         self.data["cells"] = {k: v for k, v in self.data["cells"].items() if not k.startswith("TaxonMech--")}
         page = self.render()
-        self.assertIn("census covers fifteen of the sixteen Mechs", page)
-        self.assertNotIn("all ten Mechs", page)
+        self.assertIn("census covers fifteen of the sixteen corpus catalogues", page)
+        self.assertNotIn("All sixteen corpus catalogues participate in the vocabulary census", page)
+        self.assertNotIn("census covers all sixteen corpus catalogues", page)
 
     def test_number_word_falls_back_to_a_numeral_past_the_short_words(self):
         self.assertEqual(number_word(9), 'nine')

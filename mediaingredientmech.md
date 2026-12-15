@@ -29,7 +29,7 @@ Five most recently added ingredient records in the pinned repository snapshot ([
 4. **[Na2-citrate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml)** (`MIM:0001790`, added 2026-09-24)
 5. **[Nitrilotriacetic acid, trisodium salt](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml)** (`MIM:0001903`, added 2026-09-22)
 
-See recent additions across all 16 Mechs on the [X-Mech Suite overview](/mechs/#recent-additions).
+Browse [recent additions across the corpus catalogues](/mechs/#recent-additions).
 
 ## What a Record Represents
 
@@ -92,7 +92,7 @@ Deep-research tools help select providers and prepare ingredient research. Their
 
 ## Related Tools
 
-- **[X-Mech Suite overview](/mechs/)** - All sixteen Mechs, their shared vocabulary and cross-references, and the culturebotai-claw orchestrator
+- **[X-Mech directory](/mechs/)** - Browse the public projects, their shared vocabularies and links between records.
 - **[HabitatMech](https://culturebotai.github.io/HabitatMech/)** - Habitats harmonized from GOLD, BacDive, PREGO and Madin et al. into ontology-grounded records
 - **[CommunityMech](/communitymech/)** - Microbial community interaction modeling
 - **[TaxonMech](https://culturebotai.github.io/TaxonMech/)** - Microbial taxa and strains grounded in NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive

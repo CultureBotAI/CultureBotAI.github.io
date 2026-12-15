@@ -140,6 +140,20 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertNotIn("opacity", rule)
         self.assertNotIn("var(--line)", rule)
 
+    def test_public_directory_links_do_not_present_the_corpus_count_as_the_fleet(self):
+        count = len(self.names)
+        count_pattern = rf"(?:{count}|{number_word(count)})"
+        recent_pages = ("culturemech.md", "communitymech.md", "mediaingredientmech.md")
+        for filename in ("index.md", "resources.md", "research.md", "_includes/footer.html",
+                         "microgrowagents.md", *recent_pages):
+            with self.subTest(filename=filename):
+                source = (ROOT / filename).read_text()
+                self.assertRegex(source, r'\[X-Mech directory\]\(/mechs/\)|/mechs/[^>\n]*>X-Mech directory')
+                self.assertNotRegex(source, rf"(?i)\ball {count_pattern}\s*(?:Mechs?\b|members\b|&rarr;)")
+                self.assertNotRegex(source, rf"(?i)\b(?:fleet|suite) of {count_pattern}\b(?! corpus projects)")
+                if filename in recent_pages:
+                    self.assertIn("[recent additions across the corpus catalogues](/mechs/#recent-additions)", source)
+
     def test_every_judged_site_is_linked_wherever_the_suite_is_listed(self):
         # #404, #425, #476: a Mech the table judges as a website has that site in
         # its graph entry, and no list of the suite links its repository instead.
@@ -182,7 +196,7 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertNotIn('role="img"', row)
         # One fewer than the table's published sites, whatever that count is (#404).
         published = sum(m.get("site") is not None for m in self.features["mechs"].values()) - 1
-        self.assertIn(f"across the {number_word(published)} published sites", page)
+        self.assertIn(f"across the {number_word(published)} audited corpus sites", page)
         self.assertIn(f"of {published} sites", table.split("<tfoot>")[1])
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         self.assertIn("<h4>DUFMech</h4><p>No published website yet.</p>", notes)

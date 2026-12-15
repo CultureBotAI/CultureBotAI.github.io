@@ -85,7 +85,7 @@ Organism-Specific Media Recommendation
 
 ## Related Tools
 
-- **[X-Mech Suite overview](/mechs/)** - All sixteen Mechs, their shared vocabulary and cross-references, and the culturebotai-claw orchestrator
+- **[X-Mech directory](/mechs/)** - Browse the public projects, their shared vocabularies and links between records.
 - **[HabitatMech](https://culturebotai.github.io/HabitatMech/)** - Habitats harmonized from GOLD, BacDive, PREGO and Madin et al. into ontology-grounded records
 - **[CommunityMech](/communitymech/)** - Microbial community interaction modeling
 - **[TaxonMech](https://culturebotai.github.io/TaxonMech/)** - Microbial taxa and strains grounded in NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive

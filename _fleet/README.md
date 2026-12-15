@@ -60,7 +60,12 @@
 
 ## Membership and capability updates
 
-The site lists sixteen corpus Mechs and separate infrastructure members.
+The directory counts public projects, CLAW members and corpus catalogues
+separately. The project total includes the corpus cards, shared infrastructure
+and reviewed links to other public projects. Those links are maintained in
+`DIRECTORY_LINKS` in `scripts/fleet/assemble_page.py`. When a listed project
+joins the corpus or infrastructure roster, move it out of the directory-only
+list and update the introduction.
 The December 11, 2026 UTC refresh pins CLAW at
 `952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. The canonical snapshot declares
 17 public members (all sixteen corpus Mechs plus EdgeMech infrastructure), 26 governed
