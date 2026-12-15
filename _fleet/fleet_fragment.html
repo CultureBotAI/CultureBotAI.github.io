@@ -30,8 +30,7 @@
     --mech-cofactormech: #c85a00; --mech-assaymech: #09697a;
     --mech-aimech: #5662a8; --mech-cmmmech: #b54b3f; --mech-kgmicrobe: #466458;
     /* Text variants: same hue, lightness walked until the colour clears 4.5:1
-       against the palest surface they sit on, which is the scale ladder's wash
-       rather than the card. The identity colour marks a node, a card spine or a
+       against the palest tinted surface they sit on. The identity colour marks a node, a card spine or a
        heatmap dot; anything set IN the colour uses these instead. Ten
        mutually distinguishable colours that each also carry small text has
        no solution -- the contrast floors squeeze lightness from both ends
@@ -47,6 +46,7 @@
        rather than borrowed from --card, which resolved inconsistently here. */
     --mech-onfill: #ffffff;
     --fleet-link: #994600;
+    --project-questions: #82475e; --project-scale-transfer: #755221;
     --sphere-hi: .42; --sphere-hi-mid: .12; --sphere-lo-mid: .12; --sphere-lo: .21;
     --fleet-edge: rgba(90, 99, 94, .34);
     --fleet-heat-hue: 150 22%;
@@ -71,6 +71,7 @@
       --mech-aimech-ink: #aab7ff; --mech-cmmmech-ink: #f08c79; --mech-kgmicrobe-ink: #9fc4b1;
       --mech-onfill: #121714;
       --fleet-link: #FFA35C;
+      --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73;
       --sphere-hi: .34; --sphere-hi-mid: .09; --sphere-lo-mid: .26; --sphere-lo: .44;
       --fleet-edge: rgba(160, 178, 168, .34);
       --fleet-heat-hue: 150 14%;
@@ -95,6 +96,7 @@
     --mech-aimech-ink: #aab7ff; --mech-cmmmech-ink: #f08c79; --mech-kgmicrobe-ink: #9fc4b1;
     --mech-onfill: #121714;
     --fleet-link: #FFA35C;
+    --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73;
     --sphere-hi: .34; --sphere-hi-mid: .09; --sphere-lo-mid: .26; --sphere-lo: .44;
     --fleet-edge: rgba(160, 178, 168, .34);
     --fleet-heat-hue: 150 14%;
@@ -245,6 +247,11 @@
 
   /* ---- Mech cards ---- */
   .mech-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0 1.6rem; }
+  .project-questions { --c: var(--project-questions); --ci: var(--project-questions); }
+  .project-scale-transfer { --c: var(--project-scale-transfer); --ci: var(--project-scale-transfer); }
+  .project-infrastructure { --c: var(--mech-kgmicrobe); --ci: var(--mech-kgmicrobe-ink); }
+  .fleet-card-sources { margin: 0 0 1.6rem; color: var(--muted); font-size: .9rem; }
+  .fleet-card-sources summary { cursor: pointer; color: var(--ink); font-weight: 650; }
   @media (max-width: 720px) { .mech-cards { grid-template-columns: minmax(0, 1fr); } }
   .mech-card { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.2rem 1.1rem 1.35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: box-shadow .15s ease, transform .15s ease; }
   .mech-card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0 4px 4px 0; background: var(--c); }
@@ -291,15 +298,64 @@
   .fleet-recent-list code, .fleet-recent-suite code { font-size: .76em; color: var(--muted); }
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* ---- Scale ladder ---- */
-  .fleet-ladder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 1rem 0 .2rem; }
-  .page-content .fleet-ladder > a { display: block; padding: .55rem .5rem .5rem; border-radius: 8px; background: var(--wash-b); border-top: 4px solid var(--c); font-size: .74rem; line-height: 1.3; color: var(--ink); background-image: none; transition: transform .15s ease, box-shadow .15s ease; }
-  .page-content .fleet-ladder > a:hover, .page-content .fleet-ladder > a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lg); background-size: 0; }
-  .fleet-ladder b { display: block; font-size: .78rem; color: var(--ci); }
-  .fleet-ladder span { color: var(--muted); }
-  @media (max-width: 900px) { .fleet-ladder { grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 760px) { .fleet-ladder { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 420px) { .fleet-ladder { grid-template-columns: repeat(2, 1fr); } }
+  /* Public project links before the fleet statistics and visualizations. */
+  .project-directory {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem 2rem;
+    margin: 0 0 1.5rem;
+  }
+  .project-directory section { min-width: 0; }
+  .project-directory-corpora { grid-column: 1 / -1; }
+  .page-content .project-directory h2 {
+    margin: 0 0 .35rem;
+    padding: 0 0 .35rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.05rem;
+  }
+  .page-content .project-directory h2::after,
+  .page-content .project-directory li::before { content: none; }
+  .page-content .project-directory ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: .3rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page-content .project-directory li {
+    min-width: 0;
+    margin: 0;
+    padding: .2rem 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .page-content .project-directory a {
+    display: inline-block;
+    padding: .2rem 0;
+    color: var(--fleet-link);
+    font-size: .94rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    background: none;
+  }
+  .project-directory a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .project-directory li > span { display: block; font-size: .82rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .project-directory { grid-template-columns: minmax(0, 1fr); }
+    .page-content .project-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .page-content .project-directory-corpora ul { grid-template-columns: minmax(0, 1fr); }
+    .project-directory-corpora li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: .6rem;
+    }
+  }
 
   /* ---- Heatmap ---- */
   .fleet-heat-wrap { overflow-x: auto; margin: 1rem 0 .4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -472,29 +528,10 @@
 </div>
 <p class="fleet-heat-note">Entry totals combine the published record counts with DUFMech's 8,296 seed families and AIMech's 1,932 concept records. DUF seed classifications describe family metadata; AIMech separates ontology imports from maintained concepts. Neither import is a scientific review. PR activity includes all <!--FLEET_COUNT_WORD--> corpus projects, CLAW and this website.</p>
 
-<div class="fleet-ladder" aria-label="Microbial scales and AI concepts; each step opens that Mech">
-  <a href="https://culturebotai.github.io/HabitatMech/" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)" title="Open HabitatMech"><b>Habitat</b><span>where it lives</span></a>
-  <a href="https://culturebotai.github.io/CommunityMech/" style="--c: var(--mech-communitymech); --ci: var(--mech-communitymech-ink)" title="Open CommunityMech"><b>Community</b><span>who it lives with</span></a>
-  <a href="https://culturebotai.github.io/TaxonMech/" style="--c: var(--mech-taxonmech); --ci: var(--mech-taxonmech-ink)" title="Open TaxonMech"><b>Taxa and strains</b><span>who it is</span></a>
-  <a href="https://culturebotai.github.io/TraitMech/" style="--c: var(--mech-traitmech); --ci: var(--mech-traitmech-ink)" title="Open TraitMech"><b>Traits</b><span>what it does</span></a>
-  <a href="https://culturebotai.github.io/PathwayMech/" style="--c: var(--mech-pathwaymech); --ci: var(--mech-pathwaymech-ink)" title="Open PathwayMech"><b>Pathways</b><span>how reactions connect</span></a>
-  <a href="https://culturebotai.github.io/CellStructureMech/" style="--c: var(--mech-cellstructuremech); --ci: var(--mech-cellstructuremech-ink)" title="Open CellStructureMech"><b>Cell structures</b><span>what it is built of</span></a>
-  <a href="https://culturebotai.github.io/proteintraitsmech/" style="--c: var(--mech-proteintraitsmech); --ci: var(--mech-proteintraitsmech-ink)" title="Open ProteinTraitsMech"><b>Protein traits</b><span>the machinery</span></a>
-  <a href="https://culturebotai.github.io/DUFMech/" style="--c: var(--mech-dufmech); --ci: var(--mech-dufmech-ink)" title="Open DUFMech"><b>Unknown domains</b><span>what remains unexplained</span></a>
-  <a href="https://culturebotai.github.io/CofactorMech/" style="--c: var(--mech-cofactormech); --ci: var(--mech-cofactormech-ink)" title="Open CofactorMech"><b>Cofactors</b><span>what enzymes require</span></a>
-  <a href="https://culturebotai.github.io/NaturalProductMech/" style="--c: var(--mech-naturalproductmech); --ci: var(--mech-naturalproductmech-ink)" title="Open NaturalProductMech"><b>Natural products</b><span>what it makes</span></a>
-  <a href="https://culturebotai.github.io/AntibioticMech/" style="--c: var(--mech-antibioticmech); --ci: var(--mech-antibioticmech-ink)" title="Open AntibioticMech"><b>Antibiotics</b><span>what acts on it</span></a>
-  <a href="https://culturebotai.github.io/CMMMech/" style="--c: var(--mech-cmmmech); --ci: var(--mech-cmmmech-ink)" title="Open CMMMech"><b>Critical minerals</b><span>what it mobilizes or recovers</span></a>
-  <a href="https://culturebotai.github.io/AssayMech/" style="--c: var(--mech-assaymech); --ci: var(--mech-assaymech-ink)" title="Open AssayMech"><b>Assays</b><span>how it is measured</span></a>
-  <a href="https://culturebotai.github.io/MediaIngredientMech/" style="--c: var(--mech-mediaingredientmech); --ci: var(--mech-mediaingredientmech-ink)" title="Open MediaIngredientMech"><b>Ingredients</b><span>what it is fed</span></a>
-  <a href="https://culturebotai.github.io/CultureMech/" style="--c: var(--mech-culturemech); --ci: var(--mech-culturemech-ink)" title="Open CultureMech"><b>Media</b><span>how it is grown</span></a>
-  <a href="https://culturebotai.github.io/AIMech/" style="--c: var(--mech-aimech); --ci: var(--mech-aimech-ink)" title="Open AIMech"><b>AI concepts</b><span>methods, models and evidence</span></a>
-</div>
-
 <nav class="fleet-section-nav" aria-label="X-Mech page sections">
+  <a href="#project-cards"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Project cards</span></a>
   <a href="#shared-vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg><span>Vocabulary</span></a>
   <a href="#fleet-graph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 6 10 2M6 8l4 10m8-8-6 8"></path><circle cx="5" cy="5" r="3"></circle><circle cx="19" cy="8" r="3"></circle><circle cx="11" cy="20" r="2"></circle></svg><span>Graph</span></a>
-  <a href="#the-<!--FLEET_COUNT_WORD-->-mechs"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Catalogues</span></a>
   <a href="#recent-additions" aria-label="Recent additions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2M19 4v4M17 6h4"></path></svg><span>Recent</span></a>
   <a href="#explore-the-current-sites"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18M5 6h14M5 18h14"></path></svg><span>Sites</span></a>
   <a href="#website-features"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="m6 9 2 2 3-4m-5 9 2 2 3-4m3-5h4m-4 7h4"></path></svg><span>Features</span></a>
@@ -505,6 +542,8 @@
   <a href="#related-resources"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h6l2 3h10v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"></path></svg><span>Resources</span></a>
   <a href="#bibliography"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1zm0 0v15M5 8h4m6 0h4M5 12h4m6 0h4"></path></svg><span>References</span></a>
 </nav>
+
+<!--PROJECT_CARD_SECTION-->
 
 <h2 id="shared-vocabulary" class="fleet-section-target">Shared vocabulary</h2>
 
@@ -963,7 +1002,7 @@
       nodeEls[m].classList.toggle("dim", !on);
     });
     gHub.classList.toggle("dim", !!sel && sel.type === "node" && !graphHub.some(function (h) { return h.mech === sel.m; }));
-    document.querySelectorAll(".mech-card").forEach(function (c) { c.classList.toggle("lit", !!sel && sel.type === "node" && c.dataset.mech === sel.m); });
+    document.querySelectorAll(".mech-card[data-mech]").forEach(function (c) { c.classList.toggle("lit", !!sel && sel.type === "node" && c.dataset.mech === sel.m); });
   }
   // Two Mechs are connected if any currently drawn edge joins them.
   function connected(a, b) {
@@ -1153,7 +1192,7 @@
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && state.sel) clearSelection(); });
 
   // ---- Cards ----
-  document.querySelectorAll(".mech-card").forEach(function (c) {
+  document.querySelectorAll(".mech-card[data-mech]").forEach(function (c) {
     c.addEventListener("mouseenter", function () { selectNode(c.dataset.mech); });
     var btn = c.querySelector("[data-show]");
     if (btn) btn.addEventListener("click", function (ev) { ev.preventDefault(); selectNode(c.dataset.mech); document.getElementById("fleet-graph").scrollIntoView({ behavior: "smooth", block: "start" }); });

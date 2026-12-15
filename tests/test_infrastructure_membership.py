@@ -7,8 +7,10 @@ import sys
 import tempfile
 import unittest
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
@@ -17,9 +19,32 @@ import check_cards
 import check_updates
 import mech_stats
 import roots
-from assemble_page import assemble, infrastructure_markup, pr_activity, validate_recent_terms, validate_site_features
+from assemble_page import (
+    DIRECTORY_LINKS, assemble, infrastructure_markup, pr_activity, validate_recent_terms, validate_site_features,
+)
 from card_markup import card_figures, card_names
 from refresh_manifest import project, semantic, validate
+
+
+OUTSIDE_PROJECTS = {
+    "GapMech": "https://github.com/CultureBotAI/GapMech",
+    "ScaleupMech": "https://culturebotai.github.io/ScaleupMech/",
+}
+
+
+def project_directory(page):
+    nav = re.search(r'<nav\b[^>]*\bid="projects"[^>]*>.*?</nav>', page, re.S)
+    if nav is None:
+        raise AssertionError("The page must render the public project directory")
+    return ElementTree.fromstring(nav.group())
+
+
+def detailed_project_grid(page):
+    grids = re.findall(r'<div\b[^>]*\bclass="mech-cards"[^>]*>.*?</article>\s*</div>', page, re.S)
+    if len(grids) != 1:
+        raise AssertionError("The page must have one detailed project-card grid")
+    # HTML permits data-show as a boolean attribute. ElementTree needs its XML form.
+    return ElementTree.fromstring(grids[0].replace(" data-show>", ' data-show="">'))
 
 
 class InfrastructureMembershipTests(unittest.TestCase):
@@ -34,16 +59,78 @@ class InfrastructureMembershipTests(unittest.TestCase):
     def render(self):
         return assemble(self.template, self.fragment, *self.inputs, infrastructure=self.infrastructure)
 
+    def test_near_top_directory_names_and_links_every_public_project_once(self):
+        page = self.render()
+        nav = project_directory(page)
+        self.assertEqual(nav.get("aria-label"), "Public Mech projects")
+        directory_start = page.index('id="projects"')
+        self.assertLess(page.index("# X-Mech directory of 19 public projects"), directory_start)
+        self.assertLess(directory_start, page.index('<div class="fleet-stats"'))
+        self.assertLess(directory_start, page.index('id="fleet-graph"'))
+
+        expected = {
+            "Outside CLAW": OUTSIDE_PROJECTS,
+            "Shared infrastructure": {
+                name: item.get("site") or "https://github.com/" + item["repository"]
+                for name, item in self.infrastructure["members"].items()
+            },
+            "Corpus catalogues": {
+                name: item.get("site") or item["repository"]
+                for name, item in self.inputs[4]["mechs"].items()
+            },
+        }
+        sections = nav.findall("section")
+        self.assertEqual([group.findtext("h2") for group in sections], list(expected))
+        for group in sections:
+            heading = group.findtext("h2")
+            with self.subTest(heading=heading):
+                links = group.findall("./ul/li/a")
+                self.assertEqual([(a.text, a.get("href")) for a in links],
+                                 sorted(expected[heading].items(), key=lambda item: item[0].casefold()))
+                for row in group.findall("./ul/li"):
+                    self.assertTrue(row.findtext("span", "").strip(), row.findtext("a"))
+        labels = ["".join(a.itertext()) for a in nav.iter("a")]
+        self.assertEqual(len(labels), 19)
+        self.assertEqual(len(set(labels)), len(labels))
+
+    def test_colored_cards_after_stats_represent_all_public_projects(self):
+        page = (ROOT / "mechs.md").read_text()
+        cards = detailed_project_grid(page).findall("article")
+        catalogue_names = set(self.inputs[4]["mechs"])
+        other_projects = OUTSIDE_PROJECTS | {"EdgeMech": self.infrastructure["members"]["EdgeMech"]["site"]}
+        names = [card.findtext("header/h3") for card in cards]
+        self.assertCountEqual(names, [*catalogue_names, *other_projects])
+        self.assertEqual(set(names[:len(other_projects)]), set(other_projects))
+        self.assertEqual(set(card_names(page)), catalogue_names)
+        self.assertEqual(set(card_figures(page)), catalogue_names)
+        for name, card in zip(names, cards):
+            with self.subTest(name=name):
+                self.assertIn("mech-card", card.get("class", "").split())
+                if name in other_projects:
+                    role = "Outside CLAW" if name in OUTSIDE_PROJECTS else "Shared infrastructure"
+                    self.assertIn(role, " ".join(card.itertext()))
+                    self.assertIn(other_projects[name], [link.get("href") for link in card.iter("a")])
+                    self.assertNotIn("data-mech", card.attrib)
+                    self.assertIsNone(card.find(".//*[@data-show]"))
+                    self.assertIsNone(card.find(".//*[@class='num']"))
+                else:
+                    self.assertEqual(card.get("data-mech"), name)
+                    self.assertIsNotNone(card.find(".//*[@data-show]"))
+
+        grid = page.index('<div class="mech-cards"')
+        self.assertLess(page.index('<div class="fleet-stats"'), grid)
+        for bookmark in ("shared-vocabulary", "fleet-graph"):
+            self.assertLess(grid, page.index(f'id="{bookmark}"'))
+
     def test_member_gets_capabilities_without_a_numeric_card_or_scientific_corpus(self):
         before = deepcopy(self.inputs)
         page = self.render()
         self.assertIn('data-infrastructure="EdgeMech"', page)
-        self.assertIn("[EdgeMech](#shared-curation-infrastructure)", page)
+        self.assertIn("(#shared-curation-infrastructure)", page)
         self.assertIn('<tr><th scope="row">EdgeMech</th>', page)
         self.assertIn("The manifest also declares one infrastructure member: EdgeMech.", page)
         site = self.infrastructure["members"]["EdgeMech"]["site"]
         self.assertEqual(site, "https://culturebotai.github.io/EdgeMech/")
-        self.assertEqual(page.count(f'href="{site}"'), 1)
         self.assertIn(f'<a href="{site}">Open the EdgeMech browser</a>', page)
         self.assertIn("10,000 occurrences", page)
         self.assertIn("not independent scientific approvals", page)
@@ -59,7 +146,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         page = self.render()
         self.assertIn("# X-Mech directory of 19 public projects", page)
         self.assertIn("16 public CLAW members", page)
-        self.assertIn("## The sixteen corpus catalogues", page)
+        self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
         self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
         self.assertIn("No infrastructure member has a manifest declaration.", page)
         self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
@@ -74,7 +161,12 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn("16 public CLAW members", page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertIn("All rows in the support matrix have a manifest declaration.", page)
-        self.assertNotIn("[EdgeMech](#shared-curation-infrastructure)", page)
+        sections = project_directory(page).findall("section")
+        self.assertNotIn("Shared infrastructure", [group.findtext("h2") for group in sections])
+        cards = detailed_project_grid(page).findall("article")
+        self.assertEqual(len(cards), 18)
+        self.assertNotIn("EdgeMech", [card.findtext("header/h3") for card in cards])
+        self.assertNotIn("(#shared-curation-infrastructure)", page)
 
     def test_omitted_infrastructure_representation_still_fails_closed(self):
         self.infrastructure["members"] = {}
@@ -97,6 +189,11 @@ class InfrastructureMembershipTests(unittest.TestCase):
         page = self.render()
         self.assertNotIn("https://culturebotai.github.io/EdgeMech/", page)
         self.assertIn(f'<a href="{member["evidence_url"]}">Infrastructure scope evidence</a>', page)
+        links = {a.text: a.get("href") for a in project_directory(page).iter("a")}
+        self.assertEqual(links["EdgeMech"], "https://github.com/" + member["repository"])
+        card = next(card for card in detailed_project_grid(page).findall("article")
+                    if card.findtext("header/h3") == "EdgeMech")
+        self.assertIn(links["EdgeMech"], [link.get("href") for link in card.iter("a")])
 
     def test_browser_link_uses_the_reviewed_repository_path(self):
         member = self.infrastructure["members"]["EdgeMech"]
@@ -144,11 +241,6 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
 class WithheldMechExclusionTests(unittest.TestCase):
     """Directory-only projects have public links and no canonical fleet statistics."""
-
-    directory_links = {
-        "ScaleupMech": "[ScaleupMech](https://culturebotai.github.io/ScaleupMech/)",
-        "GapMech": "[GapMech](https://github.com/CultureBotAI/GapMech)",
-    }
 
     def setUp(self):
         self.template = (ROOT / "_fleet/mechs_template.md").read_text()
@@ -314,7 +406,8 @@ class WithheldMechExclusionTests(unittest.TestCase):
 
     def test_directory_links_do_not_widen_the_canonical_allowlist(self):
         template = self.template
-        for name, link in self.directory_links.items():
+        for name, url in OUTSIDE_PROJECTS.items():
+            link = f'<a href="{url}">{name}</a>'
             with self.subTest(project=name):
                 self.assertTrue(roots.is_withheld(name))
                 self.assertTrue(roots.contains_unlisted_mech(link))
@@ -334,7 +427,30 @@ class WithheldMechExclusionTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "directory link marker"):
                         self.render()
 
-    def test_public_files_limit_directory_only_names_to_the_two_reviewed_links(self):
+    def test_outside_project_cards_require_one_marker_inside_the_grid(self):
+        slot = "<!--PUBLIC_DIRECTORY_CARDS-->"
+        original = self.template
+        for invalid in (original.replace(slot, ""), original + "\n" + slot,
+                        original.replace(slot, "") + "\n" + slot):
+            with self.subTest(occurrences=invalid.count(slot)):
+                with mock.patch.object(self, "template", invalid):
+                    with self.assertRaisesRegex(ValueError, "directory card marker"):
+                        self.render()
+
+    def test_outside_project_card_copy_uses_the_page_publication_checks(self):
+        marker = "<!--KNOWLEDGE_GAP_PROJECT-->"
+        project = DIRECTORY_LINKS[marker]
+        for text in ("UnlistedExampleMech", "ScaleupMech", "{{ page.title }}", "{% assign title = 1 %}",
+                     "<!--FLEET_MISSING-->", "/*FLEET_MISSING*/"):
+            with self.subTest(text=text):
+                changed = replace(project, description=f"{project.description} {text}")
+                with mock.patch.dict(DIRECTORY_LINKS, {marker: changed}):
+                    with self.assertRaises(ValueError):
+                        self.render()
+
+        self.assertEqual(self.render(), (ROOT / "mechs.md").read_text())
+
+    def test_public_files_limit_outside_names_to_the_directory_links_and_cards(self):
         checked_paths = (
             list(ROOT.glob("*.md"))
             + list(ROOT.glob("*.html"))
@@ -351,10 +467,20 @@ class WithheldMechExclusionTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 text = path.read_text(encoding="utf-8")
                 if path == ROOT / "mechs.md":
-                    for link in self.directory_links.values():
-                        self.assertEqual(text.count(link), 1, link)
-                        self.assertRegex(text, r"(?m)^- " + re.escape(link))
+                    nav = project_directory(text)
+                    outside = nav.find("./section[h2='Outside CLAW']")
+                    self.assertIsNotNone(outside)
+                    self.assertEqual([(a.text, a.get("href")) for a in outside.findall("./ul/li/a")],
+                                     list(OUTSIDE_PROJECTS.items()))
+                    for name, url in OUTSIDE_PROJECTS.items():
+                        link = f'<a href="{url}">{name}</a>'
+                        self.assertIn(link, text)
                         text = text.replace(link, "", 1)
+                        # This title and target are both inside the independently checked card grid.
+                        heading = f"<h3>{name}</h3>"
+                        self.assertEqual(text.count(heading), 1)
+                        self.assertEqual(text.count(url), 1)
+                        text = text.replace(heading, "", 1).replace(f'href="{url}"', "", 1)
                     self.assertFalse(roots.contains_unlisted_mech(text))
                 self.assertNotRegex(text, r"(?i)scaleupmech|gapmech")
 

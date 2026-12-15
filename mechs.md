@@ -8,12 +8,44 @@ permalink: /mechs/
 # X-Mech directory of 19 public projects
 {: .fleet-title}
 
-The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [16 corpus catalogues](#the-sixteen-mechs) for evidence about microbes and artificial intelligence. Shared curation infrastructure includes [EdgeMech](#shared-curation-infrastructure).
+The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure) for project details.
 
-These public projects are developed outside the CLAW fleet.
-
-- [ScaleupMech](https://culturebotai.github.io/ScaleupMech/) has a landing page describing how it documents microbial processes across changes in scale.
-- [GapMech](https://github.com/CultureBotAI/GapMech) has a GitHub repository for curating open questions across the Mechs.
+<nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
+  <section class="project-directory-outside">
+    <h2>Outside CLAW</h2>
+    <ul>
+      <li><a href="https://github.com/CultureBotAI/GapMech">GapMech</a><span>Open research questions · GitHub repository</span></li>
+      <li><a href="https://culturebotai.github.io/ScaleupMech/">ScaleupMech</a><span>Microbial process scale-up</span></li>
+    </ul>
+  </section>
+  <section class="project-directory-infrastructure">
+    <h2>Shared infrastructure</h2>
+    <ul>
+      <li><a href="https://culturebotai.github.io/EdgeMech/">EdgeMech</a><span>Project website</span></li>
+    </ul>
+  </section>
+  <section class="project-directory-corpora">
+    <h2>Corpus catalogues</h2>
+    <ul>
+      <li><a href="https://culturebotai.github.io/AIMech/pages/index.html">AIMech</a><span>AI concepts</span></li>
+      <li><a href="https://culturebotai.github.io/AntibioticMech/pages/index.html">AntibioticMech</a><span>Antibiotics</span></li>
+      <li><a href="https://culturebotai.github.io/AssayMech/">AssayMech</a><span>Assays</span></li>
+      <li><a href="https://culturebotai.github.io/CellStructureMech/pages/index.html">CellStructureMech</a><span>Cell structures</span></li>
+      <li><a href="https://culturebotai.github.io/CMMMech/pages/index.html">CMMMech</a><span>Critical minerals</span></li>
+      <li><a href="https://culturebotai.github.io/CofactorMech/">CofactorMech</a><span>Cofactors</span></li>
+      <li><a href="https://culturebotai.github.io/CommunityMech/">CommunityMech</a><span>Community</span></li>
+      <li><a href="https://culturebotai.github.io/CultureMech/app/">CultureMech</a><span>Media</span></li>
+      <li><a href="https://culturebotai.github.io/DUFMech/">DUFMech</a><span>Unknown functions</span></li>
+      <li><a href="https://culturebotai.github.io/HabitatMech/pages/index.html">HabitatMech</a><span>Habitat</span></li>
+      <li><a href="https://culturebotai.github.io/MediaIngredientMech/">MediaIngredientMech</a><span>Ingredients</span></li>
+      <li><a href="https://culturebotai.github.io/NaturalProductMech/pages/index.html">NaturalProductMech</a><span>Natural products</span></li>
+      <li><a href="https://culturebotai.github.io/PathwayMech/pages/index.html">PathwayMech</a><span>Pathways</span></li>
+      <li><a href="https://culturebotai.github.io/proteintraitsmech/">ProteinTraitsMech</a><span>Protein traits</span></li>
+      <li><a href="https://culturebotai.github.io/TaxonMech/pages/index.html">TaxonMech</a><span>Taxa and strains</span></li>
+      <li><a href="https://culturebotai.github.io/TraitMech/pages/index.html">TraitMech</a><span>Traits</span></li>
+    </ul>
+  </section>
+</nav>
 
 The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions drawn from the corpus catalogues and links each one to its evidence.
 
@@ -49,8 +81,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
     --mech-cofactormech: #c85a00; --mech-assaymech: #09697a;
     --mech-aimech: #5662a8; --mech-cmmmech: #b54b3f; --mech-kgmicrobe: #466458;
     /* Text variants: same hue, lightness walked until the colour clears 4.5:1
-       against the palest surface they sit on, which is the scale ladder's wash
-       rather than the card. The identity colour marks a node, a card spine or a
+       against the palest tinted surface they sit on. The identity colour marks a node, a card spine or a
        heatmap dot; anything set IN the colour uses these instead. Ten
        mutually distinguishable colours that each also carry small text has
        no solution -- the contrast floors squeeze lightness from both ends
@@ -66,6 +97,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
        rather than borrowed from --card, which resolved inconsistently here. */
     --mech-onfill: #ffffff;
     --fleet-link: #994600;
+    --project-questions: #82475e; --project-scale-transfer: #755221;
     --sphere-hi: .42; --sphere-hi-mid: .12; --sphere-lo-mid: .12; --sphere-lo: .21;
     --fleet-edge: rgba(90, 99, 94, .34);
     --fleet-heat-hue: 150 22%;
@@ -90,6 +122,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
       --mech-aimech-ink: #aab7ff; --mech-cmmmech-ink: #f08c79; --mech-kgmicrobe-ink: #9fc4b1;
       --mech-onfill: #121714;
       --fleet-link: #FFA35C;
+      --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73;
       --sphere-hi: .34; --sphere-hi-mid: .09; --sphere-lo-mid: .26; --sphere-lo: .44;
       --fleet-edge: rgba(160, 178, 168, .34);
       --fleet-heat-hue: 150 14%;
@@ -114,6 +147,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
     --mech-aimech-ink: #aab7ff; --mech-cmmmech-ink: #f08c79; --mech-kgmicrobe-ink: #9fc4b1;
     --mech-onfill: #121714;
     --fleet-link: #FFA35C;
+    --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73;
     --sphere-hi: .34; --sphere-hi-mid: .09; --sphere-lo-mid: .26; --sphere-lo: .44;
     --fleet-edge: rgba(160, 178, 168, .34);
     --fleet-heat-hue: 150 14%;
@@ -264,6 +298,11 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
 
   /* ---- Mech cards ---- */
   .mech-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.2rem 0 1.6rem; }
+  .project-questions { --c: var(--project-questions); --ci: var(--project-questions); }
+  .project-scale-transfer { --c: var(--project-scale-transfer); --ci: var(--project-scale-transfer); }
+  .project-infrastructure { --c: var(--mech-kgmicrobe); --ci: var(--mech-kgmicrobe-ink); }
+  .fleet-card-sources { margin: 0 0 1.6rem; color: var(--muted); font-size: .9rem; }
+  .fleet-card-sources summary { cursor: pointer; color: var(--ink); font-weight: 650; }
   @media (max-width: 720px) { .mech-cards { grid-template-columns: minmax(0, 1fr); } }
   .mech-card { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem 1.2rem 1.1rem 1.35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: box-shadow .15s ease, transform .15s ease; }
   .mech-card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0 4px 4px 0; background: var(--c); }
@@ -310,15 +349,64 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   .fleet-recent-list code, .fleet-recent-suite code { font-size: .76em; color: var(--muted); }
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* ---- Scale ladder ---- */
-  .fleet-ladder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 1rem 0 .2rem; }
-  .page-content .fleet-ladder > a { display: block; padding: .55rem .5rem .5rem; border-radius: 8px; background: var(--wash-b); border-top: 4px solid var(--c); font-size: .74rem; line-height: 1.3; color: var(--ink); background-image: none; transition: transform .15s ease, box-shadow .15s ease; }
-  .page-content .fleet-ladder > a:hover, .page-content .fleet-ladder > a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lg); background-size: 0; }
-  .fleet-ladder b { display: block; font-size: .78rem; color: var(--ci); }
-  .fleet-ladder span { color: var(--muted); }
-  @media (max-width: 900px) { .fleet-ladder { grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 760px) { .fleet-ladder { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 420px) { .fleet-ladder { grid-template-columns: repeat(2, 1fr); } }
+  /* Public project links before the fleet statistics and visualizations. */
+  .project-directory {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem 2rem;
+    margin: 0 0 1.5rem;
+  }
+  .project-directory section { min-width: 0; }
+  .project-directory-corpora { grid-column: 1 / -1; }
+  .page-content .project-directory h2 {
+    margin: 0 0 .35rem;
+    padding: 0 0 .35rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.05rem;
+  }
+  .page-content .project-directory h2::after,
+  .page-content .project-directory li::before { content: none; }
+  .page-content .project-directory ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: .3rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page-content .project-directory li {
+    min-width: 0;
+    margin: 0;
+    padding: .2rem 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .page-content .project-directory a {
+    display: inline-block;
+    padding: .2rem 0;
+    color: var(--fleet-link);
+    font-size: .94rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    background: none;
+  }
+  .project-directory a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .project-directory li > span { display: block; font-size: .82rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .project-directory { grid-template-columns: minmax(0, 1fr); }
+    .page-content .project-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .page-content .project-directory-corpora ul { grid-template-columns: minmax(0, 1fr); }
+    .project-directory-corpora li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: .6rem;
+    }
+  }
 
   /* ---- Heatmap ---- */
   .fleet-heat-wrap { overflow-x: auto; margin: 1rem 0 .4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -491,29 +579,10 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
 </div>
 <p class="fleet-heat-note">Entry totals combine the published record counts with DUFMech's 8,296 seed families and AIMech's 1,932 concept records. DUF seed classifications describe family metadata; AIMech separates ontology imports from maintained concepts. Neither import is a scientific review. PR activity includes all sixteen corpus projects, CLAW and this website.</p>
 
-<div class="fleet-ladder" aria-label="Microbial scales and AI concepts; each step opens that Mech">
-  <a href="https://culturebotai.github.io/HabitatMech/" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)" title="Open HabitatMech"><b>Habitat</b><span>where it lives</span></a>
-  <a href="https://culturebotai.github.io/CommunityMech/" style="--c: var(--mech-communitymech); --ci: var(--mech-communitymech-ink)" title="Open CommunityMech"><b>Community</b><span>who it lives with</span></a>
-  <a href="https://culturebotai.github.io/TaxonMech/" style="--c: var(--mech-taxonmech); --ci: var(--mech-taxonmech-ink)" title="Open TaxonMech"><b>Taxa and strains</b><span>who it is</span></a>
-  <a href="https://culturebotai.github.io/TraitMech/" style="--c: var(--mech-traitmech); --ci: var(--mech-traitmech-ink)" title="Open TraitMech"><b>Traits</b><span>what it does</span></a>
-  <a href="https://culturebotai.github.io/PathwayMech/" style="--c: var(--mech-pathwaymech); --ci: var(--mech-pathwaymech-ink)" title="Open PathwayMech"><b>Pathways</b><span>how reactions connect</span></a>
-  <a href="https://culturebotai.github.io/CellStructureMech/" style="--c: var(--mech-cellstructuremech); --ci: var(--mech-cellstructuremech-ink)" title="Open CellStructureMech"><b>Cell structures</b><span>what it is built of</span></a>
-  <a href="https://culturebotai.github.io/proteintraitsmech/" style="--c: var(--mech-proteintraitsmech); --ci: var(--mech-proteintraitsmech-ink)" title="Open ProteinTraitsMech"><b>Protein traits</b><span>the machinery</span></a>
-  <a href="https://culturebotai.github.io/DUFMech/" style="--c: var(--mech-dufmech); --ci: var(--mech-dufmech-ink)" title="Open DUFMech"><b>Unknown domains</b><span>what remains unexplained</span></a>
-  <a href="https://culturebotai.github.io/CofactorMech/" style="--c: var(--mech-cofactormech); --ci: var(--mech-cofactormech-ink)" title="Open CofactorMech"><b>Cofactors</b><span>what enzymes require</span></a>
-  <a href="https://culturebotai.github.io/NaturalProductMech/" style="--c: var(--mech-naturalproductmech); --ci: var(--mech-naturalproductmech-ink)" title="Open NaturalProductMech"><b>Natural products</b><span>what it makes</span></a>
-  <a href="https://culturebotai.github.io/AntibioticMech/" style="--c: var(--mech-antibioticmech); --ci: var(--mech-antibioticmech-ink)" title="Open AntibioticMech"><b>Antibiotics</b><span>what acts on it</span></a>
-  <a href="https://culturebotai.github.io/CMMMech/" style="--c: var(--mech-cmmmech); --ci: var(--mech-cmmmech-ink)" title="Open CMMMech"><b>Critical minerals</b><span>what it mobilizes or recovers</span></a>
-  <a href="https://culturebotai.github.io/AssayMech/" style="--c: var(--mech-assaymech); --ci: var(--mech-assaymech-ink)" title="Open AssayMech"><b>Assays</b><span>how it is measured</span></a>
-  <a href="https://culturebotai.github.io/MediaIngredientMech/" style="--c: var(--mech-mediaingredientmech); --ci: var(--mech-mediaingredientmech-ink)" title="Open MediaIngredientMech"><b>Ingredients</b><span>what it is fed</span></a>
-  <a href="https://culturebotai.github.io/CultureMech/" style="--c: var(--mech-culturemech); --ci: var(--mech-culturemech-ink)" title="Open CultureMech"><b>Media</b><span>how it is grown</span></a>
-  <a href="https://culturebotai.github.io/AIMech/" style="--c: var(--mech-aimech); --ci: var(--mech-aimech-ink)" title="Open AIMech"><b>AI concepts</b><span>methods, models and evidence</span></a>
-</div>
-
 <nav class="fleet-section-nav" aria-label="X-Mech page sections">
+  <a href="#project-cards"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Project cards</span></a>
   <a href="#shared-vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg><span>Vocabulary</span></a>
   <a href="#fleet-graph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 6 10 2M6 8l4 10m8-8-6 8"></path><circle cx="5" cy="5" r="3"></circle><circle cx="19" cy="8" r="3"></circle><circle cx="11" cy="20" r="2"></circle></svg><span>Graph</span></a>
-  <a href="#the-sixteen-mechs"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Catalogues</span></a>
   <a href="#recent-additions" aria-label="Recent additions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2M19 4v4M17 6h4"></path></svg><span>Recent</span></a>
   <a href="#explore-the-current-sites"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18M5 6h14M5 18h14"></path></svg><span>Sites</span></a>
   <a href="#website-features"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="m6 9 2 2 3-4m-5 9 2 2 3-4m3-5h4m-4 7h4"></path></svg><span>Features</span></a>
@@ -524,6 +593,164 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   <a href="#related-resources"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h6l2 3h10v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"></path></svg><span>Resources</span></a>
   <a href="#bibliography"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1zm0 0v15M5 8h4m6 0h4M5 12h4m6 0h4"></path></svg><span>References</span></a>
 </nav>
+
+
+
+## The 19 public projects
+{: #project-cards .fleet-section-target}
+
+<div class="mech-cards">
+  <article class="mech-card project-questions">
+    <header><h3>GapMech</h3><span class="scale">Outside CLAW</span></header>
+    <p class="tag">A registry for curating open research questions across the Mech projects.</p>
+    <div class="row"><a class="primary" href="https://github.com/CultureBotAI/GapMech">GitHub repository</a></div>
+  </article>
+  <article class="mech-card project-scale-transfer">
+    <header><h3>ScaleupMech</h3><span class="scale">Outside CLAW</span></header>
+    <p class="tag">Documents evidence about microbial processes as they move between scales.</p>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/ScaleupMech/">Project website</a></div>
+  </article>
+  <article class="mech-card project-infrastructure">
+    <header><h3>EdgeMech</h3><span class="scale">Shared infrastructure</span></header>
+    <p class="tag">EdgeMech tracks edge occurrences in KG-Microbe releases and the scope of inherited native reviews. Its public browser provides a sample of 10,000 occurrences.</p>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/EdgeMech/">Open browser</a></div>
+  </article>
+  <article class="mech-card" data-mech="HabitatMech" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)">
+    <header id="the-sixteen-mechs" class="fleet-section-target"><h3>HabitatMech</h3><span class="scale">Habitat</span></header>
+    <p class="tag">Four habitat vocabularies harmonized into ontology-grounded records that keep every source's attestation.</p>
+    <div class="num"><b>3,209</b><span>habitat records · 1,301 reviewed</span></div>
+    <p class="prov">1,301 reviewed · 1,133 merged PRs</p>
+    <div class="vocab"><span>ENVO</span><span>NCBITaxon</span><span>BTO</span><span>UBERON</span><span>FOODON</span><span>GOLD</span><span>BacDive</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/HabitatMech/">Browse</a><a href="https://culturebotai.github.io/HabitatMech/pages/text-map/">Text map</a><a href="https://github.com/CultureBotAI/HabitatMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="CommunityMech" style="--c: var(--mech-communitymech); --ci: var(--mech-communitymech-ink)">
+    <header><h3>CommunityMech</h3><span class="scale">Community</span></header>
+    <p class="tag">Autonomous knowledge factory for microbial communities, their interactions, cultivation conditions and evidence.</p>
+    <div class="num"><b>512</b><span>community records · 16 categories</span></div>
+    <p class="prov">795 merged PRs</p>
+    <div class="vocab"><span>NCBITaxon</span><span>ChEBI</span><span>GO</span><span>ENVO</span><span>GTDB</span><span>PMID</span></div>
+    <div class="row"><a class="primary" href="/communitymech/">Page</a><a href="https://culturebotai.github.io/CommunityMech/">Browse</a><a href="https://culturebotai.github.io/CommunityMech/text_map.html">Text map</a><a href="https://culturebotai.github.io/CommunityMech/community_umap.html">Taxonomic UMAP</a><a href="https://culturebotai.github.io/CommunityMech/sequence_map.html">Sequence map</a><a href="https://culturebotai.github.io/CommunityMech/community_graph.html">Network graph</a><a href="https://github.com/CultureBotAI/CommunityMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="TaxonMech" style="--c: var(--mech-taxonmech); --ci: var(--mech-taxonmech-ink)">
+    <header><h3>TaxonMech</h3><span class="scale">Taxa and strains</span></header>
+    <p class="tag">Microbial taxa and strains identified by NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive, with evidence for strain-to-genome links.</p>
+    <div class="num"><b>626,048</b><span>taxon records · 100,745 listed strains</span></div>
+    <p class="prov">0 reviewed · 116 merged PRs</p>
+    <div class="vocab"><span>NCBITaxon</span><span>GTDB</span><span>LPSN</span><span>BacDive</span><span>NCBI Assembly</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/TaxonMech/">Browse</a><a href="https://culturebotai.github.io/TaxonMech/pages/map.html">Text map</a><a href="https://github.com/CultureBotAI/TaxonMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="TraitMech" style="--c: var(--mech-traitmech); --ci: var(--mech-traitmech-ink)">
+    <header><h3>TraitMech</h3><span class="scale">Traits</span></header>
+    <p class="tag">Autonomous knowledge factory for microbial ecophysiological traits, seeded from METPO, with one curated YAML per trait and causal mechanism graphs.</p>
+    <div class="num"><b>1,162</b><span>trait records · 10 categories</span></div>
+    <p class="prov">427 reviewed · 1,130 merged PRs</p>
+    <div class="vocab"><span>METPO</span><span>GO</span><span>NCBITaxon</span><span>ChEBI</span><span>UniProt</span><span>PATO</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/TraitMech/">Browse</a><a href="https://culturebotai.github.io/TraitMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/TraitMech/pages/sequence-map.html">Sequence map</a><a href="https://culturebotai.github.io/TraitMech/pages/umap.html">Embedding space</a><a href="https://culturebotai.github.io/TraitMech/pages/graph.html">Graph layout</a><a href="https://github.com/CultureBotAI/TraitMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="PathwayMech" style="--c: var(--mech-pathwaymech); --ci: var(--mech-pathwaymech-ink)">
+    <header><h3>PathwayMech</h3><span class="scale">Pathways</span></header>
+    <p class="tag">Microbial pathway mechanisms with explicit participants, reactions, causal edges and reference-backed evidence.</p>
+    <div class="num"><b>330</b><span>pathway records · 130 taxa</span></div>
+    <p class="prov">362 merged PRs</p>
+    <div class="vocab"><span>ChEBI</span><span>NCBITaxon</span><span>Rhea</span><span>EC</span><span>UniProtKB</span><span>MetaCyc</span><span>WikiPathways</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/PathwayMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/PathwayMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/PathwayMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/PathwayMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="CellStructureMech" style="--c: var(--mech-cellstructuremech); --ci: var(--mech-cellstructuremech-ink)">
+    <header><h3>CellStructureMech</h3><span class="scale">Cell structures</span></header>
+    <p class="tag">Organelles, envelope layers, appendages, microcompartments and complexes: components, distribution, function and causal mechanism.</p>
+    <div class="num"><b>1,022</b><span>structure records · 873 GO-grounded</span></div>
+    <p class="prov">0 reviewed · 1,149 merged PRs</p>
+    <div class="vocab"><span>GO</span><span>NCBITaxon</span><span>UniProt</span><span>METPO</span><span>Pfam</span><span>PDB</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/CellStructureMech/">Browse</a><a href="https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html">Text map</a><a href="https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/CellStructureMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="ProteinTraitsMech" style="--c: var(--mech-proteintraitsmech); --ci: var(--mech-proteintraitsmech-ink)">
+    <header><h3>ProteinTraitsMech</h3><span class="scale">Protein traits</span></header>
+    <p class="tag">Protein sequence, structure and function trait classes seeded from InterPro, Pfam, Rhea, CATH, SCOPe, CARD and more.</p>
+    <div class="num"><b>429,421</b><span>protein trait records · 34 source labels</span></div>
+    <p class="prov">39,591 reviewed · 519 merged PRs</p>
+    <div class="vocab"><span>InterPro</span><span>UniProt</span><span>Rhea</span><span>Pfam</span><span>GO</span><span>ChEBI</span><span>ARO</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/proteintraitsmech/">Browse</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html">Corpus map</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html#definitions">Definition map</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html#proteins">Protein map</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html#sequences">Sequence map</a><a href="https://github.com/CultureBotAI/proteintraitsmech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="DUFMech" style="--c: var(--mech-dufmech); --ci: var(--mech-dufmech-ink)">
+    <header><h3>DUFMech</h3><span class="scale">Unknown functions</span></header>
+    <p class="tag">Evidence gathering for unknown and formerly unknown domains and protein families.</p>
+    <div class="num"><b>8,296</b><span>seed families · 6,127 unknown candidates</span></div>
+    <p class="prov">105 merged PRs</p>
+    <div class="vocab"><span>Pfam</span><span>InterPro</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/DUFMech/">Browse dashboard</a><a href="https://culturebotai.github.io/DUFMech/map.html">Text map</a><a href="https://culturebotai.github.io/DUFMech/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/DUFMech/blob/8b52214b7e3f0be0765088c8b58538ba43fce49c/data/worklists/interpro-pfam-duf-2026-10-10.manifest.json">Seed snapshot</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="CofactorMech" style="--c: var(--mech-cofactormech); --ci: var(--mech-cofactormech-ink)">
+    <header><h3>CofactorMech</h3><span class="scale">Cofactors</span></header>
+    <p class="tag">Enzyme cofactors from microbes and non-plant eukaryotic model organisms, with ChEBI identities and cross-Mech links.</p>
+    <div class="num"><b>122</b><span>cofactor records · 81 prosthetic groups, 30 coenzymes, 16 metal ions; categories overlap</span></div>
+    <p class="prov">6 merged PRs</p>
+    <div class="vocab"><span>ChEBI</span><span>MetaCyc</span><span>EC</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/CofactorMech/">Browse</a><a href="https://github.com/CultureBotAI/CofactorMech/tree/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors">Records at pin</a><a href="https://github.com/CultureBotAI/CofactorMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="NaturalProductMech" style="--c: var(--mech-naturalproductmech); --ci: var(--mech-naturalproductmech-ink)">
+    <header><h3>NaturalProductMech</h3><span class="scale">Natural products</span></header>
+    <p class="tag">One record per natural product structure: who makes it, from which gene cluster, what it does, and the evidence for all three.</p>
+    <div class="num"><b>3,136</b><span>natural product structures · 10 sources</span></div>
+    <p class="prov">20 reviewed · 632 merged PRs</p>
+    <div class="vocab"><span>MIBiG</span><span>NCBITaxon</span><span>ChEBI</span><span>NPAtlas</span><span>PubChem</span><span>UniProt</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/NaturalProductMech/">Browse</a><a href="https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html">Structure map</a><a href="https://culturebotai.github.io/NaturalProductMech/pages/map.html">Corpus map</a><a href="https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/NaturalProductMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="AntibioticMech" style="--c: var(--mech-antibioticmech); --ci: var(--mech-antibioticmech-ink)">
+    <header><h3>AntibioticMech</h3><span class="scale">Antibiotics</span></header>
+    <p class="tag">One record per antimicrobial chemical structure, harmonizing ChEBI and CARD with targets, mode of action, resistance and evidence.</p>
+    <div class="num"><b>3,125</b><span>antimicrobial structures · 2,782 grounded</span></div>
+    <p class="prov">174 reviewed · 742 merged PRs</p>
+    <div class="vocab"><span>ChEBI</span><span>ARO</span><span>CAS</span><span>PubChem</span><span>DrugBank</span><span>NCBITaxon</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/AntibioticMech/">Browse</a><a href="https://culturebotai.github.io/AntibioticMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html">Chemical map</a><a href="https://culturebotai.github.io/AntibioticMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/AntibioticMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="CMMMech" style="--c: var(--mech-cmmmech); --ci: var(--mech-cmmmech-ink)">
+    <header><h3>CMMMech</h3><span class="scale">Critical minerals</span></header>
+    <p class="tag">Evidence-backed records of microbial extraction, transformation and recovery of critical materials, with assay context and limits.</p>
+    <div class="num"><b>713</b><span>material records · 6 material kinds, 500 with mechanisms</span></div>
+    <p class="prov">220 merged PRs</p>
+    <div class="vocab"><span>ChEBI</span><span>NCBITaxon</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/CMMMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/CMMMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/CMMMech/pages/graph.html">Mechanism graph</a><a href="https://github.com/CultureBotAI/CMMMech/tree/b4266e6202ce391f5e96ba7e11662ae3e53469c1/data/records">Records at pin</a><a href="https://github.com/CultureBotAI/CMMMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="AssayMech" style="--c: var(--mech-assaymech); --ci: var(--mech-assaymech-ink)">
+    <header><h3>AssayMech</h3><span class="scale">Assays</span></header>
+    <p class="tag">Microbiological and critical-material assays, connecting METPO assay concepts to operational protocols, readouts and measured processes.</p>
+    <div class="num"><b>10</b><span>assay records · 6 METPO concepts, 4 operational assays</span></div>
+    <p class="prov">7 merged PRs</p>
+    <div class="vocab"><span>METPO</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/AssayMech/">Browse</a><a href="https://github.com/CultureBotAI/AssayMech/tree/e4894a6be09f702de690858cd67af2602a45c418/data/assays">Records at pin</a><a href="https://github.com/CultureBotAI/AssayMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="MediaIngredientMech" style="--c: var(--mech-mediaingredientmech); --ci: var(--mech-mediaingredientmech-ink)">
+    <header><h3>MediaIngredientMech</h3><span class="scale">Ingredients</span></header>
+    <p class="tag">LLM-assisted curation of media-ingredient ontology mappings with full audit trails; owns ingredient identity for the fleet.</p>
+    <div class="num"><b>2,956</b><span>ingredient records · 2,611 mapped</span></div>
+    <p class="prov">568 merged PRs</p>
+    <div class="vocab"><span>ChEBI</span><span>CAS</span><span>NCIT</span><span>FOODON</span><span>ENVO</span><span>MeSH</span></div>
+    <div class="row"><a class="primary" href="/mediaingredientmech/">Page</a><a href="https://culturebotai.github.io/MediaIngredientMech/">Browse</a><a href="https://culturebotai.github.io/MediaIngredientMech/text_map.html">Text map</a><a href="https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html">KG PaCMAP</a><a href="https://culturebotai.github.io/MediaIngredientMech/ingredient_graph.html">Graph layout</a><a href="https://github.com/CultureBotAI/MediaIngredientMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="CultureMech" style="--c: var(--mech-culturemech); --ci: var(--mech-culturemech-ink)">
+    <header><h3>CultureMech</h3><span class="scale">Media</span></header>
+    <p class="tag">Autonomous knowledge factory curating versioned, ontology-grounded culture-media recipes from MediaDive, TogoMedium, KOMODO and the major collections.</p>
+    <div class="num"><b>6,325</b><span>canonical media · 5 categories</span></div>
+    <p class="prov">299 merged PRs</p>
+    <div class="vocab"><span>ChEBI</span><span>KEGG</span><span>FOODON</span><span>UBERON</span><span>CAS</span><span>NCBITaxon</span></div>
+    <div class="row"><a class="primary" href="/culturemech/">Page</a><a href="https://culturebotai.github.io/CultureMech/">Browse</a><a href="https://culturebotai.github.io/CultureMech/app/text_map.html">Text map</a><a href="https://culturebotai.github.io/CultureMech/app/umap.html">Media PaCMAP</a><a href="https://culturebotai.github.io/CultureMech/app/umap_graph.html">Media graph</a><a href="https://culturebotai.github.io/CultureMech/app/ingredient_umap.html">Ingredient PaCMAP</a><a href="https://github.com/CultureBotAI/CultureMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+  <article class="mech-card" data-mech="AIMech" style="--c: var(--mech-aimech); --ci: var(--mech-aimech-ink)">
+    <header><h3>AIMech</h3><span class="scale">AI concepts</span></header>
+    <p class="tag">Artificial Intelligence Ontology imports and maintained AI concept records with claim-specific evidence and explicit mappings.</p>
+    <div class="num"><b>1,932</b><span>concept records · 442 AIO imports, 1,490 maintained</span></div>
+    <p class="prov">326 merged PRs</p>
+    <div class="vocab"><span>AIO</span><span>BFO</span><span>DOI</span><span>arXiv</span></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/AIMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/AIMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/AIMech/pages/graph.html">Network graph</a><a href="https://github.com/CultureBotAI/AIMech/tree/7ea64992ae0eda4813e7855f4bf26510f4b0dc30/data">Records at pin</a><a href="https://github.com/CultureBotAI/AIMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
+  </article>
+</div>
+
+<details class="fleet-card-sources">
+<summary>Sources for the 16 corpus card counts</summary>
+<p>Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and published sites. Each numbered card lists merged pull requests and, where the corpus tracks review status, reviewed records. DUFMech counts 8,296 seed families. AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <a href="https://github.com/CultureBotAI/culturebotai-claw/blob/952f1c614e083a4ba7fbec8d47fe3fa22399b53c/src/kg_microbe_fleet/fleet.yaml">CLAW fleet manifest at 952f1c6</a>. Each website-feature row gives the date its browser was reviewed.</p>
+</details>
+
+
 
 <h2 id="shared-vocabulary" class="fleet-section-target">Shared vocabulary</h2>
 
@@ -982,7 +1209,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
       nodeEls[m].classList.toggle("dim", !on);
     });
     gHub.classList.toggle("dim", !!sel && sel.type === "node" && !graphHub.some(function (h) { return h.mech === sel.m; }));
-    document.querySelectorAll(".mech-card").forEach(function (c) { c.classList.toggle("lit", !!sel && sel.type === "node" && c.dataset.mech === sel.m); });
+    document.querySelectorAll(".mech-card[data-mech]").forEach(function (c) { c.classList.toggle("lit", !!sel && sel.type === "node" && c.dataset.mech === sel.m); });
   }
   // Two Mechs are connected if any currently drawn edge joins them.
   function connected(a, b) {
@@ -1172,7 +1399,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && state.sel) clearSelection(); });
 
   // ---- Cards ----
-  document.querySelectorAll(".mech-card").forEach(function (c) {
+  document.querySelectorAll(".mech-card[data-mech]").forEach(function (c) {
     c.addEventListener("mouseenter", function () { selectNode(c.dataset.mech); });
     var btn = c.querySelector("[data-show]");
     if (btn) btn.addEventListener("click", function (ev) { ev.preventDefault(); selectNode(c.dataset.mech); document.getElementById("fleet-graph").scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -1263,144 +1490,6 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
 })();
 </script>
 
-
-## The sixteen corpus catalogues
-{: #the-sixteen-mechs .fleet-section-target}
-
-Each card carries its Mech's identity color. Hover a card to trace its ties in the graph above; use "Show in graph" to select it. The small print under each headline number gives reviewed records and merged pull requests; a Mech whose measured corpus does not support a REVIEWED status shows only the pull-request count, rather than a zero that would claim more than it knows. Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and their published sites. DUFMech's 8,296 seed families are labeled separately from curated mechanism records; AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <a href="https://github.com/CultureBotAI/culturebotai-claw/blob/952f1c614e083a4ba7fbec8d47fe3fa22399b53c/src/kg_microbe_fleet/fleet.yaml">CLAW fleet manifest at 952f1c6</a>.
-
-The corpus figures use the December 11, 2026 UTC snapshot. Each website-feature row gives the date its browser was reviewed.
-
-<div class="mech-cards">
-  <article class="mech-card" data-mech="HabitatMech" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)">
-    <header><h3>HabitatMech</h3><span class="scale">Habitat</span></header>
-    <p class="tag">Four habitat vocabularies harmonized into ontology-grounded records that keep every source's attestation.</p>
-    <div class="num"><b>3,209</b><span>habitat records · 1,301 reviewed</span></div>
-    <p class="prov">1,301 reviewed · 1,133 merged PRs</p>
-    <div class="vocab"><span>ENVO</span><span>NCBITaxon</span><span>BTO</span><span>UBERON</span><span>FOODON</span><span>GOLD</span><span>BacDive</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/HabitatMech/">Browse</a><a href="https://culturebotai.github.io/HabitatMech/pages/text-map/">Text map</a><a href="https://github.com/CultureBotAI/HabitatMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="CommunityMech" style="--c: var(--mech-communitymech); --ci: var(--mech-communitymech-ink)">
-    <header><h3>CommunityMech</h3><span class="scale">Community</span></header>
-    <p class="tag">Autonomous knowledge factory for microbial communities, their interactions, cultivation conditions and evidence.</p>
-    <div class="num"><b>512</b><span>community records · 16 categories</span></div>
-    <p class="prov">795 merged PRs</p>
-    <div class="vocab"><span>NCBITaxon</span><span>ChEBI</span><span>GO</span><span>ENVO</span><span>GTDB</span><span>PMID</span></div>
-    <div class="row"><a class="primary" href="/communitymech/">Page</a><a href="https://culturebotai.github.io/CommunityMech/">Browse</a><a href="https://culturebotai.github.io/CommunityMech/text_map.html">Text map</a><a href="https://culturebotai.github.io/CommunityMech/community_umap.html">Taxonomic UMAP</a><a href="https://culturebotai.github.io/CommunityMech/sequence_map.html">Sequence map</a><a href="https://culturebotai.github.io/CommunityMech/community_graph.html">Network graph</a><a href="https://github.com/CultureBotAI/CommunityMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="TaxonMech" style="--c: var(--mech-taxonmech); --ci: var(--mech-taxonmech-ink)">
-    <header><h3>TaxonMech</h3><span class="scale">Taxa and strains</span></header>
-    <p class="tag">Microbial taxa and strains identified by NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive, with evidence for strain-to-genome links.</p>
-    <div class="num"><b>626,048</b><span>taxon records · 100,745 listed strains</span></div>
-    <p class="prov">0 reviewed · 116 merged PRs</p>
-    <div class="vocab"><span>NCBITaxon</span><span>GTDB</span><span>LPSN</span><span>BacDive</span><span>NCBI Assembly</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/TaxonMech/">Browse</a><a href="https://culturebotai.github.io/TaxonMech/pages/map.html">Text map</a><a href="https://github.com/CultureBotAI/TaxonMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="TraitMech" style="--c: var(--mech-traitmech); --ci: var(--mech-traitmech-ink)">
-    <header><h3>TraitMech</h3><span class="scale">Traits</span></header>
-    <p class="tag">Autonomous knowledge factory for microbial ecophysiological traits, seeded from METPO, with one curated YAML per trait and causal mechanism graphs.</p>
-    <div class="num"><b>1,162</b><span>trait records · 10 categories</span></div>
-    <p class="prov">427 reviewed · 1,130 merged PRs</p>
-    <div class="vocab"><span>METPO</span><span>GO</span><span>NCBITaxon</span><span>ChEBI</span><span>UniProt</span><span>PATO</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/TraitMech/">Browse</a><a href="https://culturebotai.github.io/TraitMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/TraitMech/pages/sequence-map.html">Sequence map</a><a href="https://culturebotai.github.io/TraitMech/pages/umap.html">Embedding space</a><a href="https://culturebotai.github.io/TraitMech/pages/graph.html">Graph layout</a><a href="https://github.com/CultureBotAI/TraitMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="PathwayMech" style="--c: var(--mech-pathwaymech); --ci: var(--mech-pathwaymech-ink)">
-    <header><h3>PathwayMech</h3><span class="scale">Pathways</span></header>
-    <p class="tag">Microbial pathway mechanisms with explicit participants, reactions, causal edges and reference-backed evidence.</p>
-    <div class="num"><b>330</b><span>pathway records · 130 taxa</span></div>
-    <p class="prov">362 merged PRs</p>
-    <div class="vocab"><span>ChEBI</span><span>NCBITaxon</span><span>Rhea</span><span>EC</span><span>UniProtKB</span><span>MetaCyc</span><span>WikiPathways</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/PathwayMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/PathwayMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/PathwayMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/PathwayMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="CellStructureMech" style="--c: var(--mech-cellstructuremech); --ci: var(--mech-cellstructuremech-ink)">
-    <header><h3>CellStructureMech</h3><span class="scale">Cell structures</span></header>
-    <p class="tag">Organelles, envelope layers, appendages, microcompartments and complexes: components, distribution, function and causal mechanism.</p>
-    <div class="num"><b>1,022</b><span>structure records · 873 GO-grounded</span></div>
-    <p class="prov">0 reviewed · 1,149 merged PRs</p>
-    <div class="vocab"><span>GO</span><span>NCBITaxon</span><span>UniProt</span><span>METPO</span><span>Pfam</span><span>PDB</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/CellStructureMech/">Browse</a><a href="https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html">Text map</a><a href="https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/CellStructureMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="ProteinTraitsMech" style="--c: var(--mech-proteintraitsmech); --ci: var(--mech-proteintraitsmech-ink)">
-    <header><h3>ProteinTraitsMech</h3><span class="scale">Protein traits</span></header>
-    <p class="tag">Protein sequence, structure and function trait classes seeded from InterPro, Pfam, Rhea, CATH, SCOPe, CARD and more.</p>
-    <div class="num"><b>429,421</b><span>protein trait records · 34 source labels</span></div>
-    <p class="prov">39,591 reviewed · 519 merged PRs</p>
-    <div class="vocab"><span>InterPro</span><span>UniProt</span><span>Rhea</span><span>Pfam</span><span>GO</span><span>ChEBI</span><span>ARO</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/proteintraitsmech/">Browse</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html">Corpus map</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html#definitions">Definition map</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html#proteins">Protein map</a><a href="https://culturebotai.github.io/proteintraitsmech/map.html#sequences">Sequence map</a><a href="https://github.com/CultureBotAI/proteintraitsmech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="DUFMech" style="--c: var(--mech-dufmech); --ci: var(--mech-dufmech-ink)">
-    <header><h3>DUFMech</h3><span class="scale">Unknown functions</span></header>
-    <p class="tag">Evidence gathering for unknown and formerly unknown domains and protein families.</p>
-    <div class="num"><b>8,296</b><span>seed families · 6,127 unknown candidates</span></div>
-    <p class="prov">105 merged PRs</p>
-    <div class="vocab"><span>Pfam</span><span>InterPro</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/DUFMech/">Browse dashboard</a><a href="https://culturebotai.github.io/DUFMech/map.html">Text map</a><a href="https://culturebotai.github.io/DUFMech/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/DUFMech/blob/8b52214b7e3f0be0765088c8b58538ba43fce49c/data/worklists/interpro-pfam-duf-2026-10-10.manifest.json">Seed snapshot</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="CofactorMech" style="--c: var(--mech-cofactormech); --ci: var(--mech-cofactormech-ink)">
-    <header><h3>CofactorMech</h3><span class="scale">Cofactors</span></header>
-    <p class="tag">Enzyme cofactors from microbes and non-plant eukaryotic model organisms, with ChEBI identities and cross-Mech links.</p>
-    <div class="num"><b>122</b><span>cofactor records · 81 prosthetic groups, 30 coenzymes, 16 metal ions; categories overlap</span></div>
-    <p class="prov">6 merged PRs</p>
-    <div class="vocab"><span>ChEBI</span><span>MetaCyc</span><span>EC</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/CofactorMech/">Browse</a><a href="https://github.com/CultureBotAI/CofactorMech/tree/1dda7641a8b00bed85e67435c209917c3895a172/data/cofactors">Records at pin</a><a href="https://github.com/CultureBotAI/CofactorMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="NaturalProductMech" style="--c: var(--mech-naturalproductmech); --ci: var(--mech-naturalproductmech-ink)">
-    <header><h3>NaturalProductMech</h3><span class="scale">Natural products</span></header>
-    <p class="tag">One record per natural product structure: who makes it, from which gene cluster, what it does, and the evidence for all three.</p>
-    <div class="num"><b>3,136</b><span>natural product structures · 10 sources</span></div>
-    <p class="prov">20 reviewed · 632 merged PRs</p>
-    <div class="vocab"><span>MIBiG</span><span>NCBITaxon</span><span>ChEBI</span><span>NPAtlas</span><span>PubChem</span><span>UniProt</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/NaturalProductMech/">Browse</a><a href="https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html">Structure map</a><a href="https://culturebotai.github.io/NaturalProductMech/pages/map.html">Corpus map</a><a href="https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/NaturalProductMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="AntibioticMech" style="--c: var(--mech-antibioticmech); --ci: var(--mech-antibioticmech-ink)">
-    <header><h3>AntibioticMech</h3><span class="scale">Antibiotics</span></header>
-    <p class="tag">One record per antimicrobial chemical structure, harmonizing ChEBI and CARD with targets, mode of action, resistance and evidence.</p>
-    <div class="num"><b>3,125</b><span>antimicrobial structures · 2,782 grounded</span></div>
-    <p class="prov">174 reviewed · 742 merged PRs</p>
-    <div class="vocab"><span>ChEBI</span><span>ARO</span><span>CAS</span><span>PubChem</span><span>DrugBank</span><span>NCBITaxon</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/AntibioticMech/">Browse</a><a href="https://culturebotai.github.io/AntibioticMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html">Chemical map</a><a href="https://culturebotai.github.io/AntibioticMech/pages/sequence-map.html">Sequence map</a><a href="https://github.com/CultureBotAI/AntibioticMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="CMMMech" style="--c: var(--mech-cmmmech); --ci: var(--mech-cmmmech-ink)">
-    <header><h3>CMMMech</h3><span class="scale">Critical minerals</span></header>
-    <p class="tag">Evidence-backed records of microbial extraction, transformation and recovery of critical materials, with assay context and limits.</p>
-    <div class="num"><b>713</b><span>material records · 6 material kinds, 500 with mechanisms</span></div>
-    <p class="prov">220 merged PRs</p>
-    <div class="vocab"><span>ChEBI</span><span>NCBITaxon</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/CMMMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/CMMMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/CMMMech/pages/graph.html">Mechanism graph</a><a href="https://github.com/CultureBotAI/CMMMech/tree/b4266e6202ce391f5e96ba7e11662ae3e53469c1/data/records">Records at pin</a><a href="https://github.com/CultureBotAI/CMMMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="AssayMech" style="--c: var(--mech-assaymech); --ci: var(--mech-assaymech-ink)">
-    <header><h3>AssayMech</h3><span class="scale">Assays</span></header>
-    <p class="tag">Microbiological and critical-material assays, connecting METPO assay concepts to operational protocols, readouts and measured processes.</p>
-    <div class="num"><b>10</b><span>assay records · 6 METPO concepts, 4 operational assays</span></div>
-    <p class="prov">7 merged PRs</p>
-    <div class="vocab"><span>METPO</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/AssayMech/">Browse</a><a href="https://github.com/CultureBotAI/AssayMech/tree/e4894a6be09f702de690858cd67af2602a45c418/data/assays">Records at pin</a><a href="https://github.com/CultureBotAI/AssayMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="MediaIngredientMech" style="--c: var(--mech-mediaingredientmech); --ci: var(--mech-mediaingredientmech-ink)">
-    <header><h3>MediaIngredientMech</h3><span class="scale">Ingredients</span></header>
-    <p class="tag">LLM-assisted curation of media-ingredient ontology mappings with full audit trails; owns ingredient identity for the fleet.</p>
-    <div class="num"><b>2,956</b><span>ingredient records · 2,611 mapped</span></div>
-    <p class="prov">568 merged PRs</p>
-    <div class="vocab"><span>ChEBI</span><span>CAS</span><span>NCIT</span><span>FOODON</span><span>ENVO</span><span>MeSH</span></div>
-    <div class="row"><a class="primary" href="/mediaingredientmech/">Page</a><a href="https://culturebotai.github.io/MediaIngredientMech/">Browse</a><a href="https://culturebotai.github.io/MediaIngredientMech/text_map.html">Text map</a><a href="https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html">KG PaCMAP</a><a href="https://culturebotai.github.io/MediaIngredientMech/ingredient_graph.html">Graph layout</a><a href="https://github.com/CultureBotAI/MediaIngredientMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="CultureMech" style="--c: var(--mech-culturemech); --ci: var(--mech-culturemech-ink)">
-    <header><h3>CultureMech</h3><span class="scale">Media</span></header>
-    <p class="tag">Autonomous knowledge factory curating versioned, ontology-grounded culture-media recipes from MediaDive, TogoMedium, KOMODO and the major collections.</p>
-    <div class="num"><b>6,325</b><span>canonical media · 5 categories</span></div>
-    <p class="prov">299 merged PRs</p>
-    <div class="vocab"><span>ChEBI</span><span>KEGG</span><span>FOODON</span><span>UBERON</span><span>CAS</span><span>NCBITaxon</span></div>
-    <div class="row"><a class="primary" href="/culturemech/">Page</a><a href="https://culturebotai.github.io/CultureMech/">Browse</a><a href="https://culturebotai.github.io/CultureMech/app/text_map.html">Text map</a><a href="https://culturebotai.github.io/CultureMech/app/umap.html">Media PaCMAP</a><a href="https://culturebotai.github.io/CultureMech/app/umap_graph.html">Media graph</a><a href="https://culturebotai.github.io/CultureMech/app/ingredient_umap.html">Ingredient PaCMAP</a><a href="https://github.com/CultureBotAI/CultureMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-  <article class="mech-card" data-mech="AIMech" style="--c: var(--mech-aimech); --ci: var(--mech-aimech-ink)">
-    <header><h3>AIMech</h3><span class="scale">AI concepts</span></header>
-    <p class="tag">Artificial Intelligence Ontology imports and maintained AI concept records with claim-specific evidence and explicit mappings.</p>
-    <div class="num"><b>1,932</b><span>concept records · 442 AIO imports, 1,490 maintained</span></div>
-    <p class="prov">326 merged PRs</p>
-    <div class="vocab"><span>AIO</span><span>BFO</span><span>DOI</span><span>arXiv</span></div>
-    <div class="row"><a class="primary" href="https://culturebotai.github.io/AIMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/AIMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/AIMech/pages/graph.html">Network graph</a><a href="https://github.com/CultureBotAI/AIMech/tree/7ea64992ae0eda4813e7855f4bf26510f4b0dc30/data">Records at pin</a><a href="https://github.com/CultureBotAI/AIMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><span class="badge">in fleet manifest</span></div>
-  </article>
-</div>
 
 ## Recent additions
 {: .fleet-section-target}

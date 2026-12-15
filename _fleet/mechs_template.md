@@ -8,27 +8,37 @@ permalink: /mechs/
 # X-Mech directory of <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
 {: .fleet-title}
 
-The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs) for evidence about microbes and artificial intelligence.<!--FLEET_INFRASTRUCTURE_INTRO-->
+The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO--> for project details.
 
-These public projects are developed outside the CLAW fleet.
-
-- <!--SCALE_TRANSFER_PROJECT--> has a landing page describing how it documents microbial processes across changes in scale.
-- <!--KNOWLEDGE_GAP_PROJECT--> has a GitHub repository for curating open questions across the Mechs.
+<nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
+  <section class="project-directory-outside">
+    <h2>Outside CLAW</h2>
+    <ul>
+      <li><!--KNOWLEDGE_GAP_PROJECT--><span>Open research questions · GitHub repository</span></li>
+      <li><!--SCALE_TRANSFER_PROJECT--><span>Microbial process scale-up</span></li>
+    </ul>
+  </section>
+<!--FLEET_DIRECTORY_INFRASTRUCTURE-->
+  <section class="project-directory-corpora">
+    <h2>Corpus catalogues</h2>
+    <ul>
+<!--FLEET_DIRECTORY_CORPORA-->
+    </ul>
+  </section>
+</nav>
 
 The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions drawn from the corpus catalogues and links each one to its evidence.
 
 <!--FLEET_FRAGMENT-->
 
-## The <!--FLEET_COUNT_WORD--> corpus catalogues
-{: #the-<!--FLEET_COUNT_WORD-->-mechs .fleet-section-target}
-
-Each card carries its Mech's identity color. Hover a card to trace its ties in the graph above; use "Show in graph" to select it. The small print under each headline number gives reviewed records and merged pull requests; a Mech whose measured corpus does not support a REVIEWED status shows only the pull-request count, rather than a zero that would claim more than it knows. Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and their published sites. DUFMech's 8,296 seed families are labeled separately from curated mechanism records; AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <!--FLEET_MANIFEST_SOURCE-->.
-
-The corpus figures use the December 11, 2026 UTC snapshot. Each website-feature row gives the date its browser was reviewed.
+## The <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
+{: #project-cards .fleet-section-target}
 
 <div class="mech-cards">
+<!--PUBLIC_DIRECTORY_CARDS-->
+<!--FLEET_INFRASTRUCTURE_CARDS-->
   <article class="mech-card" data-mech="HabitatMech" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)">
-    <header><h3>HabitatMech</h3><span class="scale">Habitat</span></header>
+    <header id="the-<!--FLEET_COUNT_WORD-->-mechs" class="fleet-section-target"><h3>HabitatMech</h3><span class="scale">Habitat</span></header>
     <p class="tag">Four habitat vocabularies harmonized into ontology-grounded records that keep every source's attestation.</p>
     <div class="num"><b>3,209</b><span>habitat records · 1,301 reviewed</span></div>
     <p class="prov"><!--FLEET_STATS:HabitatMech--></p>
@@ -156,6 +166,13 @@ The corpus figures use the December 11, 2026 UTC snapshot. Each website-feature 
     <div class="row"><a class="primary" href="https://culturebotai.github.io/AIMech/pages/browse.html">Browse</a><a href="https://culturebotai.github.io/AIMech/pages/map.html">Text map</a><a href="https://culturebotai.github.io/AIMech/pages/graph.html">Network graph</a><a href="https://github.com/CultureBotAI/AIMech/tree/7ea64992ae0eda4813e7855f4bf26510f4b0dc30/data">Records at pin</a><a href="https://github.com/CultureBotAI/AIMech">GitHub</a><a href="#fleet-graph" data-show>Show in graph</a><!--FLEET_BADGE:AIMech--></div>
   </article>
 </div>
+
+<details class="fleet-card-sources">
+<summary>Sources for the <!--FLEET_COUNT--> corpus card counts</summary>
+<p>Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and published sites. Each numbered card lists merged pull requests and, where the corpus tracks review status, reviewed records. DUFMech counts 8,296 seed families. AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <!--FLEET_MANIFEST_SOURCE-->. Each website-feature row gives the date its browser was reviewed.</p>
+</details>
+
+<!--FLEET_EXPLORERS-->
 
 ## Recent additions
 {: .fleet-section-target}
