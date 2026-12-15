@@ -10,7 +10,7 @@ permalink: /mechs/
 
 The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO--> for project details.
 
-<nav id="projects" class="project-directory" aria-label="Public Mech projects">
+<nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <section class="project-directory-outside">
     <h2>Outside CLAW</h2>
     <ul>

@@ -203,6 +203,14 @@ class SiteFeatureTests(unittest.TestCase):
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         self.assertIn("<h4>DUFMech</h4><p>No published website yet.</p>", notes)
 
+    def test_a_mech_without_a_site_rejects_a_swapped_repository(self):
+        changed = self.without_site("DUFMech")
+        duf = changed["mechs"]["DUFMech"]
+        trait = changed["mechs"]["TraitMech"]
+        duf["repository"], trait["repository"] = trait["repository"], duf["repository"]
+        with self.assertRaisesRegex(ValueError, "canonical public repository"):
+            self.render(changed)
+
     def test_a_mech_without_a_site_can_record_a_deployment_judged_not_a_website(self):
         # #409: the update check then reports only a later deployment; the page
         # still shows the entry's note as its one cell.

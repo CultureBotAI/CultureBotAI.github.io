@@ -10,7 +10,7 @@ from card_markup import card_figures, card_names, card_scales, markup_problems
 from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
 from refresh_manifest import validate
-from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld
+from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld, validate_public_sources
 
 REPO = Path(__file__).resolve().parents[2]
 FLEET = REPO / "_fleet"
@@ -157,6 +157,8 @@ def validate_site_features(features, names):
         if is_withheld(mech["repository"]):
             raise ValueError(f"{name}: repository must be in canonical public membership")
         if mech.get("site") is None:
+            repository = mech["repository"].removeprefix("https://github.com/").rstrip("/")
+            validate_public_sources([{"name": name, "repository": repository}])
             continue
         # The rule check_updates.site_feature_check applies before reading the site (#439, #459).
         if not (isinstance(mech["site"], str) and SITE_URL.fullmatch(mech["site"])):

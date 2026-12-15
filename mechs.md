@@ -10,7 +10,7 @@ permalink: /mechs/
 
 The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure) for project details.
 
-<nav id="projects" class="project-directory" aria-label="Public Mech projects">
+<nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <section class="project-directory-outside">
     <h2>Outside CLAW</h2>
     <ul>
@@ -347,7 +347,6 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
     grid-template-columns: 2fr 1fr;
     gap: 1rem 2rem;
     margin: 0 0 1.5rem;
-    scroll-margin-top: 1rem;
   }
   .project-directory section { min-width: 0; }
   .project-directory-corpora { grid-column: 1 / -1; }
@@ -389,6 +388,16 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   @media (max-width: 640px) {
     .project-directory { grid-template-columns: minmax(0, 1fr); }
     .page-content .project-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .page-content .project-directory-corpora ul { grid-template-columns: minmax(0, 1fr); }
+    .project-directory-corpora li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: .6rem;
+    }
   }
 
   /* ---- Heatmap ---- */
