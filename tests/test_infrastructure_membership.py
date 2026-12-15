@@ -9,6 +9,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 from unittest import mock
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
@@ -20,6 +21,19 @@ import roots
 from assemble_page import assemble, infrastructure_markup, pr_activity, validate_recent_terms, validate_site_features
 from card_markup import card_figures, card_names
 from refresh_manifest import project, semantic, validate
+
+
+OUTSIDE_PROJECTS = {
+    "GapMech": "https://github.com/CultureBotAI/GapMech",
+    "ScaleupMech": "https://culturebotai.github.io/ScaleupMech/",
+}
+
+
+def project_directory(page):
+    nav = re.search(r'<nav\b[^>]*\bid="projects"[^>]*>.*?</nav>', page, re.S)
+    if nav is None:
+        raise AssertionError("The page must render the public project directory")
+    return ElementTree.fromstring(nav.group())
 
 
 class InfrastructureMembershipTests(unittest.TestCase):
@@ -34,16 +48,49 @@ class InfrastructureMembershipTests(unittest.TestCase):
     def render(self):
         return assemble(self.template, self.fragment, *self.inputs, infrastructure=self.infrastructure)
 
+    def test_near_top_directory_names_and_links_every_public_project_once(self):
+        page = self.render()
+        nav = project_directory(page)
+        self.assertEqual(nav.get("aria-label"), "Public Mech projects")
+        directory_start = page.index('id="projects"')
+        self.assertLess(page.index("# X-Mech directory of 19 public projects"), directory_start)
+        self.assertLess(directory_start, page.index('<div class="fleet-stats"'))
+        self.assertLess(directory_start, page.index('id="fleet-graph"'))
+
+        expected = {
+            "Outside CLAW": OUTSIDE_PROJECTS,
+            "Shared infrastructure": {
+                name: item.get("site") or "https://github.com/" + item["repository"]
+                for name, item in self.infrastructure["members"].items()
+            },
+            "Corpus catalogues": {
+                name: item.get("site") or item["repository"]
+                for name, item in self.inputs[4]["mechs"].items()
+            },
+        }
+        sections = nav.findall("section")
+        self.assertEqual([group.findtext("h2") for group in sections], list(expected))
+        for group in sections:
+            heading = group.findtext("h2")
+            with self.subTest(heading=heading):
+                links = group.findall("./ul/li/a")
+                self.assertEqual([(a.text, a.get("href")) for a in links],
+                                 sorted(expected[heading].items(), key=lambda item: item[0].casefold()))
+                for row in group.findall("./ul/li"):
+                    self.assertTrue(row.findtext("span", "").strip(), row.findtext("a"))
+        labels = ["".join(a.itertext()) for a in nav.iter("a")]
+        self.assertEqual(len(labels), 19)
+        self.assertEqual(len(set(labels)), len(labels))
+
     def test_member_gets_capabilities_without_a_numeric_card_or_scientific_corpus(self):
         before = deepcopy(self.inputs)
         page = self.render()
         self.assertIn('data-infrastructure="EdgeMech"', page)
-        self.assertIn("[EdgeMech](#shared-curation-infrastructure)", page)
+        self.assertIn("(#shared-curation-infrastructure)", page)
         self.assertIn('<tr><th scope="row">EdgeMech</th>', page)
         self.assertIn("The manifest also declares one infrastructure member: EdgeMech.", page)
         site = self.infrastructure["members"]["EdgeMech"]["site"]
         self.assertEqual(site, "https://culturebotai.github.io/EdgeMech/")
-        self.assertEqual(page.count(f'href="{site}"'), 1)
         self.assertIn(f'<a href="{site}">Open the EdgeMech browser</a>', page)
         self.assertIn("10,000 occurrences", page)
         self.assertIn("not independent scientific approvals", page)
@@ -74,7 +121,9 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn("16 public CLAW members", page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertIn("All rows in the support matrix have a manifest declaration.", page)
-        self.assertNotIn("[EdgeMech](#shared-curation-infrastructure)", page)
+        sections = project_directory(page).findall("section")
+        self.assertNotIn("Shared infrastructure", [group.findtext("h2") for group in sections])
+        self.assertNotIn("(#shared-curation-infrastructure)", page)
 
     def test_omitted_infrastructure_representation_still_fails_closed(self):
         self.infrastructure["members"] = {}
@@ -97,6 +146,8 @@ class InfrastructureMembershipTests(unittest.TestCase):
         page = self.render()
         self.assertNotIn("https://culturebotai.github.io/EdgeMech/", page)
         self.assertIn(f'<a href="{member["evidence_url"]}">Infrastructure scope evidence</a>', page)
+        links = {a.text: a.get("href") for a in project_directory(page).iter("a")}
+        self.assertEqual(links["EdgeMech"], "https://github.com/" + member["repository"])
 
     def test_browser_link_uses_the_reviewed_repository_path(self):
         member = self.infrastructure["members"]["EdgeMech"]
@@ -144,11 +195,6 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
 class WithheldMechExclusionTests(unittest.TestCase):
     """Directory-only projects have public links and no canonical fleet statistics."""
-
-    directory_links = {
-        "ScaleupMech": "[ScaleupMech](https://culturebotai.github.io/ScaleupMech/)",
-        "GapMech": "[GapMech](https://github.com/CultureBotAI/GapMech)",
-    }
 
     def setUp(self):
         self.template = (ROOT / "_fleet/mechs_template.md").read_text()
@@ -314,7 +360,8 @@ class WithheldMechExclusionTests(unittest.TestCase):
 
     def test_directory_links_do_not_widen_the_canonical_allowlist(self):
         template = self.template
-        for name, link in self.directory_links.items():
+        for name, url in OUTSIDE_PROJECTS.items():
+            link = f'<a href="{url}">{name}</a>'
             with self.subTest(project=name):
                 self.assertTrue(roots.is_withheld(name))
                 self.assertTrue(roots.contains_unlisted_mech(link))
@@ -351,9 +398,14 @@ class WithheldMechExclusionTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 text = path.read_text(encoding="utf-8")
                 if path == ROOT / "mechs.md":
-                    for link in self.directory_links.values():
+                    nav = project_directory(text)
+                    outside = nav.find("./section[h2='Outside CLAW']")
+                    self.assertIsNotNone(outside)
+                    self.assertEqual([(a.text, a.get("href")) for a in outside.findall("./ul/li/a")],
+                                     list(OUTSIDE_PROJECTS.items()))
+                    for name, url in OUTSIDE_PROJECTS.items():
+                        link = f'<a href="{url}">{name}</a>'
                         self.assertEqual(text.count(link), 1, link)
-                        self.assertRegex(text, r"(?m)^- " + re.escape(link))
                         text = text.replace(link, "", 1)
                     self.assertFalse(roots.contains_unlisted_mech(text))
                 self.assertNotRegex(text, r"(?i)scaleupmech|gapmech")

@@ -8,12 +8,44 @@ permalink: /mechs/
 # X-Mech directory of 19 public projects
 {: .fleet-title}
 
-The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [16 corpus catalogues](#the-sixteen-mechs) for evidence about microbes and artificial intelligence. Shared curation infrastructure includes [EdgeMech](#shared-curation-infrastructure).
+The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure) for project details.
 
-These public projects are developed outside the CLAW fleet.
-
-- [ScaleupMech](https://culturebotai.github.io/ScaleupMech/) has a landing page describing how it documents microbial processes across changes in scale.
-- [GapMech](https://github.com/CultureBotAI/GapMech) has a GitHub repository for curating open questions across the Mechs.
+<nav id="projects" class="project-directory" aria-label="Public Mech projects">
+  <section class="project-directory-outside">
+    <h2>Outside CLAW</h2>
+    <ul>
+      <li><a href="https://github.com/CultureBotAI/GapMech">GapMech</a><span>Open research questions · GitHub repository</span></li>
+      <li><a href="https://culturebotai.github.io/ScaleupMech/">ScaleupMech</a><span>Microbial process scale-up</span></li>
+    </ul>
+  </section>
+  <section class="project-directory-infrastructure">
+    <h2>Shared infrastructure</h2>
+    <ul>
+      <li><a href="https://culturebotai.github.io/EdgeMech/">EdgeMech</a><span>Project website</span></li>
+    </ul>
+  </section>
+  <section class="project-directory-corpora">
+    <h2>Corpus catalogues</h2>
+    <ul>
+      <li><a href="https://culturebotai.github.io/AIMech/pages/index.html">AIMech</a><span>AI concepts</span></li>
+      <li><a href="https://culturebotai.github.io/AntibioticMech/pages/index.html">AntibioticMech</a><span>Antibiotics</span></li>
+      <li><a href="https://culturebotai.github.io/AssayMech/">AssayMech</a><span>Assays</span></li>
+      <li><a href="https://culturebotai.github.io/CellStructureMech/pages/index.html">CellStructureMech</a><span>Cell structures</span></li>
+      <li><a href="https://culturebotai.github.io/CMMMech/pages/index.html">CMMMech</a><span>Critical minerals</span></li>
+      <li><a href="https://culturebotai.github.io/CofactorMech/">CofactorMech</a><span>Cofactors</span></li>
+      <li><a href="https://culturebotai.github.io/CommunityMech/">CommunityMech</a><span>Community</span></li>
+      <li><a href="https://culturebotai.github.io/CultureMech/app/">CultureMech</a><span>Media</span></li>
+      <li><a href="https://culturebotai.github.io/DUFMech/">DUFMech</a><span>Unknown functions</span></li>
+      <li><a href="https://culturebotai.github.io/HabitatMech/pages/index.html">HabitatMech</a><span>Habitat</span></li>
+      <li><a href="https://culturebotai.github.io/MediaIngredientMech/">MediaIngredientMech</a><span>Ingredients</span></li>
+      <li><a href="https://culturebotai.github.io/NaturalProductMech/pages/index.html">NaturalProductMech</a><span>Natural products</span></li>
+      <li><a href="https://culturebotai.github.io/PathwayMech/pages/index.html">PathwayMech</a><span>Pathways</span></li>
+      <li><a href="https://culturebotai.github.io/proteintraitsmech/">ProteinTraitsMech</a><span>Protein traits</span></li>
+      <li><a href="https://culturebotai.github.io/TaxonMech/pages/index.html">TaxonMech</a><span>Taxa and strains</span></li>
+      <li><a href="https://culturebotai.github.io/TraitMech/pages/index.html">TraitMech</a><span>Traits</span></li>
+    </ul>
+  </section>
+</nav>
 
 The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions drawn from the corpus catalogues and links each one to its evidence.
 
@@ -49,8 +81,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
     --mech-cofactormech: #c85a00; --mech-assaymech: #09697a;
     --mech-aimech: #5662a8; --mech-cmmmech: #b54b3f; --mech-kgmicrobe: #466458;
     /* Text variants: same hue, lightness walked until the colour clears 4.5:1
-       against the palest surface they sit on, which is the scale ladder's wash
-       rather than the card. The identity colour marks a node, a card spine or a
+       against the palest tinted surface they sit on. The identity colour marks a node, a card spine or a
        heatmap dot; anything set IN the colour uses these instead. Ten
        mutually distinguishable colours that each also carry small text has
        no solution -- the contrast floors squeeze lightness from both ends
@@ -310,15 +341,55 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   .fleet-recent-list code, .fleet-recent-suite code { font-size: .76em; color: var(--muted); }
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* ---- Scale ladder ---- */
-  .fleet-ladder { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 1rem 0 .2rem; }
-  .page-content .fleet-ladder > a { display: block; padding: .55rem .5rem .5rem; border-radius: 8px; background: var(--wash-b); border-top: 4px solid var(--c); font-size: .74rem; line-height: 1.3; color: var(--ink); background-image: none; transition: transform .15s ease, box-shadow .15s ease; }
-  .page-content .fleet-ladder > a:hover, .page-content .fleet-ladder > a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-lg); background-size: 0; }
-  .fleet-ladder b { display: block; font-size: .78rem; color: var(--ci); }
-  .fleet-ladder span { color: var(--muted); }
-  @media (max-width: 900px) { .fleet-ladder { grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 760px) { .fleet-ladder { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 420px) { .fleet-ladder { grid-template-columns: repeat(2, 1fr); } }
+  /* Public project links before the fleet statistics and visualizations. */
+  .project-directory {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem 2rem;
+    margin: 0 0 1.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .project-directory section { min-width: 0; }
+  .project-directory-corpora { grid-column: 1 / -1; }
+  .page-content .project-directory h2 {
+    margin: 0 0 .35rem;
+    padding: 0 0 .35rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.05rem;
+  }
+  .page-content .project-directory h2::after,
+  .page-content .project-directory li::before { content: none; }
+  .page-content .project-directory ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: .3rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page-content .project-directory li {
+    min-width: 0;
+    margin: 0;
+    padding: .2rem 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .page-content .project-directory a {
+    display: inline-block;
+    padding: .2rem 0;
+    color: var(--fleet-link);
+    font-size: .94rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    background: none;
+  }
+  .project-directory a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .project-directory li > span { display: block; font-size: .82rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    .project-directory { grid-template-columns: minmax(0, 1fr); }
+    .page-content .project-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   /* ---- Heatmap ---- */
   .fleet-heat-wrap { overflow-x: auto; margin: 1rem 0 .4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -490,25 +561,6 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   <div><b>1</b><span>project website</span></div>
 </div>
 <p class="fleet-heat-note">Entry totals combine the published record counts with DUFMech's 8,296 seed families and AIMech's 1,932 concept records. DUF seed classifications describe family metadata; AIMech separates ontology imports from maintained concepts. Neither import is a scientific review. PR activity includes all sixteen corpus projects, CLAW and this website.</p>
-
-<div class="fleet-ladder" aria-label="Microbial scales and AI concepts; each step opens that Mech">
-  <a href="https://culturebotai.github.io/HabitatMech/" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)" title="Open HabitatMech"><b>Habitat</b><span>where it lives</span></a>
-  <a href="https://culturebotai.github.io/CommunityMech/" style="--c: var(--mech-communitymech); --ci: var(--mech-communitymech-ink)" title="Open CommunityMech"><b>Community</b><span>who it lives with</span></a>
-  <a href="https://culturebotai.github.io/TaxonMech/" style="--c: var(--mech-taxonmech); --ci: var(--mech-taxonmech-ink)" title="Open TaxonMech"><b>Taxa and strains</b><span>who it is</span></a>
-  <a href="https://culturebotai.github.io/TraitMech/" style="--c: var(--mech-traitmech); --ci: var(--mech-traitmech-ink)" title="Open TraitMech"><b>Traits</b><span>what it does</span></a>
-  <a href="https://culturebotai.github.io/PathwayMech/" style="--c: var(--mech-pathwaymech); --ci: var(--mech-pathwaymech-ink)" title="Open PathwayMech"><b>Pathways</b><span>how reactions connect</span></a>
-  <a href="https://culturebotai.github.io/CellStructureMech/" style="--c: var(--mech-cellstructuremech); --ci: var(--mech-cellstructuremech-ink)" title="Open CellStructureMech"><b>Cell structures</b><span>what it is built of</span></a>
-  <a href="https://culturebotai.github.io/proteintraitsmech/" style="--c: var(--mech-proteintraitsmech); --ci: var(--mech-proteintraitsmech-ink)" title="Open ProteinTraitsMech"><b>Protein traits</b><span>the machinery</span></a>
-  <a href="https://culturebotai.github.io/DUFMech/" style="--c: var(--mech-dufmech); --ci: var(--mech-dufmech-ink)" title="Open DUFMech"><b>Unknown domains</b><span>what remains unexplained</span></a>
-  <a href="https://culturebotai.github.io/CofactorMech/" style="--c: var(--mech-cofactormech); --ci: var(--mech-cofactormech-ink)" title="Open CofactorMech"><b>Cofactors</b><span>what enzymes require</span></a>
-  <a href="https://culturebotai.github.io/NaturalProductMech/" style="--c: var(--mech-naturalproductmech); --ci: var(--mech-naturalproductmech-ink)" title="Open NaturalProductMech"><b>Natural products</b><span>what it makes</span></a>
-  <a href="https://culturebotai.github.io/AntibioticMech/" style="--c: var(--mech-antibioticmech); --ci: var(--mech-antibioticmech-ink)" title="Open AntibioticMech"><b>Antibiotics</b><span>what acts on it</span></a>
-  <a href="https://culturebotai.github.io/CMMMech/" style="--c: var(--mech-cmmmech); --ci: var(--mech-cmmmech-ink)" title="Open CMMMech"><b>Critical minerals</b><span>what it mobilizes or recovers</span></a>
-  <a href="https://culturebotai.github.io/AssayMech/" style="--c: var(--mech-assaymech); --ci: var(--mech-assaymech-ink)" title="Open AssayMech"><b>Assays</b><span>how it is measured</span></a>
-  <a href="https://culturebotai.github.io/MediaIngredientMech/" style="--c: var(--mech-mediaingredientmech); --ci: var(--mech-mediaingredientmech-ink)" title="Open MediaIngredientMech"><b>Ingredients</b><span>what it is fed</span></a>
-  <a href="https://culturebotai.github.io/CultureMech/" style="--c: var(--mech-culturemech); --ci: var(--mech-culturemech-ink)" title="Open CultureMech"><b>Media</b><span>how it is grown</span></a>
-  <a href="https://culturebotai.github.io/AIMech/" style="--c: var(--mech-aimech); --ci: var(--mech-aimech-ink)" title="Open AIMech"><b>AI concepts</b><span>methods, models and evidence</span></a>
-</div>
 
 <nav class="fleet-section-nav" aria-label="X-Mech page sections">
   <a href="#shared-vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg><span>Vocabulary</span></a>

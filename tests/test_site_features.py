@@ -164,7 +164,7 @@ class SiteFeatureTests(unittest.TestCase):
             stop = text.find(end, begin + len(start))
             return text[begin:stop if stop >= 0 else len(text)]
         surfaces = {
-            "ladder": between(self.fragment, '<div class="fleet-ladder"', "</div>"),
+            "directory": section(self.render(), 'id="projects"', "</nav>"),
             "footer": between((ROOT / "_includes/footer.html").read_text(), '<p class="footer-family">', "</p>"),
             "index.md": between((ROOT / "index.md").read_text(), "Autonomous Knowledge Factories", "\n### "),
             "research.md": (ROOT / "research.md").read_text(),
@@ -188,6 +188,8 @@ class SiteFeatureTests(unittest.TestCase):
         changed = self.without_site()
         validate_site_features(changed, self.names)
         page = self.render(changed)
+        directory = section(page, 'id="projects"', "</nav>")
+        self.assertIn(f'<a href="{changed["mechs"]["DUFMech"]["repository"]}">DUFMech</a>', directory)
         table = section(page, '<table class="fleet-site">', "</table>")
         columns = site_feature_columns(changed)
         row = next(r for r in self.body_rows(table) if ">DUFMech</th>" in r)

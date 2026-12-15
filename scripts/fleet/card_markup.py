@@ -8,6 +8,7 @@ figure in the file, so a card missing its figure silently took its neighbour's
 from __future__ import annotations
 
 import collections
+from html import unescape
 import re
 
 ARTICLE = re.compile(r'<article\b[^>]*\bdata-mech="([^"]+)"[^>]*>(.*?)</article>', re.S)
@@ -23,6 +24,17 @@ FIGURE = re.compile(r'<div class="num"><b>(\d{1,3}(?:,\d{3})+|\d+)</b>')
 def card_names(template: str) -> list[str]:
     """Every card's Mech, in page order, duplicates kept."""
     return [mech for mech, _ in ARTICLE.findall(template)]
+
+
+def card_scales(template: str) -> dict[str, str]:
+    """Read the topic shown beside each card's project name for the directory."""
+    scales = {}
+    for mech, body in ARTICLE.findall(template):
+        labels = re.findall(r'<span class="scale">([^<]*)</span>', body)
+        if len(labels) != 1 or not labels[0].strip():
+            raise ValueError(f"{mech} needs one topic label for the project directory")
+        scales[mech] = unescape(labels[0].strip())
+    return scales
 
 
 def markup_problems(template: str, uncounted=()) -> list[tuple[str, str]]:

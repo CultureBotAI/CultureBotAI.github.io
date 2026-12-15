@@ -8,12 +8,24 @@ permalink: /mechs/
 # X-Mech directory of <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
 {: .fleet-title}
 
-The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs) for evidence about microbes and artificial intelligence.<!--FLEET_INFRASTRUCTURE_INTRO-->
+The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO--> for project details.
 
-These public projects are developed outside the CLAW fleet.
-
-- <!--SCALE_TRANSFER_PROJECT--> has a landing page describing how it documents microbial processes across changes in scale.
-- <!--KNOWLEDGE_GAP_PROJECT--> has a GitHub repository for curating open questions across the Mechs.
+<nav id="projects" class="project-directory" aria-label="Public Mech projects">
+  <section class="project-directory-outside">
+    <h2>Outside CLAW</h2>
+    <ul>
+      <li><!--KNOWLEDGE_GAP_PROJECT--><span>Open research questions · GitHub repository</span></li>
+      <li><!--SCALE_TRANSFER_PROJECT--><span>Microbial process scale-up</span></li>
+    </ul>
+  </section>
+<!--FLEET_DIRECTORY_INFRASTRUCTURE-->
+  <section class="project-directory-corpora">
+    <h2>Corpus catalogues</h2>
+    <ul>
+<!--FLEET_DIRECTORY_CORPORA-->
+    </ul>
+  </section>
+</nav>
 
 The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions drawn from the corpus catalogues and links each one to its evidence.
 

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from card_markup import card_figures, card_names, markup_problems
+from card_markup import card_figures, card_names, card_scales, markup_problems
 from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
 from refresh_manifest import validate
@@ -14,7 +14,7 @@ from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld
 
 REPO = Path(__file__).resolve().parents[2]
 FLEET = REPO / "_fleet"
-# These reviewed links appear only in the directory introduction. Fleet data,
+# These reviewed links appear only in the project directory. Fleet data,
 # capability rows and repository requests still use CLAW's public manifest.
 DIRECTORY_LINKS = {
     "<!--SCALE_TRANSFER_PROJECT-->": ("ScaleupMech", "https://culturebotai.github.io/ScaleupMech/"),
@@ -531,6 +531,25 @@ def infrastructure_markup(document, snapshot):
     return "\n".join(rows)
 
 
+def directory_item(name, url, label):
+    return (f'      <li><a href="{escape(url, quote=True)}">{escape(name)}</a>'
+            f'<span>{escape(label)}</span></li>')
+
+
+def directory_infrastructure(entries):
+    if not entries:
+        return ""
+    rows = []
+    for name in sorted(entries, key=str.casefold):
+        item = entries[name]
+        site = item["site"]
+        url = site or "https://github.com/" + item["repository"]
+        rows.append(directory_item(name, url, "Project website" if site else "GitHub repository"))
+    return ('  <section class="project-directory-infrastructure">\n'
+            '    <h2>Shared infrastructure</h2>\n    <ul>\n'
+            + "\n".join(rows) + '\n    </ul>\n  </section>')
+
+
 def assemble(template, fragment, data, snapshot, stats, census, features, recent=None, infrastructure=None):
     if recent is None:
         recent = json.loads((FLEET / "data/recent_terms.json").read_text())
@@ -604,6 +623,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         raise ValueError("Mech stats must cover every suite member exactly once")
     prs_total, pr_repo_count = pr_activity(stats)
     validate_site_features(features, names)
+    scales = card_scales(template)
     counts = fleet_records(template)
     if set(counts) != names:
         raise ValueError("Every counted Mech card must carry a record count")
@@ -630,9 +650,11 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | directory_only)),
         "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
         "<!--FLEET_INFRASTRUCTURE_INTRO-->": (
-            " Shared curation infrastructure includes "
-            + ", ".join(f"[{name}](#shared-curation-infrastructure)" for name in sorted(infrastructure_names))
-            + "." if infrastructure_names else ""),
+            " and [shared infrastructure](#shared-curation-infrastructure)" if infrastructure_names else ""),
+        "<!--FLEET_DIRECTORY_INFRASTRUCTURE-->": directory_infrastructure(infrastructure["members"]),
+        "<!--FLEET_DIRECTORY_CORPORA-->": "\n".join(
+            directory_item(name, item["site"] or item["repository"], scales[name])
+            for name, item in sorted(features["mechs"].items(), key=lambda project: project[0].casefold())),
         "<!--FLEET_COUNT-->": str(len(names)),
         "<!--FLEET_COUNT_WORD-->": number_word(len(names)),
         "<!--FLEET_RECORDS_TOTAL-->": f"{sum(counts.values()):,}",
@@ -695,12 +717,15 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         raise ValueError("Liquid tags would be interpreted by Jekyll")
     if contains_unlisted_mech(page):
         raise ValueError("withheld Mech must not appear in public output")
-    # Substitute only the two approved links after checking all supplied prose
-    # and data. A second marker supplied by a data field cannot gain a link.
+    # Only a single marker in the roster can become an outside project link.
+    # Check the rest of the assembled page before inserting either approved name.
+    directories = re.findall(r'<nav\b[^>]*\bid="projects"[^>]*>.*?</nav>', page, re.S)
+    if len(directories) != 1:
+        raise ValueError("Expected one named project directory")
     for marker, (name, url) in DIRECTORY_LINKS.items():
-        if template.count(marker) != 1 or page.count(marker) != 1:
+        if template.count(marker) != 1 or page.count(marker) != 1 or marker not in directories[0]:
             raise ValueError(f"Expected one directory link marker {marker}")
-        page = page.replace(marker, f"[{name}]({url})")
+        page = page.replace(marker, f'<a href="{escape(url, quote=True)}">{escape(name)}</a>')
     return page
 
 
