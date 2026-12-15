@@ -168,8 +168,8 @@ class FleetPageTests(unittest.TestCase):
         self.assertIn('# X-Mech directory of 19 public projects', page)
         self.assertIn('<b>19</b><span>public Mech projects</span>', page)
         self.assertIn('17 public CLAW members', page)
-        self.assertIn('## The sixteen corpus catalogues', page)
-        self.assertIn('href="#the-sixteen-mechs"', page)
+        self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
+        self.assertIn('[16 corpus catalogues](#the-sixteen-mechs)', page)
         self.assertRegex(page, r'(?:id="the-sixteen-mechs"|\{:[^}\n]*#the-sixteen-mechs\b)')
         self.assertIn('census covers all sixteen corpus catalogues', page)
 

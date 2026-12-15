@@ -57,7 +57,7 @@ merge only with the maintainer's go-ahead. Changes merged to `main` deploy.
 - `_config.yml` - site configuration, `header_pages` navigation order, plugins, `exclude:`
 - `Gemfile` - Ruby dependencies
 - `_layouts/default.html`, `_layouts/home.html`, `_layouts/page.html`, `_includes/head.html`, `_includes/footer.html` - Minima overrides; the site header comes from the Minima theme itself
-- `assets/custom.css` - the site palette and styles (`--ink`, `--muted`, `--accent`, `--card` and the rest), which the fleet page also uses; the sixteen Mech identity colours (`--mech-<name>` and their `-ink` variants) are defined in `_fleet/fleet_fragment.html`
+- `assets/custom.css` - the site palette and styles used by the fleet page. Project card colours are defined in `_fleet/fleet_fragment.html`.
 
 ### Other
 - `.github/workflows/fleet-page.yml` - the only CI; runs the tests and the fleet page checks, and nightly the checks against CLAW's live manifest and the Mech sites
@@ -85,9 +85,10 @@ The refresh pins `culturebotai-claw` at
 `952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. EdgeMech publishes a separate
 browser for KG-Microbe release-edge samples.
 Its checked infrastructure scope is in `_fleet/infrastructure.json`.
-The sixteen scientific corpora supply the record and website-feature tables.
-Infrastructure gets a repository description and canonical capability
-row, without a numeric card, graph node or website-feature verdict. Three corpus
+The project card grid below the statistics includes the sixteen scientific
+corpora, shared infrastructure and the public projects listed outside CLAW.
+The corpora supply the record counts, graph nodes and website-feature tables.
+Infrastructure gets a descriptive card and a canonical capability row. Three corpus
 Mechs have pages here; thirteen link to their own GitHub Pages sites.
 CMMMech and AIMech began publishing their browsers on October 12, 2026; their heatmap record links name pinned repository files. DUFMech's card links its family browser and seed
 snapshot, the source of its count. Its native FamilyRecord corpus now has a
