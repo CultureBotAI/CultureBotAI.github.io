@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 from xml.etree import ElementTree
@@ -18,7 +19,9 @@ import check_cards
 import check_updates
 import mech_stats
 import roots
-from assemble_page import assemble, infrastructure_markup, pr_activity, validate_recent_terms, validate_site_features
+from assemble_page import (
+    DIRECTORY_LINKS, assemble, infrastructure_markup, pr_activity, validate_recent_terms, validate_site_features,
+)
 from card_markup import card_figures, card_names
 from refresh_manifest import project, semantic, validate
 
@@ -433,6 +436,19 @@ class WithheldMechExclusionTests(unittest.TestCase):
                 with mock.patch.object(self, "template", invalid):
                     with self.assertRaisesRegex(ValueError, "directory card marker"):
                         self.render()
+
+    def test_outside_project_card_copy_uses_the_page_publication_checks(self):
+        marker = "<!--KNOWLEDGE_GAP_PROJECT-->"
+        project = DIRECTORY_LINKS[marker]
+        for text in ("UnlistedExampleMech", "ScaleupMech", "{{ page.title }}", "{% assign title = 1 %}",
+                     "<!--FLEET_MISSING-->", "/*FLEET_MISSING*/"):
+            with self.subTest(text=text):
+                changed = replace(project, description=f"{project.description} {text}")
+                with mock.patch.dict(DIRECTORY_LINKS, {marker: changed}):
+                    with self.assertRaises(ValueError):
+                        self.render()
+
+        self.assertEqual(self.render(), (ROOT / "mechs.md").read_text())
 
     def test_public_files_limit_outside_names_to_the_directory_links_and_cards(self):
         checked_paths = (

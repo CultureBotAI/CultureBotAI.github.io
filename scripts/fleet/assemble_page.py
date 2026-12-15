@@ -558,11 +558,39 @@ def directory_item(name, url, label):
 
 def project_card(name, role, description, url, action, color):
     """A directory card for a project outside the numeric corpus census."""
-    return (f'  <article class="mech-card project-{color}">\n'
-            f'    <header><h3>{escape(name)}</h3><span class="scale">{role}</span></header>\n'
+    return (f'  <article class="mech-card project-{escape(color, quote=True)}">\n'
+            f'    <header><h3>{escape(name)}</h3><span class="scale">{escape(role)}</span></header>\n'
             f'    <p class="tag">{escape(description)}</p>\n'
-            f'    <div class="row"><a class="primary" href="{escape(url, quote=True)}">{action}</a></div>\n'
+            f'    <div class="row"><a class="primary" href="{escape(url, quote=True)}">{escape(action)}</a></div>\n'
             '  </article>')
+
+
+def validate_public_output(text):
+    if re.search(r"<!--FLEET_|/\*FLEET_", text):
+        raise ValueError("Unresolved fleet placeholder")
+    if "{{" in text or "{%" in text:
+        raise ValueError("Liquid tags would be interpreted by Jekyll")
+    if contains_unlisted_mech(text):
+        raise ValueError("withheld Mech must not appear in public output")
+
+
+def directory_only_card(project):
+    fields = (project.description, project.action, project.color)
+    if not all(_text(value) for value in fields):
+        raise ValueError("Directory card description, action and color must be non-empty text")
+    copy = "\n".join(fields)
+    # An HTML comment in plain-text metadata would be escaped by the renderer,
+    # hiding a misplaced template marker from the generated-markup check.
+    if "<!--" in copy or not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", project.color):
+        raise ValueError("Invalid directory card text or color class")
+    validate_public_output(copy)
+    card = project_card(project.name, "Outside CLAW", project.description, project.url, project.action, project.color)
+    # Only the exact project heading and link destination are approved here.
+    # The renderer's remaining markup must pass the same check as the full page.
+    screened = card.replace(f"<h3>{escape(project.name)}</h3>", "<h3></h3>", 1)
+    screened = screened.replace(f'href="{escape(project.url, quote=True)}"', 'href=""', 1)
+    validate_public_output(screened)
+    return card
 
 
 def directory_infrastructure(entries):
@@ -749,12 +777,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         if token not in page:
             raise ValueError(f"Missing source token {token}")
         page = page.replace(token, value)
-    if re.search(r"<!--FLEET_|/\*FLEET_", page):
-        raise ValueError("Unresolved fleet placeholder")
-    if "{{" in page or "{%" in page:
-        raise ValueError("Liquid tags would be interpreted by Jekyll")
-    if contains_unlisted_mech(page):
-        raise ValueError("withheld Mech must not appear in public output")
+    validate_public_output(page)
     # Insert approved names and URLs only into their reviewed directory links
     # and the start of the project grid, after checking all other public output.
     directories = re.findall(r'<nav\b[^>]*\bid="projects"[^>]*>.*?</nav>', page, re.S)
@@ -769,9 +792,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             or page.count('<div class="mech-cards">') != 1
             or not re.search(r'<div class="mech-cards">\s*' + card_slot, page)):
         raise ValueError("Expected one directory card marker at the start of the project grid")
-    page = page.replace(card_slot, "\n".join(
-        project_card(project.name, "Outside CLAW", project.description, project.url, project.action, project.color)
-        for project in DIRECTORY_LINKS.values()))
+    page = page.replace(card_slot, "\n".join(directory_only_card(project) for project in DIRECTORY_LINKS.values()))
     return page
 
 
