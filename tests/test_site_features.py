@@ -196,7 +196,7 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertNotIn('role="img"', row)
         # One fewer than the table's published sites, whatever that count is (#404).
         published = sum(m.get("site") is not None for m in self.features["mechs"].values()) - 1
-        self.assertIn(f"across the {number_word(published)} published sites", page)
+        self.assertIn(f"across the {number_word(published)} audited corpus sites", page)
         self.assertIn(f"of {published} sites", table.split("<tfoot>")[1])
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         self.assertIn("<h4>DUFMech</h4><p>No published website yet.</p>", notes)
