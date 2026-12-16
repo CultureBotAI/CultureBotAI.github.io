@@ -1,8 +1,10 @@
 // Verify the native PTM-style tree rollout from a site's catalogue to a complete
 // record and back. Input: catalogue URL and tree URL. Output: widths and record
-// identity verified in Chromium. X-Mech tree directory, 2026-12-15.
+// identity verified in Chromium. Pass --directory and the X-Mech catalogue URL
+// to check its directory against the local public manifest. X-Mech, 2026-12-15.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
+const projects = require("../../_data/mech_trees.json");
 
 async function verify(browser, home, tree, width) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
@@ -52,12 +54,41 @@ async function verify(browser, home, tree, width) {
   }
 }
 
+async function verifyDirectory(browser, home, width) {
+  const page = await browser.newPage({ viewport: { width, height: 850 } });
+  try {
+    await page.goto(home);
+    const entry = page.getByRole("link", { name: "Browse the Mech tree directory" });
+    await entry.focus();
+    await entry.press("Enter");
+    const rows = page.locator(".mech-tree-directory > li");
+    await rows.first().waitFor();
+    assert.deepEqual(await rows.getByRole("heading").allTextContents(), projects.map(p => p.name));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    for (const [i, project] of projects.entries()) {
+      const links = rows.nth(i).getByRole("link");
+      const action = links.filter({ hasText: project.published ? "Open " : "rollout PR" });
+      const expected = project.published ? project.tree
+        : "https://github.com/CultureBotAI/" + project.name + "/pull/" + project.pr;
+      assert.equal(await action.getAttribute("href"), expected);
+      await action.focus();
+      assert.equal(await action.evaluate(a => a === document.activeElement), true);
+    }
+    console.log(width + "px " + projects.length + " project rows, native links and rollout actions");
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
-  const [home, tree] = process.argv.slice(2).map(url => new URL(url).href);
-  assert.ok(home && tree, "Pass the catalogue and tree URLs");
+  const args = process.argv.slice(2);
+  assert.equal(args.length, 2, "Pass catalogue and tree URLs, or --directory and the X-Mech URL");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
-    for (const width of [320, 1280]) await verify(browser, home, tree, width);
+    for (const width of [320, 1280]) {
+      if (args[0] === "--directory") await verifyDirectory(browser, new URL(args[1]).href, width);
+      else await verify(browser, new URL(args[0]).href, new URL(args[1]).href, width);
+    }
   } finally {
     await browser.close();
   }
