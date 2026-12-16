@@ -806,10 +806,14 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             raise ValueError(f"Expected one directory link marker {marker}")
         page = page.replace(marker, directory_item(project.name, project.url, project.topic, project.color))
     projects = list(DIRECTORY_LINKS.values())
+    links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>' for p in projects]
+    coverage = ""
+    if links:
+        verb = "is" if len(links) == 1 else "are"
+        coverage = " and ".join(links) + f" {verb} outside the CLAW manifest."
     page = insert_public_section(
         page, "<!--PUBLIC_COVERAGE-->", r'<p id="project-coverage"[^>]*>.*?</p>',
-        " and ".join(f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>' for p in projects)
-        + " are outside the CLAW manifest.")
+        coverage)
     page = insert_public_section(
         page, "<!--PUBLIC_SITE_ROWS-->", r'<tbody class="outside-audit">.*?</tbody>',
         "\n".join(unaudited_row(p.name, p.url, p.topic, site_width) for p in projects))

@@ -8,7 +8,7 @@ permalink: /mechs/
 # X-Mech directory of 19 public projects
 {: .fleet-title}
 
-Browse the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure), compare the [17 public CLAW members](#mech-repository-support-matrix) or jump to the [detailed project cards](#project-cards).
+Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure). Compare [17 public CLAW members](#mech-repository-support-matrix) or see [all project cards](#project-cards).
 
 <nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <ul>
@@ -337,6 +337,14 @@ Browse the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* Match the directory tiles to the detailed project cards. */
+  .page-content .fleet-title + p a,
+  .page-content .project-directory + p a,
+  .page-content #project-coverage a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+  .page-content .fleet-graph > h2 { margin: 1rem 1rem .8rem; font-size: 1.3rem; }
   .page-content .project-directory ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
@@ -574,7 +582,7 @@ Browse the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure
 
 <h2 id="shared-vocabulary" class="fleet-section-target">Shared vocabulary</h2>
 
-<p id="project-coverage" class="fleet-section-target">The heatmap, relationship graph and recent additions focus on the 16 corpus catalogues. The other projects serve different purposes. <a href="#shared-curation-infrastructure">EdgeMech</a> provides shared infrastructure. <a href="https://culturebotai.github.io/GapMech/">GapMech</a> and <a href="https://culturebotai.github.io/ScaleupMech/">ScaleupMech</a> are outside the CLAW manifest.</p>
+<p id="project-coverage" class="fleet-section-target">The heatmap, relationship graph and recent additions focus on the 16 corpus catalogues. <a href="#shared-curation-infrastructure">EdgeMech</a> provides shared infrastructure. <a href="https://culturebotai.github.io/GapMech/">GapMech</a> and <a href="https://culturebotai.github.io/ScaleupMech/">ScaleupMech</a> are outside the CLAW manifest.</p>
 
 <p>Darker cells indicate more occurrences of an identifier in a dataset. Select a cell to see matching records, a dataset name to open its site, or a column heading to filter the graph. Scroll sideways for all 163 vocabularies. The last row shows kg-microbe for comparison.</p>
 
@@ -1649,7 +1657,7 @@ These additions come from the 16 [corpus catalogues](#the-sixteen-mechs). The hi
 ## Explore the current sites
 {: .fleet-section-target}
 
-The [project directory](#projects) links all 19 sites. Here are some ways to explore the corpus catalogues.
+The [project directory](#projects) links all 19 projects. Here are some ways to explore the corpus catalogues.
 
 - **Pathway mechanisms:** browse [PathwayMech's 330 pathway summaries, directed networks and cited evidence](https://culturebotai.github.io/PathwayMech/pages/browse.html). Its [repository records](https://github.com/CultureBotAI/PathwayMech/tree/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/data/pathways) include participants, reactions and cited evidence, alongside [KGX nodes and edges](https://github.com/CultureBotAI/PathwayMech/tree/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/pages/downloads) and [SSSOM source mappings](https://github.com/CultureBotAI/PathwayMech/blob/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/output/sssom/source_mappings.sssom.tsv).
 - **Unknown protein families:** explore [DUFMech's dashboard](https://culturebotai.github.io/DUFMech/) and its [InterPro/Pfam seed worklist](https://github.com/CultureBotAI/DUFMech/blob/8b52214b7e3f0be0765088c8b58538ba43fce49c/data/worklists/interpro-pfam-duf-2026-10-10.tsv). Its family identifiers connect the worklist to the other Mechs through the shared-vocabulary graph and heatmap.

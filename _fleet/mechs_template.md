@@ -8,7 +8,7 @@ permalink: /mechs/
 # X-Mech directory of <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
 {: .fleet-title}
 
-Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO-->, compare the [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) or jump to the [detailed project cards](#project-cards).
+Explore [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO-->. Compare [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) or see [all project cards](#project-cards).
 
 <nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <ul>
@@ -171,7 +171,7 @@ These additions come from the <!--FLEET_COUNT--> [corpus catalogues](#the-<!--FL
 ## Explore the current sites
 {: .fleet-section-target}
 
-The [project directory](#projects) links all <!--FLEET_PUBLIC_PROJECT_COUNT--> sites. Here are some ways to explore the corpus catalogues.
+The [project directory](#projects) links all <!--FLEET_PUBLIC_PROJECT_COUNT--> projects. Here are some ways to explore the corpus catalogues.
 
 - **Pathway mechanisms:** browse [PathwayMech's 330 pathway summaries, directed networks and cited evidence](https://culturebotai.github.io/PathwayMech/pages/browse.html). Its [repository records](https://github.com/CultureBotAI/PathwayMech/tree/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/data/pathways) include participants, reactions and cited evidence, alongside [KGX nodes and edges](https://github.com/CultureBotAI/PathwayMech/tree/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/pages/downloads) and [SSSOM source mappings](https://github.com/CultureBotAI/PathwayMech/blob/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/output/sssom/source_mappings.sssom.tsv).
 - **Unknown protein families:** explore [DUFMech's dashboard](https://culturebotai.github.io/DUFMech/) and its [InterPro/Pfam seed worklist](https://github.com/CultureBotAI/DUFMech/blob/8b52214b7e3f0be0765088c8b58538ba43fce49c/data/worklists/interpro-pfam-duf-2026-10-10.tsv). Its family identifiers connect the worklist to the other Mechs through the shared-vocabulary graph and heatmap.

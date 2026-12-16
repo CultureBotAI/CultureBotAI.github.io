@@ -299,6 +299,14 @@
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* Match the directory tiles to the detailed project cards. */
+  .page-content .fleet-title + p a,
+  .page-content .project-directory + p a,
+  .page-content #project-coverage a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+  .page-content .fleet-graph > h2 { margin: 1rem 1rem .8rem; font-size: 1.3rem; }
   .page-content .project-directory ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
@@ -536,7 +544,7 @@
 
 <h2 id="shared-vocabulary" class="fleet-section-target">Shared vocabulary</h2>
 
-<p id="project-coverage" class="fleet-section-target">The heatmap, relationship graph and recent additions focus on the <!--FLEET_COUNT--> corpus catalogues. The other projects serve different purposes. <!--FLEET_INFRASTRUCTURE_SCOPE--><!--PUBLIC_COVERAGE--></p>
+<p id="project-coverage" class="fleet-section-target">The heatmap, relationship graph and recent additions focus on the <!--FLEET_COUNT--> corpus catalogues. <!--FLEET_INFRASTRUCTURE_SCOPE--><!--PUBLIC_COVERAGE--></p>
 
 <p>Darker cells indicate more occurrences of an identifier in a dataset. Select a cell to see matching records, a dataset name to open its site, or a column heading to filter the graph. Scroll sideways for all <!--FLEET_VOCAB_COUNT--> vocabularies. The last row shows kg-microbe for comparison.</p>
 

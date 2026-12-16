@@ -466,6 +466,18 @@ class WithheldMechExclusionTests(unittest.TestCase):
 
         self.assertEqual(self.render(), (ROOT / "mechs.md").read_text())
 
+    def test_coverage_with_one_or_no_directory_only_projects(self):
+        marker = "<!--KNOWLEDGE_GAP_PROJECT-->"
+        for remaining in ({marker: DIRECTORY_LINKS[marker]}, {}):
+            with mock.patch.dict(DIRECTORY_LINKS, remaining, clear=True):
+                page = self.render()
+                coverage = page.split('<p id="project-coverage"', 1)[1].split("</p>", 1)[0]
+                if remaining:
+                    self.assertIn("GapMech</a> is outside the CLAW manifest.", coverage)
+                else:
+                    self.assertNotIn("outside the CLAW manifest", coverage)
+                self.assertEqual(len(project_directory(page).findall(".//a")), 17 + len(remaining))
+
     def test_outside_sections_cannot_be_repeated_or_moved_out_of_their_regions(self):
         for marker, where in (("<!--PUBLIC_SUPPORT_ROWS-->", "template"), ("<!--PUBLIC_SITE_ROWS-->", "template"),
                               ("<!--PUBLIC_COVERAGE-->", "fragment")):

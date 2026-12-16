@@ -129,6 +129,11 @@ def check(page, url, width, theme, screenshots):
     page.goto(f"{url}#the-sixteen-mechs", wait_until="domcontentloaded")
     check_bookmark(page, "#the-sixteen-mechs")
     expect(page.locator("#the-sixteen-mechs h3")).to_have_text(names[3])
+    card_link = page.locator('.mech-card[data-mech="PathwayMech"] [data-show]')
+    card_link.focus()
+    page.keyboard.press("Enter")
+    check_bookmark(page, "#fleet-graph")
+    expect(page.locator("#fleet-detail h3")).to_have_text("PathwayMech")
     print(f"{width}px {theme}: 19 tiles, cards and rows per table. Both bookmarks and keyboard links passed. "
           f"Minimum directory contrast {tile_ratio:.2f}:1. "
           f"Lowest new-card title or primary-link contrast {ratio:.2f}:1.", flush=True)
