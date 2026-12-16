@@ -10,11 +10,13 @@ permalink: /mechs/
 
 The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO--> for project details.
 
+[Browse the Mech tree directory](/mechs/trees/) to explore records by category on each project's own site.
+
 <nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <section class="project-directory-outside">
     <h2>Outside CLAW</h2>
     <ul>
-      <li><!--KNOWLEDGE_GAP_PROJECT--><span>Open research questions · GitHub repository</span></li>
+      <li><!--KNOWLEDGE_GAP_PROJECT--><span>Open research questions</span></li>
       <li><!--SCALE_TRANSFER_PROJECT--><span>Microbial process scale-up</span></li>
     </ul>
   </section>

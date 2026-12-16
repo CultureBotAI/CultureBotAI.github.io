@@ -560,6 +560,25 @@ img { max-width: 100%; border-radius: var(--radius); }
 
 strong { color: var(--ink); font-weight: 700; }
 
+.mech-tree-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0 1.75rem;
+  padding: 0;
+  margin: 1.5rem 0;
+  list-style: none;
+}
+
+.mech-tree-directory > li {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+  overflow-wrap: anywhere;
+}
+
+.mech-tree-directory h2 { font-size: 1.15rem; margin: 0 0 .35rem; }
+.mech-tree-directory p { margin: 0 0 .5rem; }
+.mech-tree-directory .tree-actions { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+
 /* ==========================================================================
    Footer
    ========================================================================== */

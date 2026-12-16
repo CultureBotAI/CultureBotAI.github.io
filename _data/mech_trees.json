@@ -1,0 +1,139 @@
+[
+  {
+    "name": "AIMech",
+    "grouping": "AI concepts by catalogue branch and record kind.",
+    "tree": "https://culturebotai.github.io/AIMech/pages/concept-tree.html",
+    "published": false,
+    "pr": 495
+  },
+  {
+    "name": "AntibioticMech",
+    "grouping": "Antibiotic entries by curation status and recorded structural class.",
+    "tree": "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html",
+    "published": false,
+    "pr": 1390
+  },
+  {
+    "name": "AssayMech",
+    "grouping": "Assays by their recorded catalogue categories.",
+    "tree": "https://culturebotai.github.io/AssayMech/tree.html",
+    "published": false,
+    "pr": 78
+  },
+  {
+    "name": "CellStructureMech",
+    "grouping": "Cell structures by their recorded structure category.",
+    "tree": "https://culturebotai.github.io/CellStructureMech/pages/catalogue-tree.html",
+    "published": false,
+    "pr": 3161
+  },
+  {
+    "name": "CMMMech",
+    "grouping": "Critical materials records by material kind.",
+    "tree": "https://culturebotai.github.io/CMMMech/pages/catalogue-tree.html",
+    "published": false,
+    "pr": 1030
+  },
+  {
+    "name": "CofactorMech",
+    "grouping": "Cofactor records by their assigned catalogue categories.",
+    "tree": "https://culturebotai.github.io/CofactorMech/tree.html",
+    "published": false,
+    "pr": 92
+  },
+  {
+    "name": "CommunityMech",
+    "grouping": "Communities by their native catalogue categories.",
+    "tree": "https://culturebotai.github.io/CommunityMech/tree.html",
+    "published": false,
+    "pr": 2984
+  },
+  {
+    "name": "CultureMech",
+    "grouping": "Normalized recipes by source catalogue, including recipes with no recorded source.",
+    "tree": "https://culturebotai.github.io/CultureMech/app/tree.html",
+    "published": false,
+    "pr": 827
+  },
+  {
+    "name": "DUFMech",
+    "grouping": "Protein families by seed classification and curation status.",
+    "tree": "https://culturebotai.github.io/DUFMech/family-tree.html",
+    "published": false,
+    "pr": 503
+  },
+  {
+    "name": "EdgeMech",
+    "grouping": "Edge occurrences in the public sample by retained or omitted status.",
+    "tree": "https://culturebotai.github.io/EdgeMech/tree.html",
+    "published": false,
+    "pr": 1847
+  },
+  {
+    "name": "GapMech",
+    "grouping": "Curated research questions by curation status. The registry currently has no entries.",
+    "tree": "https://culturebotai.github.io/GapMech/records/tree.html",
+    "published": false,
+    "pr": 13
+  },
+  {
+    "name": "HabitatMech",
+    "grouping": "Habitats by category, with links to recorded parent habitats.",
+    "tree": "https://culturebotai.github.io/HabitatMech/pages/tree.html",
+    "published": false,
+    "pr": 2517
+  },
+  {
+    "name": "MediaIngredientMech",
+    "grouping": "Ingredients by their recorded ingredient types.",
+    "tree": "https://culturebotai.github.io/MediaIngredientMech/tree.html",
+    "published": false,
+    "pr": 2121
+  },
+  {
+    "name": "NaturalProductMech",
+    "grouping": "Natural products by catalogue pathway and NPClassifier superclass.",
+    "tree": "https://culturebotai.github.io/NaturalProductMech/pages/product-tree.html",
+    "published": false,
+    "pr": 1277,
+    "subset": {
+      "label": "Browse the published alkaloid tree",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/tree/index.html"
+    }
+  },
+  {
+    "name": "PathwayMech",
+    "grouping": "Pathways by identifier source and recorded pathway type.",
+    "tree": "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html",
+    "published": false,
+    "pr": 1000
+  },
+  {
+    "name": "ProteinTraitsMech",
+    "grouping": "Protein traits by group and category, with links to individual trait records.",
+    "tree": "https://culturebotai.github.io/proteintraitsmech/trait-tree.html",
+    "published": false,
+    "pr": 1591
+  },
+  {
+    "name": "ScaleupMech",
+    "grouping": "Scale-up records by declared record kind. The registry currently has no entries.",
+    "tree": "https://culturebotai.github.io/ScaleupMech/tree.html",
+    "published": false,
+    "pr": 76
+  },
+  {
+    "name": "TaxonMech",
+    "grouping": "Taxa by domain and rank, with links to individual taxon records.",
+    "tree": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html",
+    "published": false,
+    "pr": 299
+  },
+  {
+    "name": "TraitMech",
+    "grouping": "Traits by term kind and category, with links to recorded parent traits.",
+    "tree": "https://culturebotai.github.io/TraitMech/pages/tree.html",
+    "published": false,
+    "pr": 2189
+  }
+]
