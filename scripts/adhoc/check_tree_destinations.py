@@ -7,7 +7,7 @@ import argparse
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 class SnapshotParser(HTMLParser):
@@ -17,7 +17,7 @@ class SnapshotParser(HTMLParser):
         self.parts = []
 
     def handle_starttag(self, tag, attrs):
-        self.collect = tag == "script" and dict(attrs).get("id") == "tree-records"
+        self.collect = tag == "script" and dict(attrs).get("id") in {"tree-records", "mech-tree-data"}
 
     def handle_data(self, text):
         if self.collect:
@@ -31,10 +31,21 @@ class SnapshotParser(HTMLParser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("html", type=Path)
+    parser.add_argument("--project-root", type=Path, help="Local directory published at --site-url")
+    parser.add_argument("--site-url", help="Public project root, needed for absolute project links")
     args = parser.parse_args()
+    if bool(args.project_root) != bool(args.site_url):
+        parser.error("Pass --project-root and --site-url together")
+    root = (args.project_root or args.html.parent).resolve()
+    site = (args.site_url or "https://local.invalid/").rstrip("/") + "/"
+    base = urlsplit(site)
+    page = urljoin(site, args.html.resolve().relative_to(root).as_posix())
     document = SnapshotParser()
     document.feed(args.html.read_text(encoding="utf-8"))
-    rows = json.loads("".join(document.parts))
+    if not document.parts:
+        parser.error("Expected an embedded tree-records or mech-tree-data payload")
+    payload = json.loads("".join(document.parts))
+    rows = payload["records"] if isinstance(payload, dict) else payload
     ids = set()
     categories = set()
     for row in rows:
@@ -43,11 +54,13 @@ def main():
             raise ValueError(f"Incomplete or duplicate record {identifier!r}")
         ids.add(identifier)
         categories.update((row["group"], category) for category in row["categories"] if category)
-        relative = urlsplit(row["url"])
-        if relative.scheme or relative.netloc or relative.path.startswith("/"):
-            raise ValueError(f"Expected native relative destination for {identifier}")
-        target = (args.html.parent / unquote(relative.path)).resolve()
-        if not target.is_relative_to(args.html.parent.resolve()) or not target.is_file():
+        destination = urlsplit(urljoin(page, row["url"]))
+        if (destination.scheme, destination.netloc) != (base.scheme, base.netloc) or not destination.path.startswith(base.path):
+            raise ValueError(f"Destination outside the project for {identifier}")
+        target = (root / unquote(destination.path[len(base.path):])).resolve()
+        if target.is_dir():
+            target = (target / "index.html").resolve()
+        if not target.is_relative_to(root) or not target.is_file():
             raise ValueError(f"Missing native record {target} for {identifier}")
     print(f"{args.html}: {len(ids)} distinct records, {len(categories)} distinct group/category pairs")
 

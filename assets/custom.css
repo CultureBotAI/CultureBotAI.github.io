@@ -578,6 +578,7 @@ strong { color: var(--ink); font-weight: 700; }
 .mech-tree-directory h2 { font-size: 1.15rem; margin: 0 0 .35rem; }
 .mech-tree-directory p { margin: 0 0 .5rem; }
 .mech-tree-directory .tree-actions { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.mech-tree-directory .tree-actions a { color: var(--ink); text-decoration: underline; }
 
 /* ==========================================================================
    Footer
