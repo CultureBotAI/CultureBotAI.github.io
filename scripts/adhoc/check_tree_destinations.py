@@ -56,6 +56,7 @@ def verify(html, root, site, allow_empty=False):
         raise ValueError("The site URL must be a project directory without a query or fragment")
     base = base._replace(path=base.path.rstrip("/") + "/")
     root, html = root.resolve(), html.resolve()
+    homepage = (root / "index.html").resolve()
     page = urljoin(base.geturl(), quote(html.relative_to(root).as_posix()))
     document = SnapshotParser()
     document.feed(html.read_text(encoding="utf-8"))
@@ -84,6 +85,8 @@ def verify(html, root, site, allow_empty=False):
         ids.add(identifier)
         categories.update((row["group"].strip(), label.strip()) for label in labels)
         destination = urlsplit(urljoin(page, row["url"].strip()))
+        if destination.path == base.path.rstrip("/"):
+            destination = destination._replace(path=base.path)
         if origin(destination) != site_origin or not destination.path.startswith(base.path):
             raise ValueError(f"Destination outside the project for {identifier}")
         target = (root / unquote(destination.path[len(base.path):])).resolve()
@@ -91,6 +94,8 @@ def verify(html, root, site, allow_empty=False):
             target = (target / "index.html").resolve()
         if target == html:
             raise ValueError(f"{identifier} links to the tree itself")
+        if target == homepage and not any(unquote(part).strip() for part in (destination.query, destination.fragment)):
+            raise ValueError(f"{identifier} links to the project homepage without a record selector")
         if not target.is_relative_to(root) or not target.is_file():
             raise ValueError(f"Missing native record {target} for {identifier}")
     return len(ids), len(categories)

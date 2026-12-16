@@ -569,7 +569,7 @@ strong { color: var(--ink); font-weight: 700; }
   list-style: none;
 }
 
-.mech-tree-directory > li {
+.page-content .mech-tree-directory > li {
   border-top: 1px solid var(--line);
   padding: 1rem 0;
   overflow-wrap: anywhere;
@@ -578,9 +578,9 @@ strong { color: var(--ink); font-weight: 700; }
 .page-content .mech-tree-directory > li::before,
 .page-content .mech-tree-directory h2::after { content: none; }
 .page-content .mech-tree-directory h2 { font-size: 1.15rem; margin: 0 0 .35rem; padding-bottom: 0; }
-.mech-tree-directory p { margin: 0 0 .5rem; }
-.mech-tree-directory .tree-actions { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-.mech-tree-directory .tree-actions a,
+.page-content .mech-tree-directory p { margin: 0 0 .5rem; }
+.page-content .mech-tree-directory .tree-actions { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.page-content .mech-tree-directory .tree-actions a,
 .page-content a.tree-directory-navigation { color: var(--ink); text-decoration: underline; }
 
 /* ==========================================================================

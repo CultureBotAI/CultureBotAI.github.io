@@ -12,21 +12,22 @@ async function checkContrast(page, locator) {
     await page.locator("html").evaluate((root, value) => root.dataset.theme = value, theme);
     await locator.scrollIntoViewIfNeeded();
     const sample = await locator.evaluate(async node => {
-      const animations = [];
-      for (let parent = node; parent; parent = parent.parentElement) {
-        getComputedStyle(parent).backgroundColor;
-        animations.push(...parent.getAnimations().filter(a => Number.isFinite(a.effect.getComputedTiming().endTime)));
-      }
-      await Promise.all(animations.map(a => a.finished));
       const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
       let text;
       while ((text = walker.nextNode()) && !text.textContent.trim()) {}
       if (!text) throw Error("The contrast target has no text");
+      const animations = [];
+      for (let parent = text.parentElement; parent; parent = parent.parentElement) {
+        getComputedStyle(parent).backgroundColor;
+        animations.push(...parent.getAnimations().filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime)));
+      }
+      await Promise.all(animations.map(a => a.finished));
       const range = document.createRange();
       range.selectNodeContents(text);
       const rect = range.getClientRects()[0];
       const origin = node.getBoundingClientRect();
-      return { color: getComputedStyle(node).color, y: rect.y - origin.y + rect.height / 2,
+      const ink = getComputedStyle(text.parentElement);
+      return { color: ink.webkitTextFillColor || ink.color, y: rect.y - origin.y + rect.height / 2,
         xs: [.2, .5, .8].map(f => rect.x - origin.x + rect.width * f) };
     });
     // A screenshot with invisible glyphs preserves gradients and translucent layers.
@@ -46,14 +47,15 @@ async function checkContrast(page, locator) {
         return .2126 * linear(r) + .7152 * linear(g) + .0722 * linear(b);
       };
       const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(sample.y)));
-      const surfaces = sample.xs.map(offset => {
-        const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(offset)));
-        return luminance(ctx.getImageData(x, y, 1, 1).data);
-      });
+      const xs = sample.xs.map(offset => Math.max(0, Math.min(canvas.width - 1, Math.floor(offset))));
+      const luminanceAt = x => luminance(ctx.getImageData(x, y, 1, 1).data);
+      const surfaces = xs.map(luminanceAt);
       ctx.fillStyle = sample.color;
-      ctx.fillRect(0, 0, 1, 1);
-      const ink = luminance(ctx.getImageData(0, 0, 1, 1).data);
-      return Math.min(...surfaces.map(bg => (Math.max(bg, ink) + .05) / (Math.min(bg, ink) + .05)));
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return Math.min(...xs.map((x, i) => {
+        const ink = luminanceAt(x), bg = surfaces[i];
+        return (Math.max(bg, ink) + .05) / (Math.min(bg, ink) + .05);
+      }));
     }, {sample, png: background.toString("base64")});
     assert.ok(ratio >= 4.5, theme + " text contrast " + ratio);
   }
@@ -145,7 +147,8 @@ async function verifyDirectory(browser, home, width) {
     await entry.press("Enter");
     const rows = page.locator(".mech-tree-directory > li");
     await rows.first().waitFor();
-    await checkContrast(page, page.getByRole("link", { name: "X-Mech directory", exact: true }));
+    const returnLink = page.getByRole("link", { name: "X-Mech directory", exact: true });
+    await checkContrast(page, returnLink);
     await checkContrast(page, rows.first().getByRole("link").first());
     assert.deepEqual(await rows.getByRole("heading").allTextContents(), projects.map(p => p.name));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -168,8 +171,12 @@ async function verifyDirectory(browser, home, width) {
         assert.equal(await action.evaluate(a => a === document.activeElement), true);
       }
     }
+    await returnLink.focus();
+    await returnLink.press("Enter");
+    await page.waitForURL(home);
+    await entry.waitFor({state: "visible"});
     assert.deepEqual(errors, []);
-    console.log(width + "px " + projects.length + " project rows, native links and rollout actions");
+    console.log(width + "px " + projects.length + " project rows, native links, rollout actions and return navigation");
   } finally {
     await page.close();
   }

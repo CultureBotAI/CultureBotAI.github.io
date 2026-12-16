@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -37,14 +38,18 @@ class TreeDirectoryTests(unittest.TestCase):
                     self.assertTrue(all(part not in {"", ".", ".."} for part in parts))
 
     def test_directory_is_linked_from_the_generated_hub(self):
-        self.assertIn("](/mechs/trees/)", (ROOT / "mechs.md").read_text())
+        self.assertIn("](/mechs/trees/){: .tree-directory-navigation}", (ROOT / "mechs.md").read_text())
         self.assertIn("permalink: /mechs/trees/", (ROOT / "mech-trees.md").read_text())
 
     @unittest.skipUnless(os.environ.get("BUILT_SITE"), "requires the Jekyll build")
     def test_published_actions_in_rendered_html(self):
         site = Path(os.environ["BUILT_SITE"])
         hub = (site / "mechs/index.html").read_text()
-        self.assertIn('href="/mechs/trees/"', hub)
+        anchors = re.findall(r"<a\b[^>]*>Browse the Mech tree directory</a>", hub)
+        self.assertEqual(len(anchors), 1)
+        entry = ElementTree.fromstring(anchors[0])
+        self.assertEqual(entry.get("href"), "/mechs/trees/")
+        self.assertIn("tree-directory-navigation", entry.get("class", "").split())
         html = (site / "mechs/trees/index.html").read_text()
         start = html.index('<ul class="mech-tree-directory">')
         directory = ElementTree.fromstring(html[start:html.index("</ul>", start) + len("</ul>")])

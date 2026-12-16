@@ -53,6 +53,18 @@ class TreeDestinationsTest(unittest.TestCase):
             with self.subTest(site=site), self.assertRaises(ValueError):
                 verify(self.tree, self.root, site)
 
+    def test_project_home_requires_a_record_selector(self):
+        (self.root / "index.html").write_text("Record browser", encoding="utf-8")
+        for home in ("./", "/GapMech/", self.site, "/GapMech/index.html", "index.html"):
+            for suffix in ("", "?", "#", "#%20"):
+                with self.subTest(home=home, suffix=suffix), self.assertRaisesRegex(ValueError, "homepage"):
+                    self.write([dict(self.gap, url=home + suffix)])
+                    verify(self.tree, self.root, self.site)
+            for suffix in ("?record=gapmech%3Aexample", "#gapmech%3Aexample"):
+                with self.subTest(home=home, suffix=suffix):
+                    self.write([dict(self.gap, url=home + suffix)])
+                    self.assertEqual(verify(self.tree, self.root, self.site), (1, 1))
+
     def test_empty_is_explicit(self):
         self.write({"records": []}, "tree-records")
         with self.assertRaises(ValueError):
