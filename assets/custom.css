@@ -560,7 +560,7 @@ img { max-width: 100%; border-radius: var(--radius); }
 
 strong { color: var(--ink); font-weight: 700; }
 
-.mech-tree-directory {
+.page-content .mech-tree-directory {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 0 1.75rem;
@@ -575,10 +575,13 @@ strong { color: var(--ink); font-weight: 700; }
   overflow-wrap: anywhere;
 }
 
-.mech-tree-directory h2 { font-size: 1.15rem; margin: 0 0 .35rem; }
+.page-content .mech-tree-directory > li::before,
+.page-content .mech-tree-directory h2::after { content: none; }
+.page-content .mech-tree-directory h2 { font-size: 1.15rem; margin: 0 0 .35rem; padding-bottom: 0; }
 .mech-tree-directory p { margin: 0 0 .5rem; }
 .mech-tree-directory .tree-actions { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-.mech-tree-directory .tree-actions a { color: var(--ink); text-decoration: underline; }
+.mech-tree-directory .tree-actions a,
+.page-content a.tree-directory-navigation { color: var(--ink); text-decoration: underline; }
 
 /* ==========================================================================
    Footer

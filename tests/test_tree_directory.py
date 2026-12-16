@@ -19,16 +19,22 @@ class TreeDirectoryTests(unittest.TestCase):
             with self.subTest(project=project["name"]):
                 self.assertTrue(project["grouping"].strip())
                 self.assertIsInstance(project["published"], bool)
+                self.assertIs(type(project["pr"]), int)
                 self.assertGreater(project["pr"], 0)
                 links = [project["tree"]]
+                repo = urlsplit(project["tree"]).path.split("/")[1]
+                self.assertEqual(repo.casefold(), project["name"].casefold())
                 if "subset" in project:
                     self.assertTrue(project["subset"]["label"].strip())
+                    self.assertNotEqual(project["subset"]["url"], project["tree"])
                     links.append(project["subset"]["url"])
                 for url in links:
                     parsed = urlsplit(url)
                     self.assertEqual((parsed.scheme, parsed.netloc), ("https", "culturebotai.github.io"))
-                    self.assertEqual(parsed.path.split("/")[1].casefold(), project["name"].casefold())
-                    self.assertGreater(len(parsed.path.split("/")), 2)
+                    parts = parsed.path.strip("/").split("/")
+                    self.assertEqual(parts[0], repo)
+                    self.assertGreater(len(parts), 1)
+                    self.assertTrue(all(part not in {"", ".", ".."} for part in parts))
 
     def test_directory_is_linked_from_the_generated_hub(self):
         self.assertIn("](/mechs/trees/)", (ROOT / "mechs.md").read_text())
@@ -46,11 +52,20 @@ class TreeDirectoryTests(unittest.TestCase):
         self.assertEqual([row.findtext("h2") for row in directory], [p["name"] for p in projects])
         for row, project in zip(directory, projects):
             with self.subTest(project=project["name"]):
-                links = {a.get("href") for a in row.iter("a")}
-                expected = {project["tree"]} if project["published"] else {
-                    f'https://github.com/CultureBotAI/{project["name"]}/pull/{project["pr"]}',
-                    "/".join(project["tree"].split("/")[:4]) + "/",
-                }
+                name = project["name"]
+                repo = urlsplit(project["tree"]).path.split("/")[1]
+                if project["published"]:
+                    expected = [(project["tree"], f"Open {name} tree")]
+                else:
+                    expected = [
+                        (f"https://culturebotai.github.io/{repo}/", f"{name} site"),
+                        (f'https://github.com/CultureBotAI/{repo}/pull/{project["pr"]}', f"{name} rollout PR"),
+                    ]
                 if "subset" in project:
-                    expected.add(project["subset"]["url"])
-                self.assertEqual(links, expected)
+                    subset = project["subset"]
+                    expected.append((subset["url"], subset["label"]))
+                links = [(a.get("href"), a.get("aria-label", " ".join("".join(a.itertext()).split())))
+                         for a in row.iter("a")]
+                self.assertCountEqual(links, expected)
+                self.assertEqual(len({href for href, _ in links}), len(links))
+                self.assertEqual(len({label for _, label in links}), len(links))

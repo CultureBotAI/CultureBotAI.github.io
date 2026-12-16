@@ -5,7 +5,7 @@ description: Find each public Mech’s record tree and see how its entries are g
 permalink: /mechs/trees/
 ---
 
-[X-Mech directory]({{ '/mechs/' | relative_url }})
+[X-Mech directory]({{ '/mechs/' | relative_url }}){: .tree-directory-navigation}
 
 # Mech tree directory
 
@@ -22,7 +22,7 @@ Each project groups its records using its own catalogue. Open a published tree t
       {% unless project.published %}
         {% assign url_parts = project.tree | split: '/' %}
         <a href="https://culturebotai.github.io/{{ url_parts[3] | escape }}/">{{ project.name | escape }} site</a>
-        <a href="https://github.com/CultureBotAI/{{ project.name | escape }}/pull/{{ project.pr }}">{{ project.name | escape }} rollout PR</a>
+        <a href="https://github.com/CultureBotAI/{{ url_parts[3] | escape }}/pull/{{ project.pr }}">{{ project.name | escape }} rollout PR</a>
       {% endunless %}
     </p>
   </li>

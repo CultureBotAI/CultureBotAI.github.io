@@ -10,7 +10,7 @@ permalink: /mechs/
 
 The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure) for project details.
 
-[Browse the Mech tree directory](/mechs/trees/) to explore records by category on each project's own site.
+[Browse the Mech tree directory](/mechs/trees/){: .tree-directory-navigation} to explore records by category on each project's own site.
 
 <nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <section class="project-directory-outside">

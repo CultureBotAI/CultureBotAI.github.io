@@ -10,33 +10,51 @@ async function checkContrast(page, locator) {
   const previous = await page.locator("html").getAttribute("data-theme");
   for (const theme of ["light", "dark"]) {
     await page.locator("html").evaluate((root, value) => root.dataset.theme = value, theme);
-    const ratio = await locator.evaluate(async node => {
-      // Measure the settled theme after its CSS color transition.
-      getComputedStyle(node).color;
-      await Promise.all(node.getAnimations().map(animation => animation.finished));
-      const context = document.createElement("canvas").getContext("2d");
-      const rgba = css => {
-        context.clearRect(0, 0, 1, 1);
-        context.fillStyle = css;
-        context.fillRect(0, 0, 1, 1);
-        return context.getImageData(0, 0, 1, 1).data;
-      };
-      const luminance = rgb => {
-        const [r, g, b] = Array.from(rgb).map(byte => {
-          const x = byte / 255;
-          return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4;
-        });
-        return .2126 * r + .7152 * g + .0722 * b;
-      };
-      let background;
+    await locator.scrollIntoViewIfNeeded();
+    const sample = await locator.evaluate(async node => {
+      const animations = [];
       for (let parent = node; parent; parent = parent.parentElement) {
-        const color = rgba(getComputedStyle(parent).backgroundColor);
-        if (color[3] === 255) { background = color; break; }
+        getComputedStyle(parent).backgroundColor;
+        animations.push(...parent.getAnimations().filter(a => Number.isFinite(a.effect.getComputedTiming().endTime)));
       }
-      if (!background) throw Error("Check requires an opaque background");
-      const pair = [luminance(rgba(getComputedStyle(node).color)), luminance(background)].sort((a, b) => b - a);
-      return (pair[0] + .05) / (pair[1] + .05);
+      await Promise.all(animations.map(a => a.finished));
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      let text;
+      while ((text = walker.nextNode()) && !text.textContent.trim()) {}
+      if (!text) throw Error("The contrast target has no text");
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const rect = range.getClientRects()[0];
+      const origin = node.getBoundingClientRect();
+      return { color: getComputedStyle(node).color, y: rect.y - origin.y + rect.height / 2,
+        xs: [.2, .5, .8].map(f => rect.x - origin.x + rect.width * f) };
     });
+    // A screenshot with invisible glyphs preserves gradients and translucent layers.
+    const background = await locator.screenshot({scale: "css", animations: "disabled",
+      style: "* { -webkit-text-fill-color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; }"});
+    const ratio = await page.evaluate(async ({sample, png}) => {
+      const image = new Image();
+      image.src = "data:image/png;base64," + png;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      const luminance = ([r, g, b]) => {
+        const linear = c => c <= 10 ? c / 3294.6 : ((c / 255 + .055) / 1.055) ** 2.4;
+        return .2126 * linear(r) + .7152 * linear(g) + .0722 * linear(b);
+      };
+      const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(sample.y)));
+      const surfaces = sample.xs.map(offset => {
+        const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(offset)));
+        return luminance(ctx.getImageData(x, y, 1, 1).data);
+      });
+      ctx.fillStyle = sample.color;
+      ctx.fillRect(0, 0, 1, 1);
+      const ink = luminance(ctx.getImageData(0, 0, 1, 1).data);
+      return Math.min(...surfaces.map(bg => (Math.max(bg, ink) + .05) / (Math.min(bg, ink) + .05)));
+    }, {sample, png: background.toString("base64")});
     assert.ok(ratio >= 4.5, theme + " text contrast " + ratio);
   }
   await page.locator("html").evaluate((root, value) => {
@@ -56,8 +74,11 @@ async function verify(browser, home, tree, width, empty = false) {
       items.findIndex(a => a.href === dest && a.getClientRects().length > 0), tree);
     assert.ok(index >= 0, "The catalogue must visibly link to its tree");
     await links.nth(index).click();
+    await page.waitForURL(tree);
     if (empty) {
-      await page.getByText(/has 0 curated records\b/).waitFor();
+      const message = page.getByText(/has 0 curated records\b/);
+      await message.waitFor();
+      await checkContrast(page, message);
       assert.equal(await page.locator(".mt-chart-link, .mt-record").count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       assert.deepEqual(errors, []);
@@ -83,8 +104,8 @@ async function verify(browser, home, tree, width, empty = false) {
     const label = await page.locator(".mt-heading").textContent();
     const native = new URL(await full.getAttribute("href"), selected).href;
     await Promise.all([page.waitForURL(native), full.click()]);
-    const record = page.getByText(label, { exact: true }).first();
-    await record.waitFor({ state: "attached" });
+    const record = page.getByText(label, { exact: true }).and(page.locator(":visible")).first();
+    await record.waitFor();
     await page.goBack();
     await full.waitFor();
     assert.equal(page.url(), selected);
@@ -114,25 +135,40 @@ async function verify(browser, home, tree, width, empty = false) {
 
 async function verifyDirectory(browser, home, width) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
   try {
     await page.goto(home);
     const entry = page.getByRole("link", { name: "Browse the Mech tree directory" });
+    await checkContrast(page, entry);
     await entry.focus();
     await entry.press("Enter");
     const rows = page.locator(".mech-tree-directory > li");
     await rows.first().waitFor();
+    await checkContrast(page, page.getByRole("link", { name: "X-Mech directory", exact: true }));
     await checkContrast(page, rows.first().getByRole("link").first());
     assert.deepEqual(await rows.getByRole("heading").allTextContents(), projects.map(p => p.name));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     for (const [i, project] of projects.entries()) {
       const links = rows.nth(i).getByRole("link");
-      const action = links.filter({ hasText: project.published ? "Open " : "rollout PR" });
-      const expected = project.published ? project.tree
-        : "https://github.com/CultureBotAI/" + project.name + "/pull/" + project.pr;
-      assert.equal(await action.getAttribute("href"), expected);
-      await action.focus();
-      assert.equal(await action.evaluate(a => a === document.activeElement), true);
+      const site = new URL(project.tree);
+      const slug = site.pathname.split("/")[1];
+      const expected = [];
+      if (project.published) expected.push(["Open " + project.name + " tree", project.tree]);
+      if (project.subset) expected.push([project.subset.label, project.subset.url]);
+      if (!project.published) {
+        expected.push([project.name + " site", site.origin + "/" + slug + "/"]);
+        expected.push([project.name + " rollout PR", "https://github.com/CultureBotAI/" + slug + "/pull/" + project.pr]);
+      }
+      assert.equal(await links.count(), expected.length);
+      for (const [name, href] of expected) {
+        const action = rows.nth(i).getByRole("link", {name, exact: true});
+        assert.equal(await action.getAttribute("href"), href);
+        await action.focus();
+        assert.equal(await action.evaluate(a => a === document.activeElement), true);
+      }
     }
+    assert.deepEqual(errors, []);
     console.log(width + "px " + projects.length + " project rows, native links and rollout actions");
   } finally {
     await page.close();
