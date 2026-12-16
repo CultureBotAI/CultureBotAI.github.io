@@ -10,11 +10,13 @@ permalink: /mechs/
 
 The [17 public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#shared-curation-infrastructure) for project details.
 
+[Browse the Mech tree directory](/mechs/trees/){: .tree-directory-navigation} to explore records by category on each project's own site.
+
 <nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
   <section class="project-directory-outside">
     <h2>Outside CLAW</h2>
     <ul>
-      <li><a href="https://github.com/CultureBotAI/GapMech">GapMech</a><span>Open research questions · GitHub repository</span></li>
+      <li><a href="https://culturebotai.github.io/GapMech/">GapMech</a><span>Open research questions</span></li>
       <li><a href="https://culturebotai.github.io/ScaleupMech/">ScaleupMech</a><span>Microbial process scale-up</span></li>
     </ul>
   </section>
@@ -603,7 +605,7 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
   <article class="mech-card project-questions">
     <header><h3>GapMech</h3><span class="scale">Outside CLAW</span></header>
     <p class="tag">A registry for curating open research questions across the Mech projects.</p>
-    <div class="row"><a class="primary" href="https://github.com/CultureBotAI/GapMech">GitHub repository</a></div>
+    <div class="row"><a class="primary" href="https://culturebotai.github.io/GapMech/">Browse the registry</a></div>
   </article>
   <article class="mech-card project-scale-transfer">
     <header><h3>ScaleupMech</h3><span class="scale">Outside CLAW</span></header>

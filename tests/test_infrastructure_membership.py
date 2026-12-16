@@ -27,7 +27,7 @@ from refresh_manifest import project, semantic, validate
 
 
 OUTSIDE_PROJECTS = {
-    "GapMech": "https://github.com/CultureBotAI/GapMech",
+    "GapMech": "https://culturebotai.github.io/GapMech/",
     "ScaleupMech": "https://culturebotai.github.io/ScaleupMech/",
 }
 

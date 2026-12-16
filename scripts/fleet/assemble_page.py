@@ -30,9 +30,9 @@ class DirectoryProject:
 # Fleet data, capability rows and repository requests still use the manifest.
 DIRECTORY_LINKS = {
     "<!--KNOWLEDGE_GAP_PROJECT-->": DirectoryProject(
-        "GapMech", "https://github.com/CultureBotAI/GapMech",
+        "GapMech", "https://culturebotai.github.io/GapMech/",
         "A registry for curating open research questions across the Mech projects.",
-        "GitHub repository", "questions"),
+        "Browse the registry", "questions"),
     "<!--SCALE_TRANSFER_PROJECT-->": DirectoryProject(
         "ScaleupMech", "https://culturebotai.github.io/ScaleupMech/",
         "Documents evidence about microbial processes as they move between scales.",
