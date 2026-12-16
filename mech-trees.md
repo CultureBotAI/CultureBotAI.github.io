@@ -5,13 +5,13 @@ description: Find each public Mech’s record tree and see how its entries are g
 permalink: /mechs/trees/
 ---
 
-[X-Mech directory]({{ '/mechs/' | relative_url }}){: .tree-directory-navigation}
+<nav aria-label="Parent directory"><a class="tree-directory-navigation" href="{{ '/mechs/' | relative_url }}">Back to X-Mech directory</a></nav>
 
 # Mech tree directory
 
-Each project groups its records using its own catalogue. Open a published tree to browse categories and follow an entry to its full record. While a tree is in review, you can visit the project site or follow its rollout PR.
+Each project groups its records using its own catalogue. Open a tree to browse categories and follow an entry to its full record. Where the tree link is still being verified, the project site and rollout PR are listed.
 
-<ul class="mech-tree-directory">
+<ul class="mech-tree-directory" role="list">
 {% for project in site.data.mech_trees %}
   <li>
     <h2>{{ project.name | escape }}</h2>

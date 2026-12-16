@@ -147,7 +147,8 @@ async function verifyDirectory(browser, home, width) {
     await entry.press("Enter");
     const rows = page.locator(".mech-tree-directory > li");
     await rows.first().waitFor();
-    const returnLink = page.getByRole("link", { name: "X-Mech directory", exact: true });
+    const returnLink = page.getByRole("navigation", { name: "Parent directory" })
+      .getByRole("link", { name: "Back to X-Mech directory", exact: true });
     await checkContrast(page, returnLink);
     await checkContrast(page, rows.first().getByRole("link").first());
     assert.deepEqual(await rows.getByRole("heading").allTextContents(), projects.map(p => p.name));
