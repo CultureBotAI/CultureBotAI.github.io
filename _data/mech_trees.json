@@ -3,7 +3,7 @@
     "name": "AIMech",
     "grouping": "AI concepts by catalogue branch and record kind.",
     "tree": "https://culturebotai.github.io/AIMech/pages/concept-tree.html",
-    "published": false,
+    "published": true,
     "pr": 495
   },
   {
@@ -17,7 +17,7 @@
     "name": "AssayMech",
     "grouping": "Assays by their recorded catalogue categories.",
     "tree": "https://culturebotai.github.io/AssayMech/tree.html",
-    "published": false,
+    "published": true,
     "pr": 78
   },
   {
@@ -45,14 +45,14 @@
     "name": "CommunityMech",
     "grouping": "Communities by their native catalogue categories.",
     "tree": "https://culturebotai.github.io/CommunityMech/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2984
   },
   {
     "name": "CultureMech",
     "grouping": "Normalized recipes by source catalogue, including recipes with no recorded source.",
     "tree": "https://culturebotai.github.io/CultureMech/app/tree.html",
-    "published": false,
+    "published": true,
     "pr": 827
   },
   {
@@ -62,7 +62,7 @@
     "published": true,
     "pr": 503,
     "subset": {
-      "label": "Browse the published ex-DUF tree",
+      "label": "Browse the ex-DUF tree",
       "url": "https://culturebotai.github.io/DUFMech/ex-duf-tree.html"
     }
   },
@@ -75,7 +75,8 @@
   },
   {
     "name": "GapMech",
-    "grouping": "Curated research questions by curation status. The registry currently has no entries.",
+    "grouping": "Curated research questions by curation status.",
+    "empty": true,
     "tree": "https://culturebotai.github.io/GapMech/records/tree.html",
     "published": true,
     "pr": 13
@@ -84,14 +85,14 @@
     "name": "HabitatMech",
     "grouping": "Habitats by category, with links to recorded parent habitats.",
     "tree": "https://culturebotai.github.io/HabitatMech/pages/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2517
   },
   {
     "name": "MediaIngredientMech",
     "grouping": "Ingredients by their recorded ingredient types.",
     "tree": "https://culturebotai.github.io/MediaIngredientMech/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2121
   },
   {
@@ -101,7 +102,7 @@
     "published": true,
     "pr": 1277,
     "subset": {
-      "label": "Browse the published alkaloid tree",
+      "label": "Browse the alkaloid tree",
       "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/tree/index.html"
     }
   },
@@ -109,7 +110,7 @@
     "name": "PathwayMech",
     "grouping": "Pathways by identifier source and recorded pathway type.",
     "tree": "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html",
-    "published": false,
+    "published": true,
     "pr": 1000
   },
   {
@@ -121,7 +122,8 @@
   },
   {
     "name": "ScaleupMech",
-    "grouping": "Scale-up records by declared record kind. The registry currently has no entries.",
+    "grouping": "Scale-up records by declared record kind.",
+    "empty": true,
     "tree": "https://culturebotai.github.io/ScaleupMech/tree.html",
     "published": true,
     "pr": 76
@@ -130,14 +132,14 @@
     "name": "TaxonMech",
     "grouping": "Taxa by domain and rank, with links to individual taxon records.",
     "tree": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html",
-    "published": false,
+    "published": true,
     "pr": 299
   },
   {
     "name": "TraitMech",
     "grouping": "Traits by term kind and category, with links to recorded parent traits.",
     "tree": "https://culturebotai.github.io/TraitMech/pages/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2189
   }
 ]

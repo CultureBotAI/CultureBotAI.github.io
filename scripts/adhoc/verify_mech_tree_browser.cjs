@@ -1,7 +1,10 @@
 // Verify the native PTM-style tree rollout from a site's catalogue to a complete
 // record and back. Input: catalogue URL and tree URL. Output: widths and record
 // identity verified in Chromium. Pass --directory and the X-Mech catalogue URL
-// to check its directory against the local public manifest. X-Mech, 2026-12-15.
+// to check its directory against the local public manifest. --target URL checks
+// a single destination and its first full record or empty state. For a catalogue
+// and tree URL, --empty checks an empty registry and --toggle tests the theme
+// button and preference after reload. X-Mech #740, 2026-12-16.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const projects = require("../../_data/mech_trees.json");
@@ -65,18 +68,26 @@ async function checkContrast(page, locator) {
   }, previous);
 }
 
-async function verify(browser, home, tree, width, empty = false) {
+async function verify(browser, home, tree, width, empty = false, toggle = false) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
     await page.goto(home);
-    const links = page.getByRole("link");
-    const index = await links.evaluateAll((items, dest) =>
-      items.findIndex(a => a.href === dest && a.getClientRects().length > 0), tree);
-    assert.ok(index >= 0, "The catalogue must visibly link to its tree");
-    await links.nth(index).click();
+    const entry = await page.waitForFunction(dest => Array.from(document.links)
+      .find(link => link.href === dest && link.getClientRects().length > 0), tree);
+    await entry.asElement().click();
     await page.waitForURL(tree);
+    if (toggle) {
+      const button = page.locator("button.theme-toggle");
+      await button.press("Enter");
+      const choice = await page.locator("html").getAttribute("data-theme");
+      assert.ok(["light", "dark"].includes(choice));
+      await page.reload();
+      assert.equal(await page.locator("html").getAttribute("data-theme"), choice);
+      await button.click();
+      assert.notEqual(await page.locator("html").getAttribute("data-theme"), choice);
+    }
     if (empty) {
       const message = page.getByText(/has 0 curated records\b/);
       await message.waitFor();
@@ -147,7 +158,8 @@ async function verifyDirectory(browser, home, width) {
     await entry.press("Enter");
     const rows = page.locator(".mech-tree-directory > li");
     await rows.first().waitFor();
-    const returnLink = page.getByRole("link", { name: "X-Mech directory", exact: true });
+    const returnLink = page.getByRole("navigation", { name: "Parent directory", exact: true })
+      .getByRole("link", { name: "Back to X-Mech directory", exact: true });
     await checkContrast(page, returnLink);
     await checkContrast(page, rows.first().getByRole("link").first());
     assert.deepEqual(await rows.getByRole("heading").allTextContents(), projects.map(p => p.name));
@@ -182,16 +194,55 @@ async function verifyDirectory(browser, home, width) {
   }
 }
 
+async function verifyTarget(browser, url, width) {
+  const project = projects.find(p => p.tree === url || p.subset?.url === url);
+  assert.ok(project, "Expected a directory destination");
+  const page = await browser.newPage({viewport: {width, height: 850}});
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    const response = await page.goto(url);
+    assert.ok(response?.ok(), url);
+    let result = "empty registry";
+    if (project.empty && project.tree === url) {
+      await page.getByText(/has 0 curated records\b/).waitFor();
+      assert.equal(await page.locator(".mt-chart-link, .mt-record").count(), 0);
+    } else {
+      await page.locator(".mt-chart-link").first().press("Enter");
+      const item = page.locator(".mt-record").first();
+      const id = await item.locator(".mt-id").textContent();
+      assert.ok(id.trim());
+      await item.press("Enter");
+      await page.locator(".mt-primary-id").waitFor();
+      assert.equal(await page.locator(".mt-primary-id").textContent(), id);
+      const full = page.getByRole("link", {name: "Open full record", exact: true});
+      await full.waitFor();
+      const destination = await full.evaluate(link => link.href);
+      assert.ok(/^https?:/.test(destination), destination);
+      const record = await page.goto(destination);
+      assert.ok(record?.ok(), "Could not open " + destination);
+      result = id + " " + record.url();
+    }
+    assert.deepEqual(errors, []);
+    console.log(width + "px " + url + " " + result);
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const empty = args[0] === "--empty";
-  if (empty) args.shift();
-  assert.equal(args.length, 2, "Pass catalogue and tree URLs, or --directory and the X-Mech URL");
+  const toggle = args[0] === "--toggle";
+  if (empty || toggle) args.shift();
+  assert.equal(args.length, 2,
+    "Pass [--empty | --toggle] CATALOGUE_URL TREE_URL, --target TREE_URL, or --directory XMECH_URL");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     for (const width of [320, 1280]) {
       if (args[0] === "--directory") await verifyDirectory(browser, new URL(args[1]).href, width);
-      else await verify(browser, new URL(args[0]).href, new URL(args[1]).href, width, empty);
+      else if (args[0] === "--target") await verifyTarget(browser, new URL(args[1]).href, width);
+      else await verify(browser, new URL(args[0]).href, new URL(args[1]).href, width, empty, toggle);
     }
   } finally {
     await browser.close();
