@@ -24,7 +24,7 @@
     "name": "CellStructureMech",
     "grouping": "Cell structures by their recorded structure category.",
     "tree": "https://culturebotai.github.io/CellStructureMech/pages/catalogue-tree.html",
-    "published": false,
+    "published": true,
     "pr": 3161
   },
   {
@@ -59,7 +59,7 @@
     "name": "DUFMech",
     "grouping": "Protein families by seed classification and curation status.",
     "tree": "https://culturebotai.github.io/DUFMech/family-tree.html",
-    "published": false,
+    "published": true,
     "pr": 503,
     "subset": {
       "label": "Browse the published ex-DUF tree",
@@ -116,7 +116,7 @@
     "name": "ProteinTraitsMech",
     "grouping": "Protein traits by group and category, with links to individual trait records.",
     "tree": "https://culturebotai.github.io/proteintraitsmech/trait-tree.html",
-    "published": false,
+    "published": true,
     "pr": 1591
   },
   {
