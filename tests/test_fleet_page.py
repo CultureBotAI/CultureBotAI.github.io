@@ -16,7 +16,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
-from assemble_page import assemble, capability_rows, number_word, pr_activity, script_json
+from assemble_page import DIRECTORY_LINKS, assemble, capability_rows, number_word, pr_activity, script_json
 from card_markup import card_figures, card_names
 from refresh_manifest import ARTIFACT_PATH, MANIFEST_PATH, read_canonical, semantic, validate
 import roots
@@ -47,7 +47,8 @@ class FleetPageTests(unittest.TestCase):
         catalogue = list(self.snapshot["capability_catalogue"])
         self.assertEqual(len(re.findall(r"<th[ >]", head)), len(catalogue) + 1)
         rows = re.findall(r"<tr>(.*?)</tr>", table[table.index("<tbody>"):], re.S)
-        self.assertEqual(len(rows), len(set(roots.ORDER) | set(self.snapshot["mechs"])))
+        expected = set(roots.ORDER) | set(self.snapshot["mechs"]) | {p.name for p in DIRECTORY_LINKS.values()}
+        self.assertEqual(len(rows), len(expected))
         for row in rows:
             self.assertEqual(len(re.findall(r"<td[ >]", row)), len(catalogue))
             self.assertTrue(row.startswith('<th scope="row">'))  # #314
@@ -112,8 +113,8 @@ class FleetPageTests(unittest.TestCase):
         page = self.render()
         self.assertIn(f'<b>{mech_total + 303:,}</b><span>Merged PRs</span>', page)
         self.assertIn('Across 18 repositories: the sixteen corpus projects, CLAW and this website', page)
-        self.assertIn('<b>1</b><span>orchestrator (claw)</span>', page)
-        self.assertIn('<b>1</b><span>project website</span>', page)
+        self.assertIn('<b>17</b><span>public CLAW members</span>', page)
+        self.assertIn('<b>16</b><span>corpus catalogues</span>', page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertNotIn('data-mech="culturebotai-claw"', page)
         self.assertNotIn('data-mech="CultureBotAI.github.io"', page)
