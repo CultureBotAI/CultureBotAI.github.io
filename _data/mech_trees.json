@@ -91,7 +91,7 @@
     "name": "MediaIngredientMech",
     "grouping": "Ingredients by their recorded ingredient types.",
     "tree": "https://culturebotai.github.io/MediaIngredientMech/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2121
   },
   {
@@ -130,7 +130,7 @@
     "name": "TaxonMech",
     "grouping": "Taxa by domain and rank, with links to individual taxon records.",
     "tree": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html",
-    "published": false,
+    "published": true,
     "pr": 299
   },
   {
