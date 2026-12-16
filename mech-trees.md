@@ -9,7 +9,7 @@ permalink: /mechs/trees/
 
 # Mech tree directory
 
-Each project groups its records using its own catalogue. Open a tree to browse categories and follow an entry to its full record. Where the tree link is still being verified, the project site and rollout PR are listed.
+Choose a Mech to explore its categories. Select an entry to see its details and follow the link to the full record. GapMech and ScaleupMech are waiting for their first curated records.
 
 <ul class="mech-tree-directory" role="list">
 {% for project in site.data.mech_trees %}

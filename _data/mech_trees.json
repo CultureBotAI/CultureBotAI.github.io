@@ -3,7 +3,7 @@
     "name": "AIMech",
     "grouping": "AI concepts by catalogue branch and record kind.",
     "tree": "https://culturebotai.github.io/AIMech/pages/concept-tree.html",
-    "published": false,
+    "published": true,
     "pr": 495
   },
   {
@@ -17,7 +17,7 @@
     "name": "AssayMech",
     "grouping": "Assays by their recorded catalogue categories.",
     "tree": "https://culturebotai.github.io/AssayMech/tree.html",
-    "published": false,
+    "published": true,
     "pr": 78
   },
   {
@@ -84,7 +84,7 @@
     "name": "HabitatMech",
     "grouping": "Habitats by category, with links to recorded parent habitats.",
     "tree": "https://culturebotai.github.io/HabitatMech/pages/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2517
   },
   {
@@ -109,7 +109,7 @@
     "name": "PathwayMech",
     "grouping": "Pathways by identifier source and recorded pathway type.",
     "tree": "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html",
-    "published": false,
+    "published": true,
     "pr": 1000
   },
   {
@@ -137,7 +137,7 @@
     "name": "TraitMech",
     "grouping": "Traits by term kind and category, with links to recorded parent traits.",
     "tree": "https://culturebotai.github.io/TraitMech/pages/tree.html",
-    "published": false,
+    "published": true,
     "pr": 2189
   }
 ]

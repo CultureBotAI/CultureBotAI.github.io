@@ -1,7 +1,8 @@
 // Verify the native PTM-style tree rollout from a site's catalogue to a complete
 // record and back. Input: catalogue URL and tree URL. Output: widths and record
 // identity verified in Chromium. Pass --directory and the X-Mech catalogue URL
-// to check its directory against the local public manifest. X-Mech, 2026-12-15.
+// to check its directory against the local public manifest. --target URL checks
+// a single published destination and its first record or empty state. #740, 2026-12-16.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const projects = require("../../_data/mech_trees.json");
@@ -65,7 +66,7 @@ async function checkContrast(page, locator) {
   }, previous);
 }
 
-async function verify(browser, home, tree, width, empty = false) {
+async function verify(browser, home, tree, width, empty = false, toggle = false) {
   const page = await browser.newPage({ viewport: { width, height: 850 } });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -75,6 +76,16 @@ async function verify(browser, home, tree, width, empty = false) {
       .find(link => link.href === dest && link.getClientRects().length > 0), tree);
     await entry.asElement().click();
     await page.waitForURL(tree);
+    if (toggle) {
+      const button = page.locator("button.theme-toggle");
+      await button.press("Enter");
+      const choice = await page.locator("html").getAttribute("data-theme");
+      assert.ok(["light", "dark"].includes(choice));
+      await page.reload();
+      assert.equal(await page.locator("html").getAttribute("data-theme"), choice);
+      await button.click();
+      assert.notEqual(await page.locator("html").getAttribute("data-theme"), choice);
+    }
     if (empty) {
       const message = page.getByText(/has 0 curated records\b/);
       await message.waitFor();
@@ -181,16 +192,48 @@ async function verifyDirectory(browser, home, width) {
   }
 }
 
+async function verifyTarget(browser, url, width) {
+  const project = projects.find(p => p.tree === url || p.subset?.url === url);
+  assert.ok(project, "Expected a directory destination");
+  const page = await browser.newPage({viewport: {width, height: 850}});
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    const response = await page.goto(url);
+    assert.ok(response?.ok(), url);
+    let result = "empty registry";
+    if (["GapMech", "ScaleupMech"].includes(project.name)) {
+      await page.getByText(/has 0 curated records\b/).waitFor();
+      assert.equal(await page.locator(".mt-chart-link, .mt-record").count(), 0);
+    } else {
+      await page.locator(".mt-chart-link").first().press("Enter");
+      const item = page.locator(".mt-record").first();
+      const id = await item.locator(".mt-id").textContent();
+      assert.ok(id.trim());
+      await item.press("Enter");
+      await page.locator(".mt-primary-id").waitFor();
+      assert.equal(await page.locator(".mt-primary-id").textContent(), id);
+      result = id;
+    }
+    assert.deepEqual(errors, []);
+    console.log(width + "px " + url + " " + result);
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const empty = args[0] === "--empty";
-  if (empty) args.shift();
+  const toggle = args[0] === "--toggle";
+  if (empty || toggle) args.shift();
   assert.equal(args.length, 2, "Pass catalogue and tree URLs, or --directory and the X-Mech URL");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     for (const width of [320, 1280]) {
       if (args[0] === "--directory") await verifyDirectory(browser, new URL(args[1]).href, width);
-      else await verify(browser, new URL(args[0]).href, new URL(args[1]).href, width, empty);
+      else if (args[0] === "--target") await verifyTarget(browser, new URL(args[1]).href, width);
+      else await verify(browser, new URL(args[0]).href, new URL(args[1]).href, width, empty, toggle);
     }
   } finally {
     await browser.close();
