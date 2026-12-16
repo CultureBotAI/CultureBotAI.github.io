@@ -71,11 +71,9 @@ async function verify(browser, home, tree, width, empty = false) {
   page.on("pageerror", error => errors.push(error.message));
   try {
     await page.goto(home);
-    const links = page.getByRole("link");
-    const index = await links.evaluateAll((items, dest) =>
-      items.findIndex(a => a.href === dest && a.getClientRects().length > 0), tree);
-    assert.ok(index >= 0, "The catalogue must visibly link to its tree");
-    await links.nth(index).click();
+    const entry = await page.waitForFunction(dest => Array.from(document.links)
+      .find(link => link.href === dest && link.getClientRects().length > 0), tree);
+    await entry.asElement().click();
     await page.waitForURL(tree);
     if (empty) {
       const message = page.getByText(/has 0 curated records\b/);
@@ -147,7 +145,7 @@ async function verifyDirectory(browser, home, width) {
     await entry.press("Enter");
     const rows = page.locator(".mech-tree-directory > li");
     await rows.first().waitFor();
-    const returnLink = page.getByRole("navigation", { name: "Parent directory" })
+    const returnLink = page.getByRole("navigation", { name: "Parent directory", exact: true })
       .getByRole("link", { name: "Back to X-Mech directory", exact: true });
     await checkContrast(page, returnLink);
     await checkContrast(page, rows.first().getByRole("link").first());

@@ -46,9 +46,11 @@ class TreeDirectoryTests(unittest.TestCase):
         site = Path(os.environ["BUILT_SITE"])
         hub = (site / "mechs/index.html").read_text(encoding="utf-8")
         html = (site / "mechs/trees/index.html").read_text(encoding="utf-8")
+        parent_nav = re.findall(r'<nav\b[^>]*\saria-label="Parent directory"[^>]*>.*?</nav>', html, re.S)
+        self.assertEqual(len(parent_nav), 1)
         for document, label, target in (
             (hub, "Browse the Mech tree directory", "/mechs/trees/"),
-            (html, "Back to X-Mech directory", "/mechs/"),
+            (parent_nav[0], "Back to X-Mech directory", "/mechs/"),
         ):
             with self.subTest(label=label):
                 anchors = re.findall(rf"<a\b[^>]*>{re.escape(label)}</a>", document)
@@ -56,8 +58,9 @@ class TreeDirectoryTests(unittest.TestCase):
                 link = ElementTree.fromstring(anchors[0])
                 self.assertEqual(link.get("href"), target)
                 self.assertIn("tree-directory-navigation", link.get("class", "").split())
-        start = html.index('<ul class="mech-tree-directory"')
-        directory = ElementTree.fromstring(html[start:html.index("</ul>", start) + len("</ul>")])
+        lists = re.findall(r'<ul\b[^>]*\sclass="mech-tree-directory"[^>]*>.*?</ul>', html, re.S)
+        self.assertEqual(len(lists), 1)
+        directory = ElementTree.fromstring(lists[0])
         self.assertEqual(directory.get("role"), "list")
         projects = json.loads((ROOT / "_data/mech_trees.json").read_text(encoding="utf-8"))
         self.assertEqual([row.findtext("h2") for row in directory], [p["name"] for p in projects])
