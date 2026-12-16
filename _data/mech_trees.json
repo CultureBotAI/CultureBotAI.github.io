@@ -75,7 +75,8 @@
   },
   {
     "name": "GapMech",
-    "grouping": "Curated research questions by curation status. The registry currently has no entries.",
+    "grouping": "Curated research questions by curation status.",
+    "empty": true,
     "tree": "https://culturebotai.github.io/GapMech/records/tree.html",
     "published": true,
     "pr": 13
@@ -121,7 +122,8 @@
   },
   {
     "name": "ScaleupMech",
-    "grouping": "Scale-up records by declared record kind. The registry currently has no entries.",
+    "grouping": "Scale-up records by declared record kind.",
+    "empty": true,
     "tree": "https://culturebotai.github.io/ScaleupMech/tree.html",
     "published": true,
     "pr": 76

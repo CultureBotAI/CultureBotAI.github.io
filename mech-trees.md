@@ -9,13 +9,13 @@ permalink: /mechs/trees/
 
 # Mech tree directory
 
-Choose a Mech to explore its categories. Select an entry to see its details and follow the link to the full record. GapMech and ScaleupMech are waiting for their first curated records.
+Choose a Mech to explore its categories. Select an entry to see its details and follow the link to the full record.
 
 <ul class="mech-tree-directory" role="list">
 {% for project in site.data.mech_trees %}
   <li>
     <h2>{{ project.name | escape }}</h2>
-    <p>{{ project.grouping | escape }}</p>
+    <p>{{ project.grouping | escape }}{% if project.empty %} The registry currently has no entries.{% endif %}</p>
     <p class="tree-actions">
       {% if project.published %}<a href="{{ project.tree | escape }}">Open {{ project.name | escape }} tree</a>{% endif %}
       {% if project.subset %}<a href="{{ project.subset.url | escape }}">{{ project.subset.label | escape }}</a>{% endif %}

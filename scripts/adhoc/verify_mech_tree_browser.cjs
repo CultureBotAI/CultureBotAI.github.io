@@ -2,7 +2,9 @@
 // record and back. Input: catalogue URL and tree URL. Output: widths and record
 // identity verified in Chromium. Pass --directory and the X-Mech catalogue URL
 // to check its directory against the local public manifest. --target URL checks
-// a single published destination and its first record or empty state. #740, 2026-12-16.
+// a single destination and its first full record or empty state. For a catalogue
+// and tree URL, --empty checks an empty registry and --toggle tests the theme
+// button and preference after reload. X-Mech #740, 2026-12-16.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const projects = require("../../_data/mech_trees.json");
@@ -202,7 +204,7 @@ async function verifyTarget(browser, url, width) {
     const response = await page.goto(url);
     assert.ok(response?.ok(), url);
     let result = "empty registry";
-    if (["GapMech", "ScaleupMech"].includes(project.name)) {
+    if (project.empty && project.tree === url) {
       await page.getByText(/has 0 curated records\b/).waitFor();
       assert.equal(await page.locator(".mt-chart-link, .mt-record").count(), 0);
     } else {
@@ -213,7 +215,13 @@ async function verifyTarget(browser, url, width) {
       await item.press("Enter");
       await page.locator(".mt-primary-id").waitFor();
       assert.equal(await page.locator(".mt-primary-id").textContent(), id);
-      result = id;
+      const full = page.getByRole("link", {name: "Open full record", exact: true});
+      await full.waitFor();
+      const destination = await full.evaluate(link => link.href);
+      assert.ok(/^https?:/.test(destination), destination);
+      const record = await page.goto(destination);
+      assert.ok(record?.ok(), "Could not open " + destination);
+      result = id + " " + record.url();
     }
     assert.deepEqual(errors, []);
     console.log(width + "px " + url + " " + result);
@@ -227,7 +235,8 @@ async function main() {
   const empty = args[0] === "--empty";
   const toggle = args[0] === "--toggle";
   if (empty || toggle) args.shift();
-  assert.equal(args.length, 2, "Pass catalogue and tree URLs, or --directory and the X-Mech URL");
+  assert.equal(args.length, 2,
+    "Pass [--empty | --toggle] CATALOGUE_URL TREE_URL, --target TREE_URL, or --directory XMECH_URL");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     for (const width of [320, 1280]) {

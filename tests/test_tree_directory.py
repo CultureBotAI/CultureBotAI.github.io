@@ -20,6 +20,7 @@ class TreeDirectoryTests(unittest.TestCase):
             with self.subTest(project=project["name"]):
                 self.assertTrue(project["grouping"].strip())
                 self.assertIsInstance(project["published"], bool)
+                self.assertIsInstance(project.get("empty", False), bool)
                 self.assertIs(type(project["pr"]), int)
                 self.assertGreater(project["pr"], 0)
                 links = [project["tree"]]
@@ -67,6 +68,8 @@ class TreeDirectoryTests(unittest.TestCase):
         for row, project in zip(directory, projects):
             with self.subTest(project=project["name"]):
                 name = project["name"]
+                self.assertEqual("The registry currently has no entries." in row.findtext("p"),
+                                 project.get("empty", False))
                 repo = urlsplit(project["tree"]).path.split("/")[1]
                 if project["published"]:
                     expected = [(project["tree"], f"Open {name} tree")]
