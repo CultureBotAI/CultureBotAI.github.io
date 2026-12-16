@@ -10,7 +10,10 @@ async function checkContrast(page, locator) {
   const previous = await page.locator("html").getAttribute("data-theme");
   for (const theme of ["light", "dark"]) {
     await page.locator("html").evaluate((root, value) => root.dataset.theme = value, theme);
-    const ratio = await locator.evaluate(node => {
+    const ratio = await locator.evaluate(async node => {
+      // Measure the settled theme after its CSS color transition.
+      getComputedStyle(node).color;
+      await Promise.all(node.getAnimations().map(animation => animation.finished));
       const context = document.createElement("canvas").getContext("2d");
       const rgba = css => {
         context.clearRect(0, 0, 1, 1);
