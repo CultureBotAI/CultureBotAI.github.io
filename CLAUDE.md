@@ -85,9 +85,11 @@ The refresh pins `culturebotai-claw` at
 `952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. EdgeMech publishes a separate
 browser for KG-Microbe release-edge samples.
 Its checked infrastructure scope is in `_fleet/infrastructure.json`.
-The project card grid below the statistics includes the sixteen scientific
-corpora, shared infrastructure and the public projects listed outside CLAW.
-The corpora supply the record counts, graph nodes and website-feature tables.
+The compact directory and the detailed cards below the graph include the sixteen
+scientific corpora, shared infrastructure and public projects outside CLAW.
+The corpora supply the record counts, graph nodes and website-feature totals.
+Both comparison tables display every public project and distinguish audit
+coverage from CLAW membership.
 Infrastructure gets a descriptive card and a canonical capability row. Three corpus
 Mechs have pages here; thirteen link to their own GitHub Pages sites.
 CMMMech and AIMech began publishing their browsers on October 12, 2026; their heatmap record links name pinned repository files. DUFMech's card links its family browser and seed

@@ -24,19 +24,20 @@ class DirectoryProject:
     description: str
     action: str
     color: str
+    topic: str
 
 
-# These two reviewed entries appear in the public directory and project cards.
-# Fleet data, capability rows and repository requests still use the manifest.
+# Directory-only projects are displayed on the page. Their names are never
+# inputs to data collection, graph construction or a CLAW membership decision.
 DIRECTORY_LINKS = {
     "<!--KNOWLEDGE_GAP_PROJECT-->": DirectoryProject(
         "GapMech", "https://culturebotai.github.io/GapMech/",
         "A registry for curating open research questions across the Mech projects.",
-        "Browse the registry", "questions"),
+        "Browse the registry", "questions", "Open questions"),
     "<!--SCALE_TRANSFER_PROJECT-->": DirectoryProject(
         "ScaleupMech", "https://culturebotai.github.io/ScaleupMech/",
         "Documents evidence about microbial processes as they move between scales.",
-        "Project website", "scale-transfer"),
+        "Project website", "scale-transfer", "Process scale-up"),
 }
 # Words the capability keys abbreviate, spelled as the fleet writes them.
 ACRONYMS = {"id": "ID", "kgx": "KGX", "sssom": "SSSOM", "metpo": "METPO"}
@@ -551,9 +552,30 @@ def infrastructure_markup(document, snapshot):
     return "\n".join(rows)
 
 
-def directory_item(name, url, label):
-    return (f'      <li><a href="{escape(url, quote=True)}">{escape(name)}</a>'
+def directory_item(name, url, label, color=None):
+    if color:
+        accent = f'class="project-{escape(color, quote=True)}"'
+    else:
+        accent = f'style="--c: var(--mech-{escape(name.lower(), quote=True)})"'
+    # Prefer word boundaries for long names on the narrowest two-column grids.
+    title = re.sub(r"(?<=[a-z])(?=[A-Z])", "<wbr/>", escape(name)) if len(name) > 13 else escape(name)
+    return (f'    <li {accent}><a href="{escape(url, quote=True)}">{title}</a>'
             f'<span>{escape(label)}</span></li>')
+
+
+def directory_items(features, scales, infrastructure):
+    items = {name: directory_item(name, item["site"] or item["repository"], scales[name])
+             for name, item in features["mechs"].items()}
+    for name, item in infrastructure.items():
+        url = item["site"] or "https://github.com/" + item["repository"]
+        items[name] = directory_item(name, url, "Shared infrastructure", "infrastructure")
+    items.update({project.name: marker for marker, project in DIRECTORY_LINKS.items()})
+    return "\n".join(items[name] for name in sorted(items, key=str.casefold))
+
+
+def unaudited_row(name, url, role, width):
+    return (f'<tr><th scope="row" class="mech"><a href="{escape(url, quote=True)}">{escape(name)}</a></th>'
+            f'<td colspan="{width}" class="none grp">Outside the corpus audit · {escape(role)}</td></tr>')
 
 
 def project_card(name, role, description, url, action, color):
@@ -575,7 +597,7 @@ def validate_public_output(text):
 
 
 def directory_only_card(project):
-    fields = (project.description, project.action, project.color)
+    fields = (project.description, project.action, project.color, project.topic)
     if not all(_text(value) for value in fields):
         raise ValueError("Directory card description, action and color must be non-empty text")
     copy = "\n".join(fields)
@@ -593,18 +615,12 @@ def directory_only_card(project):
     return card
 
 
-def directory_infrastructure(entries):
-    if not entries:
-        return ""
-    rows = []
-    for name in sorted(entries, key=str.casefold):
-        item = entries[name]
-        site = item["site"]
-        url = site or "https://github.com/" + item["repository"]
-        rows.append(directory_item(name, url, "Project website" if site else "GitHub repository"))
-    return ('  <section class="project-directory-infrastructure">\n'
-            '    <h2>Shared infrastructure</h2>\n    <ul>\n'
-            + "\n".join(rows) + '\n    </ul>\n  </section>')
+def insert_public_section(page, marker, region, markup):
+    """Keep directory-only names in one reviewed region per insertion."""
+    matches = re.findall(region, page, re.S)
+    if len(matches) != 1 or page.count(marker) != 1 or marker not in matches[0]:
+        raise ValueError(f"Expected one public section marker in its designated region: {marker}")
+    return page.replace(marker, markup)
 
 
 def assemble(template, fragment, data, snapshot, stats, census, features, recent=None, infrastructure=None):
@@ -671,13 +687,9 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         if fragment.count(token) != 1:
             raise ValueError(f"Expected one {token}")
         fragment = fragment.replace(token, value)
-    # The detailed card grid lives in the hand-maintained template. Put it
-    # after the statistics and before the interactive vocabulary and graph.
-    if (template.count("<!--FLEET_FRAGMENT-->") != 1 or template.count("<!--FLEET_EXPLORERS-->") != 1
-            or fragment.count("<!--PROJECT_CARD_SECTION-->") != 1):
-        raise ValueError("Expected one fleet fragment with one project card section")
-    overview, explorers = fragment.split("<!--PROJECT_CARD_SECTION-->")
-    page = template.replace("<!--FLEET_FRAGMENT-->", overview).replace("<!--FLEET_EXPLORERS-->", explorers)
+    if template.count("<!--FLEET_FRAGMENT-->") != 1:
+        raise ValueError("Expected one fleet fragment")
+    page = template.replace("<!--FLEET_FRAGMENT-->", fragment)
     source = snapshot["source"]
     counted = {m["mech"] for m in stats["mechs"]}
     if counted != names or len(stats["mechs"]) != len(names):
@@ -707,20 +719,26 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
                    'identifiers and namespaces outside that registry. Links open external term pages '
                    'or the source release. This comparison does not add a Mech or scientific records '
                    'to the suite totals.</p>')
+    site_width = len(site_feature_columns(features))
+    infra = infrastructure["members"]
     tokens = {
         "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | directory_only)),
         "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
         "<!--FLEET_INFRASTRUCTURE_INTRO-->": (
             " and [shared infrastructure](#shared-curation-infrastructure)" if infrastructure_names else ""),
-        "<!--FLEET_DIRECTORY_INFRASTRUCTURE-->": directory_infrastructure(infrastructure["members"]),
+        "<!--FLEET_DIRECTORY-->": directory_items(features, scales, infra),
+        "<!--FLEET_INFRASTRUCTURE_SCOPE-->": "".join(
+            f'<a href="#shared-curation-infrastructure">{escape(name)}</a> provides shared infrastructure. '
+            for name in sorted(infra)),
+        "<!--FLEET_INFRASTRUCTURE_SITE_ROWS-->": "\n".join(
+            unaudited_row(name, item["site"] or "https://github.com/" + item["repository"],
+                          "Shared infrastructure", site_width)
+            for name, item in sorted(infra.items())),
         "<!--FLEET_INFRASTRUCTURE_CARDS-->": "\n".join(
             project_card(name, "Shared infrastructure", item["description"],
                          item["site"] or "https://github.com/" + item["repository"],
                          "Open browser" if item["site"] else "GitHub repository", "infrastructure")
             for name, item in sorted(infrastructure["members"].items(), key=lambda entry: entry[0].casefold())),
-        "<!--FLEET_DIRECTORY_CORPORA-->": "\n".join(
-            directory_item(name, item["site"] or item["repository"], scales[name])
-            for name, item in sorted(features["mechs"].items(), key=lambda project: project[0].casefold())),
         "<!--FLEET_COUNT-->": str(len(names)),
         "<!--FLEET_COUNT_WORD-->": number_word(len(names)),
         "<!--FLEET_RECORDS_TOTAL-->": f"{sum(counts.values()):,}",
@@ -736,7 +754,6 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_PRS_TOTAL-->": f"{prs_total:,}",
         "<!--FLEET_PR_REPO_COUNT-->": str(pr_repo_count),
         "<!--FLEET_ARTIFACT_COUNT-->": str(snapshot["artifact_count"]),
-        "<!--FLEET_MANIFEST_COUNT_WORD-->": number_word(len(members & names)),
         "<!--FLEET_INFRASTRUCTURE-->": infrastructure_html,
         "<!--FLEET_INFRASTRUCTURE_NOTE-->": (
             f'The manifest also declares {number_word(len(members & infrastructure_names))} '
@@ -744,9 +761,9 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             ': ' + ", ".join(escape(name) for name in sorted(members & infrastructure_names)) + '.'
             if members & infrastructure_names else "No infrastructure member has a manifest declaration."),
         "<!--FLEET_UNDECLARED_NOTE-->": (
-            "The support matrix has no CLAW declaration for "
+            " The support matrix has no CLAW declaration for "
             + ", ".join(escape(name) for name in cards + sorted(infrastructure_names) if name not in members) + "."
-            if matrix_names - members else "All rows in the support matrix have a manifest declaration."),
+            if matrix_names - members else ""),
         "<!--FLEET_MANIFEST_SOURCE-->": f'<a href="{escape(source["url"], quote=True)}">CLAW fleet manifest at {escape(source["revision"][:7])}</a>',
         "<!--FLEET_CAPABILITIES-->": capability_rows(snapshot, cards + sorted(infrastructure_names)),
         "<!--FLEET_CAPABILITY_HEAD-->": capability_head(snapshot),
@@ -778,15 +795,27 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             raise ValueError(f"Missing source token {token}")
         page = page.replace(token, value)
     validate_public_output(page)
-    # Insert approved names and URLs only into their reviewed directory links
-    # and the start of the project grid, after checking all other public output.
+    # Project names are inserted only after screening the data-backed page.
+    # Each slot must remain inside its intended section, including the two
+    # display-only table extensions. No new website verdicts or counts.
     directories = re.findall(r'<nav\b[^>]*\bid="projects"[^>]*>.*?</nav>', page, re.S)
     if len(directories) != 1:
         raise ValueError("Expected one named project directory")
     for marker, project in DIRECTORY_LINKS.items():
-        if template.count(marker) != 1 or page.count(marker) != 1 or marker not in directories[0]:
+        if page.count(marker) != 1 or marker not in directories[0]:
             raise ValueError(f"Expected one directory link marker {marker}")
-        page = page.replace(marker, f'<a href="{escape(project.url, quote=True)}">{escape(project.name)}</a>')
+        page = page.replace(marker, directory_item(project.name, project.url, project.topic, project.color))
+    projects = list(DIRECTORY_LINKS.values())
+    page = insert_public_section(
+        page, "<!--PUBLIC_COVERAGE-->", r'<p id="project-coverage"[^>]*>.*?</p>',
+        " and ".join(f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>' for p in projects)
+        + " are outside the CLAW manifest.")
+    page = insert_public_section(
+        page, "<!--PUBLIC_SITE_ROWS-->", r'<tbody class="outside-audit">.*?</tbody>',
+        "\n".join(unaudited_row(p.name, p.url, p.topic, site_width) for p in projects))
+    page = insert_public_section(
+        page, "<!--PUBLIC_SUPPORT_ROWS-->", r'<table class="fleet-caps">.*?</table>',
+        capability_rows(snapshot, [p.name for p in projects]))
     card_slot = "<!--PUBLIC_DIRECTORY_CARDS-->"
     if (template.count(card_slot) != 1 or page.count(card_slot) != 1
             or page.count('<div class="mech-cards">') != 1

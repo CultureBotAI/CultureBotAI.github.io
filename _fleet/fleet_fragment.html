@@ -298,63 +298,54 @@
   .fleet-recent-list code, .fleet-recent-suite code { font-size: .76em; color: var(--muted); }
   .fleet-recent-list time, .fleet-recent-suite time { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* Public project links before the fleet statistics and visualizations. */
-  .project-directory {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 1rem 2rem;
-    margin: 0 0 1.5rem;
-  }
-  .project-directory section { min-width: 0; }
-  .project-directory-corpora { grid-column: 1 / -1; }
-  .page-content .project-directory h2 {
-    margin: 0 0 .35rem;
-    padding: 0 0 .35rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 1.05rem;
-  }
-  .page-content .project-directory h2::after,
-  .page-content .project-directory li::before { content: none; }
+  /* Match the directory tiles to the detailed project cards. */
   .page-content .project-directory ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
-    gap: .3rem 1rem;
-    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .55rem;
     padding: 0;
+    margin: .9rem 0;
     list-style: none;
   }
   .page-content .project-directory li {
     min-width: 0;
+    position: relative;
     margin: 0;
-    padding: .2rem 0;
-    line-height: 1.35;
+    padding: .57rem .65rem;
+    border-radius: .55rem;
+    border: 1px solid var(--line);
+    border-color: color-mix(in srgb, var(--c) 34%, var(--card));
+    border-inline-start: 5px solid var(--c);
+    background: var(--card);
+    background: color-mix(in srgb, var(--c) 12%, var(--card));
+    line-height: 1.25;
     overflow-wrap: anywhere;
   }
+  .page-content .project-directory li::before { content: none; }
   .page-content .project-directory a {
-    display: inline-block;
-    padding: .2rem 0;
-    color: var(--fleet-link);
-    font-size: .94rem;
-    font-weight: 650;
-    text-decoration: underline;
-    text-underline-offset: .16em;
+    color: var(--ink);
+    font-size: .95rem;
+    font-weight: 720;
+    text-decoration: none;
     background: none;
   }
-  .project-directory a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  .project-directory li > span { display: block; font-size: .82rem; color: var(--muted); }
-  @media (max-width: 640px) {
-    .project-directory { grid-template-columns: minmax(0, 1fr); }
-    .page-content .project-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-content .project-directory a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
-  @media (max-width: 420px) {
-    .page-content .project-directory-corpora ul { grid-template-columns: minmax(0, 1fr); }
-    .project-directory-corpora li {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      column-gap: .6rem;
-    }
+  .page-content .project-directory li:is(:hover, :focus-within) {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 20%, var(--card));
+  }
+  .page-content .project-directory li:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .page-content .project-directory a:is(:hover, :focus-visible) { text-decoration: underline; }
+  .project-directory li > span { display: block; margin-top: .16rem; font-size: .8rem; color: var(--ink); }
+  @media (max-width: 680px) {
+    .page-content .project-directory ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
+    .page-content .project-directory li { padding: .5rem .38rem; }
+    .page-content .project-directory a { font-size: .86rem; }
+    .project-directory li > span { font-size: .77rem; }
   }
 
   /* ---- Heatmap ---- */
@@ -520,18 +511,18 @@
 
 <div class="fleet-stats" aria-label="Fleet at a glance">
   <div><b><!--FLEET_PUBLIC_PROJECT_COUNT--></b><span>public Mech projects</span></div>
+  <div><b><!--FLEET_PUBLIC_MEMBER_COUNT--></b><span>public CLAW members</span></div>
+  <div><b><!--FLEET_COUNT--></b><span>corpus catalogues</span></div>
   <div><b><!--FLEET_RECORDS_TOTAL--></b><span>records, seed families and concepts</span></div>
   <div title="Across the Mech census and kg-microbe comparison"><b><!--FLEET_VOCAB_COUNT--></b><span>tracked vocabularies</span></div>
   <div title="Across <!--FLEET_PR_REPO_COUNT--> repositories: the <!--FLEET_COUNT_WORD--> corpus projects, CLAW and this website"><b><!--FLEET_PRS_TOTAL--></b><span>Merged PRs</span></div>
-  <div><b>1</b><span>orchestrator (claw)</span></div>
-  <div><b>1</b><span>project website</span></div>
 </div>
 <p class="fleet-heat-note">Entry totals combine the published record counts with DUFMech's 8,296 seed families and AIMech's 1,932 concept records. DUF seed classifications describe family metadata; AIMech separates ontology imports from maintained concepts. Neither import is a scientific review. PR activity includes all <!--FLEET_COUNT_WORD--> corpus projects, CLAW and this website.</p>
 
 <nav class="fleet-section-nav" aria-label="X-Mech page sections">
-  <a href="#project-cards"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Project cards</span></a>
   <a href="#shared-vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg><span>Vocabulary</span></a>
   <a href="#fleet-graph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 6 10 2M6 8l4 10m8-8-6 8"></path><circle cx="5" cy="5" r="3"></circle><circle cx="19" cy="8" r="3"></circle><circle cx="11" cy="20" r="2"></circle></svg><span>Graph</span></a>
+  <a href="#project-cards"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Project cards</span></a>
   <a href="#recent-additions" aria-label="Recent additions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2M19 4v4M17 6h4"></path></svg><span>Recent</span></a>
   <a href="#explore-the-current-sites"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18M5 6h14M5 18h14"></path></svg><span>Sites</span></a>
   <a href="#website-features"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="m6 9 2 2 3-4m-5 9 2 2 3-4m3-5h4m-4 7h4"></path></svg><span>Features</span></a>
@@ -543,11 +534,11 @@
   <a href="#bibliography"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1zm0 0v15M5 8h4m6 0h4M5 12h4m6 0h4"></path></svg><span>References</span></a>
 </nav>
 
-<!--PROJECT_CARD_SECTION-->
-
 <h2 id="shared-vocabulary" class="fleet-section-target">Shared vocabulary</h2>
 
-<p>The Mechs are joinable because they ground records in the same public ontologies. The table counts identifier occurrences in Mech records and, for comparison, kg-microbe graph node records; darker cells mean more. Scroll sideways to explore <!--FLEET_VOCAB_COUNT--> tracked vocabularies, with DOI and PMID first, followed by vocabularies used by the most datasets to the fewest. Mech rows run from the most vocabularies to the fewest, followed by kg-microbe as a separate comparison. Dataset names stay visible as you scroll. Select any cell to see its occurrence count and matching records below, including cells with no occurrences. Click a dataset name to open it, or a column button to filter the graph.</p>
+<p id="project-coverage" class="fleet-section-target">The heatmap, relationship graph and recent additions focus on the <!--FLEET_COUNT--> corpus catalogues. The other projects serve different purposes. <!--FLEET_INFRASTRUCTURE_SCOPE--><!--PUBLIC_COVERAGE--></p>
+
+<p>Darker cells indicate more occurrences of an identifier in a dataset. Select a cell to see matching records, a dataset name to open its site, or a column heading to filter the graph. Scroll sideways for all <!--FLEET_VOCAB_COUNT--> vocabularies. The last row shows kg-microbe for comparison.</p>
 
 <div class="fleet-heat-wrap" tabindex="0" role="region" aria-label="Vocabulary census; scroll horizontally to see all tracked vocabularies"><table class="fleet-heat" id="fleet-heat" aria-label="Vocabulary identifier occurrences per dataset"></table></div>
 <div class="fleet-cell-panel" id="fleet-cell-panel" role="region" aria-label="Selected vocabulary records" hidden></div>
@@ -555,6 +546,7 @@
 <!--FLEET_KG_CENSUS_NOTE-->
 
 <div class="fleet-graph fleet-section-target" id="fleet-graph">
+  <h2>Relationships among the <!--FLEET_COUNT--> corpus catalogues</h2>
   <div class="fleet-controls">
     <div class="grp" role="group" aria-label="Edge layers">
       <span>Layers</span>

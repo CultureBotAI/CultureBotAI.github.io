@@ -79,21 +79,37 @@ class InfrastructureMembershipTests(unittest.TestCase):
                 for name, item in self.inputs[4]["mechs"].items()
             },
         }
-        sections = nav.findall("section")
-        self.assertEqual([group.findtext("h2") for group in sections], list(expected))
-        for group in sections:
-            heading = group.findtext("h2")
-            with self.subTest(heading=heading):
-                links = group.findall("./ul/li/a")
-                self.assertEqual([(a.text, a.get("href")) for a in links],
-                                 sorted(expected[heading].items(), key=lambda item: item[0].casefold()))
-                for row in group.findall("./ul/li"):
-                    self.assertTrue(row.findtext("span", "").strip(), row.findtext("a"))
-        labels = ["".join(a.itertext()) for a in nav.iter("a")]
-        self.assertEqual(len(labels), 19)
-        self.assertEqual(len(set(labels)), len(labels))
+        links = [("".join(a.itertext()), a.get("href")) for a in nav.iter("a")]
+        projects = [pair for group in expected.values() for pair in group.items()]
+        self.assertEqual(links, sorted(projects, key=lambda item: item[0].casefold()))
+        self.assertEqual(len(links), 19)
+        for row in nav.findall("./ul/li"):
+            self.assertTrue(row.findtext("span", "").strip())
+            self.assertTrue(row.get("style") or row.get("class"))
+        self.assertIn("<b>17</b><span>public CLAW members</span>", page)
+        self.assertIn("<b>16</b><span>corpus catalogues</span>", page)
 
-    def test_colored_cards_after_stats_represent_all_public_projects(self):
+    def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
+        page = self.render()
+        names = {"".join(a.itertext()) for a in project_directory(page).iter("a")}
+        for table in ("fleet-site", "fleet-caps"):
+            body = page.split(f'<table class="{table}">', 1)[1].split("</table>", 1)[0].split("<tfoot>", 1)[0]
+            rows = re.findall(r'<tr><th scope="row"[^>]*>(.*?)</th>(.*?)</tr>', body)
+            rows = [(re.sub("<[^>]*>", "", name), cells) for name, cells in rows]
+            self.assertCountEqual([name for name, _ in rows], names)
+            for name, cells in rows:
+                if table == "fleet-site" and name in {*OUTSIDE_PROJECTS, "EdgeMech"}:
+                    self.assertIn("Outside the corpus audit", cells)
+                    self.assertIn(f'colspan="{len(self.inputs[4]["catalogue"])}"', cells)
+                    self.assertNotIn('role="img"', cells)
+                if table == "fleet-caps" and name in OUTSIDE_PROJECTS:
+                    self.assertEqual(re.findall(r'<i class="(.*?)"', cells),
+                                     ["u"] * len(self.inputs[1]["capability_catalogue"]))
+        for name in {*OUTSIDE_PROJECTS, "EdgeMech"}:
+            self.assertNotIn(f'data-recent-mech="{name}"', page)
+            self.assertNotIn(f'data-mech="{name}"', page)
+
+    def test_colored_cards_after_explorers_represent_all_public_projects(self):
         page = (ROOT / "mechs.md").read_text()
         cards = detailed_project_grid(page).findall("article")
         catalogue_names = set(self.inputs[4]["mechs"])
@@ -118,9 +134,10 @@ class InfrastructureMembershipTests(unittest.TestCase):
                     self.assertIsNotNone(card.find(".//*[@data-show]"))
 
         grid = page.index('<div class="mech-cards"')
-        self.assertLess(page.index('<div class="fleet-stats"'), grid)
-        for bookmark in ("shared-vocabulary", "fleet-graph"):
-            self.assertLess(grid, page.index(f'id="{bookmark}"'))
+        self.assertLess(page.index('<div class="fleet-stats"'), page.index('id="shared-vocabulary"'))
+        self.assertLess(page.index('id="shared-vocabulary"'), page.index('id="fleet-graph"'))
+        self.assertLess(page.index('id="fleet-graph"'), grid)
+        self.assertLess(grid, page.index("## Recent additions"))
 
     def test_member_gets_capabilities_without_a_numeric_card_or_scientific_corpus(self):
         before = deepcopy(self.inputs)
@@ -160,9 +177,8 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn("<b>18</b><span>public Mech projects</span>", page)
         self.assertIn("16 public CLAW members", page)
         self.assertEqual(len(card_names(page)), 16)
-        self.assertIn("All rows in the support matrix have a manifest declaration.", page)
-        sections = project_directory(page).findall("section")
-        self.assertNotIn("Shared infrastructure", [group.findtext("h2") for group in sections])
+        self.assertIn("lists 16 public members among the 18 projects", page)
+        self.assertNotIn("EdgeMech", ["".join(a.itertext()) for a in project_directory(page).iter("a")])
         cards = detailed_project_grid(page).findall("article")
         self.assertEqual(len(cards), 18)
         self.assertNotIn("EdgeMech", [card.findtext("header/h3") for card in cards])
@@ -450,7 +466,17 @@ class WithheldMechExclusionTests(unittest.TestCase):
 
         self.assertEqual(self.render(), (ROOT / "mechs.md").read_text())
 
-    def test_public_files_limit_outside_names_to_the_directory_links_and_cards(self):
+    def test_outside_sections_cannot_be_repeated_or_moved_out_of_their_regions(self):
+        for marker, where in (("<!--PUBLIC_SUPPORT_ROWS-->", "template"), ("<!--PUBLIC_SITE_ROWS-->", "template"),
+                              ("<!--PUBLIC_COVERAGE-->", "fragment")):
+            with self.subTest(marker=marker):
+                source = getattr(self, where)
+                for invalid in (source + marker, source.replace(marker, "") + marker):
+                    with mock.patch.object(self, where, invalid):
+                        with self.assertRaisesRegex(ValueError, "public section marker"):
+                            self.render()
+
+    def test_public_files_limit_outside_names_to_reviewed_directory_regions(self):
         checked_paths = (
             list(ROOT.glob("*.md"))
             + list(ROOT.glob("*.html"))
@@ -467,20 +493,20 @@ class WithheldMechExclusionTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 text = path.read_text(encoding="utf-8")
                 if path == ROOT / "mechs.md":
-                    nav = project_directory(text)
-                    outside = nav.find("./section[h2='Outside CLAW']")
-                    self.assertIsNotNone(outside)
-                    self.assertEqual([(a.text, a.get("href")) for a in outside.findall("./ul/li/a")],
-                                     list(OUTSIDE_PROJECTS.items()))
                     for name, url in OUTSIDE_PROJECTS.items():
                         link = f'<a href="{url}">{name}</a>'
-                        self.assertIn(link, text)
-                        text = text.replace(link, "", 1)
-                        # This title and target are both inside the independently checked card grid.
+                        for pattern in (r'<nav id="projects".*?</nav>', r'<p id="project-coverage".*?</p>',
+                                        r'<tbody class="outside-audit">.*?</tbody>'):
+                            self.assertEqual(re.search(pattern, text, re.S).group().count(link), 1)
+                        self.assertEqual(text.count(link), 3)
+                        text = text.replace(link, "")
                         heading = f"<h3>{name}</h3>"
                         self.assertEqual(text.count(heading), 1)
                         self.assertEqual(text.count(url), 1)
                         text = text.replace(heading, "", 1).replace(f'href="{url}"', "", 1)
+                        header = f'<th scope="row">{name}</th>'
+                        self.assertIn(header, text.split('<table class="fleet-caps">')[1].split("</table>")[0])
+                        text = text.replace(header, "", 1)
                     self.assertFalse(roots.contains_unlisted_mech(text))
                 self.assertNotRegex(text, r"(?i)scaleupmech|gapmech")
 

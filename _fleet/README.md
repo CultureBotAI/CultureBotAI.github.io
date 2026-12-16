@@ -62,11 +62,13 @@
 
 The directory counts public projects, CLAW members and corpus catalogues
 separately. The project total includes the corpus cards, shared infrastructure
-and reviewed links to other public projects. The visible list at `/mechs/#projects`
-uses the corpus card subjects and each catalogue's audited site or repository.
-The colored cards at `/mechs/#project-cards` cover the same projects below the
-statistics. Only the corpus cards contribute scientific counts and offer graph
-controls. The other cards describe the project and link to its public resource.
+and reviewed links to other public projects. The compact links at `/mechs/#projects`
+are alphabetical and share their colors with the full cards at
+`/mechs/#project-cards` below the vocabulary census and relationship graph.
+Only the corpus cards contribute scientific counts and offer graph controls.
+Both comparison tables cover the entire directory. A separate website table
+body identifies projects outside the audit and excludes them from feature totals.
+Projects outside the public manifest have undeclared capability rows.
 Infrastructure links come from `infrastructure.json`. Links outside CLAW are maintained in
 `DIRECTORY_LINKS` in `scripts/fleet/assemble_page.py`. When a listed project
 joins the corpus or infrastructure roster, move it out of the directory-only

@@ -8,28 +8,15 @@ permalink: /mechs/
 # X-Mech directory of <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects
 {: .fleet-title}
 
-The [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) declare which shared tools they use. See the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO--> for project details.
-
-[Browse the Mech tree directory](/mechs/trees/){: .tree-directory-navigation} to explore records by category on each project's own site.
+Browse the [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs)<!--FLEET_INFRASTRUCTURE_INTRO-->, compare the [<!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members](#mech-repository-support-matrix) or jump to the [detailed project cards](#project-cards).
 
 <nav id="projects" class="project-directory fleet-section-target" aria-label="Public Mech projects">
-  <section class="project-directory-outside">
-    <h2>Outside CLAW</h2>
-    <ul>
-      <li><!--KNOWLEDGE_GAP_PROJECT--><span>Open research questions</span></li>
-      <li><!--SCALE_TRANSFER_PROJECT--><span>Microbial process scale-up</span></li>
-    </ul>
-  </section>
-<!--FLEET_DIRECTORY_INFRASTRUCTURE-->
-  <section class="project-directory-corpora">
-    <h2>Corpus catalogues</h2>
-    <ul>
-<!--FLEET_DIRECTORY_CORPORA-->
-    </ul>
-  </section>
+  <ul>
+<!--FLEET_DIRECTORY-->
+  </ul>
 </nav>
 
-The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions drawn from the corpus catalogues and links each one to its evidence.
+[Browse the Mech tree directory](/mechs/trees/){: .tree-directory-navigation} or explore open questions in the [cross-corpus knowledge-gap browser](/knowledge-gaps/).
 
 <!--FLEET_FRAGMENT-->
 
@@ -174,19 +161,17 @@ The [cross-corpus knowledge-gap browser](/knowledge-gaps/) shows open questions 
 <p>Figures were checked on December 11, 2026 (UTC) against pinned repository revisions and published sites. Each numbered card lists merged pull requests and, where the corpus tracks review status, reviewed records. DUFMech counts 8,296 seed families. AIMech distinguishes 442 imported AIO concepts from 1,490 maintained concepts. Each Browse link is the source for its numbered card, except CultureMech, whose count comes from its <a href="https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot">repository's corpus snapshot</a>, DUFMech, whose count comes from its linked seed snapshot, and CMMMech, AIMech, CofactorMech and AssayMech, whose counts come from the record inventories linked as Records at pin. CommunityMech lists 512 communities online and keeps thirty-seven additional isolate records in its repository. These published-browser totals may differ from the record-corpus census below. Fleet membership and capability declarations come from <!--FLEET_MANIFEST_SOURCE-->. Each website-feature row gives the date its browser was reviewed.</p>
 </details>
 
-<!--FLEET_EXPLORERS-->
-
 ## Recent additions
 {: .fleet-section-target}
 
-The suite highlights one record from each of the five Mechs with the newest eligible additions. The lists below show the five most recent eligible additions in each Mech, using commit history and worklist snapshots at its pinned revision. Each entry links to the published record page or pinned source.
+These additions come from the <!--FLEET_COUNT--> [corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mechs). The highlights show one record from each of the five catalogues with the newest additions. Each list below links up to five entries from that catalogue’s pinned revision. [See which projects the census covers](#project-coverage).
 
 <!--FLEET_RECENT_TERMS-->
 
 ## Explore the current sites
 {: .fleet-section-target}
 
-Alongside record browsing, the Mechs publish complementary ways to explore their data:
+The [project directory](#projects) links all <!--FLEET_PUBLIC_PROJECT_COUNT--> sites. Here are some ways to explore the corpus catalogues.
 
 - **Pathway mechanisms:** browse [PathwayMech's 330 pathway summaries, directed networks and cited evidence](https://culturebotai.github.io/PathwayMech/pages/browse.html). Its [repository records](https://github.com/CultureBotAI/PathwayMech/tree/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/data/pathways) include participants, reactions and cited evidence, alongside [KGX nodes and edges](https://github.com/CultureBotAI/PathwayMech/tree/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/pages/downloads) and [SSSOM source mappings](https://github.com/CultureBotAI/PathwayMech/blob/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/output/sssom/source_mappings.sssom.tsv).
 - **Unknown protein families:** explore [DUFMech's dashboard](https://culturebotai.github.io/DUFMech/) and its [InterPro/Pfam seed worklist](https://github.com/CultureBotAI/DUFMech/blob/8b52214b7e3f0be0765088c8b58538ba43fce49c/data/worklists/interpro-pfam-duf-2026-10-10.tsv). Its family identifiers connect the worklist to the other Mechs through the shared-vocabulary graph and heatmap.
@@ -199,7 +184,7 @@ Alongside record browsing, the Mechs publish complementary ways to explore their
 ### Website features
 {: .fleet-section-target}
 
-This table reports <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across the <!--FLEET_SITE_COUNT_WORD--> audited corpus sites, with a baseline audit dated <!--FLEET_SITE_DATE-->. The [repository support matrix](#mech-repository-support-matrix) lists the shared contracts declared by CLAW members. <!--FLEET_SITE_RECHECKS--> The audit methods, feature criteria and evidence are listed below the table. A feature counts as present only if it met its criteria, so a search that lists only its first 20 matches, or cannot find record identifiers, counts as partial. Some features do not apply to every site: a page that embeds its data makes no data request that could fail, and a page with no search or filters has no search to link to. Hover a marker for its evidence, or open the list below the table. A gap marks a possible improvement to a website, not a problem with the Mech's records. The notes describe each site at its audit date, independently of the card and census pins; a later redeployment can change a verdict.
+All <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects are listed here. The totals cover <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across the <!--FLEET_SITE_COUNT_WORD--> audited corpus sites, with a baseline audit dated <!--FLEET_SITE_DATE-->. The [repository support matrix](#mech-repository-support-matrix) lists the shared contracts declared by CLAW members. <!--FLEET_SITE_RECHECKS--> The audit methods, feature criteria and evidence are listed below the table. A feature counts as present only if it met its criteria, so a search that lists only its first 20 matches, or cannot find record identifiers, counts as partial. Some features do not apply to every site: a page that embeds its data makes no data request that could fail, and a page with no search or filters has no search to link to. Hover a marker for its evidence, or open the list below the table. A gap marks a possible improvement to a website, not a problem with the Mech's records. The notes describe each site at its audit date, independently of the card and census pins; a later redeployment can change a verdict.
 
 <div class="fleet-caps-wrap" tabindex="0" role="region" aria-label="Mech website features, one column per feature">
 <table class="fleet-site">
@@ -207,6 +192,10 @@ This table reports <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across the <!--
   <thead><!--FLEET_SITE_HEAD--></thead>
   <tbody>
 <!--FLEET_SITE_ROWS-->
+  </tbody>
+  <tbody class="outside-audit">
+<!--FLEET_INFRASTRUCTURE_SITE_ROWS-->
+<!--PUBLIC_SITE_ROWS-->
   </tbody>
   <tfoot><!--FLEET_SITE_TOTALS--></tfoot>
 </table>
@@ -221,7 +210,7 @@ This table reports <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across the <!--
 ## How the Mechs reference each other
 {: .fleet-section-target}
 
-Beyond shared vocabulary, Mechs name one another directly, in record fields, in schema slots, and in the curation practices they adopt from each other. The graph draws biological data links and complementary coverage; this detailed list also includes shared software and record formats. Arrows point at the Mech that consumes, or at the one a scope decision defers to. Taxa tie TaxonMech to much of the fleet through shared NCBI Taxonomy identifiers, while DUFMech connects to ProteinTraitsMech records through shared Pfam and InterPro families. Those shared identifiers appear as chords in the graph's vocabulary layer. DUFMech also retains a frozen evidence snapshot from seven sibling Mechs, with source commits and explicit link bases; those imports appear as directed data links. Direct-reference arrows require a committed record, schema or curation practice naming the other Mech.
+In the <!--FLEET_COUNT--> corpus catalogues, Mechs name one another directly, in record fields, in schema slots, and in the curation practices they adopt from each other. The graph draws biological data links and complementary coverage; this detailed list also includes shared software and record formats. Arrows point at the Mech that consumes, or at the one a scope decision defers to. Taxa tie TaxonMech to much of the fleet through shared NCBI Taxonomy identifiers, while DUFMech connects to ProteinTraitsMech records through shared Pfam and InterPro families. Those shared identifiers appear as chords in the graph's vocabulary layer. DUFMech also retains a frozen evidence snapshot from seven sibling Mechs, with source commits and explicit link bases; those imports appear as directed data links. Direct-reference arrows require a committed record, schema or curation practice naming the other Mech.
 
 <div class="fleet-xrefs">
   <div style="--c: var(--mech-taxonmech); --ci: var(--mech-taxonmech-ink); --ci2: var(--mech-pathwaymech-ink)"><div class="pair"><b>TaxonMech</b><i>→</i><b class="to">PathwayMech</b></div><div>PathwayMech&#x27;s optional CurationEvent follows TaxonMech&#x27;s format; 151 pathway YAML records include 189 inline curation-history events at this pin.<small>Schema support · <a href="https://github.com/CultureBotAI/PathwayMech/blob/93e0c3e1c4833e39862c9957e8353dcdb845ef5a/src/pathwaymech/schema/pathwaymech.yaml#L95">PathwayMech schema CurationEvent and counted native record histories at 93e0c3e1c4833e39862c9957e8353dcdb845ef5a</a></small></div></div>
@@ -302,7 +291,7 @@ The corpus cards and their historical census above measure scientific records, s
 [culturebotai-claw](https://github.com/CultureBotAI/culturebotai-claw) is the fleet's coordinator. It does not hold science of its own; it holds the definition of the fleet, the artifacts every Mech must share byte-for-byte, and tooling for cross-repository curation and validation.
 
 <div class="fleet-orch">
-  <div><h4>Fleet manifest</h4><p><code>fleet.yaml</code> is the single source of truth for which repositories form the fleet. The manifest declares <!--FLEET_MANIFEST_COUNT_WORD--> of the <!--FLEET_COUNT_WORD--> projects shown in the corpus cards. <!--FLEET_UNDECLARED_NOTE--> <!--FLEET_INFRASTRUCTURE_NOTE--> Every member declares every capability exactly once as enabled, disabled or not applicable, and every disabled or not-applicable entry gives a reason, so nothing is silently off.</p></div>
+  <div><h4>Fleet manifest</h4><p><code>fleet.yaml</code> lists <!--FLEET_PUBLIC_MEMBER_COUNT--> public members among the <!--FLEET_PUBLIC_PROJECT_COUNT--> projects in this directory. <!--FLEET_INFRASTRUCTURE_NOTE--><!--FLEET_UNDECLARED_NOTE--> Members declare each capability as enabled, disabled or not applicable.</p></div>
   <div><h4>Vendored governance</h4><p>Shared LinkML modules (<code>mech_shared.yaml</code>, <code>history.yaml</code>), validators and behavioral contracts live in claw and are vendored into its declared members byte-identically, pinned to one immutable claw commit and checked in CI. The canonical registry defines <!--FLEET_ARTIFACT_COUNT--> artifacts, with each member receiving the contracts that apply to it.</p></div>
   <div><h4>Pipelines and skills</h4><p>CLAW provides pipeline discovery, repository checks, shared curation tools and validated dry runs. Agent and pipeline execution through <code>openclaw-cli</code> is not implemented; environment-curation and unified ingredient-mapping apply modes are disabled pending transactional writers. Deep-research tooling supports provider triage and dry-run result capture; provider execution is not implemented.</p></div>
 </div>
@@ -312,13 +301,14 @@ The <a href="https://github.com/CultureBotAI/culturebotai-claw#current-support-s
 ### Mech repository support matrix
 {: .fleet-section-target}
 
-Capability declarations from CLAW record adoption of shared contracts; they do not certify complete validation of every record field or that every failed check blocks a merge. Every disabled entry records a reason, such as no download.yaml or no source queue yet. Projects absent from that snapshot are shown as undeclared, not disabled:
+The pinned CLAW manifest lists <!--FLEET_PUBLIC_MEMBER_COUNT--> of the <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects. Dashed circles mark projects outside the manifest. A declaration describes which shared contracts a repository uses. It does not certify every field or guarantee that a failed check blocks a merge.
 
 <div class="fleet-caps-wrap" tabindex="0" role="region" aria-label="Fleet capability adoption, one column per capability">
 <table class="fleet-caps">
   <thead><!--FLEET_CAPABILITY_HEAD--></thead>
   <tbody>
 <!--FLEET_CAPABILITIES-->
+<!--PUBLIC_SUPPORT_ROWS-->
   </tbody>
 </table>
 </div>
