@@ -10,7 +10,7 @@
     "name": "AntibioticMech",
     "grouping": "Antibiotic entries by curation status and recorded structural class.",
     "tree": "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html",
-    "published": false,
+    "published": true,
     "pr": 1390
   },
   {
@@ -38,7 +38,7 @@
     "name": "CofactorMech",
     "grouping": "Cofactor records by their assigned catalogue categories.",
     "tree": "https://culturebotai.github.io/CofactorMech/tree.html",
-    "published": false,
+    "published": true,
     "pr": 92
   },
   {
