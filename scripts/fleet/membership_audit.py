@@ -21,8 +21,8 @@ def validate_membership_observation(audit):
     A complete refresh can use its common check time. A membership-only update
     records its own time without rewriting the earlier corpus observations.
     """
-    rows = [row for row in audit["repositories"] if row["repo"] == CLAW]
-    if len(rows) != 1:
+    rows = [row for row in audit["repositories"] if row["repo"].lower() == CLAW]
+    if len(rows) != 1 or rows[0]["repo"] != CLAW:
         raise ValueError("Audit must contain exactly one canonical CLAW row")
     observed = timestamp(audit.get("membership_checked_at_utc", audit["checked_at_utc"]))
     if observed < timestamp(rows[0]["commit_date"]):
@@ -47,6 +47,8 @@ def refresh_membership_audit(audit, notes, snapshot, commit_date, observed_at):
                               if row["repo"].lower() in allowed]
     public_notes["notes"] = {name: text for name, text in public_notes["notes"].items()
                              if name.lower() in allowed}
+    if [name for name in public_notes["notes"] if name.lower() == CLAW] != [CLAW]:
+        raise ValueError("Audit must contain exactly one canonical CLAW note")
     revision = snapshot["source"]["revision"]
     observed = timestamp(observed_at).astimezone(timezone.utc).isoformat(timespec="seconds")
     result["membership_checked_at_utc"] = observed
