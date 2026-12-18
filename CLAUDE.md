@@ -89,7 +89,7 @@ the pins, cross-reference evidence rules and the sixteen corpus descriptions and
 ### Project scope and evidence
 
 - The directory covers 19 public projects. The 17 public CLAW members include 16 corpus
-  catalogues and EdgeMech as infrastructure. GapMech and ScaleupMech are listed separately.
+  catalogues and EdgeMech as infrastructure. Two public projects are outside that membership.
   Both comparison tables show all 19. Only the 16 corpora supply record totals, graph nodes
   and website-feature verdicts. The orchestrator is `culturebotai-claw`.
 - Use the roster in the notes for corpus lists. Link to `/mechs/` for the full directory.

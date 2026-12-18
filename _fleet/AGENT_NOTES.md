@@ -10,8 +10,8 @@ The compact directory and the cards below the graph show 19 public projects. The
 [manifest snapshot](data/manifest.json) identifies 17 public CLAW members. These include
 the 16 corpus catalogues below and EdgeMech, whose browser shows KG-Microbe release-edge
 samples. See [the infrastructure declaration](infrastructure.json) for its scope.
-GapMech and ScaleupMech are listed separately through `DIRECTORY_LINKS` in
-`scripts/fleet/assemble_page.py`. Both comparison tables include all 19 projects.
+The two additional projects are listed in [the assembler](../scripts/fleet/assemble_page.py)
+under `DIRECTORY_LINKS`. Both comparison tables include all 19 projects.
 Keep undeclared capabilities distinct from disabled or inapplicable capabilities.
 
 The 16 corpora supply record counts, graph nodes and website-feature totals. Three have
