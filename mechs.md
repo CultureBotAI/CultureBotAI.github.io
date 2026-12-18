@@ -418,7 +418,8 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
      3:1 on the mid shades. Two bands instead: card then ink, which always
      contrast with each other whatever the cell underneath is doing. The
      transparent outline survives forced-colors mode, where shadows are dropped. */
-  table.fleet-heat td button:focus-visible {
+  table.fleet-heat td button:focus-visible,
+  table.fleet-heat td button:hover {
     outline: 2px solid transparent;
     outline-offset: -2px;
     box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 4px var(--ink);
@@ -441,7 +442,10 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
   table.fleet-heat tbody th a { color: var(--ink); background-image: none; }
   table.fleet-heat tbody th a:hover { color: var(--accent); }
   table.fleet-heat td button { font: inherit; color: inherit; background: none; border: 0; width: 100%; height: 100%; padding: 0; cursor: pointer; border-radius: 5px; }
-  table.fleet-heat td button:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+  /* Reverse the bands for pointer-only hover. Never paint over focus. */
+  table.fleet-heat td button:hover:not(:focus-visible) {
+    box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--card);
+  }
   .fleet-cell-panel { margin: .6rem 0 0; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
   .fleet-cell-panel h3 { margin: 0 0 .4rem; padding-left: .6rem; font-size: 1.05rem; }
   .fleet-cell-panel p { margin: .2rem 0 .5rem; font-size: .9rem; }

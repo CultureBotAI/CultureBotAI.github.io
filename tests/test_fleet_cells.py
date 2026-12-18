@@ -213,17 +213,48 @@ class CellProvenanceTests(unittest.TestCase):
 
 
 class FullCellIntegrationTests(unittest.TestCase):
+    def test_link_repair_rolls_back_if_summary_cannot_be_replaced(self):
+        import os
+        import runpy
+        repair = runpy.run_path(str(ROOT / "scripts/adhoc/pin_census_links_20261217.py"))
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            cell, summary = Path(tmp) / "cell", Path(tmp) / "summary"
+            cell.write_bytes(b"original")
+            summary.write_bytes(b"prior")
+            replace = os.replace
+
+            def fail_summary(source, destination):
+                if destination == summary:
+                    self.assertEqual(cell.read_bytes(), b"updated")
+                    raise PermissionError("summary unavailable")
+                replace(source, destination)
+
+            with mock.patch.object(os, "replace", side_effect=fail_summary):
+                with self.assertRaisesRegex(PermissionError, "summary unavailable"):
+                    repair["publish"]({cell: b"updated", summary: b"new"})
+            self.assertEqual(cell.read_bytes(), b"original")
+            self.assertEqual(summary.read_bytes(), b"prior")
+
     def test_source_bases_require_the_scanned_commit(self):
-        for name, directory in {
+        directories = {
             "CultureMech": "data/merge_yaml/merged/",
             "MediaIngredientMech": "data/ingredients/",
-        }.items():
+            "CMMMech": "data/records/",
+            "AIMech": "data/",
+            "CofactorMech": "data/cofactors/",
+            "AssayMech": "data/assays/",
+        }
+        self.assertEqual(set(directories), build_subsets.BLOB_MECHS)
+        for name, directory in directories.items():
             with self.subTest(mech=name):
                 self.assertEqual(build_subsets.record_base(name, PIN),
                                  f"https://github.com/CultureBotAI/{name}/blob/{PIN}/{directory}")
                 for invalid in (None, "main", PIN[:8], PIN + "+dirty"):
                     with self.assertRaisesRegex(ValueError, "clean source pin"):
                         build_subsets.record_base(name, invalid)
+        for name in set(build_subsets.SITE_BASE) - directories.keys():
+            with self.subTest(native=name):
+                self.assertEqual(build_subsets.record_base(name, None), build_subsets.SITE_BASE[name])
 
     def test_saved_record_bases_match_the_census(self):
         pins = json.loads((ROOT / "_fleet/data/prefix_census.json").read_text())["_revisions"]
@@ -233,8 +264,11 @@ class FullCellIntegrationTests(unittest.TestCase):
                 self.assertTrue(base.startswith(f"https://github.com/CultureBotAI/{mech}/blob/{pins[mech]}/"))
         summary = json.loads((ROOT / "_fleet/data/subsets_summary.json").read_text())
         self.assertEqual(summary["_revisions"], pins)
+        directory = ROOT / "assets/fleet/edges"
+        self.assertEqual({p.relative_to(directory).as_posix() for p in directory.rglob("*.json")},
+                         {pair.replace("|", "--") + ".json" for pair in summary["edges"]})
         for pair in summary["edges"]:
-            path = ROOT / "assets/fleet/edges" / (pair.replace("|", "--") + ".json")
+            path = directory / (pair.replace("|", "--") + ".json")
             with self.subTest(edge=pair):
                 edge = json.loads(path.read_bytes())
                 self.assertEqual(edge["base"], {m: expected[m] for m in pair.split("|")})

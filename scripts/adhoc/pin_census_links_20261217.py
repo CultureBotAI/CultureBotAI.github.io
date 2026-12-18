@@ -6,9 +6,11 @@ Dry run by default. Use --only cells/CultureMech--CHEBI.json --apply first.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +21,30 @@ from build_subsets import GH, record_base
 from roots import mech_root
 
 NAMES = {"CultureMech", "MediaIngredientMech"}
+
+
+def publish(changes):
+    """Stage all bytes, replace each file atomically, roll back caught failures."""
+    with tempfile.TemporaryDirectory(dir=ROOT) as staging:
+        files = []
+        for i, (path, raw) in enumerate(changes.items()):
+            new = Path(staging) / f"{i}.new"
+            old = Path(staging) / f"{i}.old"
+            old.write_bytes(path.read_bytes())
+            new.write_bytes(raw)
+            if new.read_bytes() != raw:
+                raise OSError(f"Staging failed for {path}")
+            files.append((path, new, old))
+        try:
+            for path, new, old in files:
+                os.replace(new, path)
+                if path.read_bytes() != changes[path]:
+                    raise OSError(f"Write verification failed for {path}")
+        except BaseException:
+            for path, new, old in reversed(files):
+                if not new.exists():
+                    os.replace(old, path)
+            raise
 
 
 def main():
@@ -37,6 +63,7 @@ def main():
     if args.only:
         paths = {args.only: paths[args.only]}
     changes = {}
+    cells_changed = False
     trees = {}
     checked = set()
     for relative, key in paths.items():
@@ -75,17 +102,21 @@ def main():
                     raise ValueError(f"Ambiguous base in {path}")
                 raw = raw.replace(old.encode(), base.encode())
                 if cell:
+                    doc["base"] = base
+                    cells_changed = True
                     cells["cells"][key]["sha256"] = hashlib.sha256(raw).hexdigest()
+                else:
+                    doc["base"][name] = base
+                if json.loads(raw) != doc:
+                    raise ValueError(f"Unexpected change beyond record base in {path}")
                 changes[path] = raw
     if not trees:
         parser.error("Choose a CultureMech or MediaIngredientMech asset")
     print(f"Verified {len(checked)} distinct records. {len(changes)} assets need new bases.")
-    if args.apply and changes:
+    if cells_changed:
         changes[summary_path] = (json.dumps(cells, indent=1) + "\n").encode()
-        for path, raw in changes.items():
-            path.write_bytes(raw)
-            if path.read_bytes() != raw:
-                raise OSError(f"Write verification failed for {path}")
+    if args.apply and changes:
+        publish(changes)
 
 
 if __name__ == "__main__":
