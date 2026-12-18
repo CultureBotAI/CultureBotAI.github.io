@@ -1,0 +1,866 @@
+{
+  "anchored_locators_matching_text": 148,
+  "base": "041d2ab1ea051f8a963f0a94abbd96052e6f0934",
+  "changed_file_targets": [
+    {
+      "new_line": null,
+      "oid": "eea253ab816f07e069838be2b7f2c0bd43e8c18c",
+      "path": "data/cofactors",
+      "prior": "1af737829b74a619610a7ee81972357d7fe178fd",
+      "prior_line": null,
+      "prior_oid": "1c8769afdd6b92fd87df7c5827ec2471b96171ad",
+      "repo": "CofactorMech",
+      "sha": "1dda7641a8b00bed85e67435c209917c3895a172"
+    },
+    {
+      "new_line": null,
+      "oid": "c84490dc9477d5ea040d7a7b0d4c05f642132509",
+      "path": "data/assays",
+      "prior": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "prior_line": null,
+      "prior_oid": "48231311c8b057a605caaab27bbc3cba433b7231",
+      "repo": "AssayMech",
+      "sha": "e4894a6be09f702de690858cd67af2602a45c418"
+    },
+    {
+      "new_line": null,
+      "oid": "e20c6cd7ee5bbeaffd266c43cad361eefb47817b",
+      "path": "data/pathways",
+      "prior": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "prior_line": null,
+      "prior_oid": "72719fed4fa734929f340a6ceb59d9236a447a11",
+      "repo": "PathwayMech",
+      "sha": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a"
+    },
+    {
+      "new_line": null,
+      "oid": "3e7672f6fc57975a2c362603725d238fe9e63c50",
+      "path": "pages/downloads",
+      "prior": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "prior_line": null,
+      "prior_oid": "dd5ebe8677b74957d54bfdaa27d3274595ca564e",
+      "repo": "PathwayMech",
+      "sha": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a"
+    },
+    {
+      "new_line": 100,
+      "oid": "25236fabab2ce87a1a71384de1682885bbcc141b",
+      "path": "data/assays/ax17-extracted-feii-ferrozine.yaml",
+      "prior": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "prior_line": "100",
+      "prior_oid": "86d9cd8abfd7c5b07ab27c8e9ac1540810ef0da4",
+      "repo": "AssayMech",
+      "sha": "e4894a6be09f702de690858cd67af2602a45c418"
+    },
+    {
+      "new_line": null,
+      "oid": "36adc84c2975b9b4cc61da4071addcff79573427",
+      "path": "src/assaymech/schema/assaymech.yaml",
+      "prior": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "prior_line": null,
+      "prior_oid": "3822da62b2af102bbdcfb230ce3f9fc6533c4fd1",
+      "repo": "AssayMech",
+      "sha": "e4894a6be09f702de690858cd67af2602a45c418"
+    },
+    {
+      "new_line": null,
+      "oid": "a1f6d86f2d3f2316f24244c5449d6c57bbf952af",
+      "path": "download.yaml",
+      "prior": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+      "prior_line": null,
+      "prior_oid": "c3ebcc3f210125f5dd7350ed7e70f704f743096a",
+      "repo": "TraitMech",
+      "sha": "7e2fc591a322e19a40533d136323c3d3f1cb97e3"
+    }
+  ],
+  "compared_locator_occurrences": 263,
+  "readable_urls": [
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AIMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AIMech/pages/graph.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AIMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AntibioticMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/sequence-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:34+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CMMMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CMMMech/pages/graph.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CMMMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CellStructureMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CommunityMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CommunityMech/community_graph.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CommunityMech/community_umap.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CommunityMech/sequence_map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CommunityMech/text_map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CultureMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CultureMech/app/text_map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CultureMech/app/umap.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/CultureMech/app/umap_graph.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/DUFMech/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/DUFMech/sequence-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/EdgeMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/HabitatMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/HabitatMech/pages/text-map/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/ingredient_graph.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/text_map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/NaturalProductMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/PathwayMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TaxonMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:35+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TaxonMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TaxonMech/pages/sources.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TaxonMech/pages/type-strains.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TraitMech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TraitMech/pages/graph.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TraitMech/pages/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TraitMech/pages/sequence-map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/TraitMech/pages/umap.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/mechs/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/proteintraitsmech/"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/proteintraitsmech/map.html"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/proteintraitsmech/map.html#definitions"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/proteintraitsmech/map.html#proteins"
+    },
+    {
+      "checked_at_utc": "2026-12-11T06:07:36+00:00",
+      "status": 200,
+      "url": "https://culturebotai.github.io/proteintraitsmech/map.html#sequences"
+    }
+  ],
+  "schema_and_licenses": {
+    "AIMech": {
+      "licenses": [
+        {
+          "oid": "3164f35038c01257842eb2be6238af962a97a77a",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "e97ed73629300e4cd632b2e7f12a33bd3b89e237",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+      "schema_roots": {
+        "src/aimech/schema/aimech.yaml": [
+          "AIConcept"
+        ],
+        "src/aimech/schema/curated_concept.yaml": [
+          "CuratedAIConcept"
+        ],
+        "src/aimech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/aimech/schema/mech_shared.yaml": []
+      },
+      "sha": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30"
+    },
+    "AntibioticMech": {
+      "licenses": [
+        {
+          "oid": "4191b4ab27ceb8e6c3370d1fc76264fed32339c4",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "7b58eeed8de08a6f3edc957a189b188eea6b08c7",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+      "schema_roots": {
+        "src/antibioticmech/schema/antibioticmech.yaml": [
+          "AntibioticRecord"
+        ],
+        "src/antibioticmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/antibioticmech/schema/mech_shared.yaml": []
+      },
+      "sha": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9"
+    },
+    "AssayMech": {
+      "licenses": [
+        {
+          "oid": "8ca41b1a0f3f8c5a7aeb0e8a6357a2b77a0902ea",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "7ed3f55d0958d33ed7c48621ceaf39f338c423fa",
+          "path": "LICENSE-DATA",
+          "unchanged": false
+        }
+      ],
+      "previous": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "schema_roots": {
+        "src/assaymech/schema/assaymech.yaml": [
+          "AssayRecord"
+        ],
+        "src/assaymech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/assaymech/schema/mech_shared.yaml": []
+      },
+      "sha": "e4894a6be09f702de690858cd67af2602a45c418"
+    },
+    "CMMMech": {
+      "licenses": [
+        {
+          "oid": "1fe9814d673074578fbf8eb4fe33702dd1f448f0",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "7395d0952226e91f125e433c6128bed4e4b6c99d",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+      "schema_roots": {
+        "src/cmmmech/schema/cmmmech.yaml": [
+          "CriticalMineralRecord"
+        ],
+        "src/cmmmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/cmmmech/schema/mech_shared.yaml": []
+      },
+      "sha": "b4266e6202ce391f5e96ba7e11662ae3e53469c1"
+    },
+    "CellStructureMech": {
+      "licenses": [
+        {
+          "oid": "21c0b20c5776ce0d49aa139577a822aade704e71",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "460bd4bbb33ca3ed7b32ea9ccef374c3304e82d8",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+      "schema_roots": {
+        "src/cellstructuremech/schema/cellstructuremech.yaml": [
+          "CellStructureRecord"
+        ],
+        "src/cellstructuremech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/cellstructuremech/schema/mech_shared.yaml": []
+      },
+      "sha": "e3dfd6825d4f452a5381eb843f3371bad1db6819"
+    },
+    "CofactorMech": {
+      "licenses": [
+        {
+          "oid": "72ba40df62c416ea0bd2e4c274bd2d0024802612",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "783a4467123c66fb5e743b638261bf24f0d6900d",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "1af737829b74a619610a7ee81972357d7fe178fd",
+      "schema_roots": {
+        "src/cofactormech/schema/cofactormech.yaml": [
+          "CofactorRecord"
+        ],
+        "src/cofactormech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/cofactormech/schema/mech_shared.yaml": []
+      },
+      "sha": "1dda7641a8b00bed85e67435c209917c3895a172"
+    },
+    "CommunityMech": {
+      "licenses": [
+        {
+          "oid": "639cfb4c81d16a6d74a50a0508bd90c2340c1e13",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "829319b91bf42f8739d6c1981f8464cd87b9dafd",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "a8b26a5196e7652b88009087750fd0b594fdbaca",
+      "schema_roots": {
+        "src/communitymech/schema/communitymech.yaml": [
+          "MicrobialCommunity"
+        ],
+        "src/communitymech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/communitymech/schema/mech_shared.yaml": []
+      },
+      "sha": "a8b26a5196e7652b88009087750fd0b594fdbaca"
+    },
+    "CultureMech": {
+      "licenses": [
+        {
+          "oid": "623ee9ab6ca8968b8d2598d3eb0af9bf1f503cb4",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "4fd80f2ffcb8704b2217c509ffd4ec971ff1aabb",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "13c710defa9eddf17dab531f40b915e449f68663",
+      "schema_roots": {
+        "src/culturemech/schema/culturemech.yaml": [],
+        "src/culturemech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/culturemech/schema/mapped_ingredients_schema.yaml": [
+          "MappedIngredientsCollection"
+        ],
+        "src/culturemech/schema/mech_shared.yaml": [],
+        "src/culturemech/schema/mim_roles.yaml": [],
+        "src/culturemech/schema/unmapped_ingredients_schema.yaml": [
+          "UnmappedIngredientsCollection"
+        ]
+      },
+      "sha": "13c710defa9eddf17dab531f40b915e449f68663"
+    },
+    "DUFMech": {
+      "licenses": [
+        {
+          "oid": "1dfd8903ff87f99a7cff333552dc4f39a81ae125",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "558571afaf55193114beeb69f40e03460179be1e",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+      "schema_roots": {
+        "src/dufmech/schema/dufmech.yaml": [
+          "FamilyRecord"
+        ],
+        "src/dufmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/dufmech/schema/mech_shared.yaml": []
+      },
+      "sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c"
+    },
+    "HabitatMech": {
+      "licenses": [
+        {
+          "oid": "c89dd6725667ad1cf663b6e78a701f4a1b73b142",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "7099266cc383963816718578b1a11d30c7026043",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+      "schema_roots": {
+        "src/habitatmech/schema/habitatmech.yaml": [
+          "HabitatRecord"
+        ],
+        "src/habitatmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/habitatmech/schema/mech_shared.yaml": []
+      },
+      "sha": "39384059ac5cb99733be91b58f54c837d5dc6c85"
+    },
+    "MediaIngredientMech": {
+      "licenses": [
+        {
+          "oid": "080cf8b66db3d0c6ddf8977154d19681612b750e",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "917436a717c86360eef301437ef92c01e5a0474e",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "865c13d8e6be03144d555babcc4e916ba98eef68",
+      "schema_roots": {
+        "src/mediaingredientmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/mediaingredientmech/schema/mapped_ingredients_schema.yaml": [
+          "MappedIngredientsCollection"
+        ],
+        "src/mediaingredientmech/schema/mech_shared.yaml": [],
+        "src/mediaingredientmech/schema/mediaingredientmech.yaml": [
+          "IngredientCollection",
+          "IngredientRecord"
+        ],
+        "src/mediaingredientmech/schema/unmapped_ingredients_schema.yaml": [
+          "UnmappedIngredientsCollection"
+        ]
+      },
+      "sha": "865c13d8e6be03144d555babcc4e916ba98eef68"
+    },
+    "NaturalProductMech": {
+      "licenses": [
+        {
+          "oid": "496c250ca6461d281c39b3487cc76269a3c73630",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "57abaccd4e2bf44445878549109c8a211b2fef8d",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+      "schema_roots": {
+        "src/naturalproductmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/naturalproductmech/schema/mech_shared.yaml": [],
+        "src/naturalproductmech/schema/naturalproductmech.yaml": [
+          "NaturalProductRecord"
+        ]
+      },
+      "sha": "fb633bbe28a4a74e2916a8fb9cf572b98505312b"
+    },
+    "PathwayMech": {
+      "licenses": [
+        {
+          "oid": "f79019d75bd7cefcd1b7d9f9b6822afdeb43c086",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "f55ad8456e31508728671ce0b8ccc90e39836b31",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "schema_roots": {
+        "src/pathwaymech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/pathwaymech/schema/mech_shared.yaml": [],
+        "src/pathwaymech/schema/pathwaymech.yaml": [
+          "PathwayRecord"
+        ]
+      },
+      "sha": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a"
+    },
+    "ProteinTraitsMech": {
+      "licenses": [
+        {
+          "oid": "27ed80e0a57e98d9a4129fd9442f5b4e57213b69",
+          "path": "LICENSE",
+          "unchanged": false
+        },
+        {
+          "oid": "1661138f547529a602b70863ebd7060a7279036b",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
+      "schema_roots": {
+        "src/proteintraitsmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/proteintraitsmech/schema/mech_shared.yaml": [],
+        "src/proteintraitsmech/schema/proteintraitsmech.yaml": [
+          "AminoAcidPropertyCatalog",
+          "MolecularEvidenceBundle",
+          "BiophysicalDescriptorCatalog",
+          "BiophysicalObservation",
+          "ProteinReference",
+          "GroundingEvidence"
+        ]
+      },
+      "sha": "b9b0b3836dde9fa7731f1f21c1c04421041f1697"
+    },
+    "TaxonMech": {
+      "licenses": [
+        {
+          "oid": "43869fb988be8b6755f5542141d5ee12ecf2d5b9",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "ba911974172e86f228aeac8a14563bc24679e769",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
+      "schema_roots": {
+        "src/taxonmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/taxonmech/schema/mech_shared.yaml": [],
+        "src/taxonmech/schema/taxonmech.yaml": [
+          "TaxonRecord"
+        ]
+      },
+      "sha": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f"
+    },
+    "TraitMech": {
+      "licenses": [
+        {
+          "oid": "2e274e8e79504c78b18fb5f6e17158970bd30498",
+          "path": "LICENSE",
+          "unchanged": true
+        },
+        {
+          "oid": "f4ab5113f6fd435516a593737afef32949160dc2",
+          "path": "LICENSE-CODE",
+          "unchanged": true
+        },
+        {
+          "oid": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+          "path": "LICENSE-DATA",
+          "unchanged": true
+        }
+      ],
+      "previous": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+      "schema_roots": {
+        "src/traitmech/schema/history.yaml": [
+          "HistoryRecord"
+        ],
+        "src/traitmech/schema/mech_shared.yaml": [],
+        "src/traitmech/schema/traitmech.yaml": []
+      },
+      "sha": "7e2fc591a322e19a40533d136323c3d3f1cb97e3"
+    }
+  },
+  "unique_locator_targets": 113,
+  "unresolved_locators": 0
+}

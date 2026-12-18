@@ -66,6 +66,24 @@ class MembershipAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "predates"):
             self.refresh("2026-11-09T18:00:00Z")
 
+    def test_claw_row_must_have_one_canonical_spelling(self):
+        rows = self.audit["repositories"]
+        canonical = rows[-1]
+        variant = dict(canonical, repo="CultureBotAI-CLAW")
+        for tail in ([variant], [canonical, variant], [canonical, canonical]):
+            with self.subTest(rows=tail):
+                rows[2:] = tail
+                with self.assertRaisesRegex(ValueError, "one canonical CLAW row"):
+                    self.refresh()
+
+    def test_claw_note_must_have_one_canonical_spelling(self):
+        self.notes["notes"]["CultureBotAI-CLAW"] = "Stale note"
+        with self.assertRaisesRegex(ValueError, "one canonical CLAW note"):
+            self.refresh()
+        del self.notes["notes"]["culturebotai-claw"]
+        with self.assertRaisesRegex(ValueError, "one canonical CLAW note"):
+            self.refresh()
+
     def test_naive_membership_timestamp_is_refused(self):
         with self.assertRaisesRegex(ValueError, "timezone"):
             self.refresh("2026-11-10T06:00:00")

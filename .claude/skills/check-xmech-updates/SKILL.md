@@ -138,8 +138,9 @@ Some statements say so in words: its entry in
 (an empty `site` sends the graph's node and panel links to GitHub, and `extra`
 can say that no website is deployed), its note in `_fleet/audit_notes.json`
 (copied into `_fleet/data/site_audit.json`), `resources.md`, `CLAUDE.md`,
-`_fleet/AGENT_NOTES.md`, `_fleet/README.md`, and the comments in `scripts/fleet/build_subsets.py` and
-`scripts/fleet/check_cards.py` that give it as a reason. Others say so only by
+`_fleet/AGENT_NOTES.md`, `_fleet/README.md`, and the comments in
+`scripts/fleet/build_subsets.py` and `scripts/fleet/check_cards.py` that give
+it as a reason. Others say so only by
 linking its repository where every Mech with a site links the site: the footer
 (`_includes/footer.html`), the ladder at the top of `_fleet/fleet_fragment.html`,
 the suite sentence in `index.md`, every page's Related Tools list and the tool

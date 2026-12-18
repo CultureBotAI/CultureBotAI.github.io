@@ -88,6 +88,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--links", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "_fleet/reviews/refresh-20261109")
     args = parser.parse_args()
     os.environ["GIT_CONFIG_GLOBAL"] = "/dev/null"
     os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
@@ -197,7 +198,7 @@ def main():
             except Exception as exc:
                 checked.append({"url": url, "error": str(exc)})
         receipts["explore_head_checks"] = checked
-    out_dir = ROOT / "_fleet/reviews/refresh-20261109"
+    out_dir = args.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     destination = out_dir / "hand-claims-sources.json"
     destination.write_text(json.dumps(receipts, indent=2) + "\n")

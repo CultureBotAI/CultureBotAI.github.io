@@ -1,0 +1,364 @@
+{
+  "TraitMech": {
+    "pin": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+    "counts": {
+      "records": 1130,
+      "inline_graph_records": 769,
+      "inline_graphs": 769,
+      "component_records": 0,
+      "history_records": 1129,
+      "history_events": 6367,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 579,
+      "chebi_mention_records": 220,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0
+    },
+    "statuses": {
+      "REVIEWED": 427,
+      "PROPOSED": 615,
+      "SEEDED": 38,
+      "DEPRECATED": 50
+    },
+    "categories": {
+      "ECOLOGY": 40,
+      "ENVIRONMENT": 122,
+      "GENOMICS": 387,
+      "METABOLISM": 180,
+      "MORPHOLOGY": 129,
+      "OBSERVATION": 20,
+      "OTHER": 32,
+      "PHYSIOLOGY": 205,
+      "QUANTITATIVE_PROPERTY": 7,
+      "UPPER": 8
+    },
+    "material_kinds": {
+      "None": 1130
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "CellStructureMech": {
+    "pin": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+    "counts": {
+      "records": 1022,
+      "inline_graph_records": 991,
+      "inline_graphs": 1023,
+      "component_records": 848,
+      "history_records": 1022,
+      "history_events": 4166,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 959,
+      "chebi_mention_records": 37,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0,
+      "go_ids": 873,
+      "graph_edges": 4704
+    },
+    "statuses": {
+      "PROPOSED": 1022
+    },
+    "categories": {
+      "APPENDAGE": 58,
+      "CYTOSKELETON": 179,
+      "DIVISION_MACHINERY": 5,
+      "ENERGY_COMPLEX": 45,
+      "ENVELOPE": 20,
+      "INCLUSION": 20,
+      "MEMBRANE_ORGANELLE": 226,
+      "MICROCOMPARTMENT": 6,
+      "NUCLEOID": 5,
+      "OTHER": 326,
+      "RIBONUCLEOPROTEIN": 89,
+      "SECRETION_SYSTEM": 20,
+      "SPORE": 23
+    },
+    "material_kinds": {
+      "None": 1022
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "PathwayMech": {
+    "pin": "042226f2b11c1442665c11e9089bb985acff9a61",
+    "counts": {
+      "records": 285,
+      "inline_graph_records": 0,
+      "inline_graphs": 0,
+      "component_records": 0,
+      "history_records": 106,
+      "history_events": 129,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 14871,
+      "ncbitaxon_mention_records": 284,
+      "chebi_mention_records": 283,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0,
+      "source_assertions": 22227,
+      "quoted_evidence_items": 911,
+      "evidence_items": 23138
+    },
+    "statuses": {
+      "None": 285
+    },
+    "categories": {
+      "None": 285
+    },
+    "material_kinds": {
+      "None": 285
+    },
+    "distinct_top_level_taxa_ids": 106,
+    "distinct_top_level_reference_ids": 5948
+  },
+  "CMMMech": {
+    "pin": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+    "counts": {
+      "records": 713,
+      "inline_graph_records": 211,
+      "inline_graphs": 222,
+      "component_records": 0,
+      "history_records": 713,
+      "history_events": 1573,
+      "mechanism_records": 500,
+      "mechanisms": 609,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 284,
+      "chebi_mention_records": 67,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0
+    },
+    "statuses": {
+      "None": 713
+    },
+    "categories": {
+      "None": 713
+    },
+    "material_kinds": {
+      "mineral": 462,
+      "secondary_resource": 111,
+      "primary_resource": 31,
+      "commodity": 36,
+      "element": 66,
+      "mineral_group": 7
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "MediaIngredientMech": {
+    "pin": "865c13d8e6be03144d555babcc4e916ba98eef68",
+    "counts": {
+      "records": 2956,
+      "inline_graph_records": 0,
+      "inline_graphs": 0,
+      "component_records": 83,
+      "history_records": 2956,
+      "history_events": 21297,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 1,
+      "chebi_mention_records": 2237,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0,
+      "community_synonym_records": 18,
+      "community_synonym_with_source_id_records": 17
+    },
+    "statuses": {
+      "MAPPED": 2611,
+      "REJECTED": 82,
+      "UNMAPPED": 262,
+      "AMBIGUOUS": 1
+    },
+    "categories": {
+      "None": 2956
+    },
+    "material_kinds": {
+      "None": 2956
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "AntibioticMech": {
+    "pin": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+    "counts": {
+      "records": 3125,
+      "inline_graph_records": 97,
+      "inline_graphs": 98,
+      "component_records": 0,
+      "history_records": 3125,
+      "history_events": 12894,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 393,
+      "chebi_mention_records": 3000,
+      "mode_of_action_records": 566,
+      "molecular_target_records": 378,
+      "biosynthetic_pathway_records": 0,
+      "minted_ids": 343,
+      "grounded_ids": 2782
+    },
+    "statuses": {
+      "SEEDED": 2794,
+      "PROPOSED": 157,
+      "REVIEWED": 174
+    },
+    "categories": {
+      "None": 3125
+    },
+    "material_kinds": {
+      "None": 3125
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "NaturalProductMech": {
+    "pin": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+    "counts": {
+      "records": 3136,
+      "inline_graph_records": 310,
+      "inline_graphs": 569,
+      "component_records": 0,
+      "history_records": 3136,
+      "history_events": 8094,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 3136,
+      "chebi_mention_records": 494,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 35,
+      "biosynthetic_pathway_records": 216,
+      "antibiotic_linked_records": 213,
+      "referenced_graphs": 246,
+      "all_graph_records": 317,
+      "occurrence_records": 2351,
+      "producer_claims": 3441,
+      "producer_records": 3097,
+      "biosynthetic_gene_cluster_records": 3123,
+      "bioactivity_records": 174
+    },
+    "statuses": {
+      "SEEDED": 3116,
+      "REVIEWED": 20
+    },
+    "categories": {
+      "None": 3136
+    },
+    "material_kinds": {
+      "None": 3136
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "CommunityMech": {
+    "pin": "a8b26a5196e7652b88009087750fd0b594fdbaca",
+    "counts": {
+      "records": 549,
+      "inline_graph_records": 0,
+      "inline_graphs": 0,
+      "component_records": 0,
+      "history_records": 549,
+      "history_events": 1047,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 549,
+      "chebi_mention_records": 454,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0
+    },
+    "statuses": {
+      "None": 549
+    },
+    "categories": {
+      "None": 549
+    },
+    "material_kinds": {
+      "None": 549
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "HabitatMech": {
+    "pin": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+    "counts": {
+      "records": 3209,
+      "inline_graph_records": 113,
+      "inline_graphs": 113,
+      "component_records": 0,
+      "history_records": 3209,
+      "history_events": 7302,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 938,
+      "chebi_mention_records": 14,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0,
+      "trait_nodes": 9,
+      "attested_by_at_least_2_sources": 175
+    },
+    "statuses": {
+      "REVIEWED": 1301,
+      "SEEDED": 1908
+    },
+    "categories": {
+      "AIR": 7,
+      "AQUATIC": 468,
+      "CLINICAL": 4,
+      "ENGINEERED": 488,
+      "FOOD": 59,
+      "HOST_ASSOCIATED": 1655,
+      "OTHER": 175,
+      "TERRESTRIAL": 353
+    },
+    "material_kinds": {
+      "None": 3209
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  },
+  "AIMech": {
+    "pin": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+    "counts": {
+      "records": 1932,
+      "inline_graph_records": 0,
+      "inline_graphs": 0,
+      "component_records": 0,
+      "history_records": 0,
+      "history_events": 0,
+      "mechanism_records": 0,
+      "mechanisms": 0,
+      "mechanistic_edges": 0,
+      "ncbitaxon_mention_records": 0,
+      "chebi_mention_records": 0,
+      "mode_of_action_records": 0,
+      "molecular_target_records": 0,
+      "biosynthetic_pathway_records": 0
+    },
+    "statuses": {
+      "None": 1932
+    },
+    "categories": {
+      "None": 1932
+    },
+    "material_kinds": {
+      "None": 1932
+    },
+    "distinct_top_level_taxa_ids": 0,
+    "distinct_top_level_reference_ids": 0
+  }
+}

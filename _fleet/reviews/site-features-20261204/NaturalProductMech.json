@@ -1,0 +1,195 @@
+{
+  "mech": "NaturalProductMech",
+  "baseline_revision": "bb763332f46c3d041b4481ad2ec642a3ea4475a3",
+  "deployment_before": {
+    "id": 8141634385,
+    "sha": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+    "created_at": "2026-11-29T07:06:34Z",
+    "state": "success",
+    "status_created_at": "2026-11-29T07:06:59Z",
+    "http_status": 200,
+    "last_modified": "Sun, 29 Nov 2026 07:06:49 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:03 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/NaturalProductMech/pages/index.html": {
+      "http": 200,
+      "title": "NaturalProductMech",
+      "body_length": 2394,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 21,
+      "visible_rows": 14,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/browse.html": {
+      "http": 200,
+      "title": "Browse \u2014 NaturalProductMech",
+      "body_length": 52239,
+      "counts": [
+        "3136 of 3136 compounds match"
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 3136,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "facet-pathway",
+        "facet-claim",
+        "facet-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html": {
+      "http": 200,
+      "title": "(\u2212)-anisomycin \u2014 NaturalProductMech",
+      "body_length": 2466,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 10,
+      "visible_rows": 15,
+      "svg_shapes": 4,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 409
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/rebeccamycin.html": {
+      "http": 200,
+      "title": "rebeccamycin \u2014 NaturalProductMech",
+      "body_length": 19590,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 9,
+      "visible_rows": 92,
+      "svg_shapes": 4,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 407
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/staurosporine-2.html": {
+      "http": 200,
+      "title": "staurosporine \u2014 NaturalProductMech",
+      "body_length": 22954,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 9,
+      "visible_rows": 135,
+      "svg_shapes": 4,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 415
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html": {
+      "http": 200,
+      "title": "Chemical structure map \u2014 NaturalProductMech",
+      "body_length": 1196,
+      "counts": [
+        "Showing 3136 of 3136 compounds."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 0,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 1,
+      "suite_links": 1,
+      "selects": [
+        "map-class",
+        "map-color"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html": {
+      "http": 200,
+      "title": "dehydrohistidyltryptophanyldiketopiperazine \u2014 NaturalProductMech",
+      "body_length": 2259,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Generated from the committed corpus (3136 records \u00b7 from sources retrieved 2026-10-31 \u00b7 corpus SHA-256 2838a2004e52). Every page is derived; edit the record or the extractor, never the page. Project-authored records are CC BY 4.0; code is BSD-3-Clause. Upstream terms apply; see ATTRIBUTION.md.",
+      "links": 9,
+      "visible_rows": 10,
+      "svg_shapes": 4,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [],
+      "theme": null,
+      "width_at_390": 464
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:43:03.259014+00:00",
+  "actions": {
+    "initial": {
+      "counts": [
+        "3136 of 3136 compounds match"
+      ],
+      "visible_rows": 0
+    },
+    "known_identifier": {
+      "counts": [
+        "1 of 3136 compounds match"
+      ],
+      "visible_rows": 0
+    },
+    "no_match": {
+      "counts": [
+        "0 of 3136 compounds match"
+      ],
+      "visible_rows": 0
+    },
+    "filter": {
+      "counts": [
+        "626 of 3136 compounds match"
+      ],
+      "visible_rows": 0
+    },
+    "sort": {
+      "counts": [
+        "626 of 3136 compounds match"
+      ],
+      "visible_rows": 0
+    },
+    "reset": {
+      "counts": [
+        "3136 of 3136 compounds match"
+      ],
+      "visible_rows": 0
+    }
+  },
+  "deployment_after": {
+    "id": 8141634385,
+    "sha": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+    "created_at": "2026-11-29T07:06:34Z",
+    "state": "success",
+    "status_created_at": "2026-11-29T07:06:59Z",
+    "http_status": 200,
+    "last_modified": "Sun, 29 Nov 2026 07:06:49 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:25 GMT"
+  }
+}

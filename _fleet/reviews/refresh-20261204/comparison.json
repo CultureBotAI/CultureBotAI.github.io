@@ -1,0 +1,347 @@
+{
+  "base": "8effb4aac3dbac2561c11677aba3285a332b1f92",
+  "totals": {
+    "merged_prs": {
+      "old": 8303,
+      "new": 8483,
+      "delta": 180
+    },
+    "mech_merged_prs": {
+      "old": 7938,
+      "new": 8087,
+      "delta": 149
+    },
+    "repository_records": {
+      "old": 1088164,
+      "new": 1088170,
+      "delta": 6
+    },
+    "card_records": {
+      "old": 1088127,
+      "new": 1088133,
+      "delta": 6
+    },
+    "vocabularies": {
+      "old": 163,
+      "new": 163,
+      "delta": 0
+    }
+  },
+  "mechs": [
+    {
+      "mech": "HabitatMech",
+      "pin": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+      "records_old": 3209,
+      "records_new": 3209,
+      "card_old": 3209,
+      "card_new": 3209,
+      "merged_prs_old": 1130,
+      "merged_prs_new": 1132,
+      "reviewed_old": 1301,
+      "reviewed_new": 1301
+    },
+    {
+      "mech": "CommunityMech",
+      "pin": "a8b26a5196e7652b88009087750fd0b594fdbaca",
+      "records_old": 549,
+      "records_new": 549,
+      "card_old": 512,
+      "card_new": 512,
+      "merged_prs_old": 789,
+      "merged_prs_new": 795,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "TraitMech",
+      "pin": "664f5de69dcfc2125e84653a9ca1ebd835436b36",
+      "records_old": 1130,
+      "records_new": 1130,
+      "card_old": 1130,
+      "card_new": 1130,
+      "merged_prs_old": 1121,
+      "merged_prs_new": 1129,
+      "reviewed_old": 427,
+      "reviewed_new": 427
+    },
+    {
+      "mech": "PathwayMech",
+      "pin": "042226f2b11c1442665c11e9089bb985acff9a61",
+      "records_old": 282,
+      "records_new": 285,
+      "card_old": 282,
+      "card_new": 285,
+      "merged_prs_old": 354,
+      "merged_prs_new": 358,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "CellStructureMech",
+      "pin": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+      "records_old": 1022,
+      "records_new": 1022,
+      "card_old": 1022,
+      "card_new": 1022,
+      "merged_prs_old": 1146,
+      "merged_prs_new": 1149,
+      "reviewed_old": 0,
+      "reviewed_new": 0
+    },
+    {
+      "mech": "ProteinTraitsMech",
+      "pin": "8ba82ad064765b47a6002ed2899f5e40e64c326a",
+      "records_old": 429421,
+      "records_new": 429421,
+      "card_old": 429421,
+      "card_new": 429421,
+      "merged_prs_old": 446,
+      "merged_prs_new": 509,
+      "reviewed_old": 39591,
+      "reviewed_new": 39591
+    },
+    {
+      "mech": "DUFMech",
+      "pin": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+      "records_old": 8296,
+      "records_new": 8296,
+      "card_old": 8296,
+      "card_new": 8296,
+      "merged_prs_old": 103,
+      "merged_prs_new": 105,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "NaturalProductMech",
+      "pin": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+      "records_old": 3136,
+      "records_new": 3136,
+      "card_old": 3136,
+      "card_new": 3136,
+      "merged_prs_old": 605,
+      "merged_prs_new": 632,
+      "reviewed_old": 20,
+      "reviewed_new": 20
+    },
+    {
+      "mech": "AntibioticMech",
+      "pin": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9",
+      "records_old": 3125,
+      "records_new": 3125,
+      "card_old": 3125,
+      "card_new": 3125,
+      "merged_prs_old": 740,
+      "merged_prs_new": 742,
+      "reviewed_old": 174,
+      "reviewed_new": 174
+    },
+    {
+      "mech": "CMMMech",
+      "pin": "b4266e6202ce391f5e96ba7e11662ae3e53469c1",
+      "records_old": 713,
+      "records_new": 713,
+      "card_old": 713,
+      "card_new": 713,
+      "merged_prs_old": 218,
+      "merged_prs_new": 220,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "MediaIngredientMech",
+      "pin": "865c13d8e6be03144d555babcc4e916ba98eef68",
+      "records_old": 2956,
+      "records_new": 2956,
+      "card_old": 2956,
+      "card_new": 2956,
+      "merged_prs_old": 554,
+      "merged_prs_new": 566,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "CultureMech",
+      "pin": "13c710defa9eddf17dab531f40b915e449f68663",
+      "records_old": 6325,
+      "records_new": 6325,
+      "card_old": 6325,
+      "card_new": 6325,
+      "merged_prs_old": 293,
+      "merged_prs_new": 299,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "TaxonMech",
+      "pin": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f",
+      "records_old": 626048,
+      "records_new": 626048,
+      "card_old": 626048,
+      "card_new": 626048,
+      "merged_prs_old": 114,
+      "merged_prs_new": 116,
+      "reviewed_old": 0,
+      "reviewed_new": 0
+    },
+    {
+      "mech": "AIMech",
+      "pin": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30",
+      "records_old": 1929,
+      "records_new": 1932,
+      "card_old": 1929,
+      "card_new": 1932,
+      "merged_prs_old": 321,
+      "merged_prs_new": 326,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "CofactorMech",
+      "pin": "1af737829b74a619610a7ee81972357d7fe178fd",
+      "records_old": 14,
+      "records_new": 14,
+      "card_old": 14,
+      "card_new": 14,
+      "merged_prs_old": 2,
+      "merged_prs_new": 4,
+      "reviewed_old": null,
+      "reviewed_new": null
+    },
+    {
+      "mech": "AssayMech",
+      "pin": "2c39f17bfcd940c15c6f10dfdc26b4ce2d6e734e",
+      "records_old": 9,
+      "records_new": 9,
+      "card_old": 9,
+      "card_new": 9,
+      "merged_prs_old": 2,
+      "merged_prs_new": 5,
+      "reviewed_old": null,
+      "reviewed_new": null
+    }
+  ],
+  "methodology": {
+    "scripts/fleet/prefix_census.py": {
+      "unchanged": true,
+      "sha256": "db985f977adc020cbd267889359f6dcf0cb8d124ab073756fb84ad6c5cc04231"
+    },
+    "scripts/fleet/roots.py": {
+      "unchanged": true,
+      "sha256": "769afe043bf5c5ef821cb1b3ffe353e8cb382fa0f88e1b1dba7259924407a979"
+    },
+    "scripts/fleet/build_subsets.py": {
+      "unchanged": false,
+      "sha256": "af38111eb3ffeb271695def358b34571d0867294e616bc3e2703f8b39834ab7f",
+      "same_syntax_tree": true
+    },
+    "scripts/fleet/build_cells.py": {
+      "unchanged": true,
+      "sha256": "6e736ae29378ba4b44de2be7a5bec28968ccc29a1b77c393337301db927f64df"
+    },
+    "scripts/fleet/build_data.py": {
+      "unchanged": true,
+      "sha256": "867894755f68b519cee32b9bea96621f20fbec3ba78f74f9275709d206e0eb38"
+    },
+    "scripts/fleet/mech_stats.py": {
+      "unchanged": true,
+      "sha256": "317bb4585e284ac48bfd52af966c9cd7040a362253c502bebaac316d103aaa03"
+    },
+    "_fleet/kg_microbe_source.json": {
+      "unchanged": true,
+      "sha256": "4889ce81b56cae19580ecaf3cb46a0b341c21f1741ab171df5e1bd4c5b572bd2"
+    },
+    "_fleet/data/kg_microbe_census.json": {
+      "unchanged": true,
+      "sha256": "3a069f5cdc1599e0be1d152d8104ad2cc2ff103eda93193fd76b2b17d28f9afe"
+    }
+  },
+  "cells": {
+    "old_count": 357,
+    "new_count": 357,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "AIMech|AIO",
+      "AIMech|BFO",
+      "AIMech|DOI",
+      "AIMech|ISBN",
+      "AIMech|arXiv",
+      "AssayMech|METPO",
+      "CMMMech|CELEX",
+      "CMMMech|CHEBI",
+      "CMMMech|DOI",
+      "CMMMech|EC",
+      "CMMMech|GO",
+      "CMMMech|InterPro",
+      "CMMMech|NCBITaxon",
+      "CMMMech|NCBIfam",
+      "CMMMech|PMID",
+      "CMMMech|Pfam",
+      "CMMMech|SO",
+      "CMMMech|UniProt",
+      "CellStructureMech|NCBITaxon",
+      "CellStructureMech|PMID",
+      "CellStructureMech|UniProt",
+      "CofactorMech|CHEBI",
+      "CofactorMech|EC",
+      "CofactorMech|ECO",
+      "CofactorMech|MetaCyc",
+      "CofactorMech|RHEA",
+      "CofactorMech|SGD",
+      "CofactorMech|UniProt",
+      "CofactorMech|WikiPathways",
+      "CofactorMech|gomodel",
+      "CommunityMech|CHEBI",
+      "CommunityMech|DOI",
+      "CommunityMech|ENVO",
+      "CommunityMech|GO",
+      "CommunityMech|GTDB",
+      "CommunityMech|NCBITaxon",
+      "CommunityMech|PMID",
+      "MediaIngredientMech|BTO",
+      "MediaIngredientMech|CAS",
+      "MediaIngredientMech|CHEBI",
+      "MediaIngredientMech|ENVO",
+      "MediaIngredientMech|FOODON",
+      "MediaIngredientMech|MESH",
+      "MediaIngredientMech|MICRO",
+      "MediaIngredientMech|NCIT",
+      "MediaIngredientMech|UBERON",
+      "PathwayMech|CHEBI",
+      "PathwayMech|ECO",
+      "PathwayMech|GO",
+      "PathwayMech|MIBiG",
+      "PathwayMech|NCBITaxon",
+      "PathwayMech|PMID",
+      "PathwayMech|RHEA",
+      "PathwayMech|UniProt"
+    ]
+  },
+  "edges": {
+    "old_count": 79,
+    "new_count": 79,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "CellStructureMech|NaturalProductMech",
+      "CellStructureMech|TaxonMech",
+      "CommunityMech|CellStructureMech",
+      "PathwayMech|NaturalProductMech",
+      "PathwayMech|ProteinTraitsMech",
+      "PathwayMech|TaxonMech"
+    ]
+  },
+  "additional_repositories": [
+    {
+      "repo": "culturebotai-claw",
+      "merged_prs_old": 288,
+      "merged_prs_new": 307
+    },
+    {
+      "repo": "CultureBotAI.github.io",
+      "merged_prs_old": 77,
+      "merged_prs_new": 89
+    }
+  ]
+}

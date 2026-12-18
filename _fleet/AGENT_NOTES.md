@@ -1,51 +1,51 @@
-# X-Mech Suite page: reference for agents
+# X-Mech reference for site maintainers
 
-Moved from `CLAUDE.md`, which keeps the rules that hold on every task and the "Last refreshed" line.
-Read this before you refresh, check or audit the suite page, run a membership-only update, change
-its pipeline (`_fleet/`, `scripts/fleet/`, `assets/fleet/`), edit its hand-curated sources (cards,
-graph panels, cross-reference arrows, kg-microbe ties, the website feature table), or add or change
-a Mech's description, figure, membership, website or licence statement on any page. Where the
-`update-xmech-page` or `check-xmech-updates` skill names `CLAUDE.md` for refresh dates, Mech figures
-or website statements, it means this file as well; update it in the same pull request.
+Read this file alongside [the repository guidance](../CLAUDE.md) when checking or refreshing
+the directory, changing its pipeline, or describing a project's figures, website, membership
+or licensing on another page. Keep both files current in the same pull request.
 
-## Membership, infrastructure and refresh record
+## Membership and refresh history
 
-The November 12, 2026 integration combines the November 11 corpus refresh with the verified
-CofactorMech and AssayMech browser launches. All sixteen live card sources and 54 cross-reference
-links were rechecked; subsequent repository changes did not alter the measured corpora.
-Website-feature observations then kept their evidenced November 9 baseline and separate November 12
-new-site audits (#571), rather than being redated from deployment metadata alone. The November 7,
-2026 membership-only update added EdgeMech as infrastructure, and the November 15, 2026
-membership-only update pins `culturebotai-claw` at `b00b8661076a5e3ad494389a4805e8344fd11e98` (CLAW
-PR #1280, a merge dependency). Its checked infrastructure scope is in `_fleet/infrastructure.json`:
-no scientific corpus or Pages browser enters this audit, and it does not contribute a corpus count,
-pin or historical PR total. Infrastructure gets a repository description and canonical capability
-row, without a numeric card, graph node or website-feature verdict. CofactorMech and AssayMech's
-website verdicts had their own November 12, 2026 review; their corpus pins and record links remain
-unchanged. CMMMech and AIMech began publishing theirs on October 12, 2026; their heatmap record
-links name pinned repository files. DUFMech's card links its family browser and seed snapshot, the
-source of its count. Its native FamilyRecord corpus now has a LinkML schema, history and individual
-pages; the census still measures the frozen seed worklist.
+The compact directory and the cards below the graph show 19 public projects. The
+[manifest snapshot](data/manifest.json) identifies 17 public CLAW members. These include
+the 16 corpus catalogues below and EdgeMech, whose browser shows KG-Microbe release-edge
+samples. See [the infrastructure declaration](infrastructure.json) for its scope.
+GapMech and ScaleupMech are listed separately through `DIRECTORY_LINKS` in
+`scripts/fleet/assemble_page.py`. Both comparison tables include all 19 projects.
+Keep undeclared capabilities distinct from disabled or inapplicable capabilities.
 
-The November 15 membership observation has its own `membership_checked_at_utc`; it retained the
-November 11 corpus evidence and the then separately dated website reviews.
+The 16 corpora supply record counts, graph nodes and website-feature totals. Three have
+overview pages here. The other thirteen link directly to native sites. The separate
+[tree directory](../mech-trees.md) reads [its own route list](../_data/mech_trees.json).
+Verify a tree on its native site before marking its route published.
 
-The November 19, 2026 website-feature re-audit (#627) rechecked all sixteen published corpus Mech
-sites against the existing 24 criteria and moved the common baseline, the top-level `checked_on` in
-`_fleet/data/site_features.json`, to that date. It replaced the November 9 baseline and both
-November 12 site reviews, so no site now carries its own `checked_on` or `scope`. Corpus pins,
-census assets, card figures and public membership were unchanged. Its evidence is in
-`_fleet/reviews/site-features-20261119/`.
+- **November 2026.** EdgeMech joined as infrastructure on November 7. The November 12
+  integration checked CofactorMech and AssayMech's new browsers (#571). The November 15
+  membership update retained the November 11 corpus observations. Membership-only updates
+  record `membership_checked_at_utc` separately and preserve the original corpus timestamps.
+- **November 19.** The [full feature audit](reviews/site-features-20261119/README.md)
+  replaced the November 9 baseline and November 12 exceptions (#627). It assessed 24
+  criteria on each of 16 catalogue sites, for 384 verdicts.
+- **December 2026.** Nine sites received follow-up checks on December 4. Chrome checks
+  covered all 16 catalogues on December 10 Pacific, with further checks on seven newer
+  deployments on December 11 Pacific. See [the feature evidence](data/site_features.json)
+  for each site's `checked_on`, `scope` and `deployed_revision`. Preserve the common baseline
+  when a later check covers only one site.
+
+The December 11 UTC snapshot pins `culturebotai-claw` at
+`952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. The corpus acquisition bound was 06:03 UTC.
+The [site audit](data/site_audit.json) identifies the sources used for the figures below.
 
 ## Build outputs and the heatmap
 
 The record-subset indexes the page fetches on demand are `assets/fleet/{edges,cells}/*.json`.
 `build_subsets.py` writes graph edges and retains legacy cell-count metadata; `build_cells.py` owns
 complete heatmap record lists and `cells_summary.json`. It validates pins, logical record counts and
-exact census occurrences before replacing outputs, and records cell-asset SHA-256 hashes. Every
-heatmap cell opens a summary, with up to 300 links and the full record total for populated cells;
-zero cells display an empty summary. Citation lists are included. Cells without a published record
-route link the pinned source file, including CommunityMech isolates. Complete cell lists remain
+exact census occurrences before replacing outputs, and records cell-asset SHA-256 hashes. Measured
+heatmap cells open summaries with up to 300 links and the full record total. Zero cells show an
+empty summary. Rows outside the census are marked as unmeasured. Citation lists are included.
+Records without a native route, including CommunityMech isolates, link to their pinned source
+files. Complete cell lists remain
 separate from graph `indexed_voc` and do not change overlap methodology. Rows sort by vocabulary
 count, descending, with ties in biological scale order; DOI and PMID remain first, followed by
 columns in descending dataset coverage. The heatmap also compares kg-microbe's pinned 2025-03-07
@@ -58,14 +58,17 @@ totals and overlap indexes.
 - **Fleet membership and capabilities:** the membership badges and capability table come from a
   snapshot of culturebotai-claw's fleet manifest, `_fleet/data/manifest.json`, refreshed with
   `scripts/fleet/refresh_manifest.py --claw-root <claw checkout>`, separately from the census. Its
-  tooltips quote claw's reasons verbatim. The site lists sixteen Mechs; the membership count and
-  undeclared-project prose are derived from the snapshot, not maintained as a separate count.
+  tooltips quote CLAW's recorded reasons. Derive the membership count from the snapshot.
+  Include the separately reviewed projects when computing the public directory total.
 - **All sixteen corpora:** PathwayMech records, CofactorMech cofactors, AssayMech assays and DUFMech
   seed families use the common census, subset, statistics and site-audit pipeline. DUFMech's frozen
   JSON worklist is validated and projected into individual family documents; its numeric card counts
   seed families, not curated mechanism records. AIMech counts imported AIO concepts and maintained
-  concepts in separate directories; its cell links, like CMMMech's, CofactorMech's and AssayMech's,
-  use pinned GitHub blobs, which match the census pins.
+  concepts in separate directories. AIMech and CMMMech began publishing browsers on October 12.
+  Their heatmap and overlap links, along with CultureMech, MediaIngredientMech, CofactorMech
+  and AssayMech, cite repository files at the census pins (#760). DUFMech links to family
+  pages and cites the seed snapshot for its count. The native FamilyRecord catalogue has
+  its own schema and history.
 - **Derived:** the census, overlaps, per-card stat lines, and the stat strip's vocabulary and
   merged-PR tiles, regenerated by the pipeline: record counts and vocabularies over snapshots of
   each Mech pinned at its GitHub `main`, merged-PR counts from GitHub search when `mech_stats.py`
@@ -88,16 +91,15 @@ totals and overlap indexes.
 
 ## Census pins, figures and cross-reference evidence
 
-The November 11, 2026 refresh pins all sixteen Mechs (common acquisition bound 2026-11-11 19:59
-UTC). All participate in the census, overlap assets and repository statistics, including
-PathwayMech's 282 records, DUFMech's 8,296 seed families, CofactorMech's 14 cofactor records,
-CMMMech's 713 material records, AssayMech's 9 assay records and AIMech's 1,929 concepts. TraitMech
-has 1,130 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in #87.
-Shared identifiers draw vocabulary chords; direct-reference arrows require committed evidence as
-described in `_fleet/README.md`. DUFMech's retained cross-Mech evidence adds seven directed imports,
-with source pins and link bases preserved; these are evidence leads, not functional validation.
+All sixteen corpus projects participate in the census, overlap assets and repository statistics.
+The December 11 pins include 330 PathwayMech records, 8,296 DUFMech seed families, 122 cofactors,
+713 CMMMech material records, 10 AssayMech records and 1,932 AIMech concepts. TraitMech has
+1,162 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in #87.
+Shared identifiers draw vocabulary chords. Direct-reference arrows require committed evidence
+as described in [the pipeline guide](README.md). Keep source pins and link bases for DUFMech's
+seven directed imports. Those links provide leads for further study and do not validate function.
 
-## The sixteen Mechs
+## The sixteen corpus catalogues
 
 - **HabitatMech** (https://culturebotai.github.io/HabitatMech/) - habitats harmonized from GOLD,
   BacDive, PREGO and Madin et al. into ontology-grounded records (ENVO, UBERON, FOODON, BTO, PO).
@@ -116,9 +118,9 @@ with source pins and link bases preserved; these are evidence leads, not functio
 - **DUFMech** (https://culturebotai.github.io/DUFMech/, repository
   https://github.com/CultureBotAI/DUFMech) - unknown and formerly unknown domains and protein
   families, with evidence gathering and triage worklists.
-- **CofactorMech** (https://culturebotai.github.io/CofactorMech/) - microbial enzyme cofactors,
-  coenzymes, prosthetic groups and catalytic metal ions grounded in ChEBI, with cross-corpus links
-  to MediaIngredientMech, ProteinTraitsMech and PathwayMech.
+- **CofactorMech** (https://culturebotai.github.io/CofactorMech/) covers ChEBI-grounded enzyme
+  cofactors across microbes and non-plant eukaryotic models. Its records link to
+  MediaIngredientMech, ProteinTraitsMech and PathwayMech.
 - **NaturalProductMech** (https://culturebotai.github.io/NaturalProductMech/) - one record per
   natural product structure with producer, gene cluster and bioactivity; grounded in ChEBI, MIBiG
   and NCBI Taxonomy.
@@ -140,6 +142,6 @@ with source pins and link bases preserved; these are evidence leads, not functio
 - **CultureMech** (`/culturemech/`) - versioned, ontology-grounded culture-media recipes from
   MediaDive, TogoMedium, KOMODO and the major collections.
 - **AIMech** (https://culturebotai.github.io/AIMech/, repository
-  https://github.com/CultureBotAI/AIMech) - AI concepts, with 442 imported AIO records and 1,487
+  https://github.com/CultureBotAI/AIMech) - AI concepts, with 442 imported AIO records and 1,490
   maintained concepts. Its website first deployed on October 12, 2026; heatmap record links point to
   pinned repository files.

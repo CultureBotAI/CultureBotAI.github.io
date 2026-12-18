@@ -1,0 +1,901 @@
+{
+  "mech": "CellStructureMech",
+  "revision": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+  "deployment_id": 8244426493,
+  "began_utc": "2026-12-05T07:47:38.657416+00:00",
+  "completed_utc": "2026-12-05T07:49:21.850584+00:00",
+  "deployment_after": {
+    "id": 8244426493,
+    "sha": "e3dfd6825d4f452a5381eb843f3371bad1db6819",
+    "created_at": "2026-12-03T02:16:46Z",
+    "state": "success",
+    "status_created_at": "2026-12-03T02:17:08Z",
+    "log_url": "https://github.com/CultureBotAI/CellStructureMech/actions/runs/47018361143/job/143953651977",
+    "site": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+    "http_status": 200,
+    "last_modified": "Thu, 03 Dec 2026 02:16:57 GMT",
+    "verified": true
+  },
+  "separate_postflight": false,
+  "raw_sha256": "abb917e898e5cb114e51b6dbeb2f41065e827be5245d8e26fbc4d6a3832403eb",
+  "baseline_capture": "_fleet/reviews/site-features-20261119/group-a/CellStructureMech/audit-2/raw.json.gz",
+  "routes": {
+    "https://culturebotai.github.io/CellStructureMech/pages/index.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 13,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 2801,
+      "body_sha256": "7f65f4ef2ac94ded1cae2968c96fb5b24fcaabccc4b17c47bcef9e34db5ecd2f",
+      "body_without_footer_sha256": "63e74bd863a632817b2b4717a5d398393d1dac286dd26f731582f9725babfed8",
+      "rendered_links_sha256": "ab146e717a172991db16a192afe9347cf4471490f47137b6f6d594b5e74249c2",
+      "observed_links": 34,
+      "suite_links": 2,
+      "visible_rows": 13,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "1022"
+        ],
+        [
+          "13"
+        ],
+        [
+          "873"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/browse.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 327392,
+      "body_sha256": "dca6606fb30f9d3d2c990abbeb52451cedb7aca5ead6da5ad63b192029508088",
+      "body_without_footer_sha256": "6327b91311fa995b8826bbe7054aad4251f45c4f3ac273c345d0171931915f0a",
+      "rendered_links_sha256": "23fb96138f23310d2ade9af7642876c52c4800a72192a245f2e5bf1113b26db5",
+      "observed_links": 311,
+      "suite_links": 2,
+      "visible_rows": 1022,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 12,
+        "resolver": 17,
+        "record_yaml": 2,
+        "schema": 1,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 14544,
+      "body_sha256": "6284a3c3e8afabff68f573a8caa63ecbdf342e6bb8c1c5c2a69a572e585cceb0",
+      "body_without_footer_sha256": "a13934c8548803c918bdab92252c5047c8d5d2a0d0919d89c32d1048119ce58f",
+      "rendered_links_sha256": "a8ec3a55eb14659537f649d1e6e0f0c0b1df8f2ccf99e156e12c0a074b4b8000",
+      "observed_links": 53,
+      "suite_links": 2,
+      "visible_rows": 29,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/attachment_organelle_membrane.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 2,
+        "resolver": 9,
+        "record_yaml": 2,
+        "schema": 1,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 6470,
+      "body_sha256": "7746f1fe3695f38e27bc57e25b4f0448c58c62669e9f9dcd13f05bfb35b407f8",
+      "body_without_footer_sha256": "81444ab2e12063f281505ce58cc07b442960c3b644ad5dbe9a90282ba1e286b9",
+      "rendered_links_sha256": "77f785f655774f92a6b3d13eb9fd66b6fff463b72b1812a06fc36c31b9f5902c",
+      "observed_links": 35,
+      "suite_links": 2,
+      "visible_rows": 3,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html": {
+      "text_indicators": [
+        "attribution",
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 44901,
+      "body_sha256": "e0fb40a5b7e344caa4623c7a4b8259ced4c7d77b740191b5fa6f70b41ef881fd",
+      "body_without_footer_sha256": "a4cf44fcad9abfeda45299dd21ad806129268dc53679b67fb890cc0a89b8eb6d",
+      "rendered_links_sha256": "ab579533749f1e99f77c5a653559d3879f36bef14305def009faf067d76bb1f6",
+      "observed_links": 1041,
+      "suite_links": 2,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "svg": 1,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 2,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/structures/envelope/s_layer.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 4,
+        "resolver": 12,
+        "record_yaml": 2,
+        "schema": 1,
+        "category": 1,
+        "other_mech_records": 1
+      },
+      "sibling_record_examples": [
+        "https://culturebotai.github.io/TraitMech/pages/traits/morphology/s_layer.html"
+      ],
+      "http": 200,
+      "body_length": 9505,
+      "body_sha256": "bac7ba69181147966a15acecaa803b16c1157434320a017874ce87ca1b57776c",
+      "body_without_footer_sha256": "29c8d8952737d8215e18233f091878a8b0f33ed0e54b61b52477c1b9b829ad52",
+      "rendered_links_sha256": "ae8bff20912953a94d3f9515cb28691911eebfa5f26c0d0d3414f4a6bc53c5d2",
+      "observed_links": 40,
+      "suite_links": 2,
+      "visible_rows": 15,
+      "unique_record_links": 1,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/structures/cytoskeleton/stentor_myoneme_system.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 4,
+        "resolver": 4,
+        "record_yaml": 2,
+        "schema": 1,
+        "category": 1,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 10338,
+      "body_sha256": "c89543c9f9637f2d31ff4809030d0eac67f071afa5845cc3390e0dd9562d9a8c",
+      "body_without_footer_sha256": "44ac694918f680f6cdb79081c09142ad1b8672f0c5fd8e2b6ff0ff209d03022b",
+      "rendered_links_sha256": "e40b219a65f63e7288519135bff155101d56caaa8af0849a169995f4715cea7c",
+      "observed_links": 32,
+      "suite_links": 2,
+      "visible_rows": 4,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 1,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 2429,
+      "body_sha256": "afbba930bc435a33c43a9501307c65a84d724519d053e4f59c7558741b1ec37c",
+      "body_without_footer_sha256": "1ee3acdbc4fe1550ed7a000f1f2bb44337b1e5ecd328f895f5f3bf9997998502",
+      "rendered_links_sha256": "e8e03583e4227b55cd73fbf012857dd9e9b3e429cde299b2015d3c53a14b747a",
+      "observed_links": 21,
+      "suite_links": 2,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "469",
+          "469"
+        ],
+        [
+          "517",
+          "501",
+          "1,022",
+          "1",
+          "0140365"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/grounded.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 277727,
+      "body_sha256": "06ba312601029c70074b1cd52f66e558887d2b87184a2a8889b6aab58b2ba190",
+      "body_without_footer_sha256": "05c106fd3c592cbd16c4acb924db0dcf8b9e2ca6de8f731239f6eacede2bc847",
+      "rendered_links_sha256": "7e569c9555f5fba8169e494814b5e481beb93c6cac5f9b00939f8746f77cf428",
+      "observed_links": 311,
+      "suite_links": 2,
+      "visible_rows": 873,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "873",
+          "873"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/category/microcompartment.html": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 1,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3075,
+      "body_sha256": "736c8f7826ee7f55dfba3a6206165f8e02b3d2c977cbb25d94eb70700b0c1a73",
+      "body_without_footer_sha256": "131fe109b950287f3d2373be4c713fb81b8712da28c92a13b121edf332886787",
+      "rendered_links_sha256": "66ae8932afe1e4b945bad0ac1117ea9c17f4987d5d41b3b4d5ba1246e1a39ffa",
+      "observed_links": 25,
+      "suite_links": 2,
+      "visible_rows": 6,
+      "unique_record_links": 0,
+      "counts": [
+        [
+          "6",
+          "6"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 19, 32)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    }
+  },
+  "actions": {
+    "initial": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "leading_rows_sha256": "4c71685a68b225a620058162c40145eda7e8c34e78c552ca619fcf4aeb538ac9"
+    },
+    "search:GO:0097589": {
+      "counts": [
+        [
+          "1",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=GO%3A0097589",
+      "leading_rows_sha256": "9c9883d3e1df549671dfb396073e6462b96d2d80cb2064fa4e1f10faa6ab2d79"
+    },
+    "search:MitoStore": {
+      "counts": [
+        [
+          "1",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=MitoStore",
+      "leading_rows_sha256": "d4055763d6f714a121c6c5e590c0a41c3c3c1a19160c1e70f2f2cb377459bd16"
+    },
+    "search:cellstructuremech:insoluble_protein_deposit": {
+      "counts": [
+        [
+          "1",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=cellstructuremech%3Ainsoluble_protein_deposit",
+      "leading_rows_sha256": "a08363ed365601fc14e6f503c1e461e0a694313de57e582ef1518db56290abab"
+    },
+    "search:no-such-record-nov19-audit": {
+      "counts": [
+        [
+          "0",
+          "1022"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=no-such-record-nov19-audit",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "query_before_reload": {
+      "counts": [
+        [
+          "1",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=GO%3A0097589",
+      "leading_rows_sha256": "9c9883d3e1df549671dfb396073e6462b96d2d80cb2064fa4e1f10faa6ab2d79"
+    },
+    "query_after_reload": {
+      "counts": [
+        [
+          "1",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=GO%3A0097589",
+      "leading_rows_sha256": "9c9883d3e1df549671dfb396073e6462b96d2d80cb2064fa4e1f10faa6ab2d79"
+    },
+    "query_clear": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "leading_rows_sha256": "4c71685a68b225a620058162c40145eda7e8c34e78c552ca619fcf4aeb538ac9"
+    },
+    "sort:": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "leading_rows_sha256": "4c71685a68b225a620058162c40145eda7e8c34e78c552ca619fcf4aeb538ac9"
+    },
+    "sort:label-desc": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=label-desc",
+      "leading_rows_sha256": "4297973f9a8650533cca78a150d99e5862d295d6365de9e198fb55a8efa4d56f"
+    },
+    "sort:id-asc": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=id-asc",
+      "leading_rows_sha256": "ab696b21165eb5c5309d671f86e94d32615481d8444d7e9fd4cf7aed7844f4be"
+    },
+    "sort:category-asc": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=category-asc",
+      "leading_rows_sha256": "4c71685a68b225a620058162c40145eda7e8c34e78c552ca619fcf4aeb538ac9"
+    },
+    "sort:kind-asc": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=kind-asc",
+      "leading_rows_sha256": "308043e57d49eb31bb800253293f8201a4200fc6edfa6a4e2e4b79a7de3caa76"
+    },
+    "sort:status-asc": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc",
+      "leading_rows_sha256": "ce28e7cc7428e6dcb5a087437e3fef88f11bb2e18f752db1bb54b0f8fbc8221a"
+    },
+    "facet:#record-category": {
+      "counts": [
+        [
+          "58",
+          "1022"
+        ]
+      ],
+      "visible_rows": 58,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&category=APPENDAGE",
+      "leading_rows_sha256": "4c71685a68b225a620058162c40145eda7e8c34e78c552ca619fcf4aeb538ac9"
+    },
+    "facet:#record-kind": {
+      "counts": [
+        [
+          "27",
+          "1022"
+        ]
+      ],
+      "visible_rows": 27,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&category=APPENDAGE&kind=APPENDAGE",
+      "leading_rows_sha256": "308043e57d49eb31bb800253293f8201a4200fc6edfa6a4e2e4b79a7de3caa76"
+    },
+    "facet:#record-status": {
+      "counts": [
+        [
+          "27",
+          "1022"
+        ]
+      ],
+      "visible_rows": 27,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&category=APPENDAGE&kind=APPENDAGE&status=PROPOSED",
+      "leading_rows_sha256": "308043e57d49eb31bb800253293f8201a4200fc6edfa6a4e2e4b79a7de3caa76"
+    },
+    "facets_before_reload": {
+      "counts": [
+        [
+          "27",
+          "1022"
+        ]
+      ],
+      "visible_rows": 27,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&category=APPENDAGE&kind=APPENDAGE&status=PROPOSED",
+      "leading_rows_sha256": "308043e57d49eb31bb800253293f8201a4200fc6edfa6a4e2e4b79a7de3caa76"
+    },
+    "facets_after_reload": {
+      "counts": [
+        [
+          "27",
+          "1022"
+        ]
+      ],
+      "visible_rows": 27,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&category=APPENDAGE&kind=APPENDAGE&status=PROPOSED",
+      "leading_rows_sha256": "308043e57d49eb31bb800253293f8201a4200fc6edfa6a4e2e4b79a7de3caa76"
+    },
+    "keyboard_reset": {
+      "counts": [
+        [
+          "1022",
+          "1022"
+        ]
+      ],
+      "visible_rows": 1022,
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "leading_rows_sha256": "4c71685a68b225a620058162c40145eda7e8c34e78c552ca619fcf4aeb538ac9"
+    }
+  },
+  "failures": {
+    "https://culturebotai.github.io/CellStructureMech/pages/browse.html": {
+      "blocked": 0,
+      "initial_failure": {
+        "counts": [
+          [
+            "1022",
+            "1022"
+          ]
+        ],
+        "message_indicators": []
+      },
+      "after_search": {
+        "counts": [
+          [
+            "1",
+            "1022"
+          ]
+        ],
+        "message_indicators": []
+      },
+      "recovered_on_reload": {
+        "counts": [
+          [
+            "1",
+            "1022"
+          ]
+        ],
+        "message_indicators": []
+      }
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html": {
+      "blocked": 2,
+      "initial_failure": {
+        "counts": [],
+        "message_indicators": [
+          "could not load",
+          "failed to fetch"
+        ]
+      },
+      "after_search": {
+        "counts": [],
+        "message_indicators": [
+          "could not load",
+          "failed to fetch"
+        ]
+      },
+      "recovered_on_reload": {
+        "counts": [
+          [
+            "1022",
+            "1022"
+          ]
+        ],
+        "message_indicators": []
+      }
+    }
+  },
+  "downloads": {
+    "https://culturebotai.github.io/CellStructureMech/pages/corpus.json": {
+      "status": 200,
+      "bytes": 15629044,
+      "sha256": "2f9f7107fc400f8bad56f0da16635f43afd9f86be77dccc56bd05576a622d255"
+    },
+    "https://culturebotai.github.io/CellStructureMech/pages/index.json": {
+      "status": 200,
+      "bytes": 545929,
+      "sha256": "813fc502c6f5b058d13afbbed8b7900fb9be50a424ae329acd550ae30eb7f063"
+    }
+  },
+  "source_inventory": {},
+  "license_files": [
+    "LICENSE",
+    "LICENSE-CODE",
+    "LICENSE-DATA"
+  ],
+  "features": {
+    "search": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "facets": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "result_counts": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "sorting": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "shareable_state": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "observations": "actions"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+      "observations": "downloads"
+    },
+    "record_pages": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html",
+      "observations": "route"
+    },
+    "term_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/attachment_organelle_membrane.html",
+      "observations": "route"
+    },
+    "evidence": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html",
+      "observations": "route"
+    },
+    "review_status": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html",
+      "observations": "route"
+    },
+    "curation_history": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html",
+      "observations": "route"
+    },
+    "source_link": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html",
+      "observations": "route"
+    },
+    "domain_view": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+      "observations": "route"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/envelope/s_layer.html",
+      "observations": "route"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "route"
+    },
+    "category_browse": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "route"
+    },
+    "suite_nav": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "route"
+    },
+    "downloads": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "downloads"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "route"
+    },
+    "license": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "route"
+    },
+    "build_provenance": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "route"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observations": "routes"
+    },
+    "responsive": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/structures/cytoskeleton/stentor_myoneme_system.html",
+      "observations": "routes"
+    },
+    "load_failure": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+      "observations": "failures"
+    }
+  }
+}

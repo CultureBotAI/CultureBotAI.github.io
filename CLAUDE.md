@@ -18,8 +18,7 @@ Lawrence Berkeley National Laboratory.
 
 - Static site generator: Jekyll on GitHub Pages, Minima theme, Kramdown.
 - Deployment: GitHub Pages builds and serves `main`; merging to `main` deploys.
-- Jekyll is not installed in most working copies, so rendering cannot be checked
-  locally; the deployed page is the rendering evidence.
+- CI builds the site with Jekyll. Check the deployed HTML when verifying public links and anchors.
 
 ```bash
 bundle install
@@ -39,24 +38,22 @@ merge only with the maintainer's go-ahead. Changes merged to `main` deploy.
   (papers, preprints and presentations; the canonical numbered bibliography), `kg-microbe.md`,
   `marcin-joachimiak.md`, `culturemech.md`, `mediaingredientmech.md`, `communitymech.md`,
   `microgrowagents.md`, `knowledge-gaps.md` (the knowledge-gap browser; see `_gaps/README.md`) and
-  `mechs.md` (the X-Mech Suite hub page; generated, see below).
+  `mechs.md` (the generated X-Mech hub).
+- `mech-trees.md` lists native tree pages at `/mechs/trees/` using `_data/mech_trees.json`.
 - `IMPLEMENTATION_SUMMARY.md` - internal change log for the X-Mech page additions; listed in
   `exclude:` in `_config.yml`, so it is not deployed.
 - `_config.yml` - site configuration, `header_pages` navigation order, plugins, `exclude:`;
   `Gemfile` - Ruby dependencies.
 - `_layouts/default.html`, `_layouts/home.html`, `_layouts/page.html`, `_includes/head.html`,
   `_includes/footer.html` - Minima overrides; the site header comes from the Minima theme itself
-- `assets/custom.css` - the site palette and styles (`--ink`, `--muted`, `--accent`, `--card` and
-  the rest), which the fleet page also uses; the sixteen Mech identity colours (`--mech-<name>` and
-  their `-ink` variants) are defined in `_fleet/fleet_fragment.html`
+- `assets/custom.css` defines the site palette. Project card colours live in
+  `_fleet/fleet_fragment.html`.
 - `.github/workflows/fleet-page.yml` - the only CI; runs the tests, the fleet page and knowledge-gap
   checks and a Jekyll build, and nightly the checks against CLAW's live manifest and the Mech sites
 - `.claude/skills/` - `update-xmech-page` (the refresh procedure), `check-xmech-updates` (a
   read-only check of whether GitHub Pages serves `main` and what a refresh would change, using
   `scripts/fleet/check_updates.py`) and `review-open-issues` (backlog triage)
-- The organization profile README lives in the separate `CultureBotAI/.github` repository
-  (`profile/README.md`), not here. It does not list the suite yet; it mentions only CultureMech,
-  with a stale "10,000+ recipes" figure (#213).
+- The organization profile lives in `CultureBotAI/.github` at `profile/README.md` (#213).
 
 ## Architecture notes
 
@@ -76,42 +73,35 @@ flow from recipes to ingredients to communities.
 `build_cells.py`, `build_data.py`, `mech_stats.py`, `build_site_audit.py` and `assemble_page.py`;
 `_fleet/README.md` describes it, and `.claude/skills/update-xmech-page/` is the refresh procedure.
 
-Last refreshed: corpus pins of November 11, 2026 (common acquisition bound 2026-11-11 19:59 UTC),
-integrated on November 12, 2026; membership-only update of November 15, 2026, pinning
-`culturebotai-claw` at `b00b8661076a5e3ad494389a4805e8344fd11e98`; website-feature re-audit of
-November 19, 2026 (#627), which left the pins unchanged. A refresh updates this line and the
-record in [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) together.
+Last refreshed on December 11, 2026 (UTC). The corpus acquisition bound was 06:03 UTC.
+The CLAW pin is `952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. Website features have a
+November 19 baseline (#627) and separately dated site checks through December 11.
+Keep this summary and the refresh record in the notes in sync.
 
 Read [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) before you refresh, check or audit the suite
 page, run a membership-only update, change its pipeline (`_fleet/`, `scripts/fleet/`,
 `assets/fleet/`), edit its hand-curated sources (cards, graph panels, cross-reference arrows,
 kg-microbe ties, the website feature table), or add or change a Mech's description, figure,
 membership, website or licence statement on any page. It holds the dated refresh and membership
-record, the infrastructure scope, the build and heatmap details, how each kind of page source is
-refreshed, the figures at the pins, the cross-reference evidence rules and the sixteen Mechs'
-descriptions and sites. Where the `update-xmech-page` or `check-xmech-updates` skill names
-`CLAUDE.md` for refresh dates, Mech figures or website statements, it means that file as well.
+record, the infrastructure scope, build and heatmap details, refresh procedures, figures at
+the pins, cross-reference evidence rules and the sixteen corpus descriptions and sites.
 
-These rules hold on every task:
-- The suite has sixteen corpus Mechs, all under https://github.com/CultureBotAI, plus the
-  orchestrator `culturebotai-claw` and separately declared infrastructure. Three corpus Mechs have
-  pages here; thirteen link to their own GitHub Pages sites. The sixteen, in the order the pages
-  list them: HabitatMech, CommunityMech (`/communitymech/`), TaxonMech, TraitMech, PathwayMech,
-  CellStructureMech, ProteinTraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech,
-  CMMMech, AssayMech, MediaIngredientMech (`/mediaingredientmech/`), CultureMech (`/culturemech/`)
-  and AIMech.
-- Wherever the suite is enumerated (index.md, resources.md, each page's Related Tools), list all
-  sixteen and link to `/mechs/`. Name ontologies consistently across pages (ChEBI, NCBITaxon, METPO,
-  ENVO and so on), and describe a Mech's groundings by what its records actually use, checked at its
-  pinned revision.
-- CLAW membership is read from `_fleet/data/manifest.json`, independently of suite coverage. An
-  absent declaration remains undeclared; neither a suite card nor a website feature verdict implies
-  admission.
-- Public membership is projected by the committed CLAW `FleetManifest.public()` API before
-  serialization and aggregation. The site uses that snapshot as its allowlist, including for
-  repository requests; do not add a private-name denylist.
-- Membership and website audits can advance independently of the census pins; neither refresh is
-  permission to redate or recount the other inputs.
+### Project scope and evidence
+
+- The directory covers 19 public projects. The 17 public CLAW members include 16 corpus
+  catalogues and EdgeMech as infrastructure. GapMech and ScaleupMech are listed separately.
+  Both comparison tables show all 19. Only the 16 corpora supply record totals, graph nodes
+  and website-feature verdicts. The orchestrator is `culturebotai-claw`.
+- Use the roster in the notes for corpus lists. Link to `/mechs/` for the full directory.
+  Use consistent ontology names (ChEBI, NCBITaxon, METPO, ENVO) and verify groundings against
+  records at the relevant pin.
+- Read CLAW membership from `_fleet/data/manifest.json`. Apply `FleetManifest.public()` before
+  aggregation and serialization. Use that snapshot as the allowlist for fleet data and repository
+  requests. Review outside projects individually in `DIRECTORY_LINKS` in the assembler.
+  Leave absent declarations undeclared. A listing or a website verdict does not imply admission.
+  Do not add a private-name denylist.
+- Refresh membership, website evidence and census pins independently. Keep the dates and counts
+  of unchanged inputs intact.
 - Website features (`_fleet/data/site_features.json`): a later site-only recheck adds that Mech's
   own `checked_on` and `scope` together, backed by a successful deployed revision and browser
   evidence for every feature. Its date and method render separately; leave the baseline date and

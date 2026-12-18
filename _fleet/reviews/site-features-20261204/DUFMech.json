@@ -1,0 +1,246 @@
+{
+  "mech": "DUFMech",
+  "baseline_revision": "a030cca0dae2771e961ae12474c24c47a32b1363",
+  "deployment_before": {
+    "id": 8240036615,
+    "sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+    "created_at": "2026-12-02T22:17:43Z",
+    "state": "success",
+    "status_created_at": "2026-12-02T22:18:18Z",
+    "http_status": 200,
+    "last_modified": "Wed, 02 Dec 2026 22:18:01 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:42:57 GMT"
+  },
+  "routes": {
+    "https://culturebotai.github.io/DUFMech/": {
+      "http": 200,
+      "title": "Family catalogue | DUFMech",
+      "body_length": 10518,
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "8,296 of 8,296 families match."
+      ],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 265,
+      "visible_rows": 70,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control",
+        "seed-filter",
+        "characterization-filter",
+        "curation-filter",
+        "family-sort"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/DUFMech/families/PF18141.html": {
+      "http": 200,
+      "title": "PF18141: UPF1_1B_dom | DUFMech",
+      "body_length": 5661,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 26,
+      "visible_rows": 6,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/DUFMech/families/PF04149.html": {
+      "http": 200,
+      "title": "PF04149: DUF397 | DUFMech",
+      "body_length": 13363,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 44,
+      "visible_rows": 8,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/DUFMech/families/PF02698.html": {
+      "http": 200,
+      "title": "PF02698: DUF218 | DUFMech",
+      "body_length": 7038,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 85,
+      "visible_rows": 21,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/DUFMech/categories.html": {
+      "http": 200,
+      "title": "Categories | DUFMech",
+      "body_length": 2061,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 3,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/DUFMech/sources.html": {
+      "http": 200,
+      "title": "Sources and schema | DUFMech",
+      "body_length": 72220,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 307,
+      "visible_rows": 0,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    },
+    "https://culturebotai.github.io/DUFMech/schema.html": {
+      "http": 200,
+      "title": "LinkML schema | DUFMech",
+      "body_length": 18152,
+      "counts": [],
+      "document_width": 1280,
+      "viewport_width": 1280,
+      "footer": "Site build a793ed074a90e23f. Corpus source e196664d3b49 cross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10 Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+      "links": 1,
+      "visible_rows": 199,
+      "svg_shapes": 0,
+      "canvases": 0,
+      "suite_links": 1,
+      "selects": [
+        "theme-control"
+      ],
+      "theme": null,
+      "width_at_390": 390
+    }
+  },
+  "observed_at_utc": "2026-12-05T07:42:57.507429+00:00",
+  "actions": {
+    "initial": {
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "8,296 of 8,296 families match."
+      ],
+      "visible_rows": 70
+    },
+    "known_identifier": {
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "1 of 8,296 families match."
+      ],
+      "visible_rows": 21
+    },
+    "no_match": {
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "0 of 8,296 families match."
+      ],
+      "visible_rows": 20
+    },
+    "filter": {
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "6,127 of 8,296 families match."
+      ],
+      "visible_rows": 70
+    },
+    "sort": {
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "6,127 of 8,296 families match."
+      ],
+      "visible_rows": 70
+    },
+    "reset": {
+      "counts": [
+        "8,296 Families",
+        "8,238 Families with InterPro IDs",
+        "1,906 Families with structures",
+        "8,242 Families with AlphaFold models",
+        "17,971,301 Per-family protein total",
+        "19,768,727 Per-family match total",
+        "8,296 of 8,296 families match."
+      ],
+      "visible_rows": 70
+    }
+  },
+  "deployment_after": {
+    "id": 8240036615,
+    "sha": "8b52214b7e3f0be0765088c8b58538ba43fce49c",
+    "created_at": "2026-12-02T22:17:43Z",
+    "state": "success",
+    "status_created_at": "2026-12-02T22:18:18Z",
+    "http_status": 200,
+    "last_modified": "Wed, 02 Dec 2026 22:18:01 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:43:23 GMT"
+  }
+}

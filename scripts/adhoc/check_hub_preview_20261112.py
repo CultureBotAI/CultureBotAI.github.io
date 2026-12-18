@@ -5,6 +5,7 @@ Inputs: current mechs.md/assets and live /mechs/ shell/main.css. Ruby Kramdown
 renders the body; this is explicitly not a Jekyll build or deployment check.
 Outputs: .temp preview plus evidence JSON/screenshots under _fleet/reviews.
 Serves: November 12 combined refresh PR. Date: 2026-11-12.
+Updated 2026-12-16 for #752 to read the current census count.
 """
 import argparse
 import datetime as dt
@@ -88,10 +89,14 @@ def inspect(page, width, output, layout_only=False, keyboard=False):
             row["heatmap_activation"] = "keyboard focus and Enter; pointer success not asserted"
         else:
             cell.click()
+        count = re.search(r"([\d,]+) matching records", cell.get_attribute("aria-label") or "")
+        assert count, "The census cell must report its matching records"
+        expected = int(count[1].replace(",", ""))
+        assert expected > 0
         page.wait_for_selector("#fleet-cell-panel ol.reclist a")
         row["heatmap_records"] = page.locator("#fleet-cell-panel ol.reclist a").count()
         row["heatmap_summary"] = page.locator("#fleet-cell-panel").inner_text()
-        assert row["heatmap_records"] == 14
+        assert row["heatmap_records"] == expected
     else:
         row["heatmap_check"] = "Not repeated; prior mobile pointer attempt timed out with sticky header interception."
     row["layout"] = page.evaluate("""() => ({width:innerWidth, scrollWidth:document.documentElement.scrollWidth,

@@ -9,7 +9,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
-from assemble_page import assemble, capability_rows, number_word
+from assemble_page import assemble, capability_rows
 from card_markup import card_figures
 import check_cards
 import roots
@@ -33,18 +33,18 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertGreater(figures["DUFMech"], 0)
         self.assertIn(f"<b>{sum(figures.values()):,}</b>", page)
         self.assertIn("records, seed families and concepts", page)
-        self.assertIn("all sixteen Mechs", page)
+        self.assertIn("all sixteen corpus catalogues", page)
         members = set(self.inputs[1]["mechs"])
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
                          len(set(figures) - members))
-        self.assertIn(f"The manifest declares {number_word(len(members & set(figures)))} of the sixteen projects", page)
+        self.assertIn(f"lists {len(members)} public members among the 19 projects", page)
 
     def test_undeclared_duf_fixture_retains_a_seed_card_and_unknown_capabilities(self):
         self.inputs[1]["mechs"].pop("DUFMech", None)
         page = self.render()
         self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("Separately listed projects without a declaration: DUFMech.", page)
+        self.assertIn("The support matrix has no CLAW declaration for DUFMech.", page)
         rows = capability_rows(self.inputs[1], ["DUFMech"])
         self.assertEqual(rows.count('class="u"'), len(self.inputs[1]["capability_catalogue"]))
         self.assertIn("not declared in CLAW manifest", rows)
@@ -66,9 +66,9 @@ class SuiteIntegrationTests(unittest.TestCase):
         page = self.render()
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(snapshot["mechs"]))
         self.assertNotIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("The manifest declares sixteen of the sixteen projects", page)
-        self.assertIn("All projects shown here have a manifest declaration.", page)
-        self.assertNotIn("Separately listed projects without a declaration:", page)
+        self.assertIn("lists 17 public members among the 19 projects", page)
+        self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
+        self.assertNotIn("The support matrix has no CLAW declaration for ", page)
         rows = capability_rows(snapshot, ["DUFMech"])
         self.assertNotIn('class="u"', rows)
         self.assertIn('class="e"', rows)

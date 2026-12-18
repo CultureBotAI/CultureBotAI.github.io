@@ -10,6 +10,7 @@ import os
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(REPO, "_fleet", "data")
 import collections
+import aggregate_only
 import glob
 import itertools
 import json
@@ -20,15 +21,9 @@ from roots import CITATION, ORDER, mech_root, record_documents, record_paths, re
 
 OUT=os.path.join(REPO,"assets","fleet")
 GH="https://github.com/CultureBotAI/"; SITE="https://culturebotai.github.io/"
-# Where each Mech publishes one record. Eight serve a page per record
-# (DUFMech's are family pages); the ProteinTraitsMech browser routes by hash;
-# TaxonMech's by query. MediaIngredientMech and CultureMech link the source file
-# on GitHub: MediaIngredientMech publishes no per-record pages, only a single
-# browser, and CultureMech's pages/media/ pages come and go with its Actions
-# deployment (#175, #223), so they are not a link base yet (#229). CMMMech and
-# AIMech publish a page per record since October 12, 2026, after the census
-# pins, and CofactorMech and AssayMech link their seed YAML records on GitHub;
-# prepare() points all four at the scanned commit's files (#479).
+# These are the census destinations, independent of which projects have
+# browsers. For the six GitHub routes, cite the exact file that was counted
+# even when a newer page is available (including AIMech and CMMMech).
 SITE_BASE={
  # One committed page per record, pages/<class>/<slug>.html mirroring
  # data/natural_products/<class>/<slug>.yaml, served by the branch build (#149).
@@ -39,8 +34,8 @@ SITE_BASE={
  "CellStructureMech": SITE+"CellStructureMech/pages/structures/",
  "ProteinTraitsMech": SITE+"proteintraitsmech/browse.html#record=",
  "AntibioticMech": SITE+"AntibioticMech/pages/",
- "MediaIngredientMech": GH+"MediaIngredientMech/blob/main/data/ingredients/",
- "CultureMech": GH+"CultureMech/blob/main/data/merge_yaml/merged/",
+ "MediaIngredientMech": GH+"MediaIngredientMech/blob/{revision}/data/ingredients/",
+ "CultureMech": GH+"CultureMech/blob/{revision}/data/merge_yaml/merged/",
  # Every taxon renders at taxon.html?id=<identifier>; the files under
  # pages/taxa/ are redirects kept for old URLs.
  "TaxonMech": SITE+"TaxonMech/pages/taxon.html?id=",
@@ -48,11 +43,22 @@ SITE_BASE={
  # DUF's seed records identify Pfam families; this is the family browser,
  # while the card and audit link the exact DUF worklist snapshot.
  "DUFMech": SITE+"DUFMech/families/",
- "CMMMech": GH+"CMMMech/blob/main/data/records/",
- "AIMech": GH+"AIMech/blob/main/data/",
- "CofactorMech": GH+"CofactorMech/blob/main/data/cofactors/",
- "AssayMech": GH+"AssayMech/blob/main/data/assays/",
+ "CMMMech": GH+"CMMMech/blob/{revision}/data/records/",
+ "AIMech": GH+"AIMech/blob/{revision}/data/",
+ "CofactorMech": GH+"CofactorMech/blob/{revision}/data/cofactors/",
+ "AssayMech": GH+"AssayMech/blob/{revision}/data/assays/",
 }
+BLOB_MECHS = frozenset(name for name, base in SITE_BASE.items() if base.startswith(GH))
+
+
+def record_base(name, pin):
+    base = SITE_BASE[name]
+    if name not in BLOB_MECHS:
+        return base
+    if not re.fullmatch(r"[0-9a-f]{40}", pin or "") or "/blob/{revision}/" not in base:
+        raise ValueError(f"{name}: a clean source pin is required for GitHub record links")
+    return base.format(revision=pin)
+
 # Filled by prepare(). mech_root() touches the filesystem and exits on a
 # missing checkout, so resolving these at import made the module unimportable
 # and its prefix list unreadable without a scan (#97).
@@ -170,6 +176,8 @@ def _json_strict_votes(obj, m=None, votes=None):
                         raw,i=ms.group(1),ms.group(2)
                         p=NORM.get(raw,raw)
                         t=TERM_SPACE.get(raw,p)+":"+i
+                        if not aggregate_only.public_text(lab):
+                            continue
                         strict[t][lab]+=1
                         if votes is not None and m in AUTH.get(p,[]):
                             votes[t][lab]+=1
@@ -187,25 +195,17 @@ hab_by_suffix=collections.defaultdict(list)
 hab_collisions=[]
 
 
-def prepare():
+def prepare(revisions=None):
     """Resolve the checkouts and index HabitatMech's pages.
 
     Everything here reads the filesystem, which is why it is not at import.
     """
-    MECHS.update({name: dict(root=mech_root(name), base=SITE_BASE[name]) for name in ORDER})
-    # Every record link names the scanned commit, so it matches the census pin
-    # even where the Mech's website serves a later revision.
-    for name, directory in (
-        ("CMMMech", "data/records/"),
-        ("AIMech", "data/"),
-        ("CofactorMech", "data/cofactors/"),
-        ("AssayMech", "data/assays/"),
-    ):
-        if name not in MECHS:
-            continue
-        pin = revision(name)
-        if pin and re.fullmatch(r"[0-9a-f]{40}", pin):
-            MECHS[name]["base"] = GH+name+"/blob/"+pin+"/"+directory
+    if revisions is None:
+        revisions = {name: revision(name) for name in ORDER if name in BLOB_MECHS}
+    MECHS.update({name: dict(root=mech_root(name), base=record_base(name, revisions.get(name)))
+                  for name in ORDER})
+    if "TraitMech" in ORDER:
+        aggregate_only.prepare(MECHS["TraitMech"]["root"], record_documents("TraitMech"), record_identity)
     hab_pages.update(os.path.basename(f)[:-5]
                      for f in glob.glob(os.path.join(mech_root("HabitatMech"),"pages","habitats","*.html")))
     if not hab_pages:
@@ -279,11 +279,15 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
     cfg=MECHS[m]; root=cfg["root"]; terms=collections.defaultdict(list); cells=collections.defaultdict(lambda:[0,[]]); votes=collections.defaultdict(collections.Counter); own={}; nfiles=0; nolink=0
     for f,txt in record_documents(m):
         nfiles+=1
+        if aggregate_only.counts_only(m, txt):
+            continue
         doc_id,doc_label,has_label=record_identity(f,txt,m)
+        aggregate_only.check_public_text(doc_label)
         # A TaxonMech record's own label names the taxon it is keyed by (#163).
         if m=="TaxonMech" and doc_id and has_label: own[doc_id]=doc_label
         slug=slug_for(m,f,doc_id,doc_label)
         if slug is None: nolink+=1; continue
+        aggregate_only.check_public_text(cfg["base"] + slug)
         assert re.fullmatch(r"[A-Za-z0-9_.~%\-/]+",slug), (m,slug)
         # Cells count every mention, like the census; overlap terms only what the
         # record cites outside prose fields (#254).
@@ -312,7 +316,9 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
                             ml2=LAB.match(lines[k])
                             if ml2:
                                 v=unq(ml2.group(1))
-                                if v and not v.startswith("http") and "#" not in v: strict[t][v]+=1
+                                if v and not v.startswith("http") and "#" not in v:
+                                    if aggregate_only.public_text(v):
+                                        strict[t][v]+=1
                                 break
             if any(m in AUTH.get(p,[]) for p in PREF):
                 for j,l in enumerate(lines):
@@ -321,21 +327,28 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
                         if m not in AUTH.get(p,[]): continue
                         t=TERM_SPACE.get(raw,p)+":"+i
                         mm=re.search(re.escape(t)+r"\s*\((.+?)\)",l)
-                        if mm: votes[t][mm.group(1).strip()]+=1; continue
+                        if mm:
+                            label = mm.group(1).strip()
+                            if aggregate_only.public_text(label):
+                                votes[t][label]+=1
+                            continue
                         for k in (j,j+1):
                             if k<len(lines):
                                 ml2=LAB.match(lines[k])
                                 if ml2:
                                     v=unq(ml2.group(1))
-                                    if v and not v.startswith("http") and "#" not in v: votes[t][v]+=1
+                                    if v and not v.startswith("http") and "#" not in v:
+                                        if aggregate_only.public_text(v):
+                                            votes[t][v]+=1
                                     break
     print(m,"files",nfiles,"unlinked",nolink,"terms",len(terms),flush=True)
     return dict(terms=terms,cells=cells,votes=votes,own=own)
 def main():
-    prepare()
+    strict.clear()
     # Recorded like the census's, so a test can check both passes read the same
     # commits (#126); taken before the scans and checked after (#122).
     revisions={m: revision(m) for m in ORDER}
+    prepare(revisions)
     idx={}
     # ProteinTraitsMech and TaxonMech are the two largest corpora, so each keeps
     # only terms another Mech also cites; overlaps need nothing else. The
@@ -368,6 +381,8 @@ def main():
             if c:
                 l,n=c.most_common(1)[0]
                 if n/sum(c.values())>=0.6 and l.count("'")%2==0: labels[t]=l; break
+    for label in labels.values():
+        aggregate_only.check_public_text(label)
     os.makedirs(f"{OUT}/edges",exist_ok=True)
     summary={"_revisions":revisions,"edges":{},"cells":{}}
     for a,b in itertools.combinations(ORDER,2):

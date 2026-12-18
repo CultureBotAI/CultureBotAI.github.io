@@ -1,0 +1,108 @@
+{
+  "AssayMech": {
+    "categories": {
+      "BIOACCUMULATION": 1,
+      "BIOPROCESSING": 1,
+      "BIOTRANSFORMATION": 1,
+      "MICROBIAL_CHARACTERIZATION": 7
+    },
+    "cross_references": {
+      "cmmmech": {
+        "links": 4,
+        "owners": 3,
+        "relation/MEASURES_PROCESS": 4,
+        "targets": 4
+      }
+    },
+    "glob": "data/assays/*.yaml",
+    "record_kinds": {
+      "ONTOLOGY_ASSAY_CONCEPT": 6,
+      "OPERATIONAL_ASSAY": 4
+    },
+    "records": 10,
+    "records_with_METPO_grounding": 9,
+    "sha": "e4894a6be09f702de690858cd67af2602a45c418"
+  },
+  "CofactorMech": {
+    "categories": {
+      "COENZYME": 30,
+      "METAL_ION": 16,
+      "PROSTHETIC_GROUP": 81
+    },
+    "cross_references": {
+      "mediaingredientmech": {
+        "distinct_source_paths": 38,
+        "links": 39,
+        "owners": 20,
+        "relation/PRECURSOR_SUPPLIED_BY": 6,
+        "relation/SUPPLIED_BY": 33,
+        "status/PROVISIONAL": 39,
+        "targets": 34
+      },
+      "pathwaymech": {
+        "links": 52,
+        "owners": 48,
+        "relation/CONJUGATE_FORM_PRODUCED_BY": 15,
+        "relation/CONJUGATE_FORM_USED_BY": 13,
+        "relation/PRODUCED_BY": 6,
+        "relation/USED_BY": 18,
+        "status/VERIFIED": 52,
+        "targets": 37
+      },
+      "proteintraitsmech": {
+        "links": 154,
+        "owners": 100,
+        "relation/CONJUGATE_FORM_REQUIRED_BY": 38,
+        "relation/REQUIRED_BY": 116,
+        "status/VERIFIED": 154,
+        "targets": 150
+      }
+    },
+    "glob": "data/cofactors/*.yaml",
+    "multiple_categories": 5,
+    "primary_CHEBI_ids": 122,
+    "records": 122,
+    "sha": "1dda7641a8b00bed85e67435c209917c3895a172"
+  },
+  "HabitatMech": {
+    "glob": "data/habitats/*.yaml",
+    "multiple_distinct_sources": 175,
+    "records": 3209,
+    "reviewed": 1301,
+    "seeded": 1908,
+    "sha": "39384059ac5cb99733be91b58f54c837d5dc6c85",
+    "trait_nodes": 9
+  },
+  "PathwayMech": {
+    "distinct_reference_ids": 6554,
+    "distinct_top_level_taxa": 130,
+    "edges": 16450,
+    "glob": "data/pathways/*.yaml",
+    "history_items": 189,
+    "history_owners": 151,
+    "quoted_evidence": 1458,
+    "records": 330,
+    "sha": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a",
+    "source_assertions": 23722
+  },
+  "TraitMech": {
+    "embedding_count": 1130,
+    "glob": "data/traits/*.yaml",
+    "graph_bearing_records": 801,
+    "mapping_status": {
+      "DEPRECATED": 50,
+      "PROPOSED": 647,
+      "REVIEWED": 427,
+      "SEEDED": 38
+    },
+    "pathway_context": {
+      "links": 19,
+      "nodes": 17,
+      "records": 11,
+      "targets": 15
+    },
+    "populated_categories": 10,
+    "records": 1162,
+    "sha": "7e2fc591a322e19a40533d136323c3d3f1cb97e3"
+  }
+}

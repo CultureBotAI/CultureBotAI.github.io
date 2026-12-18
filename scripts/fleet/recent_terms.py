@@ -15,6 +15,9 @@ import subprocess
 import sys
 import urllib.parse
 
+import yaml
+
+import aggregate_only
 import build_subsets
 import duf_records
 from roots import ORDER, mech_root, record_paths, revision, unchanged
@@ -23,7 +26,7 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "_fleet/data/recent_terms.json"
 COUNT = 5
 GH_REPO = {"ProteinTraitsMech": "proteintraitsmech"}
-BLOB_MECHS = {"MediaIngredientMech", "CultureMech", "CMMMech", "AIMech", "CofactorMech", "AssayMech"}
+BLOB_MECHS = build_subsets.BLOB_MECHS
 ORIGINAL_NAME = re.compile(r"^original_name\s*:\s*(.+)$", re.M)
 
 
@@ -68,6 +71,12 @@ def _record_url(mech: str, rev: str, rel_path: str, full_path: str, doc_id: str,
 
 def _display_identity(mech: str, full_path: str, text: str) -> tuple[str, str]:
     doc_id, label, _ = build_subsets.record_identity(full_path, text, mech)
+    if mech == "MediaIngredientMech":
+        # The permanent ID can follow the ingredient's complete curation history.
+        record = yaml.safe_load(text)
+        native_id = record.get("mim_id") if isinstance(record, dict) else None
+        if isinstance(native_id, str) and native_id.strip():
+            doc_id = native_id.strip()
     if mech == "AIMech" and doc_id and label.endswith(" · " + doc_id):
         label = label[: -len(" · " + doc_id)]
     if mech == "CultureMech":
@@ -126,20 +135,7 @@ def _duf_recent(root: str, rev: str, paths: list[str], count: int = COUNT) -> li
     return items
 
 
-def recent_for_mech(mech: str, count: int = COUNT) -> dict:
-    root = mech_root(mech)
-    paths = record_paths(mech)
-    rev = _clean_revision(mech, paths=paths)
-    if mech == "DUFMech":
-        records = _duf_recent(os.path.realpath(root), rev, paths, count=count)
-        unchanged(mech, rev)
-        return {
-            "mech": mech,
-            "repo": GH_REPO.get(mech, mech),
-            "source_revision": rev,
-            "records": records,
-        }
-
+def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int) -> list[dict]:
     active_rel = {
         os.path.relpath(p, root).replace(os.sep, "/"): p
         for p in paths
@@ -167,6 +163,10 @@ def recent_for_mech(mech: str, count: int = COUNT) -> dict:
                 continue
             if line in active_rel and line not in seen_rel:
                 seen_rel.add(line)
+                if mech == "TraitMech" and aggregate_only.counts_only(
+                    mech, Path(active_rel[line]).read_text(encoding="utf-8")
+                ):
+                    continue
                 chosen.append((line, cur_sha, cur_iso))
                 if len(chosen) >= count:
                     break
@@ -189,6 +189,20 @@ def recent_for_mech(mech: str, count: int = COUNT) -> dict:
             "added_at": commit_iso,
             "added_date": added_date,
         })
+    return records
+
+
+def recent_for_mech(mech: str, count: int = COUNT) -> dict:
+    root = mech_root(mech)
+    paths = record_paths(mech)
+    rev = _clean_revision(mech, paths=paths)
+    if mech == "DUFMech":
+        records = _duf_recent(os.path.realpath(root), rev, paths, count=count)
+    else:
+        records = _history_recent(mech, root, rev, paths, count)
+    for record in records:
+        for field in ("id", "label", "url", "path"):
+            aggregate_only.check_public_text(record[field])
     unchanged(mech, rev)
     return {
         "mech": mech,

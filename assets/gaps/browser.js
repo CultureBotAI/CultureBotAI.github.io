@@ -1296,8 +1296,9 @@
       infraBox.append(link('Repository ' + member.repository, member.repository_url));
       infraBox.append(node('p', member.description));
       infraBox.append(node('p', member.scope_note, 'gap-note'));
+      if (member.site) infraBox.append(link('Open the ' + member.name + ' browser', member.site));
       var meta = node('p', null, 'gap-note');
-      meta.append(document.createTextNode('Scope checked ' + member.checked_on + ' · '), link('Pinned fleet declaration', member.evidence_url));
+      meta.append(document.createTextNode('Scope checked ' + member.checked_on + ' · '), link('Infrastructure scope evidence', member.evidence_url));
       infraBox.append(meta);
       frag.append(infraBox);
     });

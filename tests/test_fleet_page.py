@@ -16,7 +16,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
-from assemble_page import assemble, capability_rows, number_word, pr_activity, script_json
+from assemble_page import DIRECTORY_LINKS, assemble, capability_rows, number_word, pr_activity, script_json
 from card_markup import card_figures, card_names
 from refresh_manifest import ARTIFACT_PATH, MANIFEST_PATH, read_canonical, semantic, validate
 import roots
@@ -47,7 +47,8 @@ class FleetPageTests(unittest.TestCase):
         catalogue = list(self.snapshot["capability_catalogue"])
         self.assertEqual(len(re.findall(r"<th[ >]", head)), len(catalogue) + 1)
         rows = re.findall(r"<tr>(.*?)</tr>", table[table.index("<tbody>"):], re.S)
-        self.assertEqual(len(rows), len(set(roots.ORDER) | set(self.snapshot["mechs"])))
+        expected = set(roots.ORDER) | set(self.snapshot["mechs"]) | {p.name for p in DIRECTORY_LINKS.values()}
+        self.assertEqual(len(rows), len(expected))
         for row in rows:
             self.assertEqual(len(re.findall(r"<td[ >]", row)), len(catalogue))
             self.assertTrue(row.startswith('<th scope="row">'))  # #314
@@ -111,9 +112,9 @@ class FleetPageTests(unittest.TestCase):
         self.stats["merged_prs_total"] = mech_total + 303
         page = self.render()
         self.assertIn(f'<b>{mech_total + 303:,}</b><span>Merged PRs</span>', page)
-        self.assertIn('Across 18 repositories: the sixteen Mechs, CLAW and this website', page)
-        self.assertIn('<b>1</b><span>orchestrator (claw)</span>', page)
-        self.assertIn('<b>1</b><span>project website</span>', page)
+        self.assertIn('Across 18 repositories: the sixteen corpus projects, CLAW and this website', page)
+        self.assertIn('<b>17</b><span>public CLAW members</span>', page)
+        self.assertIn('<b>16</b><span>corpus catalogues</span>', page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertNotIn('data-mech="culturebotai-claw"', page)
         self.assertNotIn('data-mech="CultureBotAI.github.io"', page)
@@ -163,15 +164,15 @@ class FleetPageTests(unittest.TestCase):
         self.assertIn('<tr><th scope="row">NaturalProductMech</th>', capability_rows(self.snapshot))
         self.assertIn('<tr><th scope="row">TaxonMech</th>', capability_rows(self.snapshot))
 
-    def test_fleet_size_reads_as_prose_but_the_tile_stays_a_numeral(self):
-        # The heading, intro and SVG title are sentences, and the rest of the
-        # site writes "ten" in prose; only the stat tile wants a figure (#93).
+    def test_directory_distinguishes_public_projects_claw_members_and_corpus_catalogues(self):
         page = self.render()
-        self.assertIn('# X-Mech Suite: sixteen autonomous knowledge factories', page)
-        self.assertIn('## The sixteen Mechs', page)
-        self.assertIn('census covers all sixteen Mechs', page)
-        self.assertIn('<b>16</b><span>autonomous knowledge factories</span>', page)
-        self.assertNotIn('The 10 Mechs', page)
+        self.assertIn('# X-Mech directory of 19 public projects', page)
+        self.assertIn('<b>19</b><span>public Mech projects</span>', page)
+        self.assertIn('17 public CLAW members', page)
+        self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
+        self.assertIn('[16 corpus catalogues](#the-sixteen-mechs)', page)
+        self.assertRegex(page, r'(?:id="the-sixteen-mechs"|\{:[^}\n]*#the-sixteen-mechs\b)')
+        self.assertIn('census covers all sixteen corpus catalogues', page)
 
     def test_the_meta_description_opens_like_a_sentence(self):
         # It is the snippet search engines show, and every other page's
@@ -192,8 +193,9 @@ class FleetPageTests(unittest.TestCase):
         self.data["vocab_edges"] = [e for e in self.data["vocab_edges"] if "TaxonMech" not in (e["a"], e["b"])]
         self.data["cells"] = {k: v for k, v in self.data["cells"].items() if not k.startswith("TaxonMech--")}
         page = self.render()
-        self.assertIn("census covers fifteen of the sixteen Mechs", page)
-        self.assertNotIn("all ten Mechs", page)
+        self.assertIn("census covers fifteen of the sixteen corpus catalogues", page)
+        self.assertNotIn("All sixteen corpus catalogues participate in the vocabulary census", page)
+        self.assertNotIn("census covers all sixteen corpus catalogues", page)
 
     def test_number_word_falls_back_to_a_numeral_past_the_short_words(self):
         self.assertEqual(number_word(9), 'nine')
@@ -805,6 +807,22 @@ class CardCheckTests(unittest.TestCase):
             self.site["AMech"] = urllib.error.HTTPError("u", code, "x", {}, None)
             self.assertEqual(self.statuses()["AMech"], "GONE", code)
 
+    def test_github_quota_403_is_unread_and_permission_403_is_gone(self):
+        import io
+        import urllib.error
+        api = "https://api.github.com/repos/CultureBotAI/CofactorMech/git/trees/main"
+        for reason, headers, message, expected in [
+            ("rate limit exceeded", {}, "", "unread"),
+            ("Forbidden", {"x-ratelimit-remaining": "0"}, "", "unread"),
+            ("Forbidden", {"retry-after": "60"}, "", "unread"),
+            ("Forbidden", {}, "You have exceeded a secondary rate limit.", "unread"),
+            ("Forbidden", {"x-ratelimit-remaining": "59"}, "Resource not accessible", "GONE"),
+        ]:
+            with self.subTest(reason=reason, headers=headers, message=message):
+                body = io.BytesIO(json.dumps({"message": message}).encode())
+                self.site["AMech"] = urllib.error.HTTPError(api, 403, reason, headers, body)
+                self.assertEqual(self.statuses()["AMech"], expected)
+
     def test_a_body_cut_short_is_unread_not_a_traceback(self):
         # #220
         import http.client
@@ -1072,7 +1090,9 @@ class SiteAuditBuilderTests(unittest.TestCase):
     def test_the_whole_audit_is_derived_in_order(self):
         # #266: build() itself, not just build_entry().
         audit = self.whole_build()
-        self.assertEqual(list(audit), ["checked_at_utc", "local_date", "pinned_at_utc", "scope", "repositories"])
+        self.assertEqual(list(audit), ["checked_at_utc", "membership_checked_at_utc", "local_date",
+                                       "pinned_at_utc", "scope", "repositories"])
+        self.assertEqual(audit["membership_checked_at_utc"], audit["checked_at_utc"])
         self.assertEqual(audit["checked_at_utc"], "2026-09-25T19:00:00+00:00")
         self.assertEqual((audit["pinned_at_utc"], audit["scope"]), ("2026-09-25T02:06:03+00:00", "Scope."))
         repos = audit["repositories"]
@@ -1218,9 +1238,27 @@ class UpdateCheckTests(unittest.TestCase):
                 raise urllib.error.HTTPError(url, codes[url], "x", {}, None)
             if url == "https://x/down":
                 raise urllib.error.URLError("no route")
+            return io.BytesIO()
         dead, unchecked = self.c.dead_links(sorted(codes) + ["https://x/down", "https://x/ok"], opener)
         self.assertEqual(dead, ["https://x/404 (404)"])
         self.assertEqual(len(unchecked), 3)
+
+    def test_api_link_check_can_read_a_body_only_quota_response(self):
+        import urllib.error
+        api = "https://api.github.com/repos/CultureBotAI/CofactorMech"
+        site = "https://culturebotai.github.io/CofactorMech/"
+        calls = []
+        success = io.BytesIO()
+        def opener(request, timeout):
+            calls.append((request.full_url, request.get_method()))
+            if request.full_url == site:
+                return success
+            message = b'{"message":"You have exceeded a secondary rate limit."}'
+            body = io.BytesIO(message if request.get_method() == "GET" else b"")
+            raise urllib.error.HTTPError(api, 403, "Forbidden", {}, body)
+        self.assertEqual(self.c.dead_links([api, site], opener), ([], [f"{api} (403)"]))
+        self.assertEqual(calls, [(api, "GET"), (site, "HEAD")])
+        self.assertTrue(success.closed)
 
     def test_pages_check_compares_the_deployed_commit_with_main(self):
         head = "a" * 40
@@ -1665,6 +1703,15 @@ class SubsetDeterminismTests(unittest.TestCase):
         pages = root / "HabitatMech/pages/habitats"
         pages.mkdir(parents=True)
         (pages / "record-habitatmech-0001.html").write_text("<html></html>")
+        # TraitMech needs pre-cohort history for its aggregate-only policy.
+        # GitHub record destinations also need a real, clean source commit.
+        from build_subsets import BLOB_MECHS
+        for name in sorted(BLOB_MECHS | {"TraitMech"}):
+            repo = root / name
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(["git", "add", "data"], cwd=repo, check=True)
+            subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test",
+                            "commit", "-qm", "Synthetic record snapshot"], cwd=repo, check=True)
 
     def run_once(self, fixture, out, seed):
         driver = ("import build_subsets as b, os; b.OUT=os.environ['OUT']; b.DATA=os.environ['DATA']; "
@@ -1674,6 +1721,7 @@ class SubsetDeterminismTests(unittest.TestCase):
                   "summary={'_revisions':{m:'a'*40 for m in b.ORDER},'cells':{k:{'records':d['total'],'occurrences':d['occurrences'],'sha256':hashlib.sha256(c.encoded(d)).hexdigest()} for k,d in docs.items()}}; "
                   "c.write_outputs(summary,docs)")
         env = dict(os.environ, MECHS_ROOT=str(fixture), PYTHONPATH=str(ROOT / "scripts/fleet"),
+                   GIT_CEILING_DIRECTORIES=str(fixture.parent),
                    PYTHONHASHSEED=str(seed), OUT=str(out / "fleet"), DATA=str(out / "data"))
         done = subprocess.run([sys.executable, "-c", driver], env=env, capture_output=True, text=True, timeout=120)
         self.assertEqual(done.returncode, 0, done.stderr[-2000:])
@@ -1725,6 +1773,24 @@ class SubsetDeterminismTests(unittest.TestCase):
 
 class RecentTermsAndCardLinksTests(unittest.TestCase):
     """Tests for DUFMech card cleanup, Mech card map/graph/embedding links, and Recent additions."""
+
+    def test_recent_ingredient_prefers_native_id_anywhere_in_the_record(self):
+        from recent_terms import _display_identity
+
+        record = (
+            "identifier: CHEBI:11449\npreferred_term: gluconate\n"
+            "history:\n  mim_id: MIM:0000999\n  note: " + "x" * 4500
+            + "\nmim_id: 'MIM:0000104'\n"
+        )
+        self.assertEqual(_display_identity("MediaIngredientMech", "example.yaml", record),
+                         ("MIM:0000104", "gluconate"))
+
+    def test_recent_ingredient_without_native_id_keeps_mapping_id(self):
+        from recent_terms import _display_identity
+
+        record = "identifier: UNMAPPED_0851\npreferred_term: example\nhistory:\n  mim_id: MIM:0000999\n"
+        self.assertEqual(_display_identity("MediaIngredientMech", "example.yaml", record),
+                         ("UNMAPPED_0851", "example"))
 
     def test_dufmech_card_omits_redundant_worklist_paragraph(self):
         html = (ROOT / "mechs.md").read_text(encoding="utf-8")

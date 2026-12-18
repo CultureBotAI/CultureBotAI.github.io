@@ -34,6 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--only")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "_fleet/reviews/refresh-20261109")
     args = parser.parse_args()
     roots.MECHS_ROOT = str(args.snapshot / "mechs")
     os.environ["MECHS_ROOT"] = roots.MECHS_ROOT
@@ -151,7 +152,7 @@ def main():
             "distinct_top_level_reference_ids": len(references - {None}),
         }
         print(name, json.dumps(output[name], sort_keys=True), flush=True)
-    out_dir = ROOT / "_fleet/reviews/refresh-20261109"
+    out_dir = args.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     destination = out_dir / ("secondary-" + (args.only or "fleet") + ".json")
     destination.write_text(json.dumps(output, indent=2) + "\n")

@@ -1,0 +1,168 @@
+{
+  "mech": "NaturalProductMech",
+  "baseline": "bb763332f46c3d041b4481ad2ec642a3ea4475a3",
+  "revision": "fb633bbe28a4a74e2916a8fb9cf572b98505312b",
+  "changed_published_paths": [],
+  "baseline_pages_tree": "8bbaa9576f217acdd6493f8561f1169ed5402c7d",
+  "current_pages_tree": "8bbaa9576f217acdd6493f8561f1169ed5402c7d",
+  "baseline_evidence": "_fleet/reviews/site-features-20261119/group-b/evidence.json",
+  "resources": {
+    "https://culturebotai.github.io/NaturalProductMech/pages/browse.html": {
+      "path": "pages/browse.html",
+      "git_blob": "bb3f81cb9a91da617e7aec1bb5e0f03e6afba107",
+      "bytes": 1645532
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html": {
+      "path": "pages/alkaloids/anisomycin.html",
+      "git_blob": "da6ef2052cf029c9a2b9b0eaca167625a51e5439",
+      "bytes": 10307
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/rebeccamycin.html": {
+      "path": "pages/alkaloids/rebeccamycin.html",
+      "git_blob": "d64cca8e7df36d4e2ea7f78ca92e05c300cf79d1",
+      "bytes": 57429
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/staurosporine-2.html": {
+      "path": "pages/alkaloids/staurosporine-2.html",
+      "git_blob": "574d7b2cb5c7f6e7c0c06cd5d9ffc96957861e00",
+      "bytes": 77494
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html": {
+      "path": "pages/chemical-map.html",
+      "git_blob": "08d1b2524b68fbc3b245f99cd87eecefdebabbf5",
+      "bytes": 6261
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/index.html": {
+      "path": "pages/index.html",
+      "git_blob": "3f7334f773a20817326cf31bc3fee94e3edb85aa",
+      "bytes": 7588
+    },
+    "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html": {
+      "path": "pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html",
+      "git_blob": "442ca264a9e1cc6da2faa690aba7ccaa8ab02d75",
+      "bytes": 9772
+    }
+  },
+  "features": {
+    "search": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "prior_evidence": "actions (query:, facet:, sort:, cold_url, reload_state, reset)"
+    },
+    "facets": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "prior_evidence": "actions (query:, facet:, sort:, cold_url, reload_state, reset)"
+    },
+    "result_counts": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "prior_evidence": "actions (query:, facet:, sort:, cold_url, reload_state, reset)"
+    },
+    "sorting": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "prior_evidence": "actions (query:, facet:, sort:, cold_url, reload_state, reset)"
+    },
+    "shareable_state": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "prior_evidence": "actions (query:, facet:, sort:, cold_url, reload_state, reset)"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/browse.html']"
+    },
+    "record_pages": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html']"
+    },
+    "term_links": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/rebeccamycin.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/rebeccamycin.html']"
+    },
+    "evidence": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html']"
+    },
+    "review_status": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html']"
+    },
+    "curation_history": {
+      "status": "missing",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/staurosporine-2.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/staurosporine-2.html']"
+    },
+    "source_link": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html']"
+    },
+    "domain_view": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html']"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html']"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/index.html']"
+    },
+    "category_browse": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/index.html']"
+    },
+    "suite_nav": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/index.html']"
+    },
+    "downloads": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "bulk + pages[*].links (linked exports, distinct from probe URLs)"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/index.html']"
+    },
+    "license": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "licenses + pages[*].body / footer"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "pages['https://culturebotai.github.io/NaturalProductMech/pages/index.html']"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+      "prior_evidence": "pages[*].after_theme_toggle / theme / resized_390 / fresh_390"
+    },
+    "responsive": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html",
+      "prior_evidence": "pages[*].after_theme_toggle / theme / resized_390 / fresh_390"
+    },
+    "load_failure": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html",
+      "prior_evidence": "failure_cases[*].aborted / failed / recovered"
+    }
+  }
+}

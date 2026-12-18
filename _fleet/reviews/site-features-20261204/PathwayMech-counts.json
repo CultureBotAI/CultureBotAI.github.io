@@ -1,0 +1,29 @@
+{
+  "landing": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+  "download_counts": {
+    "https://culturebotai.github.io/PathwayMech/pages/pathway_index.json": {
+      "rows": 285,
+      "unique_ids": 285
+    },
+    "https://culturebotai.github.io/PathwayMech/pages/downloads/manifest.json": {
+      "nodes.tsv": 5491,
+      "edges.tsv": 14871
+    }
+  },
+  "tiles": [
+    "Pathway records\n285",
+    "Taxa represented\n106",
+    "Mechanistic edges\n14,871",
+    "Distinct references\n5,948"
+  ],
+  "search": {
+    "term": "trehalose",
+    "counts": [
+      "3 of 285 pathways match"
+    ]
+  },
+  "mech": "PathwayMech",
+  "revision": "042226f2b11c1442665c11e9089bb985acff9a61",
+  "deployment": 8246624487,
+  "checked_at_utc": "Sat, 05 Dec 2026 07:44:35 GMT"
+}

@@ -1,0 +1,1135 @@
+{
+  "mech": "MediaIngredientMech",
+  "revision": "865c13d8e6be03144d555babcc4e916ba98eef68",
+  "deployment_id": 8303363419,
+  "began_utc": "2026-12-05T07:47:39.087650+00:00",
+  "completed_utc": "2026-12-05T07:51:45.029086+00:00",
+  "deployment_after": {
+    "id": 8303363419,
+    "sha": "865c13d8e6be03144d555babcc4e916ba98eef68",
+    "created_at": "2026-12-05T03:39:23Z",
+    "state": "success",
+    "status_created_at": "2026-12-05T03:40:55Z",
+    "http_status": 200,
+    "last_modified": "Sat, 05 Dec 2026 03:40:48 GMT",
+    "header_date": "Sat, 05 Dec 2026 07:51:45 GMT"
+  },
+  "separate_postflight": true,
+  "raw_sha256": "129d7bb51707324131e816cb336c9f98d5e74260398e55665a33dccc02cac433",
+  "baseline_capture": "_fleet/reviews/site-features-20261119/group-b/mediaingredientmech.json.gz",
+  "routes": {
+    "https://culturebotai.github.io/MediaIngredientMech/": {
+      "text_indicators": [
+        "data_license",
+        "code_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 1367,
+      "body_sha256": "126458cc69c0c2139052eb990aca62acae298ea9e039d0e319b174ecb0f8161c",
+      "body_without_footer_sha256": "3682e6b140741221584fcd2f52fcf1fbf450378307462618197548100c654a16",
+      "rendered_links_sha256": "563fd66597550eafe6852d501a348dd84a18e884e5f69f026adb96bacc2ddf2f",
+      "observed_links": 25,
+      "suite_links": 2,
+      "visible_rows": 0,
+      "unique_record_links": 2,
+      "counts": [
+        [
+          "2,956"
+        ],
+        [
+          "2,956"
+        ],
+        [
+          "2,611"
+        ],
+        [
+          "2,611"
+        ],
+        [
+          "88"
+        ],
+        [
+          "88"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(220, 208, 243)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 1,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/browser.html": {
+      "text_indicators": [
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 646198,
+      "body_sha256": "b4c46d25d800ece8d315da0f0684020d4f5e0bb7c81ab122f5bd7111da95907e",
+      "body_without_footer_sha256": "2974344047c61f65fb1a6b03366655f923380a84bec8bf03d9df8d2dd2a039eb",
+      "rendered_links_sha256": "e052c327e95e990e58de3a9941c5237662db9791c7c771dfb4e3f4c3f1e50cb9",
+      "observed_links": 307,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 2958,
+      "counts": [
+        [
+          "2956",
+          "2611",
+          "262",
+          "2956"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 1,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/index.html": {
+      "text_indicators": [
+        "data_license"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 103750,
+      "body_sha256": "34421d90b62ccfc8a5069e3b0224724847c1836f4f0992bc5610f1491b135924",
+      "body_without_footer_sha256": "6f8129016fa620e1fa0c29e2139e3daf7d8984075c0d8229f2c4d21e30857e2a",
+      "rendered_links_sha256": "dcffb3ca76176fd86b4b66eebf25bd36099252aa10b5f5bbf61b6c434d41e381",
+      "observed_links": 304,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 2969,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html": {
+      "text_indicators": [
+        "curation_history",
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 1,
+        "resolver": 3,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 8147,
+      "body_sha256": "772b205198074d3105caaa76ae84b4c1613f158f631e2763ea37bb7260eb6718",
+      "body_without_footer_sha256": "bc4c138d2a493055fd87895c53340ec943e02aa787638ee22b9295169592d6a8",
+      "rendered_links_sha256": "d8c59100c1304561c90aa7f85a1f17cacc02065640c72ff4f8f43df70f9c9434",
+      "observed_links": 22,
+      "suite_links": 1,
+      "visible_rows": 43,
+      "unique_record_links": 2,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html": {
+      "text_indicators": [
+        "curation_history",
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 1,
+        "resolver": 4,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 1
+      },
+      "sibling_record_examples": [
+        "https://culturebotai.github.io/CultureMech/pages/normalized/002799.html"
+      ],
+      "http": 200,
+      "body_length": 7723,
+      "body_sha256": "efc3eab0d3514a0cb90bd5f8255e513381e67d889f8c660291e262d005ca51a0",
+      "body_without_footer_sha256": "56d6def919b32579e012b5ea12ba78753aee7e967ead8391349446f34652c9b4",
+      "rendered_links_sha256": "de650d66b2b76e1ace32684e84fcd34f2f85f47c077f40f18aea4631db9792d0",
+      "observed_links": 22,
+      "suite_links": 1,
+      "visible_rows": 14,
+      "unique_record_links": 3,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Glucose_2.html": {
+      "text_indicators": [
+        "curation_history",
+        "attribution",
+        "data_license",
+        "code_license",
+        "source_file"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 1,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 6014,
+      "body_sha256": "bdec9dfcd1c9715c256ab2ae9c71fe41e4625b02b6d4ab5bdcfbaa848b2d6f5a",
+      "body_without_footer_sha256": "ee4bf276ae0966186a97db2016502606b9edc7758661027357ab16069f19ad6d",
+      "rendered_links_sha256": "6e161926dc0ccc47f534d0b6e9a9d4968d2e19c009b070fe08c63ae2621c3eb7",
+      "observed_links": 18,
+      "suite_links": 1,
+      "visible_rows": 23,
+      "unique_record_links": 2,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html": {
+      "text_indicators": [],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 1619,
+      "body_sha256": "b4140b987e57beeca865772cc961fa7875a245961d4078e711476f498efc0564",
+      "body_without_footer_sha256": "b4140b987e57beeca865772cc961fa7875a245961d4078e711476f498efc0564",
+      "rendered_links_sha256": "a4fae863aa252d30394a6c0f67a6340117787e607ae808e6dedcb154c3852784",
+      "observed_links": 10,
+      "suite_links": 1,
+      "visible_rows": 2337,
+      "unique_record_links": 1,
+      "counts": [
+        [
+          "2,337"
+        ]
+      ],
+      "svg": 1,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 1,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/schema/index.html": {
+      "text_indicators": [
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 262,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 3824,
+      "body_sha256": "b55d4018dc51ea8096c367d5d67a600c00d56596dd85207832bff86bbe965500",
+      "body_without_footer_sha256": "b55d4018dc51ea8096c367d5d67a600c00d56596dd85207832bff86bbe965500",
+      "rendered_links_sha256": "2caf36cd4eb3fb7a9772300ca71d520526a2a921a07e48445f3fc93ff7205c23",
+      "observed_links": 265,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": false,
+        "links_by_type": false,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/text_map.html": {
+      "text_indicators": [],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 0,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 963,
+      "body_sha256": "3288b2b6d7c7c89cf75f11519ef20048892fd01a6f5fdf16506a2828c50031df",
+      "body_without_footer_sha256": "3288b2b6d7c7c89cf75f11519ef20048892fd01a6f5fdf16506a2828c50031df",
+      "rendered_links_sha256": "a4fae863aa252d30394a6c0f67a6340117787e607ae808e6dedcb154c3852784",
+      "observed_links": 10,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 1,
+      "counts": [
+        [
+          "2872",
+          "2872"
+        ]
+      ],
+      "svg": 0,
+      "canvas": 1,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(18, 15, 27)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": true,
+        "body_without_footer_sha256": true,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/schema/classes-IngredientRecord.html": {
+      "text_indicators": [
+        "curation_history",
+        "review_status",
+        "attribution"
+      ],
+      "links_by_type": {
+        "citation": 0,
+        "resolver": 2,
+        "record_yaml": 0,
+        "schema": 1,
+        "category": 0,
+        "other_mech_records": 0
+      },
+      "sibling_record_examples": [],
+      "http": 200,
+      "body_length": 12500,
+      "body_sha256": "3c8ff94458354fcc964a1982cfc04e739a78aac994b98a9d4912bfeeb206e80c",
+      "body_without_footer_sha256": "3c8ff94458354fcc964a1982cfc04e739a78aac994b98a9d4912bfeeb206e80c",
+      "rendered_links_sha256": "4c50e76531a8a8272f1703c6f9550e8916265a86440c96061826d362e8555280",
+      "observed_links": 6,
+      "suite_links": 1,
+      "visible_rows": 0,
+      "unique_record_links": 0,
+      "counts": [],
+      "svg": 0,
+      "canvas": 0,
+      "theme": "dark",
+      "dark_choice": "dark",
+      "background": "rgb(20, 18, 28)",
+      "resized_width": 390,
+      "fresh_width": 390,
+      "data_requests": 0,
+      "baseline_comparison": {
+        "body_sha256": false,
+        "body_without_footer_sha256": false,
+        "rendered_links_sha256": true,
+        "links_by_type": true,
+        "text_indicators": true
+      }
+    }
+  },
+  "actions": {
+    "initial": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "leading_rows_sha256": "e3e569aeeebbef5408b6e227ad0994ebd3df9883637e0cedaffd91e4d3b73242"
+    },
+    "query:UNMAPPED_0196": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=UNMAPPED_0196",
+      "leading_rows_sha256": "726f8d64c9dceef5bb04e55f4ff75eadc3d9d744c235b116a76f65aeb2d59349"
+    },
+    "query:table salt": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=table+salt",
+      "leading_rows_sha256": "aa5a7e706dc0ef0a21c72842ca035b210d3137657b1b547dd7799602d843a747"
+    },
+    "query:CHEBI:63895": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2"
+        ],
+        [
+          "2",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=CHEBI%3A63895",
+      "leading_rows_sha256": "ed3d1933a05f50dff4c42338e04630147ec7cec8aefa76e4cf2cff70cec0185b"
+    },
+    "query:no-such-record-nov19-feature-audit": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=no-such-record-nov19-feature-audit",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "clear_query": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "leading_rows_sha256": "e3e569aeeebbef5408b6e227ad0994ebd3df9883637e0cedaffd91e4d3b73242"
+    },
+    "sort:": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "leading_rows_sha256": "e3e569aeeebbef5408b6e227ad0994ebd3df9883637e0cedaffd91e4d3b73242"
+    },
+    "sort:name-asc": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=name-asc",
+      "leading_rows_sha256": "8d921519793a4880f6cfee1ad8393488a19aba138dcd2b5abd502b634d0dd6f4"
+    },
+    "sort:name-desc": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=name-desc",
+      "leading_rows_sha256": "641980560386484d68e234feb2aee2775f2a6e743a7f53fadeaaec74327915e2"
+    },
+    "sort:media-desc": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=media-desc",
+      "leading_rows_sha256": "b5b1a3d39553382d6a6f0d937538722ac42d2096df4a8b597847bfe859672604"
+    },
+    "sort:occurrences-desc": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=occurrences-desc",
+      "leading_rows_sha256": "e9086102b7c439ce83a00b409b18a911c4c7ff47cd0d40a322795ad49c6b201d"
+    },
+    "sort:synonyms-desc": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc",
+      "leading_rows_sha256": "b54ce518068c896e14292651c52a425c23a5e9f1a2c400326492c5ec06d26f91"
+    },
+    "facet:#filter-status": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc&status=AMBIGUOUS",
+      "leading_rows_sha256": "a3d1d5204fc17ca7bc86ede753d84503da18ec544d996884a7cc2b367fff6f42"
+    },
+    "facet:#filter-source": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc&status=AMBIGUOUS&source=__missing__",
+      "leading_rows_sha256": "a3d1d5204fc17ca7bc86ede753d84503da18ec544d996884a7cc2b367fff6f42"
+    },
+    "facet:#filter-quality": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc&status=AMBIGUOUS&source=__missing__&quality=__missing__",
+      "leading_rows_sha256": "a3d1d5204fc17ca7bc86ede753d84503da18ec544d996884a7cc2b367fff6f42"
+    },
+    "combined_query": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc&status=AMBIGUOUS&source=__missing__&quality=__missing__&q=CHEBI%3A63895",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reload_state": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc&status=AMBIGUOUS&source=__missing__&quality=__missing__&q=CHEBI%3A63895",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "cold_url": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=synonyms-desc&status=AMBIGUOUS&source=__missing__&quality=__missing__&q=CHEBI%3A63895",
+      "leading_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reset": {
+      "counts": [
+        [
+          "2956"
+        ],
+        [
+          "2611"
+        ],
+        [
+          "262"
+        ],
+        [
+          "2956"
+        ],
+        [
+          "2956",
+          "2956"
+        ]
+      ],
+      "visible_rows": 0,
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "leading_rows_sha256": "e3e569aeeebbef5408b6e227ad0994ebd3df9883637e0cedaffd91e4d3b73242"
+    }
+  },
+  "failures": {
+    "https://culturebotai.github.io/MediaIngredientMech/browser.html": {
+      "blocked": 1,
+      "failed": {
+        "counts": [],
+        "message_indicators": [
+          "unavailable",
+          "retry"
+        ]
+      },
+      "recovered": {
+        "counts": [
+          [
+            "2956",
+            "2611",
+            "262",
+            "2956"
+          ],
+          [
+            "2956"
+          ],
+          [
+            "2956"
+          ],
+          [
+            "2611"
+          ],
+          [
+            "2611"
+          ],
+          [
+            "262"
+          ],
+          [
+            "262"
+          ],
+          [
+            "2956"
+          ],
+          [
+            "2956"
+          ],
+          [
+            "2956",
+            "2956"
+          ]
+        ],
+        "message_indicators": []
+      }
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html": {
+      "blocked": 1,
+      "failed": {
+        "counts": [],
+        "message_indicators": [
+          "retry"
+        ]
+      },
+      "recovered": {
+        "counts": [
+          [
+            "2,337"
+          ]
+        ],
+        "message_indicators": []
+      }
+    }
+  },
+  "downloads": {
+    "https://culturebotai.github.io/MediaIngredientMech/all_ingredients.json": {
+      "http_status": 404,
+      "bytes": 4899,
+      "sha256": "5abcdeedf0f1edefac2e2be441d9369702c81ddcf55c88c0e2e56c655572184e"
+    },
+    "https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json": {
+      "http_status": 200,
+      "bytes": 3308667,
+      "sha256": "310148eb64305b4f0cef7aab476508ac86d21aa51bb6b75367e3c4dca68933d7"
+    }
+  },
+  "source_inventory": {},
+  "license_files": [
+    "LICENSE",
+    "LICENSE-CODE",
+    "LICENSE-DATA"
+  ],
+  "features": {
+    "search": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "actions"
+    },
+    "facets": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "actions"
+    },
+    "result_counts": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "actions"
+    },
+    "sorting": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "actions"
+    },
+    "shareable_state": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "actions"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/index.html",
+      "observations": "downloads"
+    },
+    "record_pages": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html",
+      "observations": "route"
+    },
+    "term_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html",
+      "observations": "route"
+    },
+    "evidence": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html",
+      "observations": "route"
+    },
+    "review_status": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Glucose_2.html",
+      "observations": "route"
+    },
+    "curation_history": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html",
+      "observations": "route"
+    },
+    "source_link": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html",
+      "observations": "route"
+    },
+    "domain_view": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html",
+      "observations": "route"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html",
+      "observations": "route"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/",
+      "observations": "route"
+    },
+    "category_browse": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/index.html",
+      "observations": "route"
+    },
+    "suite_nav": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/",
+      "observations": "route"
+    },
+    "downloads": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/",
+      "observations": "downloads"
+    },
+    "schema_docs": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/schema/index.html",
+      "observations": "route"
+    },
+    "license": {
+      "status": "partial",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/",
+      "observations": "route"
+    },
+    "build_provenance": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/records/index.html",
+      "observations": "route"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/",
+      "observations": "routes"
+    },
+    "responsive": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "routes"
+    },
+    "load_failure": {
+      "status": "present",
+      "primary_route": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "observations": "failures"
+    }
+  }
+}

@@ -9,7 +9,7 @@ permalink: /culturemech/
 
 ## Overview
 
-**CultureMech** is an autonomous knowledge factory for microbial culture media, combining ontology grounding, validation, provenance, and recipe deduplication with human oversight. Its current repository holds **15,915 normalized records** and **6,325 merged canonical media**. Normalized records preserve each source's formulation; merged records provide the deduplicated view. [Repository snapshot](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/README.md#corpus-snapshot).
+**CultureMech** is an autonomous knowledge factory for microbial culture media, combining ontology grounding, validation, provenance, and recipe deduplication with human oversight. Its current repository holds **15,915 normalized records** and **6,325 merged canonical media**. Normalized records preserve each source's formulation; merged records provide the deduplicated view. [Repository snapshot](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/README.md#corpus-snapshot).
 
 ## Explore the Published Site
 
@@ -18,19 +18,19 @@ permalink: /culturemech/
 - **[Direct media map](https://culturebotai.github.io/CultureMech/app/umap.html#umap-direct)** — explore the medium nodes' own KG-Microbe embeddings.
 - **[Graph layout](https://culturebotai.github.io/CultureMech/app/umap_graph.html)** — another view of media similarity.
 
-Counts were checked on November 11, 2026 against the repository's generated corpus inventory. The landing page now distinguishes 15,915 normalized records from 6,325 merged records.
+Counts were checked on December 11, 2026 (UTC) against the repository's generated corpus inventory. The landing page now distinguishes 15,915 normalized records from 6,325 merged records.
 
 ## Recent Additions
 
-Five most recently added merged canonical media in the pinned repository snapshot ([`2c9ac2a`](https://github.com/CultureBotAI/CultureMech/tree/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8)):
+Five most recently added merged canonical media in the pinned repository snapshot ([`13c710d`](https://github.com/CultureBotAI/CultureMech/tree/13c710defa9eddf17dab531f40b915e449f68663)):
 
-1. **[AMMONIA OXIDIZING BACTERIA MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/data/merge_yaml/merged/ammonia_oxidizing_bacteria_medium.yaml)** (`CultureMech:015918`, added 2026-10-22)
-2. **[AUTOTROPHIC NITROBACTER MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/data/merge_yaml/merged/autotrophic_nitrobacter_medium_jcm_1503.yaml)** (`CultureMech:015920`, added 2026-10-22)
-3. **[BAP+ MEDIUM FOR FRANKIA](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/data/merge_yaml/merged/bap_medium_for_frankia_jcm_1492.yaml)** (`CultureMech:015919`, added 2026-10-22)
-4. **[METHANOCORPUSCULUM AGGREGANS MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/data/merge_yaml/merged/methanocorpusculum_aggregans_medium_jcm_1422.yaml)** (`CultureMech:015916`, added 2026-10-22)
-5. **[MODIFIED UREAPLASMA MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/data/merge_yaml/merged/modified_ureaplasma_medium.yaml)** (`CultureMech:015917`, added 2026-10-22)
+1. **[AMMONIA OXIDIZING BACTERIA MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/ammonia_oxidizing_bacteria_medium.yaml)** (`CultureMech:015918`, added 2026-10-22)
+2. **[AUTOTROPHIC NITROBACTER MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/autotrophic_nitrobacter_medium_jcm_1503.yaml)** (`CultureMech:015920`, added 2026-10-22)
+3. **[BAP+ MEDIUM FOR FRANKIA](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/bap_medium_for_frankia_jcm_1492.yaml)** (`CultureMech:015919`, added 2026-10-22)
+4. **[METHANOCORPUSCULUM AGGREGANS MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/methanocorpusculum_aggregans_medium_jcm_1422.yaml)** (`CultureMech:015916`, added 2026-10-22)
+5. **[MODIFIED UREAPLASMA MEDIUM](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/merge_yaml/merged/modified_ureaplasma_medium.yaml)** (`CultureMech:015917`, added 2026-10-22)
 
-See all sixteen Mechs' recent additions on the [X-Mech Suite overview](/mechs/#recent-additions).
+Browse [recent additions across the corpus catalogues](/mechs/#recent-additions).
 
 ## Data Architecture
 
@@ -41,17 +41,17 @@ See all sixteen Mechs' recent additions on the [X-Mech Suite overview](/mechs/#r
 | Normalized records | `data/normalized_yaml/` | Authoritative source-specific curation and browser input |
 | Merged records | `data/merge_yaml/merged/` | Reproducible deduplicated media |
 
-Source imports include MediaDive/DSMZ, TogoMedium, KOMODO, and collection-specific recipes. The normalized inventory contains 14,333 bacterial, 747 archaeal, 254 algal, 126 fungal, and 455 specialized records. These categories sum to the normalized total, not the canonical total. [Data layers](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/docs/DATA_LAYERS.md).
+Source imports include MediaDive/DSMZ, TogoMedium, KOMODO, and collection-specific recipes. The normalized inventory contains 14,333 bacterial, 747 archaeal, 254 algal, 126 fungal, and 455 specialized records. These categories sum to the normalized total, not the canonical total. [Data layers](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/docs/DATA_LAYERS.md).
 
 ## Curation and Validation
 
 Records carry ingredient amounts, ontology identifiers and labels, source references, and curation history. The LinkML schema separates composition type, nutritional class, and functional role while retaining the compatibility `medium_type` field. Validation checks schema shape, stricter record invariants, and recipe identifiers.
 
-[MediaIngredientMech](/mediaingredientmech/) supplies ingredient identity and mapping artifacts. CultureMech retains recipe-specific composition and provenance. These structured outputs support downstream knowledge-graph integration, comparative media analysis, and cultivation research. [Schema](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/src/culturemech/schema/culturemech.yaml) · [Curation guide](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/docs/CONTRIBUTING.md).
+[MediaIngredientMech](/mediaingredientmech/) supplies ingredient identity and mapping artifacts. CultureMech retains recipe-specific composition and provenance. These structured outputs support downstream knowledge-graph integration, comparative media analysis, and cultivation research. [Schema](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/src/culturemech/schema/culturemech.yaml) · [Curation guide](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/docs/CONTRIBUTING.md).
 
 ## Example: A Tracked Recipe
 
-The repository's [LB medium record](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/data/normalized_yaml/bacterial/lb_medium.yaml) has the stable identifier `CultureMech:008037` and preserves its TogoMedium/NBRC source. Its sodium-chloride ingredient illustrates the actual nested record format:
+The repository's [LB medium record](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/data/normalized_yaml/bacterial/lb_medium.yaml) has the stable identifier `CultureMech:008037` and preserves its TogoMedium/NBRC source. Its sodium-chloride ingredient illustrates the actual nested record format:
 
 ```yaml
 preferred_term: NaCl
@@ -87,20 +87,20 @@ just gen-media-pages
 just serve-browser
 ```
 
-For one recipe, use `just gen-page data/normalized_yaml/bacterial/lb_medium.yaml`; the result is written under `pages/single/`. See the [current quick start](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/docs/QUICK_START.md) for the full workflow.
+For one recipe, use `just gen-page data/normalized_yaml/bacterial/lb_medium.yaml`; the result is written under `pages/single/`. See the [current quick start](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/docs/QUICK_START.md) for the full workflow.
 
 ## Repository & Documentation
 
 - **[Repository](https://github.com/CultureBotAI/CultureMech)** and **[published site](https://culturebotai.github.io/CultureMech/)**
-- **[Recipe identifier lifecycle](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/docs/RECIPE_ID_LIFECYCLE.md)**
-- **[Citation metadata](https://github.com/CultureBotAI/CultureMech/blob/2c9ac2a14cc1fb0808529225b378b5ce8b24f2b8/CITATION.cff)**
+- **[Recipe identifier lifecycle](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/docs/RECIPE_ID_LIFECYCLE.md)**
+- **[Citation metadata](https://github.com/CultureBotAI/CultureMech/blob/13c710defa9eddf17dab531f40b915e449f68663/CITATION.cff)**
 - **Licensing policy:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for data; [BSD-3-Clause](https://opensource.org/license/bsd-3-clause) for code. Redistributed source material retains its applicable terms.
 
 ---
 
 ## Related Tools
 
-- **[X-Mech Suite overview](/mechs/)** - All sixteen Mechs, their shared vocabulary and cross-references, and the culturebotai-claw orchestrator
+- **[X-Mech directory](/mechs/)** - Browse the public projects, their shared vocabularies and links between records.
 - **[HabitatMech](https://culturebotai.github.io/HabitatMech/)** - Habitats harmonized from GOLD, BacDive, PREGO and Madin et al. into ontology-grounded records
 - **[CommunityMech](/communitymech/)** - Microbial community interaction modeling
 - **[TaxonMech](https://culturebotai.github.io/TaxonMech/)** - Microbial taxa and strains grounded in NCBI Taxonomy, harmonized with GTDB, LPSN and BacDive
@@ -109,7 +109,7 @@ For one recipe, use `just gen-page data/normalized_yaml/bacterial/lb_medium.yaml
 - **[CellStructureMech](https://culturebotai.github.io/CellStructureMech/)** - Microbial cell structures, between the trait and protein layers
 - **[ProteinTraitsMech](https://culturebotai.github.io/proteintraitsmech/)** - Protein sequence, structure, and function traits
 - **[DUFMech](https://culturebotai.github.io/DUFMech/)** - Domains and protein families of unknown function, with evidence gathering and triage worklists
-- **[CofactorMech](https://culturebotai.github.io/CofactorMech/)** - Microbial enzyme cofactors, coenzymes, prosthetic groups and catalytic metal ions grounded in ChEBI
+- **[CofactorMech](https://culturebotai.github.io/CofactorMech/)** - ChEBI-grounded enzyme cofactors in microbes and non-plant eukaryotic model organisms
 - **[NaturalProductMech](https://culturebotai.github.io/NaturalProductMech/)** - Natural product structures with their producer organisms and gene clusters
 - **[AntibioticMech](https://culturebotai.github.io/AntibioticMech/)** - Antimicrobial structures harmonizing ChEBI and CARD/ARO
 - **[CMMMech](https://culturebotai.github.io/CMMMech/)** - Evidence-backed microbial extraction, transformation and recovery of critical materials

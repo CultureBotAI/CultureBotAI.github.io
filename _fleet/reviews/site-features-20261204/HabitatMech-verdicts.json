@@ -1,0 +1,249 @@
+{
+  "mech": "HabitatMech",
+  "baseline": "61edb3d0ae912e8f041378e669928051fbbd509e",
+  "revision": "cb7e16bb2ff939306cced3a618deeb3ed50cd035",
+  "changed_published_paths": [
+    "pages/term-requests.html"
+  ],
+  "baseline_pages_tree": "483eb82674abe4e7e8d59336efc5780ed82d3caf",
+  "current_pages_tree": "9f9c2005b8113453db84567c246d48a930e5ab32",
+  "baseline_evidence": "_fleet/reviews/site-features-20261119/group-a/proposals.json",
+  "resources": {
+    "https://culturebotai.github.io/HabitatMech/pages/browse.html": {
+      "path": "pages/browse.html",
+      "git_blob": "2096f31d645027423f1e46aa65c0726109ea642c",
+      "bytes": 14794
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/category/aquatic.html": {
+      "path": "pages/category/aquatic.html",
+      "git_blob": "189295ef9d0a298db7c2560dd1a1d50a2b5af90e",
+      "bytes": 112633
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html": {
+      "path": "pages/habitats/marine-sediment-envo-03000033.html",
+      "git_blob": "5d6520b683b701cb4bf198c27546d67da6ac77b1",
+      "bytes": 47083
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/index.html": {
+      "path": "pages/index.html",
+      "git_blob": "1fb847975e51f00c6039d46d650c7ec34e6ce576",
+      "bytes": 11353
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/text-map/": {
+      "path": "pages/text-map/index.html",
+      "git_blob": "8cef03cab0b363751aac6ae1ca7bdae42e1f6f2b",
+      "bytes": 8457
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/text-map-source/index.html": {
+      "path": "pages/text-map-source/index.html",
+      "git_blob": "1546459ff3cdb8d40c05576d2ed859393457e281",
+      "bytes": 1249309
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html": {
+      "path": "pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html",
+      "git_blob": "572acaf74d85d314833279210585ab91f12518dc",
+      "bytes": 18020
+    },
+    "https://culturebotai.github.io/HabitatMech/pages/category/host-associated.html": {
+      "path": "pages/category/host-associated.html",
+      "git_blob": "0845632d811d2edc8402f63f9c733b0c19a93bee",
+      "bytes": 105214
+    }
+  },
+  "features": {
+    "search": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/search:ENVO:03000033",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/search:marine sediment",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/search:water"
+      ]
+    },
+    "facets": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/facet:#browse-grounding",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/keyboard_reset"
+      ]
+    },
+    "result_counts": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/category/aquatic.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/search:water",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/search:no-such-record-nov19-audit",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/facet:#browse-grounding"
+      ]
+    },
+    "sorting": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/sort:assertions-asc",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/sort:name-asc",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/sort:name-desc",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/sort:grounding-asc"
+      ]
+    },
+    "shareable_state": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/query_before_reload",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/query_after_reload",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/facets_before_reload",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/actions/facets_after_reload"
+      ]
+    },
+    "full_catalogue": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/coverage.json#/habitat_categories",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1category~1host-associated.html"
+      ]
+    },
+    "record_pages": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html"
+      ]
+    },
+    "term_links": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html"
+      ]
+    },
+    "evidence": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html"
+      ]
+    },
+    "review_status": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html"
+      ]
+    },
+    "curation_history": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html"
+      ]
+    },
+    "source_link": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html"
+      ]
+    },
+    "domain_view": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/text-map/",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1text-map~1",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1marine-sediment-envo-03000033.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/downloads/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1text-map-source~1points.json"
+      ]
+    },
+    "cross_mech_links": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/link_checks/https:~1~1culturebotai.github.io~1TaxonMech~1browse.html?q=marine%20sediment",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/link_checks/https:~1~1culturebotai.github.io~1TraitMech~1browse.html?q=marine%20sediment"
+      ]
+    },
+    "corpus_stats": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html"
+      ]
+    },
+    "category_browse": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1browse.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1category~1aquatic.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1category~1host-associated.html"
+      ]
+    },
+    "suite_nav": {
+      "status": "present",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/link_checks/https:~1~1culturebotai.github.io~1mechs~1"
+      ]
+    },
+    "downloads": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/downloads",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/coverage.json#/habitat_categories"
+      ]
+    },
+    "schema_docs": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/link_checks/https:~1~1github.com~1CultureBotAI~1HabitatMech~1blob~1main~1src~1habitatmech~1schema~1habitatmech.yaml",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html"
+      ]
+    },
+    "license": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/text-map-source/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/licenses",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1text-map-source~1index.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html"
+      ]
+    },
+    "build_provenance": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/downloads/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1text-map-source~1manifest.json"
+      ]
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1index.html",
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1text-map-source~1index.html"
+      ]
+    },
+    "responsive": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/pages/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1habitats~1aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html"
+      ]
+    },
+    "load_failure": {
+      "status": "partial",
+      "resource": "https://culturebotai.github.io/HabitatMech/pages/category/host-associated.html",
+      "prior_evidence": [
+        "_fleet/reviews/site-features-20261119/group-a/HabitatMech/audit-3/raw.json.gz#/failures/https:~1~1culturebotai.github.io~1HabitatMech~1pages~1browse.html"
+      ]
+    }
+  }
+}
