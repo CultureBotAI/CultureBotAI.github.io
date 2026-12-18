@@ -47,8 +47,9 @@
   feature spot-check cannot redate the entire row. An entry without a published
   site cannot carry a website recheck. Adding these optional fields is a
   provenance assertion, not an automatic browser test or approval of a feature.
-  The November 19, 2026 full feature-only revalidation covers all sixteen published
-  corpus sites and moves the common feature baseline to that date; its retained
+  The November 19, 2026 feature audit set the common baseline for all sixteen
+  corpus sites. The [maintainer notes](AGENT_NOTES.md) summarize the December
+  follow-up checks. The retained
   [observations, independent reviews and arbitration](reviews/site-features-20261119/README.md)
   document that baseline. EdgeMech publishes a [release-edge sample browser](https://culturebotai.github.io/EdgeMech/)
   in its role as infrastructure. The feature matrix covers the sixteen corpus sites.
