@@ -83,7 +83,7 @@ def build(census, cap_cell=300):
         raise ValueError("Census must identify a clean source revision for every Mech")
     if {m for m in census if not m.startswith("_")} != set(ORDER):
         raise ValueError("Census members must match the measured suite")
-    prepare()
+    prepare(pins)
     paths = {m: record_paths(m) for m in ORDER}
     for mech in ORDER:
         if revision(mech, paths[mech]) != pins[mech]:

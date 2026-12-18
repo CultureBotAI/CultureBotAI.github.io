@@ -213,6 +213,32 @@ class CellProvenanceTests(unittest.TestCase):
 
 
 class FullCellIntegrationTests(unittest.TestCase):
+    def test_source_bases_require_the_scanned_commit(self):
+        for name, directory in {
+            "CultureMech": "data/merge_yaml/merged/",
+            "MediaIngredientMech": "data/ingredients/",
+        }.items():
+            with self.subTest(mech=name):
+                self.assertEqual(build_subsets.record_base(name, PIN),
+                                 f"https://github.com/CultureBotAI/{name}/blob/{PIN}/{directory}")
+                for invalid in (None, "main", PIN[:8], PIN + "+dirty"):
+                    with self.assertRaisesRegex(ValueError, "clean source pin"):
+                        build_subsets.record_base(name, invalid)
+
+    def test_saved_record_bases_match_the_census(self):
+        pins = json.loads((ROOT / "_fleet/data/prefix_census.json").read_text())["_revisions"]
+        expected = {mech: build_subsets.record_base(mech, pin) for mech, pin in pins.items()}
+        for mech, base in expected.items():
+            if base.startswith("https://github.com/"):
+                self.assertTrue(base.startswith(f"https://github.com/CultureBotAI/{mech}/blob/{pins[mech]}/"))
+        summary = json.loads((ROOT / "_fleet/data/subsets_summary.json").read_text())
+        self.assertEqual(summary["_revisions"], pins)
+        for pair in summary["edges"]:
+            path = ROOT / "assets/fleet/edges" / (pair.replace("|", "--") + ".json")
+            with self.subTest(edge=pair):
+                edge = json.loads(path.read_bytes())
+                self.assertEqual(edge["base"], {m: expected[m] for m in pair.split("|")})
+
     def test_record_lists_do_not_expand_graph_edges_or_graph_vocabulary_filters(self):
         census = {m: {"files": 1, "prefixes": {}} for m in ORDER}
         revisions = {m: PIN for m in ORDER}
@@ -273,6 +299,7 @@ class FullCellIntegrationTests(unittest.TestCase):
                 self.assertLessEqual(aggregate_only, asset["total"])
                 self.assertEqual(len(asset["records"]), min(300, asset["total"] - aggregate_only))
                 self.assertTrue(asset["base"].startswith("https://"))
+                self.assertEqual(asset["base"], build_subsets.record_base(mech, census["_revisions"][mech]))
                 for row in asset["records"]:
                     self.assertIn(len(row), (2, 3))
                     self.assertIsInstance(row[0], str)

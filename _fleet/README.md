@@ -338,19 +338,18 @@ fourteen for `build_subsets.py`, both dominated by TaxonMech's ~626k and Protein
 separates prose fields from cited ones (#254).
 
 Jekyll ignores `_fleet/` (leading underscore) and `scripts/` is excluded in `_config.yml`.
-Record links resolve to each Mech's published page where one exists (TraitMech,
+The census uses native destinations for ten projects (TraitMech,
 CellStructureMech, AntibioticMech, HabitatMech, CommunityMech, NaturalProductMech,
 TaxonMech's taxon.html route, ProteinTraitsMech hash routes, PathwayMech record
-pages) and to the record's source file on GitHub for CultureMech and
-MediaIngredientMech. DUFMech family links open its native
+pages and DUFMech). DUFMech family links open its native
 `families/PFxxxxx.html` pages, using the family's stable Pfam accession.
-Every measured family has a published page. CMMMech and AIMech have published
-a page per record since October 12, 2026; their
-record links name the pinned repository files, which match the census pins.
+Every measured family has a published page. Heatmap and shared-term links for
+CultureMech, MediaIngredientMech, CMMMech, AIMech, AssayMech and CofactorMech
+open the repository files at the census commits. This preserves the exact
+records counted even when a project's browser publishes newer content.
 NaturalProductMech's pages are committed under `pages/<class>/<slug>.html`, one per
-record, and served by its branch build (#149). CultureMech's `pages/media/` pages
-come and go with its Actions deployment (#175), so its links stay on GitHub until
-that deployment is stable (#223).
+record, and served by its branch build (#149). CultureMech's `pages/media/` links
+await verification against the merged record IDs across deployments (#223).
 CommunityMech's thirty-seven `data/isolates` records have no published page. They remain
 outside the shared-term overlaps, but the census and heatmap record lists count
 them; their cell-list links open the source file at the recorded Git revision.

@@ -21,9 +21,9 @@ from roots import CITATION, ORDER, mech_root, record_documents, record_paths, re
 
 OUT=os.path.join(REPO,"assets","fleet")
 GH="https://github.com/CultureBotAI/"; SITE="https://culturebotai.github.io/"
-# Record-link destinations used by this census. MediaIngredientMech has
-# permanent browser URLs. Its heatmap and overlap links still cite the
-# ingredient file at the scanned commit, as do the other GitHub routes below.
+# These are the census destinations, independent of which projects have
+# browsers. For the six GitHub routes, cite the exact file that was counted
+# even when a newer page is available (including AIMech and CMMMech).
 SITE_BASE={
  # One committed page per record, pages/<class>/<slug>.html mirroring
  # data/natural_products/<class>/<slug>.yaml, served by the branch build (#149).
@@ -34,8 +34,8 @@ SITE_BASE={
  "CellStructureMech": SITE+"CellStructureMech/pages/structures/",
  "ProteinTraitsMech": SITE+"proteintraitsmech/browse.html#record=",
  "AntibioticMech": SITE+"AntibioticMech/pages/",
- "MediaIngredientMech": GH+"MediaIngredientMech/blob/main/data/ingredients/",
- "CultureMech": GH+"CultureMech/blob/main/data/merge_yaml/merged/",
+ "MediaIngredientMech": GH+"MediaIngredientMech/blob/{revision}/data/ingredients/",
+ "CultureMech": GH+"CultureMech/blob/{revision}/data/merge_yaml/merged/",
  # Every taxon renders at taxon.html?id=<identifier>; the files under
  # pages/taxa/ are redirects kept for old URLs.
  "TaxonMech": SITE+"TaxonMech/pages/taxon.html?id=",
@@ -43,11 +43,22 @@ SITE_BASE={
  # DUF's seed records identify Pfam families; this is the family browser,
  # while the card and audit link the exact DUF worklist snapshot.
  "DUFMech": SITE+"DUFMech/families/",
- "CMMMech": GH+"CMMMech/blob/main/data/records/",
- "AIMech": GH+"AIMech/blob/main/data/",
- "CofactorMech": GH+"CofactorMech/blob/main/data/cofactors/",
- "AssayMech": GH+"AssayMech/blob/main/data/assays/",
+ "CMMMech": GH+"CMMMech/blob/{revision}/data/records/",
+ "AIMech": GH+"AIMech/blob/{revision}/data/",
+ "CofactorMech": GH+"CofactorMech/blob/{revision}/data/cofactors/",
+ "AssayMech": GH+"AssayMech/blob/{revision}/data/assays/",
 }
+BLOB_MECHS = frozenset(name for name, base in SITE_BASE.items() if base.startswith(GH))
+
+
+def record_base(name, pin):
+    base = SITE_BASE[name]
+    if name not in BLOB_MECHS:
+        return base
+    if not re.fullmatch(r"[0-9a-f]{40}", pin or "") or "/blob/{revision}/" not in base:
+        raise ValueError(f"{name}: a clean source pin is required for GitHub record links")
+    return base.format(revision=pin)
+
 # Filled by prepare(). mech_root() touches the filesystem and exits on a
 # missing checkout, so resolving these at import made the module unimportable
 # and its prefix list unreadable without a scan (#97).
@@ -184,27 +195,17 @@ hab_by_suffix=collections.defaultdict(list)
 hab_collisions=[]
 
 
-def prepare():
+def prepare(revisions=None):
     """Resolve the checkouts and index HabitatMech's pages.
 
     Everything here reads the filesystem, which is why it is not at import.
     """
-    MECHS.update({name: dict(root=mech_root(name), base=SITE_BASE[name]) for name in ORDER})
+    if revisions is None:
+        revisions = {name: revision(name) for name in ORDER if name in BLOB_MECHS}
+    MECHS.update({name: dict(root=mech_root(name), base=record_base(name, revisions.get(name)))
+                  for name in ORDER})
     if "TraitMech" in ORDER:
         aggregate_only.prepare(MECHS["TraitMech"]["root"], record_documents("TraitMech"), record_identity)
-    # Every record link names the scanned commit, so it matches the census pin
-    # even where the Mech's website serves a later revision.
-    for name, directory in (
-        ("CMMMech", "data/records/"),
-        ("AIMech", "data/"),
-        ("CofactorMech", "data/cofactors/"),
-        ("AssayMech", "data/assays/"),
-    ):
-        if name not in MECHS:
-            continue
-        pin = revision(name)
-        if pin and re.fullmatch(r"[0-9a-f]{40}", pin):
-            MECHS[name]["base"] = GH+name+"/blob/"+pin+"/"+directory
     hab_pages.update(os.path.basename(f)[:-5]
                      for f in glob.glob(os.path.join(mech_root("HabitatMech"),"pages","habitats","*.html")))
     if not hab_pages:
@@ -343,11 +344,11 @@ def scan(m, keep=None, cap_cell=300, keep_prefixes=()):
     print(m,"files",nfiles,"unlinked",nolink,"terms",len(terms),flush=True)
     return dict(terms=terms,cells=cells,votes=votes,own=own)
 def main():
-    prepare()
     strict.clear()
     # Recorded like the census's, so a test can check both passes read the same
     # commits (#126); taken before the scans and checked after (#122).
     revisions={m: revision(m) for m in ORDER}
+    prepare(revisions)
     idx={}
     # ProteinTraitsMech and TaxonMech are the two largest corpora, so each keeps
     # only terms another Mech also cites; overlaps need nothing else. The

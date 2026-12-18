@@ -1703,13 +1703,15 @@ class SubsetDeterminismTests(unittest.TestCase):
         pages = root / "HabitatMech/pages/habitats"
         pages.mkdir(parents=True)
         (pages / "record-habitatmech-0001.html").write_text("<html></html>")
-        # The aggregate-only policy uses local history to recognize an older
-        # TraitMech snapshot. Give this fixture its own pre-cohort commit.
-        trait = root / "TraitMech"
-        subprocess.run(["git", "init", "-q"], cwd=trait, check=True)
-        subprocess.run(["git", "add", "data"], cwd=trait, check=True)
-        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test",
-                        "commit", "-qm", "Synthetic trait snapshot"], cwd=trait, check=True)
+        # TraitMech needs pre-cohort history for its aggregate-only policy.
+        # GitHub record destinations also need a real, clean source commit.
+        from build_subsets import BLOB_MECHS
+        for name in sorted(BLOB_MECHS | {"TraitMech"}):
+            repo = root / name
+            subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+            subprocess.run(["git", "add", "data"], cwd=repo, check=True)
+            subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test",
+                            "commit", "-qm", "Synthetic record snapshot"], cwd=repo, check=True)
 
     def run_once(self, fixture, out, seed):
         driver = ("import build_subsets as b, os; b.OUT=os.environ['OUT']; b.DATA=os.environ['DATA']; "
