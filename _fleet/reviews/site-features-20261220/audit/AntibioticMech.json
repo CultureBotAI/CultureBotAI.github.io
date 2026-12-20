@@ -1,0 +1,1731 @@
+{
+  "name": "AntibioticMech",
+  "site": "https://culturebotai.github.io/AntibioticMech/pages/index.html",
+  "repository": "https://github.com/CultureBotAI/AntibioticMech",
+  "started_at": "2026-12-20T08:49:55.555Z",
+  "finished_at": "2026-12-20T08:50:51.461Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+  "before": {
+    "id": 8587836275,
+    "sha": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+    "created": "2026-12-16T02:41:51Z",
+    "success": "2026-12-16T02:42:15Z",
+    "served": "Wed, 16 Dec 2026 02:42:08 GMT",
+    "request": "4E98:16625E:2835F8:2E03B0:6B2795FA"
+  },
+  "after": {
+    "id": 8587836275,
+    "sha": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+    "created": "2026-12-16T02:41:51Z",
+    "success": "2026-12-16T02:42:15Z",
+    "served": "Wed, 16 Dec 2026 02:42:08 GMT",
+    "request": "4E98:16625E:2835F8:2E03B0:6B2795FA"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and CHEBI:63684. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html#group=seeded&category=Unassigned+structural+class"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Alternative names strip segment follows both filter states. The menu offers Recorded (2788) and Not recorded (337). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html"
+    },
+    "causal_diagrams": {
+      "status": "missing",
+      "note": "The sampled compound pages show mechanism information in text or tables. No directed diagram appeared in those records.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled landing, listing, tree and record views fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (name-desc).",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the rifampicin search restored its query.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=rifampicin"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The theme setting selected on the landing page carried over to the catalogue and the sampled record.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The sampled record displays dated curation actions with the responsible curator and a description of each change.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/avibactam.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record shows its curation status separately from its source references.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/avibactam.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled page links source references alongside record evidence.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/avibactam.html"
+    },
+    "license": {
+      "status": "present",
+      "note": "Core site pages state CC BY 4.0 for data and BSD-3-Clause for code, with upstream terms retained.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links LinkML schema source but no rendered guide to its classes or slots.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "note": "The sampled pages provide a digest or upstream version details without dating the published site build.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "search": {
+      "status": "partial",
+      "note": "CHEBI:2637 and rifampicin each found one compound. Larger filtered searches show only the first 500 results.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The chemical structure map and associated text and sequence views load. The chemical map provides a view of the 3,125 compounds.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The class listings provide paginated access to the catalogue beyond the 500-result search limit.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "The sampled records link compound identifiers but also show unresolved identifiers without readable labels.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/avibactam.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site lists 3,125 compounds. Search and the map retain that total.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "The D-cycloserine record links directly to the related WP5060 pathway in PathwayMech.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/antimycobacterial/d-cycloserine.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The linked search and map downloads contain compound indexes or projections. Full details remain in individual records.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/index.html"
+    },
+    "load_failure": {
+      "status": "partial",
+      "note": "The blocked search index and chemical map show explicit failures. The sequence view can replace its warning with empty results after a query.",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "AntibioticMech — antimicrobial chemical structures",
+      "chars": 4497,
+      "links": 48,
+      "theme": "rgb(228, 222, 211)",
+      "headings": [
+        "AntibioticMech",
+        "Record browser",
+        "By antimicrobial class",
+        "Chemical & text maps",
+        "Protein sequence map (pLM)",
+        "Source, schema & downloads",
+        "Browse by class",
+        "Identity grounding",
+        "What the mechanism layer holds so far"
+      ],
+      "summary": [
+        "COMPOUND RECORDS",
+        "Browse records",
+        "Record browser",
+        "Antibacterial, antifungal, antiviral and the rest — the class a record’s activity places it in, not its structural family.",
+        "All 3125 records placed by chiral molecular fingerprint alone — no labels, mechanisms or prose in the coordinates. Search a compound and inspect its neare"
+      ],
+      "review": [
+        "REVIEWED STATUS",
+        "Browse every compound by antimicrobial class, with its grounding and curation status. Each class has an identifier and name filter.",
+        "LinkML-validated YAML under data/antibiotics/. Schema, bulk JSON exports, curation history and the seeding pipeline all live in the repository."
+      ],
+      "notices": [
+        "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: ",
+        "Most of this corpus is machine-generated and unreviewed. Identity, structure and cross-references come from ChEBI and CARD’s own data; the mechanism layer"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 2,
+        "sample": [
+          [
+            "ChEBI",
+            "https://www.ebi.ac.uk/chebi/"
+          ],
+          [
+            "METPO",
+            "https://bioportal.bioontology.org/ontologies/METPO"
+          ]
+        ]
+      },
+      "related": {
+        "count": 11,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "Schema (LinkML)",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 3,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "Schema (LinkML)",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 5,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "Schema (LinkML)",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 6,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "Schema (LinkML)",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "Browse index (JSON)",
+            "browse-index.json"
+          ],
+          [
+            "Chemical map (JSON)",
+            "data/chemical-structure-map.json"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 1,
+        "sample": [
+          [
+            "kg-microbe",
+            "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "themeAfter": "dark",
+    "controls": {
+      "fields": [
+        "q",
+        "facet-class",
+        "facet-grounding",
+        "facet-status",
+        "facet-source",
+        "facet-sort",
+        "content-aliases",
+        "content-registry",
+        "content-documents",
+        "browse-reset"
+      ],
+      "buttons": [
+        "Reset filters"
+      ]
+    },
+    "browse": {
+      "title": "Browse — AntibioticMech",
+      "chars": 2934,
+      "links": 34,
+      "theme": "dark",
+      "headings": [
+        "Browse"
+      ],
+      "summary": [
+        "3125 compound records across 7 antimicrobial classes. Download browse index (JSON).",
+        "Record content",
+        "Recorded (2788)",
+        "Not recorded (337)",
+        "Recorded (757)"
+      ],
+      "review": [
+        "GROUNDING STATUS",
+        "CURATION STATUS",
+        "REVIEWED (174)"
+      ],
+      "notices": [
+        "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 2,
+        "sample": [
+          [
+            "ChEBI",
+            "https://www.ebi.ac.uk/chebi/"
+          ],
+          [
+            "METPO",
+            "https://bioportal.bioontology.org/ontologies/METPO"
+          ]
+        ]
+      },
+      "related": {
+        "count": 10,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ],
+          [
+            "MediaIngredientMech",
+            "https://culturebotai.github.io/MediaIngredientMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 2,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 4,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 4,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ],
+          [
+            "Download browse index (JSON)",
+            "browse-index.json"
+          ],
+          [
+            "Download index (JSON)",
+            "browse-index.json"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 1,
+        "sample": [
+          [
+            "kg-microbe",
+            "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html",
+        "counts": [],
+        "strips": 0,
+        "first": "",
+        "links": 34,
+        "rows": 7
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=CHEBI%3A2637",
+        "counts": [
+          "1 of 3125 compounds match."
+        ],
+        "strips": 1,
+        "first": "Alternative names: Recorded. Drug registry identifiers: Recorded. Patent or article references: Recorded",
+        "links": 36,
+        "rows": 8
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=rifampicin",
+        "counts": [
+          "1 of 3125 compounds match."
+        ],
+        "strips": 1,
+        "first": "Alternative names: Recorded. Drug registry identifiers: Recorded. Patent or article references: Recorded",
+        "links": 36,
+        "rows": 8
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=zzzzzHubZero20261220",
+        "counts": [
+          "0 of 3125 compounds match."
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 34,
+        "rows": 7
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=rifampicin",
+        "query": "rifampicin",
+        "counts": [
+          "1 of 3125 compounds match."
+        ],
+        "strips": 1,
+        "first": "Alternative names: Recorded. Drug registry identifiers: Recorded. Patent or article references: Recorded",
+        "links": 36,
+        "rows": 8
+      }
+    },
+    "sort": {
+      "option": "name-desc",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?sort=name-desc",
+      "counts": [
+        "3125 of 3125 compounds match (first 500 shown)."
+      ],
+      "strips": 500,
+      "first": "Alternative names: Recorded. Drug registry identifiers: Not recorded. Patent or article references: Not recorded",
+      "links": 1034,
+      "rows": 507
+    },
+    "native": {
+      "option": "antibacterial",
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?sort=name-desc&class=antibacterial",
+      "counts": [
+        "1196 of 3125 compounds match (first 500 shown)."
+      ],
+      "strips": 500,
+      "first": "Alternative names: Recorded. Drug registry identifiers: Recorded. Patent or article references: Recorded",
+      "links": 1034,
+      "rows": 507
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html",
+      "counts": [],
+      "strips": 0,
+      "first": "",
+      "links": 34,
+      "rows": 7
+    },
+    "content": {
+      "field": {
+        "key": "aliases",
+        "label": "Alternative names",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (2788)"
+          ],
+          [
+            "missing",
+            "Not recorded (337)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?content-aliases=present",
+        "counts": [
+          "2788 of 3125 compounds match (first 500 shown)."
+        ],
+        "strips": 500,
+        "first": "Alternative names: Recorded. Drug registry identifiers: Not recorded. Patent or article references: Not recorded",
+        "links": 1034,
+        "rows": 507
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html?content-aliases=missing",
+        "counts": [
+          "337 of 3125 compounds match."
+        ],
+        "strips": 337,
+        "first": "Alternative names: Not recorded. Drug registry identifiers: Not recorded. Patent or article references: Not recorded",
+        "links": 708,
+        "rows": 344
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/AntibioticMech/pages/browse.html",
+        "counts": [],
+        "strips": 0,
+        "first": "",
+        "links": 34,
+        "rows": 7
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html": {
+        "title": "amikacin — AntibioticMech",
+        "chars": 27422,
+        "links": 305,
+        "theme": "dark",
+        "headings": [
+          "amikacin",
+          "Classification",
+          "Chemical structure",
+          "Also called",
+          "Cross-references",
+          "Drug registries",
+          "Patents and articles",
+          "Activity roles",
+          "Source concepts",
+          "Molecular targets",
+          "antibiotic sensitive 16S rRNA NUCLEIC_ACID DIRECT_BINDING_TARGET",
+          "Activity spectrum",
+          "Resistance mechanisms",
+          "Curation history",
+          "Provenance"
+        ],
+        "summary": [
+          "Machine-generated and unreviewed. Identity, structure and cross-references come straight from ChEBI's and CARD's own data; no curator has signed off on th",
+          "InChI=1S/C22H43N5O13/c23-2-1-8(29)20(36)27-7-3-6(25)18(39-22-16(34)15(33)13(31)9(4-24)37-22)17(35)19(7)40-21-14(32)11(26)12(30)10(5-28)38-21/h6-19,21-22,2",
+          "Identifiers that name a drug rather than a structure. One of these can cover a parent compound, its salts and its stereoisomers, which this corpus keeps a",
+          "Every upstream concept that resolved to this record. The merge is the product: this is what shows ChEBI and CARD are describing the same structure.",
+          "UPSTREAM CONCEPTS MERGED INTO THIS RECORD"
+        ],
+        "review": [
+          "CHEBI:2637 ·resolve ·ANTIBACTERIAL ·EXACT SEEDED",
+          "Machine-generated and unreviewed. Identity, structure and cross-references come straight from ChEBI's and CARD's own data; no curator has signed off on th",
+          "ARO\tARO:0000013\tamikacin\tantibioticmech:aro-78030ec7ba\t2026-08-30"
+        ],
+        "notices": [
+          "Machine-generated and unreviewed. Identity, structure and cross-references come straight from ChEBI's and CARD's own data; no curator has signed off on th",
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 219,
+          "sample": [
+            [
+              "resolve",
+              "http://purl.obolibrary.org/obo/CHEBI_2637"
+            ],
+            [
+              "aminoglycoside antibiotic",
+              "http://purl.obolibrary.org/obo/ARO_0000016"
+            ]
+          ]
+        },
+        "related": {
+          "count": 16,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antibacterial/amikacin.yaml"
+            ],
+            [
+              "MediaIngredientMech (amikacin)",
+              "https://culturebotai.github.io/MediaIngredientMech/app.html?q=amikacin"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/?q=amikacin"
+            ],
+            [
+              "NaturalProductMech",
+              "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=amikacin"
+            ],
+            [
+              "PathwayMech",
+              "https://culturebotai.github.io/PathwayMech/pages/index.html?q=amikacin"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antibacterial/amikacin.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 25,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "Complete record (JSON.gz)",
+              "amikacin/record-95343524bd8b9a46c2cf15ba842d7b163a0657af0b8b83af023fe432efc70823.json.gz"
+            ],
+            [
+              "Page data (JSON.gz)",
+              "amikacin/activity-1-83c48881de338211cdaa0786dc9e5ae5d9b0140eb55991839719add8f815da97.json.gz"
+            ],
+            [
+              "Page data (JSON.gz)",
+              "amikacin/activity-1-83c48881de338211cdaa0786dc9e5ae5d9b0140eb55991839719add8f815da97.json.gz"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/avibactam.html": {
+        "title": "avibactam — AntibioticMech",
+        "chars": 8591,
+        "links": 54,
+        "theme": "dark",
+        "headings": [
+          "avibactam",
+          "Classification",
+          "Chemical structure",
+          "Also called",
+          "Cross-references",
+          "Drug registries",
+          "Patents and articles",
+          "Activity roles",
+          "Source concepts",
+          "Molecular targets",
+          "class D OXA beta-lactamases PROTEIN DIRECT_BINDING_TARGET",
+          "Mechanism summary",
+          "Causal graphs",
+          "Avibactam covalently carbamylates class D OXA beta-lactamases to ",
+          "Record-level evidence",
+          "Curation history"
+        ],
+        "summary": [
+          "A member of the class of azabicycloalkanes that is (2S,5R)-7-oxo-1,6-diazabicyclo[3.2.1]octane-2-carboxamide in which the amino hydrogen at position 6 is ",
+          "InChI=1S/C7H11N3O6S/c8-6(11)5-2-1-4-3-9(5)7(12)10(4)16-17(13,14)15/h4-5H,1-3H2,(H2,8,11)(H,13,14,15)/t4-,5+/m1/s1",
+          "(2S,5R)-7-oxo-6-(sulfooxy)-1,6-diazabicyclo[3.2.1]octane-2-carboxamide (EXACT_SYNONYM)— chebi",
+          "Identifiers that name a drug rather than a structure. One of these can cover a parent compound, its salts and its stereoisomers, which this corpus keeps a",
+          "Every upstream concept that resolved to this record. The merge is the product: this is what shows ChEBI and CARD are describing the same structure."
+        ],
+        "review": [
+          "CHEBI:85984 ·resolve ·ANTIBACTERIAL ·EXACT REVIEWED",
+          "CHEBI\tCHEBI:85984\tavibactam\tantibioticmech:chebi-0f55f8e408\t2026-08-30",
+          "X-ray structures of OXA-24 and OXA-48 captured covalent inhibited states and, together with kinetic analysis, explained selective, slowly reversible beta-"
+        ],
+        "notices": [
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 5,
+          "sample": [
+            [
+              "PMID:25406838",
+              "https://pubmed.ncbi.nlm.nih.gov/25406838"
+            ],
+            [
+              "PMID:25406838",
+              "https://pubmed.ncbi.nlm.nih.gov/25406838"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 11,
+          "sample": [
+            [
+              "resolve",
+              "http://purl.obolibrary.org/obo/CHEBI_85984"
+            ],
+            [
+              "CHEBI:29347",
+              "http://purl.obolibrary.org/obo/CHEBI_29347"
+            ]
+          ]
+        },
+        "related": {
+          "count": 16,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antibacterial/avibactam.yaml"
+            ],
+            [
+              "MediaIngredientMech (avibactam)",
+              "https://culturebotai.github.io/MediaIngredientMech/app.html?q=avibactam"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/?q=avibactam"
+            ],
+            [
+              "NaturalProductMech",
+              "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=avibactam"
+            ],
+            [
+              "PathwayMech",
+              "https://culturebotai.github.io/PathwayMech/pages/index.html?q=avibactam"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antibacterial/avibactam.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 4,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antibacterial/avibactam.yaml"
+            ],
+            [
+              "Download index (JSON)",
+              "../browse-index.json"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html": {
+        "title": "Chemical structure map — AntibioticMech",
+        "chars": 1982,
+        "links": 25,
+        "theme": "dark",
+        "headings": [
+          "Chemical structure map",
+          "Select a compound",
+          "Search results"
+        ],
+        "summary": [
+          "This view places 3125 records using chemical structure only: chiral Morgan count fingerprints and Tanimoto distance, projected to two dimensions with UMAP",
+          "Read local neighborhoods, not the axes or global spacing. UMAP preserves nearby structure better than map-wide distance. Current full-corpus trustworthine",
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: ",
+          "Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer — molec"
+        ],
+        "review": [
+          "Method and provenance",
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: ",
+          "Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer — molec"
+        ],
+        "notices": [
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            648,
+            620
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 2,
+          "sample": [
+            [
+              "ChEBI",
+              "https://www.ebi.ac.uk/chebi/"
+            ],
+            [
+              "METPO",
+              "https://bioportal.bioontology.org/ontologies/METPO"
+            ]
+          ]
+        },
+        "related": {
+          "count": 10,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ],
+            [
+              "MediaIngredientMech",
+              "https://culturebotai.github.io/MediaIngredientMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 4,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "Download index (JSON)",
+              "browse-index.json"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          2,
+          [
+            200,
+            "https://culturebotai.github.io/AntibioticMech/pages/data/chemical-structure-map.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/AntibioticMech/pages/data/chemical-search.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js",
+            "chemical-map.js"
+          ],
+          "index": "",
+          "controls": [
+            "map-search",
+            "map-class",
+            "map-color",
+            "map-reset",
+            "map-show-more",
+            "theme-toggle"
+          ],
+          "labels": [
+            "This view places 3125 records using chemical structure only: chiral Morgan count fingerprints and Ta",
+            "Read local neighborhoods, not the axes or global spacing. UMAP preserves nearby structure better tha",
+            "Showing 3125 of 3125 compounds.",
+            "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/AntibioticMech/pages/antimycobacterial/d-cycloserine.html": {
+        "title": "D-cycloserine — AntibioticMech",
+        "chars": 11280,
+        "links": 85,
+        "theme": "dark",
+        "headings": [
+          "D-cycloserine",
+          "Classification",
+          "Chemical structure",
+          "Also called",
+          "Cross-references",
+          "Drug registries",
+          "Patents and articles",
+          "Activity roles",
+          "Source concepts",
+          "Related pathway records",
+          "Molecular targets",
+          "cycloserine sensitive alr PROTEIN DIRECT_BINDING_TARGET",
+          "cycloserine sensitive D-alanine synthetase PROTEIN DIRECT_BINDING",
+          "alanine racemase PROTEIN MEASURED_TARGET_ASSOCIATION",
+          "Mechanism summary",
+          "Activity spectrum"
+        ],
+        "summary": [
+          "A 4-amino-1,2-oxazolidin-3-one that has R configuration. It is an antibiotic produced by Streptomyces garyphalus or S. orchidaceus and is used as part of ",
+          "InChI=1S/C3H6N2O2/c4-2-1-7-5-3(2)6/h2H,1,4H2,(H,5,6)/t2-/m1/s1",
+          "Identifiers that name a drug rather than a structure. One of these can cover a parent compound, its salts and its stereoisomers, which this corpus keeps a",
+          "Every upstream concept that resolved to this record. The merge is the product: this is what shows ChEBI and CARD are describing the same structure.",
+          "UPSTREAM CONCEPTS MERGED INTO THIS RECORD"
+        ],
+        "review": [
+          "CHEBI:40009 ·resolve ·ANTIMYCOBACTERIAL ·EXACT REVIEWED",
+          "ARO\tARO:3000760\tcycloserine\tantibioticmech:aro-000a78a459\t2026-08-30",
+          "CHEBI\tCHEBI:40009\tD-cycloserine\tantibioticmech:chebi-0c70ed4cf2\t2026-08-30"
+        ],
+        "notices": [
+          "Evidence-qualified relationships to a pinned corpus revision.",
+          "Source revision: aa305727458c44ab05614901334540e2c87a9f3a",
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 2,
+          "sample": [
+            [
+              "PMID:4555420",
+              "https://pubmed.ncbi.nlm.nih.gov/4555420"
+            ],
+            [
+              "PMID:4555420",
+              "https://pubmed.ncbi.nlm.nih.gov/4555420"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 23,
+          "sample": [
+            [
+              "resolve",
+              "http://purl.obolibrary.org/obo/CHEBI_40009"
+            ],
+            [
+              "cycloserine-like antibiotic",
+              "http://purl.obolibrary.org/obo/ARO_3007154"
+            ]
+          ]
+        },
+        "related": {
+          "count": 17,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "PathwayMech: WikiPathways:WP5060",
+              "https://culturebotai.github.io/PathwayMech/pages/records/WikiPathways_WP5060.html"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antimycobacterial/d-cycloserine.yaml"
+            ],
+            [
+              "MediaIngredientMech (D-cycloserine)",
+              "https://culturebotai.github.io/MediaIngredientMech/app.html?q=D-cycloserine"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/?q=D-cycloserine"
+            ],
+            [
+              "NaturalProductMech",
+              "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=D-cycloserine"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "View the record (YAML)",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/data/antibiotics/antimycobacterial/d-cycloserine.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 12,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "Complete record (JSON.gz)",
+              "d-cycloserine/record-c489fb792a4858d72e998281186020388df8950340ce0a4b24f725bf3a7c85bc.json.gz"
+            ],
+            [
+              "Page data (JSON.gz)",
+              "d-cycloserine/activity-1-0265f9a6d1bfb374815472c131255454a43007756b09f9d302709069e282be68.json.gz"
+            ],
+            [
+              "Page data (JSON.gz)",
+              "d-cycloserine/activity-1-0265f9a6d1bfb374815472c131255454a43007756b09f9d302709069e282be68.json.gz"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/AntibioticMech/pages/map.html": {
+        "title": "Corpus map · AntibioticMech",
+        "chars": 1924,
+        "links": 26,
+        "theme": "dark",
+        "headings": [
+          "Corpus map"
+        ],
+        "summary": [
+          "3125 compounds projected from their record text into two dimensions (PACMAP over BAAI/bge-large-en-v1.5).",
+          "Hover a point for its name; click to open the record.",
+          "The scatter is a visual aid, and mouse-driven: its points are canvas pixels, not focusable links, so it is not navigable by keyboard or screen reader. Not",
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: ",
+          "Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer — molec"
+        ],
+        "review": [
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: ",
+          "Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer — molec"
+        ],
+        "notices": [
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            900,
+            620
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 2,
+          "sample": [
+            [
+              "ChEBI",
+              "https://www.ebi.ac.uk/chebi/"
+            ],
+            [
+              "METPO",
+              "https://bioportal.bioontology.org/ontologies/METPO"
+            ]
+          ]
+        },
+        "related": {
+          "count": 10,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ],
+            [
+              "MediaIngredientMech",
+              "https://culturebotai.github.io/MediaIngredientMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 4,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "Download index (JSON)",
+              "browse-index.json"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "map-search",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "map-reset",
+            "theme-toggle"
+          ],
+          "labels": [
+            "3125 compounds projected from their record text into two dimensions (PACMAP over BAAI/bge-large-en-v",
+            "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/AntibioticMech/pages/sequence-map.html": {
+        "title": "Protein sequence map (pLM) — AntibioticMech",
+        "chars": 4296,
+        "links": 27,
+        "theme": "dark",
+        "headings": [
+          "Protein sequence map (pLM)",
+          "Cytochrome b",
+          "Compound records (1)",
+          "Matching proteins"
+        ],
+        "summary": [
+          "132 unique proteins across 71 compound records (518 protein–record mentions), embedded with facebook/esm2_t33_650M_UR50D (revision 08e4846e537177426273712",
+          "501-1,022 aa",
+          "> 1,022 aa",
+          "Compound records (1)",
+          "1,3-beta-glucan synthase"
+        ],
+        "review": [
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: ",
+          "Workflow status does not establish human review. Identity, structure and cross-references come from ChEBI and CARD's own data; the mechanism layer — molec"
+        ],
+        "notices": [
+          "132 unique proteins across 71 compound records (518 protein–record mentions), embedded with facebook/esm2_t33_650M_UR50D (revision 08e4846e537177426273712",
+          "Generated from ChEBI and CARD/ARO on 2026-08-30 (corpus digest 04a931dcbfed, 3125 records). Download index (JSON) · LinkML schema. Project-authored data: "
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            648,
+            620
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 2,
+          "sample": [
+            [
+              "ChEBI",
+              "https://www.ebi.ac.uk/chebi/"
+            ],
+            [
+              "METPO",
+              "https://bioportal.bioontology.org/ontologies/METPO"
+            ]
+          ]
+        },
+        "related": {
+          "count": 10,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ],
+            [
+              "MediaIngredientMech",
+              "https://culturebotai.github.io/MediaIngredientMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 4,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ],
+            [
+              "Download index (JSON)",
+              "browse-index.json"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AntibioticMech/blob/main/src/antibioticmech/schema/antibioticmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/AntibioticMech/pages/data/sequence_map.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "seq-search",
+            "seq-color",
+            "seq-group",
+            "seq-role",
+            "seq-channel",
+            "seq-length",
+            "seq-reset",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "Cytochrome b"
+          ],
+          "labels": [
+            "132 unique proteins across 71 compound records (518 protein–record mentions), embedded with facebook",
+            "Positions depend only on amino-acid sequence via the protein language model facebook/esm2_t33_650M_U",
+            "<= 200 aa",
+            "201-500 aa"
+          ]
+        }
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html#group=seeded&category=Unassigned+structural+class",
+      "id": "CHEBI:63684",
+      "detail": "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html#group=seeded&category=Unassigned+structural+class&record=CHEBI%3A63684",
+      "target": "https://culturebotai.github.io/AntibioticMech/pages/antiprotozoal/11r-2-s-erythro-mefloquine.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/index.html",
+        390,
+        390,
+        4497
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/browse.html",
+        390,
+        390,
+        2934
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html",
+        390,
+        390,
+        27422
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/catalogue-tree.html",
+        390,
+        390,
+        1529
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html",
+        390,
+        390,
+        1982
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/map.html",
+        390,
+        390,
+        1924
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/sequence-map.html",
+        390,
+        390,
+        4296
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/browse.html",
+        1,
+        "Filter index unavailable. Retry"
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/amikacin.html",
+        0,
+        "Label unavailable CHEBI:22390",
+        "Label unavailable CHEBI:22479",
+        "Label unavailable CHEBI:37622"
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/chemical-map.html",
+        1,
+        "Chemical map could not be loaded: Failed to fetch"
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/map.html",
+        0,
+        "The scatter is a visual aid, and mouse-driven: its points are canvas pixels, not focusable links, so it is not navigable by keyboa"
+      ],
+      [
+        "https://culturebotai.github.io/AntibioticMech/pages/sequence-map.html",
+        1,
+        "Sequence map could not be loaded: Failed to fetch"
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "before": {
+        "id": 8587836275,
+        "sha": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+        "created": "2026-12-16T02:41:51Z",
+        "success": "2026-12-16T02:42:15Z",
+        "served": "Wed, 16 Dec 2026 02:42:08 GMT",
+        "request": "4E98:16625E:2835F8:2E03B0:6B2795FA"
+      },
+      "after": {
+        "id": 8587836275,
+        "sha": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+        "created": "2026-12-16T02:41:51Z",
+        "success": "2026-12-16T02:42:15Z",
+        "served": "Wed, 16 Dec 2026 02:42:08 GMT",
+        "request": "4E98:16625E:2835F8:2E03B0:6B2795FA"
+      },
+      "sha": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+      "started_at": "2026-12-20T09:02:36.553Z",
+      "finished_at": "2026-12-20T09:02:46.840Z"
+    }
+  }
+}

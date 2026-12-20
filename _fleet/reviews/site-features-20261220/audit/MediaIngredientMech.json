@@ -1,0 +1,1536 @@
+{
+  "name": "MediaIngredientMech",
+  "site": "https://culturebotai.github.io/MediaIngredientMech/",
+  "repository": "https://github.com/CultureBotAI/MediaIngredientMech",
+  "started_at": "2026-12-20T08:55:24.172Z",
+  "finished_at": "2026-12-20T08:56:13.315Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "468999a218feda6871451e71d41268bdc6262819",
+  "before": {
+    "id": 8589527988,
+    "sha": "468999a218feda6871451e71d41268bdc6262819",
+    "created": "2026-12-16T04:21:05Z",
+    "success": "2026-12-16T04:22:28Z",
+    "served": "Wed, 16 Dec 2026 04:22:21 GMT",
+    "request": "379E:A384F:27EF12:2DBE31:6B279661"
+  },
+  "after": {
+    "id": 8589527988,
+    "sha": "468999a218feda6871451e71d41268bdc6262819",
+    "created": "2026-12-16T04:21:05Z",
+    "success": "2026-12-16T04:22:28Z",
+    "served": "Wed, 16 Dec 2026 04:22:21 GMT",
+    "request": "379E:A384F:27EF12:2DBE31:6B279661"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and MIM:0000306. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/tree.html#group=Ingredients&category=SINGLE_INGREDIENT"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Searchable aliases strip segment follows both filter states. The menu offers Recorded (1902) and Not recorded (1054). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/text_map.html"
+    },
+    "causal_diagrams": {
+      "status": "missing",
+      "note": "The ingredient pages show composition and related records. The plotted ingredient relationships do not encode a directed record mechanism.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled landing, listing, tree and record views fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (name-asc).",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the table salt search restored its query.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=table+salt"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The theme setting selected on the landing page carried over to the catalogue and the sampled record.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/"
+    },
+    "source_link": {
+      "status": "partial",
+      "note": "The ingredient footer names the individual YAML path without a direct link to its source.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The sampled record displays dated curation actions with the responsible curator and a description of each change.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The browser and individual records distinguish mapping status and quality. The catalogue counts 2,611 mapped ingredients.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Glucose_2.html"
+    },
+    "evidence": {
+      "status": "partial",
+      "note": "The GYPS record links publications, but the material component citation for Bergey DOI 10.1002/9781118960608.gbm00618 remains plain text.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "Individual records identify CC BY 4.0 data and BSD-3-Clause code. The maps and schema omit these notices.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/"
+    },
+    "schema_docs": {
+      "status": "present",
+      "note": "The rendered schema index includes IngredientRecord and links to field and enumeration definitions.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/schema/index.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The records include UTC generation times on 16 December 2026, source paths and a build manifest.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/index.html"
+    },
+    "search": {
+      "status": "present",
+      "note": "UNMAPPED_0196 and table salt each find one ingredient. An unmatched query clears the results.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The text map shows 2,872 ingredients and the knowledge graph projection shows 2,337.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The browser and the record index show all 2,956 ingredients.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/index.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "The sampled ingredient pages link ontology identifiers beside readable names and provide permanent record IDs.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The homepage and browser agree on 2,956 ingredients, including 2,611 mapped and 262 unmapped.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "GYPS links directly to normalized recipe 002799 in CultureMech.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The catalogue downloads provide summary fields. Component evidence and history remain on individual records.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Blocking the catalogue request marks the totals unavailable. The knowledge graph projection shows a load error and a retry button.",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "MediaIngredientMech — ingredient mappings",
+      "chars": 1383,
+      "links": 37,
+      "theme": "rgb(220, 208, 243)",
+      "headings": [
+        "MediaIngredientMech",
+        "Record browser",
+        "Text embedding map",
+        "Embedding browser",
+        "LinkML schema",
+        "Data downloads & exports",
+        "GitHub"
+      ],
+      "summary": [
+        "Record Index",
+        "Downloads",
+        "Curated media-ingredient ontology mappings — CHEBI · FOODON · NCIT · CAS.",
+        "2,956",
+        "2,611"
+      ],
+      "review": [
+        "Search ingredients by name, synonym, or ontology ID; filter by source, mapping status, and mapping quality; sort by occurrences or media count.",
+        "All Mech projects · Schema Reference · Build Provenance (SHA-256 Receipt) · Data: CC BY 4.0 / Code: BSD-3-Clause"
+      ],
+      "notices": [
+        "All Mech projects · Schema Reference · Build Provenance (SHA-256 Receipt) · Data: CC BY 4.0 / Code: BSD-3-Clause"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 1,
+        "sample": [
+          [
+            "METPO",
+            "https://bioportal.bioontology.org/ontologies/METPO"
+          ]
+        ]
+      },
+      "related": {
+        "count": 4,
+        "sample": [
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ],
+          [
+            "CommunityMech",
+            "https://culturebotai.github.io/CommunityMech/"
+          ],
+          [
+            "TraitMech",
+            "https://culturebotai.github.io/TraitMech/"
+          ],
+          [
+            "ProteinTraitsMech",
+            "https://culturebotai.github.io/proteintraitsmech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 3,
+        "sample": [
+          [
+            "Schema",
+            "schema/index.html"
+          ],
+          [
+            "Schema reference →",
+            "schema/index.html"
+          ]
+        ]
+      },
+      "source": {
+        "count": 0,
+        "sample": []
+      },
+      "exports": {
+        "count": 9,
+        "sample": [
+          [
+            "Downloads",
+            "#downloads"
+          ],
+          [
+            "Catalog JSON ↓",
+            "data/ingredients.json"
+          ],
+          [
+            "All CSV ↓",
+            "data/all_ingredients.csv"
+          ],
+          [
+            "Mapped CSV",
+            "data/mapped_ingredients.csv"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 3,
+        "sample": [
+          [
+            "Graph Layout",
+            "ingredient_graph.html"
+          ],
+          [
+            "Graph layout →",
+            "ingredient_graph.html"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        1,
+        [
+          200,
+          "https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json"
+        ]
+      ]
+    },
+    "themeAfter": "dark",
+    "controls": {
+      "fields": [
+        "content-aliases",
+        "content-rejected",
+        "content-citations",
+        "filter-status",
+        "filter-source",
+        "filter-quality",
+        "sort-by"
+      ],
+      "buttons": []
+    },
+    "browse": {
+      "title": "MediaIngredientMech Browser",
+      "chars": 699853,
+      "links": 5926,
+      "theme": "dark",
+      "headings": [
+        "MediaIngredientMech Browser"
+      ],
+      "summary": [
+        "Explore 2,956 curated media ingredients with ontology mappings",
+        "Home Browse Ingredient tree Text Map KG PaCMAP Graph Layout Record Index Schema Downloads GitHub All Mech projects",
+        "Record content",
+        "Recorded (1902)",
+        "Not recorded (1054)"
+      ],
+      "review": [
+        "Rejected labels retained for provenance",
+        "Mapping Status",
+        "Alias = Searchable aliases · Rej = Rejected labels retained for provenance · Cite = Mapping references with PMID or DOI"
+      ],
+      "notices": [
+        "ATCC Wolfe's mineral mix",
+        "kgmicrobe.ingredient:atcc_wolfes_mineral_mix — ATCC Wolfe's mineral mix (FALLBACK_REGISTRY)",
+        "ATCC Wolfe's mineral mix",
+        "ATCC Wolfe's mineral mix minus iron",
+        "kgmicrobe.ingredient:atcc_wolfes_mineral_mix_minus_iron — ATCC Wolfe's mineral mix minus iron (FALLBACK_REGISTRY)"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 0,
+        "sample": []
+      },
+      "schema": {
+        "count": 2,
+        "sample": [
+          [
+            "Schema",
+            "schema/index.html"
+          ],
+          [
+            "Schema Documentation",
+            "schema/index.html"
+          ]
+        ]
+      },
+      "source": {
+        "count": 0,
+        "sample": []
+      },
+      "exports": {
+        "count": 3,
+        "sample": [
+          [
+            "Downloads",
+            "index.html#downloads"
+          ],
+          [
+            "Data Downloads",
+            "index.html#downloads"
+          ],
+          [
+            "Build Manifest",
+            "records/build.json"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 2,
+        "sample": [
+          [
+            "Graph Layout",
+            "ingredient_graph.html"
+          ],
+          [
+            "Andrographolide",
+            "records/ingredient/mapped/Andrographolide.html"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 1,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        1,
+        [
+          200,
+          "https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json"
+        ]
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 2956,
+        "first": "Searchable aliases: Not recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Not recorded",
+        "links": 5926,
+        "rows": 0
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=UNMAPPED_0196",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 1,
+        "first": "Searchable aliases: Recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Inapplicable",
+        "links": 16,
+        "rows": 0
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=table+salt",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 1,
+        "first": "Searchable aliases: Recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Recorded",
+        "links": 16,
+        "rows": 0
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=zzzzzHubZero20261220",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 0 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 14,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?q=table+salt",
+        "query": "table salt",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 1,
+        "first": "Searchable aliases: Recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Recorded",
+        "links": 16,
+        "rows": 0
+      }
+    },
+    "sort": {
+      "option": "name-asc",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=name-asc",
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies"
+      ],
+      "strips": 2956,
+      "first": "Searchable aliases: Recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Not recorded",
+      "links": 5926,
+      "rows": 0
+    },
+    "native": {
+      "option": "AMBIGUOUS",
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?sort=name-asc&status=AMBIGUOUS",
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies"
+      ],
+      "strips": 1,
+      "first": "Searchable aliases: Recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Inapplicable",
+      "links": 16,
+      "rows": 0
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+      "counts": [
+        "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+        "2956 Total Ingredients",
+        "2956",
+        "2611 Mapped to Ontologies"
+      ],
+      "strips": 2956,
+      "first": "Searchable aliases: Not recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Not recorded",
+      "links": 5926,
+      "rows": 0
+    },
+    "content": {
+      "field": {
+        "key": "aliases",
+        "label": "Searchable aliases",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (1902)"
+          ],
+          [
+            "missing",
+            "Not recorded (1054)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?content-aliases=present",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1902 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 1902,
+        "first": "Searchable aliases: Recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Not recorded",
+        "links": 3818,
+        "rows": 0
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html?content-aliases=missing",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 1054 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 1054,
+        "first": "Searchable aliases: Not recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Not recorded",
+        "links": 2122,
+        "rows": 0
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+        "counts": [
+          "2956 Total Ingredients 2611 Mapped to Ontologies 262 Unmapped 2956 Currently Showing",
+          "2956 Total Ingredients",
+          "2956",
+          "2611 Mapped to Ontologies"
+        ],
+        "strips": 2956,
+        "first": "Searchable aliases: Not recorded. Rejected labels retained for provenance: Not recorded. Mapping references with PMID or DOI: Not recorded",
+        "links": 5926,
+        "rows": 0
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/MediaIngredientMech/records/index.html": {
+        "title": "MIM — Ingredient index",
+        "chars": 160355,
+        "links": 2979,
+        "theme": "dark",
+        "headings": [
+          "MIM — Ingredient index",
+          "(other) (271)",
+          "BTO (1)",
+          "CHEBI (1848)",
+          "ENVO (13)",
+          "FOODON (44)",
+          "MICRO (68)",
+          "NCIT (56)",
+          "UBERON (4)",
+          "cas (246)",
+          "kgmicrobe.compound (135)",
+          "kgmicrobe.ingredient (203)",
+          "mesh (67)"
+        ],
+        "summary": [
+          "Home · Browse ingredients · Text Map · KG PaCMAP · Graph Layout · Schema · Downloads · All Mech projects",
+          "Record content",
+          "Recorded (1902)",
+          "Not recorded (1054)",
+          "Recorded (201)"
+        ],
+        "review": [
+          "Rejected labels retained for provenance",
+          "2,956 ingredients, generated 2026-12-16T04:21:56+00:00.",
+          "Alias = Searchable aliases · Rej = Rejected labels retained for provenance · Cite = Mapping references with PMID or DOI"
+        ],
+        "notices": [
+          "2,956 ingredients, generated 2026-12-16T04:21:56+00:00.",
+          "ATCC Wolfe's mineral mix — kgmicrobe.ingredient:atcc_wolfes_mineral_mix",
+          "ATCC Wolfe's mineral mix minus iron — kgmicrobe.ingredient:atcc_wolfes_mineral_mix_minus_iron",
+          "ATCC Wolfe's vitamin mix — kgmicrobe.ingredient:atcc_wolfes_vitamin_mix",
+          "Generated 2026-12-16T04:21:56+00:00 · Build provenance (SHA-256 manifest) · LinkML Schema · CC BY 4.0"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 0,
+          "sample": []
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "../schema/index.html"
+            ],
+            [
+              "LinkML Schema",
+              "../schema/index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads",
+              "../index.html#downloads"
+            ],
+            [
+              "Build provenance (SHA-256 manifest)",
+              "build.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "Graph Layout",
+              "../ingredient_graph.html"
+            ],
+            [
+              "Andrographolide",
+              "ingredient/mapped/Andrographolide.html"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html": {
+        "title": "NaCl — MIM",
+        "chars": 8147,
+        "links": 27,
+        "theme": "dark",
+        "headings": [
+          "NaCl",
+          "Ontology mapping",
+          "Nutritional roles",
+          "Environmental context",
+          "Synonyms (21)",
+          "Chemical properties",
+          "Evidence (2)",
+          "Occurrence statistics",
+          "Curation history",
+          "Role & Partonomy Graph",
+          "Cross-Mech & External Links"
+        ],
+        "summary": [
+          "Home · Browse ingredients · Text Map · KG PaCMAP · Graph Layout · Schema · Downloads · All Mech projects · MIM › MIM:0001837",
+          "Permanent record ID",
+          "8,191",
+          "7,695",
+          "2026-04-19T07:39:23.955331+00:00\taudit_mim_merge\tMERGED_FROM_DUPLICATES\tMAPPED\tAbsorbed 4 duplicate MIM record(s) into this one: Sodium_Chloride.yaml, Sod"
+        ],
+        "review": [
+          "2026-04-05T19:53:26.067494+00:00",
+          "Curation history",
+          "TIMESTAMP\tCURATOR\tACTION\tNEW STATUS\tCHANGES"
+        ],
+        "notices": [
+          "Generated 2026-12-16T04:21:52+00:00 from data/ingredients/mapped/Nacl.yaml · Schema · Build Manifest · Licensed under CC BY 4.0 (data) / BSD-3-Clause (cod"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 1,
+          "sample": [
+            [
+              "PMID:40820329",
+              "https://pubmed.ncbi.nlm.nih.gov/40820329/"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 6,
+          "sample": [
+            [
+              "CHEBI:26710",
+              "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_26710"
+            ],
+            [
+              "CHEBI:26710",
+              "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_26710"
+            ]
+          ]
+        },
+        "related": {
+          "count": 6,
+          "sample": [
+            [
+              "MIM:0001837",
+              "https://culturebotai.github.io/MediaIngredientMech/ingredient/MIM_0001837"
+            ],
+            [
+              "MIM:0001837",
+              "https://culturebotai.github.io/MediaIngredientMech/ingredient/MIM_0001837"
+            ],
+            [
+              "Search CultureMech media recipes for NaCl",
+              "https://culturebotai.github.io/CultureMech/app.html?q=NaCl"
+            ],
+            [
+              "Search PathwayMech pathways for NaCl",
+              "https://culturebotai.github.io/PathwayMech/?q=NaCl"
+            ],
+            [
+              "Search CMMMech chemical/metabolic mechanisms for NaCl",
+              "https://culturebotai.github.io/CMMMech/?q=NaCl"
+            ],
+            [
+              "Search NaturalProductMech for NaCl",
+              "https://culturebotai.github.io/NaturalProductMech/?q=NaCl"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "../../../schema/index.html"
+            ],
+            [
+              "Schema",
+              "../../../schema/index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads",
+              "../../../index.html#downloads"
+            ],
+            [
+              "Build Manifest",
+              "../../build.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "Graph Layout",
+              "../../../ingredient_graph.html"
+            ],
+            [
+              "Search CMMMech chemical/metabolic mechanisms for NaCl",
+              "https://culturebotai.github.io/CMMMech/?q=NaCl"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/GYPS.html": {
+        "title": "GYPS — MIM",
+        "chars": 7723,
+        "links": 25,
+        "theme": "dark",
+        "headings": [
+          "GYPS",
+          "Ontology mapping",
+          "Related CultureMech recipe",
+          "Synonyms (1)",
+          "Evidence (1)",
+          "Material components",
+          "Decomposition evidence",
+          "Occurrence statistics",
+          "Curation history",
+          "Role & Partonomy Graph",
+          "Cross-Mech & External Links"
+        ],
+        "summary": [
+          "Home · Browse ingredients · Text Map · KG PaCMAP · Graph Layout · Schema · Downloads · All Mech projects · MIM › MIM:0001148",
+          "Permanent record ID",
+          "CURATED_DATASET",
+          "Source-specific partial partonomy. S means sulfur here, not starch. Original guessed assertions are retained in the review before-records.json audit.",
+          "2026-08-06T00:00:00+00:00\tedison_literature_identity LLM\tANNOTATED\t\tEdison LITERATURE (PaperQA3) identity research; report at research/ingredients/GYPS-ed"
+        ],
+        "review": [
+          "Curation history",
+          "TIMESTAMP\tCURATOR\tACTION\tNEW STATUS\tCHANGES",
+          "2026-08-04T02:54:09.684805+00:00\taudit_import_ingredients[microbedecoder]\tCREATED_AS_UNMAPPED\tUNMAPPED\tImported from microbedecoder (source_id=kgmicrobe.c"
+        ],
+        "notices": [
+          "Generated 2026-12-16T04:21:50+00:00 from data/ingredients/mapped/GYPS.yaml · Schema · Build Manifest · Licensed under CC BY 4.0 (data) / BSD-3-Clause (cod"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 1,
+          "sample": [
+            [
+              "https://doi.org/10.1099/00207713-52-5-1621",
+              "https://doi.org/10.1099/00207713-52-5-1621"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 4,
+          "sample": [
+            [
+              "CHEBI:17234",
+              "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_17234"
+            ],
+            [
+              "FOODON:03315426",
+              "https://www.ebi.ac.uk/ols4/ontologies/foodon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FFOODON_03315426"
+            ]
+          ]
+        },
+        "related": {
+          "count": 8,
+          "sample": [
+            [
+              "MIM:0001148",
+              "https://culturebotai.github.io/MediaIngredientMech/ingredient/MIM_0001148"
+            ],
+            [
+              "MIM:0001148",
+              "https://culturebotai.github.io/MediaIngredientMech/ingredient/MIM_0001148"
+            ],
+            [
+              "CultureMech:002799",
+              "https://culturebotai.github.io/CultureMech/pages/normalized/002799.html"
+            ],
+            [
+              "CultureMech:002799",
+              "https://culturebotai.github.io/CultureMech/pages/normalized/002799.html"
+            ],
+            [
+              "Search CultureMech media recipes for GYPS",
+              "https://culturebotai.github.io/CultureMech/app.html?q=GYPS"
+            ],
+            [
+              "Search PathwayMech pathways for GYPS",
+              "https://culturebotai.github.io/PathwayMech/?q=GYPS"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "../../../schema/index.html"
+            ],
+            [
+              "Schema",
+              "../../../schema/index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads",
+              "../../../index.html#downloads"
+            ],
+            [
+              "Build Manifest",
+              "../../build.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "Graph Layout",
+              "../../../ingredient_graph.html"
+            ],
+            [
+              "Search CMMMech chemical/metabolic mechanisms for GYPS",
+              "https://culturebotai.github.io/CMMMech/?q=GYPS"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Glucose_2.html": {
+        "title": "glucose — MIM",
+        "chars": 6014,
+        "links": 23,
+        "theme": "dark",
+        "headings": [
+          "glucose",
+          "Ontology mapping",
+          "Nutritional roles",
+          "Synonyms (8)",
+          "Chemical properties",
+          "Evidence (1)",
+          "Occurrence statistics",
+          "Curation history",
+          "Role & Partonomy Graph",
+          "Cross-Mech & External Links"
+        ],
+        "summary": [
+          "Home · Browse ingredients · Text Map · KG PaCMAP · Graph Layout · Schema · Downloads · All Mech projects · MIM › MIM:0001185",
+          "Permanent record ID",
+          "D-glucose\tEXACT_SYNONYM\tmerged_from_duplicate_mim_record",
+          "InChI=1S/C6H12O6/c7-1-3(9)5(11)6(12)4(10)2-8/h1,3-6,8-12H,2H2/t3-,4+,5+,6+/m0/s1",
+          "2026-04-19T07:39:23.955331+00:00\taudit_mim_merge\tMERGED_FROM_DUPLICATES\tMAPPED\tAbsorbed 1 duplicate MIM record(s) into this one: D-glucose_2.yaml. Synonym"
+        ],
+        "review": [
+          "2026-04-05T21:48:45.138286+00:00",
+          "Curation history",
+          "TIMESTAMP\tCURATOR\tACTION\tNEW STATUS\tCHANGES"
+        ],
+        "notices": [
+          "Generated 2026-12-16T04:21:50+00:00 from data/ingredients/mapped/Glucose_2.yaml · Schema · Build Manifest · Licensed under CC BY 4.0 (data) / BSD-3-Clause"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 4,
+          "sample": [
+            [
+              "CHEBI:17234",
+              "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_17234"
+            ],
+            [
+              "CHEBI:17234",
+              "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_17234"
+            ]
+          ]
+        },
+        "related": {
+          "count": 6,
+          "sample": [
+            [
+              "MIM:0001185",
+              "https://culturebotai.github.io/MediaIngredientMech/ingredient/MIM_0001185"
+            ],
+            [
+              "MIM:0001185",
+              "https://culturebotai.github.io/MediaIngredientMech/ingredient/MIM_0001185"
+            ],
+            [
+              "Search CultureMech media recipes for glucose",
+              "https://culturebotai.github.io/CultureMech/app.html?q=glucose"
+            ],
+            [
+              "Search PathwayMech pathways for glucose",
+              "https://culturebotai.github.io/PathwayMech/?q=glucose"
+            ],
+            [
+              "Search CMMMech chemical/metabolic mechanisms for glucose",
+              "https://culturebotai.github.io/CMMMech/?q=glucose"
+            ],
+            [
+              "Search NaturalProductMech for glucose",
+              "https://culturebotai.github.io/NaturalProductMech/?q=glucose"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "../../../schema/index.html"
+            ],
+            [
+              "Schema",
+              "../../../schema/index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads",
+              "../../../index.html#downloads"
+            ],
+            [
+              "Build Manifest",
+              "../../build.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "Graph Layout",
+              "../../../ingredient_graph.html"
+            ],
+            [
+              "Search CMMMech chemical/metabolic mechanisms for glucose",
+              "https://culturebotai.github.io/CMMMech/?q=glucose"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html": {
+        "title": "Ingredient Embedding Space - MediaIngredientMech",
+        "chars": 1619,
+        "links": 10,
+        "theme": "dark",
+        "headings": [
+          "Ingredient Embedding Space",
+          "FILTER POINTS",
+          "How to Interpret This Visualization"
+        ],
+        "summary": [
+          "PaCMAP projection of 2,337 live ingredient records included by the embedding pipeline",
+          "Record Index",
+          "Downloads",
+          "Select a point to inspect its ingredient record. Points also support Enter or Space.",
+          "2,074"
+        ],
+        "review": [
+          "Mapping Status",
+          "Mapping status",
+          "Color & shape: Categorical grouping (default: mapping status - blue filled circle = mapped, orange hollow ring = unmapped)"
+        ],
+        "notices": [],
+        "graphs": [
+          {
+            "shapes": 2362,
+            "arrows": 0,
+            "labels": 25,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 0,
+          "sample": []
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Schema",
+              "schema/index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "Graph Layout",
+              "ingredient_graph.html"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/MediaIngredientMech/data/ingredient_umap.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "d3.v7.min.js",
+            "theme-toggle.js",
+            "map-record-navigation.js"
+          ],
+          "index": "",
+          "controls": [
+            "search",
+            "color-by",
+            "size-by",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "labels": [
+            "PaCMAP projection of 2,337 live ingredient records included by the embedding pipeline",
+            "1",
+            "2,074",
+            "262"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/MediaIngredientMech/schema/index.html": {
+        "title": "Schema reference — MediaIngredientMech schema",
+        "chars": 3824,
+        "links": 265,
+        "theme": "dark",
+        "headings": [
+          "Schema reference",
+          "Classes (30)",
+          "Slots (176)",
+          "Enumerations (36)",
+          "Types (19)"
+        ],
+        "summary": [
+          "Generated from the schema and its imports. Raw Markdown index.",
+          "IngredientRecord",
+          "source_record"
+        ],
+        "review": [
+          "status"
+        ],
+        "notices": [
+          "Generated from the schema and its imports. Raw Markdown index."
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 0,
+          "sample": []
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Schema index",
+              "index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 0,
+          "sample": []
+        },
+        "domain": {
+          "count": 20,
+          "sample": [
+            [
+              "CausalEdge",
+              "classes-CausalEdge.html"
+            ],
+            [
+              "CausalGraph",
+              "classes-CausalGraph.html"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/MediaIngredientMech/text_map.html": {
+        "title": "MediaIngredientMech — Text Embedding Map",
+        "chars": 963,
+        "links": 10,
+        "theme": "dark",
+        "headings": [
+          "MediaIngredientMech — Text Embedding Map",
+          "MAPPING STATUS",
+          "ONTOLOGY SOURCE",
+          "MAPPING QUALITY",
+          "INGREDIENT TYPE"
+        ],
+        "summary": [
+          "Dense semantic similarity across curated media ingredients (BAAI/bge-large-en-v1.5)",
+          "Record Index",
+          "Downloads",
+          "Click any ingredient point to open its record or inspect details."
+        ],
+        "review": [
+          "Mapping Status",
+          "MAPPING STATUS"
+        ],
+        "notices": [],
+        "graphs": [],
+        "canvas": [
+          [
+            930,
+            604
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 0,
+          "sample": []
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Schema",
+              "schema/index.html"
+            ]
+          ]
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "Graph Layout",
+              "ingredient_graph.html"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "map-search",
+            "toggle-btn active",
+            "toggle-btn",
+            "color-by",
+            "reset-filters",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "labels": [
+            "Dense semantic similarity across curated media ingredients (BAAI/bge-large-en-v1.5)",
+            "2872 / 2872 shown",
+            "2611",
+            "260"
+          ]
+        }
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/MediaIngredientMech/tree.html#group=Ingredients&category=SINGLE_INGREDIENT",
+      "id": "MIM:0000306",
+      "detail": "https://culturebotai.github.io/MediaIngredientMech/tree.html#group=Ingredients&category=SINGLE_INGREDIENT&record=MIM%3A0000306",
+      "target": "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Alpha-bisabolol.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/",
+        390,
+        390,
+        1383
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+        390,
+        390,
+        699853
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html",
+        390,
+        390,
+        8147
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/tree.html",
+        390,
+        390,
+        624
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/text_map.html",
+        390,
+        390,
+        963
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html",
+        390,
+        390,
+        1619
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/browser.html",
+        1,
+        "Unavailable",
+        "Unavailable",
+        "Unavailable"
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/records/ingredient/mapped/Nacl.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/text_map.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/MediaIngredientMech/ingredient_umap.html",
+        1,
+        "Error loading visualization data",
+        "Retry loading data"
+      ]
+    ],
+    "pageErrors": []
+  }
+}

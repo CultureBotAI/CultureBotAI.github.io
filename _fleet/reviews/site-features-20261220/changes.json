@@ -1,0 +1,346 @@
+{
+  "HabitatMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "present"
+    ],
+    "search": [
+      "partial",
+      "present"
+    ],
+    "load_failure": [
+      "partial",
+      "present"
+    ]
+  },
+  "CommunityMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ]
+  },
+  "TraitMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "PathwayMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "present"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ],
+    "load_failure": [
+      "not_applicable",
+      "present"
+    ]
+  },
+  "CellStructureMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "missing"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "ProteinTraitsMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ]
+  },
+  "DUFMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "NaturalProductMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "AntibioticMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "missing"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "CMMMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "MediaIngredientMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "missing"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ]
+  },
+  "CultureMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "missing"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ]
+  },
+  "TaxonMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ],
+    "shareable_state": [
+      "partial",
+      "present"
+    ]
+  },
+  "AIMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "not_applicable"
+    ],
+    "shared_map": [
+      null,
+      "missing"
+    ]
+  },
+  "CofactorMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "not_applicable"
+    ],
+    "shareable_state": [
+      "partial",
+      "present"
+    ],
+    "domain_view": [
+      "missing",
+      "present"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ]
+  },
+  "AssayMech": {
+    "catalogue_tree": [
+      null,
+      "present"
+    ],
+    "content_profile": [
+      null,
+      "present"
+    ],
+    "causal_diagrams": [
+      null,
+      "present"
+    ],
+    "shared_map": [
+      null,
+      "not_applicable"
+    ],
+    "shareable_state": [
+      "partial",
+      "present"
+    ],
+    "category_browse": [
+      "partial",
+      "present"
+    ]
+  }
+}

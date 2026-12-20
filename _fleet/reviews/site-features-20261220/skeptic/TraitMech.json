@@ -1,0 +1,593 @@
+{
+  "name": "TraitMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "12ea142ccfd3416eb9ba1879be22905230ca830d",
+  "deployment": {
+    "id": 8613656689,
+    "revision": "12ea142ccfd3416eb9ba1879be22905230ca830d",
+    "created_at": "2026-12-16T21:17:24Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 21:17:40 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The public METPO identifier returned one trait and the corresponding term returned 14.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "Changing the sort selection reordered the listing.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc&content-synonyms=present&q=aerobic"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The listing covers 1,162 entries and has working individual routes.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "Some ontology cross-references link an identifier without a readable term label.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled detail links the cited sources alongside its evidence.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record view exposes its recorded curation or review status.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The detail includes dated curation events with attribution and actions.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The record view links to the corresponding repository file.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The site rendered distinct text, sequence, embedding and graph views.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/umap.html"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "The sampled record links a named sibling record directly.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/wood_ljungdahl_pathway.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 1,162 entries.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/tree.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "downloads": {
+      "status": "present",
+      "note": "A linked machine-readable export covers the catalogue.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "Visible schema links point to annotated YAML.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The standard footer states the project data and code licences. The discussion listing omits the notice.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The site provides a dated or versioned view of its own records.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The selected theme carries across navigations.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "The text and sequence maps each measured 553 pixels in a 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/map.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Each of the four map modes showed an explicit failure when its request was blocked.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/umap.html"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The synonyms selector returned 820 traits with synonyms and 342 without. The bookmarked combination restored 50 results.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/browse.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The reviewed trait page displays a directed SVG with seven edges and supporting evidence.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The text, sequence, embedding and graph layouts are site-specific SVG views.",
+      "url": "https://culturebotai.github.io/TraitMech/pages/map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": true,
+      "before": [
+        null,
+        "rgb(247, 205, 205)"
+      ],
+      "toggled": [
+        "dark",
+        "rgb(23, 20, 23)"
+      ],
+      "listing": [
+        "dark",
+        "rgba(0, 0, 0, 0)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 1174,
+        "strips": 1162,
+        "content": []
+      },
+      "controls": {
+        "sort": [
+          "record-sort"
+        ],
+        "panels": [
+          "Record content"
+        ],
+        "content": [
+          [
+            "synonyms",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "xrefs",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "evidence",
+            "",
+            "present",
+            "missing"
+          ]
+        ],
+        "clear": [
+          "Clear all filters",
+          "Clear filters"
+        ]
+      },
+      "METPO:1004002": {
+        "query": "METPO:1004002",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?q=METPO%3A1004002",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 13,
+        "strips": 1,
+        "content": []
+      },
+      "aerobic respiration": {
+        "query": "aerobic respiration",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?q=aerobic+respiration",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 26,
+        "strips": 14,
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?q=absent-58010x",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 12,
+        "strips": 0,
+        "content": []
+      },
+      "sort": {
+        "query": "",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 1174,
+        "strips": 1162,
+        "content": []
+      },
+      "field": "synonyms",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc&content-synonyms=present",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 832,
+        "strips": 820,
+        "content": [
+          [
+            "synonyms",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc&content-synonyms=missing",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 354,
+        "strips": 342,
+        "content": [
+          [
+            "synonyms",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 1174,
+        "strips": 1162,
+        "content": []
+      },
+      "combined": {
+        "query": "aerobic",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc&content-synonyms=present&q=aerobic",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 62,
+        "strips": 50,
+        "content": [
+          [
+            "synonyms",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "aerobic",
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html?sort=synonyms-desc&content-synonyms=present&q=aerobic",
+        "counts": [
+          [
+            "1162"
+          ],
+          [
+            "40"
+          ],
+          [
+            "122"
+          ],
+          [
+            "416"
+          ]
+        ],
+        "resultLinks": 62,
+        "strips": 50,
+        "content": [
+          [
+            "synonyms",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "status": 200,
+      "opened": true
+    },
+    "pages": {
+      "https://culturebotai.github.io/TraitMech/pages/index.html": {
+        "width": 390,
+        "suite": true,
+        "localTargets": 0,
+        "arrows": 0,
+        "sourceCount": 1,
+        "evidenceLinks": 0,
+        "ontologyLinks": 1
+      },
+      "https://culturebotai.github.io/TraitMech/pages/browse.html": {
+        "width": 390,
+        "suite": true,
+        "localTargets": 0,
+        "arrows": 0,
+        "sourceCount": 1,
+        "evidenceLinks": 0,
+        "ontologyLinks": 1
+      },
+      "https://culturebotai.github.io/TraitMech/pages/tree.html": {
+        "width": 390,
+        "suite": true,
+        "localTargets": 0,
+        "arrows": 0,
+        "sourceCount": 0,
+        "evidenceLinks": 0,
+        "ontologyLinks": 0
+      },
+      "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html": {
+        "width": 390,
+        "suite": true,
+        "localTargets": 0,
+        "arrows": 7,
+        "sourceCount": 3,
+        "evidenceLinks": 2,
+        "ontologyLinks": 2
+      },
+      "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/wood_ljungdahl_pathway.html": {
+        "width": 390,
+        "suite": true,
+        "localTargets": 0,
+        "arrows": 14,
+        "sourceCount": 3,
+        "evidenceLinks": 2,
+        "ontologyLinks": 2
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/map.html",
+        "graphics": [
+          [
+            "svg",
+            760,
+            640
+          ]
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/sequence-map.html",
+        "graphics": [
+          [
+            "svg",
+            760,
+            560
+          ]
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/umap.html",
+        "graphics": [
+          [
+            "svg",
+            760,
+            640
+          ]
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/graph.html",
+        "graphics": [
+          [
+            "svg",
+            760,
+            640
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/browse.html",
+        "count": 0,
+        "visibleError": false
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/map.html",
+        "count": 1,
+        "visibleError": true
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/sequence-map.html",
+        "count": 1,
+        "visibleError": true
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/umap.html",
+        "count": 1,
+        "visibleError": true
+      },
+      {
+        "url": "https://culturebotai.github.io/TraitMech/pages/graph.html",
+        "count": 1,
+        "visibleError": true
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/TraitMech/pages/index.html",
+      "observed": "The landing page reports 97.2% embedding coverage. The catalogue displayed 1,162 trait strips."
+    },
+    "additional": {
+      "examples": [
+        {
+          "route": "https://culturebotai.github.io/TraitMech/pages/map.html",
+          "width": 553,
+          "arrows": [],
+          "localLinks": 0,
+          "valid": 0,
+          "hasEvidence": false,
+          "evidenceAnchors": 6
+        },
+        {
+          "route": "https://culturebotai.github.io/TraitMech/pages/sequence-map.html",
+          "width": 553,
+          "arrows": [],
+          "localLinks": 0,
+          "valid": 0,
+          "hasEvidence": false,
+          "evidenceAnchors": 0
+        },
+        {
+          "route": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html",
+          "width": 390,
+          "arrows": [
+            7
+          ],
+          "localLinks": 0,
+          "valid": 0,
+          "hasEvidence": true,
+          "evidenceAnchors": 13
+        }
+      ]
+    }
+  }
+}

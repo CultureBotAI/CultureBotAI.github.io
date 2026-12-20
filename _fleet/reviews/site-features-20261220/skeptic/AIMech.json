@@ -1,0 +1,837 @@
+{
+  "name": "AIMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+  "deployment": {
+    "id": 8612874436,
+    "revision": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+    "created_at": "2026-12-16T20:44:01Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 20:44:26 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The KernelPCA identifier returned one record and Adam returned 131.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "Changing the sort selection reordered the listing.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=present&q=adam&sort=id-asc"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The listing covers 1,932 entries and has working individual routes.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "Record terms include readable labels and links to the corresponding identifier resources.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/KernelPCA.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled detail links the cited sources alongside its evidence.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record view exposes its recorded curation or review status.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "curation_history": {
+      "status": "partial",
+      "note": "Concepts identify curators and creation and update dates. These fields do not provide a history of individual changes.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The record view links to the corresponding repository file.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The concept map reports 1,259 displayed entries. Adam has an ontology grounding diagram.",
+      "url": "https://culturebotai.github.io/AIMech/pages/graph.html"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "note": "The sampled curated records offer sibling navigation, without a direct handoff to a particular sibling record.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 1,932 entries.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/AIMech/pages/concept-tree.html#group=curated&category=algorithm"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The linked JSON index contains concept summaries. The displayed map covers a subset.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links raw LinkML schema files.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The footer lists data licences without clearly assigning them to each dataset.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The footer identifies the December 1 project snapshot and its digest.",
+      "url": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The selected theme carries across navigations.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "The imported TrainingStrategy page reached 412 pixels in a 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "note": "Blocking fetch and XHR intercepted no requests for the populated browser and text map.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/AIMech/pages/concept-tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "Alias filters returned 1,466 records with aliases and 466 without. The profile also identifies inapplicable claims.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "causal_diagrams": {
+      "status": "not_applicable",
+      "note": "The Adam SVG shows ontology grounding. Biological causal diagrams do not apply to this concept catalogue.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The tested corpus map uses its own renderer.",
+      "url": "https://culturebotai.github.io/AIMech/pages/map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": true,
+      "before": [
+        null,
+        "rgb(248, 249, 252)"
+      ],
+      "toggled": [
+        "dark",
+        "rgb(15, 17, 26)"
+      ],
+      "listing": [
+        "dark",
+        "rgb(15, 17, 26)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+        "counts": [
+          "Showing 1932 of 1932"
+        ],
+        "resultLinks": 3866,
+        "firstLink": "curated/ZeroOneAdamLinearizedLocalStepCompressedAdam.html",
+        "strips": 1932,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "content": []
+      },
+      "controls": {
+        "sort": [
+          "sortSelect"
+        ],
+        "panels": [
+          "Record content"
+        ],
+        "content": [
+          [
+            "aliases",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "sources",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "mappings",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "claims",
+            "",
+            "present",
+            "missing",
+            "inapplicable"
+          ]
+        ],
+        "clear": [
+          "Reset"
+        ]
+      },
+      "AIMech:KernelPCA": {
+        "query": "AIMech:KernelPCA",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=aimech%3Akernelpca",
+        "counts": [
+          "Showing 1 of 1932"
+        ],
+        "resultLinks": 4,
+        "firstLink": "curated/KernelPCA.html",
+        "strips": 1,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "content": []
+      },
+      "Adam": {
+        "query": "Adam",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=adam",
+        "counts": [
+          "Showing 131 of 1932"
+        ],
+        "resultLinks": 264,
+        "firstLink": "curated/ZeroOneAdamLinearizedLocalStepCompressedAdam.html",
+        "strips": 131,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=absent-58010x",
+        "counts": [
+          "Showing 0 of 1932"
+        ],
+        "resultLinks": 2,
+        "strips": 0,
+        "content": []
+      },
+      "sort": {
+        "options": [
+          "name-asc",
+          "name-desc",
+          "claims-desc",
+          "sources-desc",
+          "origin-asc",
+          "id-asc"
+        ],
+        "query": "",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?sort=id-asc",
+        "counts": [
+          "Showing 1932 of 1932"
+        ],
+        "resultLinks": 3866,
+        "firstLink": "curated/ABRASFixedSampleBetweenness.html",
+        "strips": 1932,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Not recorded. Claims with cited evidence: Recorded",
+        "content": []
+      },
+      "field": "aliases",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=present&sort=id-asc",
+        "counts": [
+          "Showing 1466 of 1932"
+        ],
+        "resultLinks": 2934,
+        "firstLink": "curated/ABRASFixedSampleBetweenness.html",
+        "strips": 1466,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Not recorded. Claims with cited evidence: Recorded",
+        "content": [
+          [
+            "aliases",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=missing&sort=id-asc",
+        "counts": [
+          "Showing 466 of 1932"
+        ],
+        "resultLinks": 934,
+        "firstLink": "curated/AbsoluteThresholdBeamPruning.html",
+        "strips": 466,
+        "sampleStrip": "Alternative names: Not recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "content": [
+          [
+            "aliases",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?sort=id-asc",
+        "counts": [
+          "Showing 1932 of 1932"
+        ],
+        "resultLinks": 3866,
+        "firstLink": "curated/ABRASFixedSampleBetweenness.html",
+        "strips": 1932,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Not recorded. Claims with cited evidence: Recorded",
+        "content": []
+      },
+      "combined": {
+        "query": "Adam",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=present&q=adam&sort=id-asc",
+        "counts": [
+          "Showing 114 of 1932"
+        ],
+        "resultLinks": 230,
+        "firstLink": "curated/ACPropMomentumCenteringAsynchronousAdaptiveGradientOptimization.html",
+        "strips": 114,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "content": [
+          [
+            "aliases",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "adam",
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=present&q=adam&sort=id-asc",
+        "counts": [
+          "Showing 114 of 1932"
+        ],
+        "resultLinks": 230,
+        "firstLink": "curated/ACPropMomentumCenteringAsynchronousAdaptiveGradientOptimization.html",
+        "strips": 114,
+        "sampleStrip": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "content": [
+          [
+            "aliases",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/AIMech/pages/concept-tree.html#group=curated&category=algorithm",
+      "id": "AIMech:ZeroOneAdamLinearizedLocalStepCompressedAdam",
+      "destination": "https://culturebotai.github.io/AIMech/pages/curated/ZeroOneAdamLinearizedLocalStepCompressedAdam.html",
+      "status": 200
+    },
+    "pages": {
+      "https://culturebotai.github.io/AIMech/pages/index.html": {
+        "title": "AIMech · AI Ontology Grounding & Curated Claim Evidence",
+        "width": 390,
+        "heading": "AIMech",
+        "words": [
+          "A provenance-bearing computational grounding between the Artificial Intelligence Ontology (AIO)",
+          "EVIDENCE CITATIONS",
+          "Source-defined computational designs that coordinate activity through specified information or ",
+          "Source-defined approaches to organizing computational problem solving through shared design pri",
+          "2 sources",
+          "1 source",
+          "2 sources",
+          "1 source",
+          "1 source",
+          "1 source",
+          "1 source",
+          "1 source"
+        ],
+        "tail": "y · snapshot 2026-12-01 (29ad7be774a7)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nberkeleybop/artificial-intelligence-ontology · kg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/AIMech/pages/index.html",
+          "https://culturebotai.github.io/AIMech/pages/browse.html",
+          "https://culturebotai.github.io/AIMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/AIMech/pages/index.json",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/AIMech/pages/map.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "AIMech AI",
+          "Home",
+          "Browse",
+          "Text map",
+          "Network graph",
+          "Curated",
+          "AIO Classes",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(15, 17, 26)"
+      },
+      "https://culturebotai.github.io/AIMech/pages/browse.html": {
+        "title": "Browse AI Concepts & Ontology Classes · AIMech",
+        "width": 390,
+        "heading": "Browse AI Concepts & Ontology Classes",
+        "words": [
+          "Explore 1932 artificial intelligence concepts, comprising 1490 evidence-curated algorithms, arc",
+          "Evidence sources (high–low)",
+          "Alt = Alternative names · Src = Listed sources · Map = AIO–curated mappings · Clm = Claims with",
+          "+ Recorded · − Not recorded · ? Not assessed · / Inapplicable",
+          "Concept\tOrigin\tKind / Branch\tIdentifier\tEvidence / Status",
+          "3 sources",
+          "3 sources",
+          "3 sources",
+          "3 sources",
+          "3 sources",
+          "2 sources",
+          "1 source"
+        ],
+        "tail": "y · snapshot 2026-12-01 (29ad7be774a7)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nberkeleybop/artificial-intelligence-ontology · kg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/AIMech/pages/index.html",
+          "https://culturebotai.github.io/AIMech/pages/browse.html",
+          "https://culturebotai.github.io/AIMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://culturebotai.github.io/AIMech/pages/curated/MOOCdbFourModeLearnerInteractionSchemaAndMultiLayerPrivacyPartitioning.html",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/AIMech/pages/index.json",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/AIMech/pages/map.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html",
+          "https://culturebotai.github.io/AIMech/pages/curated/Isomap.html",
+          "https://culturebotai.github.io/AIMech/pages/curated/PaCMAP.html",
+          "https://culturebotai.github.io/AIMech/pages/curated/ParametricUMAP.html",
+          "https://culturebotai.github.io/AIMech/pages/curated/TriMap.html"
+        ],
+        "nav": [
+          "AIMech AI",
+          "Home",
+          "Browse",
+          "Text map",
+          "Network graph",
+          "Curated",
+          "AIO Classes",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(15, 17, 26)"
+      },
+      "https://culturebotai.github.io/AIMech/pages/concept-tree.html": {
+        "title": "Concept tree · AIMech",
+        "width": 390,
+        "heading": "Concept tree",
+        "words": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json"
+        ],
+        "tail": "y · snapshot 2026-12-01 (29ad7be774a7)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nberkeleybop/artificial-intelligence-ontology · kg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/AIMech/pages/index.html",
+          "https://culturebotai.github.io/AIMech/pages/browse.html",
+          "https://culturebotai.github.io/AIMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/AIMech/pages/index.json",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/AIMech/pages/map.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "AIMech AI",
+          "Home",
+          "Browse",
+          "Text map",
+          "Network graph",
+          "Curated",
+          "AIO Classes",
+          "All Mech projects",
+          "GitHub",
+          "Concept tree overview",
+          "Biases61",
+          "Layers168",
+          "Mathematical Functions14",
+          "ML Tasks57",
+          "Models76",
+          "Networks52"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(15, 17, 26)"
+      },
+      "https://culturebotai.github.io/AIMech/pages/curated/Adam.html": {
+        "title": "Adam · Curated AI Concept · AIMech",
+        "width": 390,
+        "heading": "Adam",
+        "words": [
+          "Claims & Grounded Evidence",
+          "Source: Adam: A Method for Stochastic Optimization",
+          "Source: On the Convergence of Adam and Beyond",
+          "Evidence Sources & Primary Literature",
+          "2 Sources",
+          "Source ID\tPublication / Document\tType / Access\tReference & Checksum",
+          "2 claims · 2 sources",
+          "Curation Provenance",
+          "Curator: Codex",
+          "Source File: data/curated/Adam.yaml · Schema: curated_concept.yaml",
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json"
+        ],
+        "tail": "y · snapshot 2026-12-01 (29ad7be774a7)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nberkeleybop/artificial-intelligence-ontology · kg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/Adam.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/AIMech/pages/index.html",
+          "https://culturebotai.github.io/AIMech/pages/browse.html",
+          "https://culturebotai.github.io/AIMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "downloads": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/Adam.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/AIMech/pages/map.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html?q=AIMech%3AAdam",
+          "https://culturebotai.github.io/AIMech/pages/map.html?q=Adam",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "AIMech AI",
+          "Home",
+          "Browse",
+          "Text map",
+          "Network graph",
+          "Curated",
+          "AIO Classes",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 1,
+          "arrows": 2,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": [
+            "Ontology grounding diagram for Adam"
+          ]
+        },
+        "background": "rgb(15, 17, 26)"
+      },
+      "https://culturebotai.github.io/AIMech/pages/curated/KernelPCA.html": {
+        "title": "Kernel Principal Component Analysis · Curated AI Concept · AIMech",
+        "width": 390,
+        "heading": "Kernel Principal Component Analysis",
+        "words": [
+          "Claims & Grounded Evidence",
+          "Source: Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+          "· Locator: Section 2, Equations 2.7-2.15, printed pp. 1301-1302 / PDF pp. 3-4; Appendices A-B, ",
+          "Source: Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+          "Source: Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+          "The feature-space covariance interpretation requires a positive-semidefinite kernel. The paper ",
+          "Source: Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+          "· Locator: Section 3, Equation 3.7, printed p. 1304 / PDF p. 6; Appendix C, Equations C.1-C.3, ",
+          "All 21 source pages were inspected. Finite calculations verify centering, eigenvalue scaling, p",
+          "Evidence Sources & Primary Literature",
+          "1 Source",
+          "Source ID\tPublication / Document\tType / Access\tReference & Checksum"
+        ],
+        "tail": "y · snapshot 2026-12-01 (29ad7be774a7)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nberkeleybop/artificial-intelligence-ontology · kg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/KernelPCA.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/AIMech/pages/index.html",
+          "https://culturebotai.github.io/AIMech/pages/browse.html",
+          "https://culturebotai.github.io/AIMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+        ],
+        "downloads": [
+          "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/KernelPCA.yaml",
+          "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/AIMech/pages/map.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html",
+          "https://culturebotai.github.io/AIMech/pages/graph.html?q=AIMech%3AKernelPCA",
+          "https://culturebotai.github.io/AIMech/pages/map.html?q=Kernel%20Principal%20Component%20Analysis",
+          "https://culturebotai.github.io/AIMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "AIMech AI",
+          "Home",
+          "Browse",
+          "Text map",
+          "Network graph",
+          "Curated",
+          "AIO Classes",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 1,
+          "arrows": 2,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": [
+            "Ontology grounding diagram for Kernel Principal Component Analysis"
+          ]
+        },
+        "background": "rgb(15, 17, 26)"
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/AIMech/pages/map.html",
+        "title": "Text Embedding Map — AIMech",
+        "assets": [
+          "https://culturebotai.github.io/AIMech/pages/theme-toggle.js"
+        ],
+        "graphics": [
+          [
+            "CANVAS",
+            858,
+            566
+          ]
+        ],
+        "snippets": [
+          "1259 AIMech concepts (curated records and AIO ontology classes) embedded with BAAI/bge-large-en-v1.5 over names, definit",
+          "1259 concepts shown",
+          "AIO · 168",
+          "Curated · 567",
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · Link"
+        ],
+        "selectors": [
+          [
+            "INPUT",
+            "",
+            "",
+            "Search AI concepts"
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "map-search",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill active",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill map-all",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+        "blocked": [],
+        "count": 0,
+        "before": [
+          "1-bit Adam (Two-Stage Preconditioner-Frozen Error-Compensated Adam)",
+          "1-bit LAMB (Error-Compensated LAMB-Preconditioned Large-Batch Compressed Optimization)",
+          "An episodic tabular on-policy control algorithm that propagates each selected-next-action temporal-difference error",
+          "Boosting that reweights training observations according to prior prediction errors."
+        ],
+        "after": [
+          "1-bit Adam (Two-Stage Preconditioner-Frozen Error-Compensated Adam)",
+          "1-bit LAMB (Error-Compensated LAMB-Preconditioned Large-Batch Compressed Optimization)",
+          "MicroAdam (Sparse-Gradient Adaptive Optimization with Quantized Error Feedback)",
+          "\tCurated\tAlgorithms\tAIMech:MicroAdamSparseGradientWithQuantizedErrorFeedbackOptimization\t5 claims"
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/AIMech/pages/map.html",
+        "blocked": [],
+        "count": 0,
+        "before": [],
+        "after": []
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html",
+      "observed": "1,932 concepts, including 1,490 curated concepts and 442 imported AIO classes."
+    },
+    "additional": {
+      "examples": [
+        {
+          "route": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html",
+          "width": 412,
+          "headings": [],
+          "arrows": [
+            2
+          ],
+          "descriptions": [
+            null
+          ],
+          "localLinks": 0,
+          "valid": 0,
+          "hasEvidence": true,
+          "evidenceAnchors": 1
+        }
+      ]
+    }
+  }
+}

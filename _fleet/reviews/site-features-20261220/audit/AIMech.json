@@ -1,0 +1,1509 @@
+{
+  "name": "AIMech",
+  "site": "https://culturebotai.github.io/AIMech/pages/index.html",
+  "repository": "https://github.com/CultureBotAI/AIMech",
+  "started_at": "2026-12-20T08:41:59.428Z",
+  "finished_at": "2026-12-20T08:42:59.712Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+  "before": {
+    "id": 8612874436,
+    "sha": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+    "created": "2026-12-16T20:44:01Z",
+    "success": "2026-12-16T20:44:33Z",
+    "served": "Wed, 16 Dec 2026 20:44:25 GMT",
+    "request": "FEF8:8179D:281E6D:2DE7A5:6B2794E2"
+  },
+  "after": {
+    "id": 8612874436,
+    "sha": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+    "created": "2026-12-16T20:44:01Z",
+    "success": "2026-12-16T20:44:33Z",
+    "served": "Wed, 16 Dec 2026 20:44:25 GMT",
+    "request": "F222:3125A5:27A43F:2D6DA5:6B279513"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and AIMech:ZeroOneAdamLinearizedLocalStepCompressedAdam. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/AIMech/pages/concept-tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/AIMech/pages/concept-tree.html#group=curated&category=algorithm"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Alternative names strip segment follows both filter states. The menu offers Recorded (1466) and Not recorded (466). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/AIMech/pages/map.html"
+    },
+    "causal_diagrams": {
+      "status": "not_applicable",
+      "note": "These pages depict relationships among AI concepts. Biological causal mechanisms are outside this catalogue’s stated scope.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "At a 390-pixel viewport the linked page expands to 412 pixels and requires horizontal scrolling.",
+      "url": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (name-desc).",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the Adam search restored its query.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=adam"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The theme setting selected on the landing page carried over to the catalogue and the sampled record.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "curation_history": {
+      "status": "partial",
+      "note": "Curated entries list authoring details and timestamps. The sampled pages lack a chronological list of changes.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record shows its curation status separately from its source references.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled curated entries link claims to their primary sources and evidence descriptions.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The footer lists both CC BY 4.0 and BSD-3-Clause for data without explaining how they apply to each part of the catalogue.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links LinkML schema source but no rendered guide to its classes or slots.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The footer identifies a dated snapshot and corpus digest.",
+      "url": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html"
+    },
+    "search": {
+      "status": "present",
+      "note": "The concept identifier AIMech:KernelPCA gives one match. Adam gives 131 across the 1,932 concepts.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The graph and text map both render. The map reports 1,259 concepts out of 1,932.",
+      "url": "https://culturebotai.github.io/AIMech/pages/map.html"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The initial listing exposes all 1,932 concepts with individual links and content indicators.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "The sampled curated and imported pages show linked ontology mappings or labelled class relationships.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/KernelPCA.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The catalogue comprises 1,490 curated entries and 442 imported concepts.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "note": "Sampled record navigation points to site directories and searches. It did not identify specific related records in other Mechs.",
+      "url": "https://culturebotai.github.io/AIMech/pages/curated/Adam.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The linked concept index and map data provide summaries and coordinates. Individual pages link their own record files.",
+      "url": "https://culturebotai.github.io/AIMech/pages/index.html"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "note": "No data requests were intercepted when fetch and XHR were blocked on the sampled browser, detail, graph and map pages.",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "AIMech · AI Ontology Grounding & Curated Claim Evidence",
+      "chars": 6916,
+      "links": 73,
+      "theme": "rgb(248, 249, 252)",
+      "headings": [
+        "AIMech",
+        "Curated Concept Kinds",
+        "Algorithms",
+        "Mathematical Methods",
+        "Architectures",
+        "Model Families",
+        "Layers & Modules",
+        "Learning Paradigms",
+        "Preprocessing Methods",
+        "Evaluation Methods",
+        "Evaluation Criteria",
+        "Biases",
+        "Coordination Mechanisms",
+        "Computational Paradigms",
+        "AIO Ontology Branches",
+        "Layers"
+      ],
+      "summary": [
+        "Curated",
+        "CURATED CONCEPTS",
+        "CURATED CLAIMS",
+        "Curated Concept Kinds",
+        "View all 1490 curated concepts →"
+      ],
+      "review": [
+        "A provenance-bearing computational grounding between the Artificial Intelligence Ontology (AIO) and inspected scientific literature. AIMech provides machi",
+        "Primary Sources: Every curated claim is anchored to peer-reviewed primary papers, author technical reports, or official implementation documentation with ",
+        "Pinned Provenance: AIO classes track exact upstream git commit hashes, source release snapshots, and cryptographic checksums for transparent reproducible "
+      ],
+      "notices": [
+        "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 18,
+        "sample": [
+          [
+            "Curated Concept Schema LinkML Formal LinkML schema (src/aimech/schem",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+          ],
+          [
+            "AIO Grounding Schema LinkML Formal LinkML schema (src/aimech/schema/",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE"
+          ],
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 3,
+        "sample": [
+          [
+            "Curated Concept Schema LinkML Formal LinkML schema (src/aimech/schem",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+          ],
+          [
+            "AIO Grounding Schema LinkML Formal LinkML schema (src/aimech/schema/",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 5,
+        "sample": [
+          [
+            "Curated Concept Schema LinkML Formal LinkML schema (src/aimech/schem",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+          ],
+          [
+            "AIO Grounding Schema LinkML Formal LinkML schema (src/aimech/schema/",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 7,
+        "sample": [
+          [
+            "Catalogue Export (JSON) 1932 Machine-readable catalogue of all curat",
+            "index.json"
+          ],
+          [
+            "Embedding Coordinates PaCMAP 2D PaCMAP coordinates over BAAI/bge-lar",
+            "corpus_map.json"
+          ],
+          [
+            "Curated Concept Schema LinkML Formal LinkML schema (src/aimech/schem",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+          ],
+          [
+            "AIO Grounding Schema LinkML Formal LinkML schema (src/aimech/schema/",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 7,
+        "sample": [
+          [
+            "Network graph",
+            "graph.html"
+          ],
+          [
+            "Coordination Mechanisms 1 Source-defined computational designs that ",
+            "kinds/coordination_mechanism.html"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 3,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "themeAfter": "dark",
+    "controls": {
+      "fields": [
+        "searchInput",
+        "sortSelect",
+        "originSelect",
+        "kindSelect",
+        "branchSelect",
+        "content-aliases",
+        "content-sources",
+        "content-mappings",
+        "content-claims"
+      ],
+      "buttons": [
+        "Reset"
+      ]
+    },
+    "browse": {
+      "title": "Browse AI Concepts & Ontology Classes · AIMech",
+      "chars": 603741,
+      "links": 3897,
+      "theme": "dark",
+      "headings": [
+        "Browse AI Concepts & Ontology Classes",
+        "Filter concepts"
+      ],
+      "summary": [
+        "Curated",
+        "Explore 1932 artificial intelligence concepts, comprising 1490 evidence-curated algorithms, architectures, and model families alongside 442 classes projec",
+        "Curated claims (high–low)",
+        "Origin (Curated first)",
+        "Curated AIMech (1490)"
+      ],
+      "review": [
+        "Concept\tOrigin\tKind / Branch\tIdentifier\tEvidence / Status",
+        "A seeded web-graph grouping procedure that adds infinite-capacity source arcs to seed vertices, makes original hyperlink connections bidirec…",
+        "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+      ],
+      "notices": [
+        "Acc-DNGD (Accelerated Distributed Nesterov Gradient Descent)",
+        "aka Acc-DNGD, Accelerated Distributed Nesterov Gradient Descent…",
+        "A language model that generates text sequentially predicting one token at a time based on the previously generated tokens excelling at natur…",
+        "A sequence scoring rule that adds a fixed nonnegative reward per generated position up to a finite length cap, giving score S(y)+r·min(l,|y|…",
+        "A use and interpretation bias arising from structural lexical semantic and syntactic differences in user-generated content."
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 16,
+        "sample": [
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE"
+          ],
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ],
+          [
+            "MediaIngredientMech",
+            "https://culturebotai.github.io/MediaIngredientMech/"
+          ],
+          [
+            "CommunityMech",
+            "https://culturebotai.github.io/CommunityMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 2,
+        "sample": [
+          [
+            "MOOCdb Four-Mode Learner Interaction Schema and Multi-Layer Privacy ",
+            "curated/MOOCdbFourModeLearnerInteractionSchemaAndMultiLayerPrivacyPartitioning.html"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 3,
+        "sample": [
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 3,
+        "sample": [
+          [
+            "index.json",
+            "index.json"
+          ],
+          [
+            "corpus_map.json",
+            "corpus_map.json"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 36,
+        "sample": [
+          [
+            "Network graph",
+            "graph.html"
+          ],
+          [
+            "Accelerated graph degree linkage",
+            "curated/AcceleratedGraphDegreeLinkage.html"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+        "counts": [
+          "Showing 1932 of 1932",
+          "1932"
+        ],
+        "strips": 1932,
+        "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 3897,
+        "rows": 1932
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=aimech%3Akernelpca",
+        "counts": [
+          "Showing 1 of 1932",
+          "1",
+          "1932"
+        ],
+        "strips": 1,
+        "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 35,
+        "rows": 1
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=adam",
+        "counts": [
+          "Showing 131 of 1932",
+          "131",
+          "1932"
+        ],
+        "strips": 131,
+        "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 295,
+        "rows": 131
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=zzzzzhubzero20261220",
+        "counts": [
+          "Showing 0 of 1932",
+          "0",
+          "1932"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 33,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?q=adam",
+        "query": "adam",
+        "counts": [
+          "Showing 131 of 1932",
+          "131",
+          "1932"
+        ],
+        "strips": 131,
+        "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 295,
+        "rows": 131
+      }
+    },
+    "sort": {
+      "option": "name-desc",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?sort=name-desc",
+      "counts": [
+        "Showing 1932 of 1932",
+        "1932"
+      ],
+      "strips": 1932,
+      "first": "Alternative names: Not recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+      "links": 3897,
+      "rows": 1932
+    },
+    "native": {
+      "option": "curated",
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html?sort=name-desc&origin=curated",
+      "counts": [
+        "Showing 1490 of 1932",
+        "1490",
+        "1932"
+      ],
+      "strips": 1490,
+      "first": "Alternative names: Not recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+      "links": 3013,
+      "rows": 1490
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+      "counts": [
+        "Showing 1932 of 1932",
+        "1932"
+      ],
+      "strips": 1932,
+      "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+      "links": 3897,
+      "rows": 1932
+    },
+    "content": {
+      "field": {
+        "key": "aliases",
+        "label": "Alternative names",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (1466)"
+          ],
+          [
+            "missing",
+            "Not recorded (466)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=present",
+        "counts": [
+          "Showing 1466 of 1932",
+          "1466",
+          "1932"
+        ],
+        "strips": 1466,
+        "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 2965,
+        "rows": 1466
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html?content-aliases=missing",
+        "counts": [
+          "Showing 466 of 1932",
+          "466",
+          "1932"
+        ],
+        "strips": 466,
+        "first": "Alternative names: Not recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 965,
+        "rows": 466
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/AIMech/pages/browse.html",
+        "counts": [
+          "Showing 1932 of 1932",
+          "1932"
+        ],
+        "strips": 1932,
+        "first": "Alternative names: Recorded. Listed sources: Recorded. AIO–curated mappings: Recorded. Claims with cited evidence: Recorded",
+        "links": 3897,
+        "rows": 1932
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/AIMech/pages/curated/Adam.html": {
+        "title": "Adam · Curated AI Concept · AIMech",
+        "chars": 3787,
+        "links": 49,
+        "theme": "dark",
+        "headings": [
+          "Adam",
+          "Claims & Grounded Evidence",
+          "⚠️ Curated Limitations & Negative Results",
+          "Artificial Intelligence Ontology (AIO) Grounding",
+          "Evidence Sources & Primary Literature",
+          "Ontology & Grounding Topology",
+          "Curation Provenance",
+          "Explore across X-Mech"
+        ],
+        "summary": [
+          "Curated",
+          "Curated",
+          "Curated Limitations & Negative Results",
+          "No universal convergence or benchmark superiority claim is curated.",
+          "Source File: data/curated/Adam.yaml · Schema: curated_concept.yaml"
+        ],
+        "review": [
+          "DRAFT",
+          "Curation Provenance",
+          "Created: 2026-10-11T03:12:53Z"
+        ],
+        "notices": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "graphs": [
+          {
+            "shapes": 6,
+            "arrows": 3,
+            "labels": 7,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 22,
+          "sample": [
+            [
+              "data/curated/Adam.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/Adam.yaml"
+            ],
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ],
+            [
+              "ProteinTraitsMech (ESM-2 pLM)",
+              "https://culturebotai.github.io/proteintraitsmech/"
+            ],
+            [
+              "DUFMech (Domain pLM)",
+              "https://culturebotai.github.io/DUFMech/"
+            ],
+            [
+              "TraitMech",
+              "https://culturebotai.github.io/TraitMech/"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "data/curated/Adam.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/Adam.yaml"
+            ],
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "data/curated/Adam.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/Adam.yaml"
+            ],
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ],
+            [
+              "index.json",
+              "../index.json"
+            ],
+            [
+              "corpus_map.json",
+              "../corpus_map.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 4,
+          "sample": [
+            [
+              "Network graph",
+              "../graph.html"
+            ],
+            [
+              "Open in interactive network graph →",
+              "../graph.html?q=AIMech%3AAdam"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 3,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/AIMech/pages/curated/KernelPCA.html": {
+        "title": "Kernel Principal Component Analysis · Curated AI Concept · AIMech",
+        "chars": 7614,
+        "links": 50,
+        "theme": "dark",
+        "headings": [
+          "Kernel Principal Component Analysis",
+          "Claims & Grounded Evidence",
+          "⚠️ Curated Limitations & Negative Results",
+          "Artificial Intelligence Ontology (AIO) Grounding",
+          "Evidence Sources & Primary Literature",
+          "Ontology & Grounding Topology",
+          "Curation Provenance",
+          "Explore across X-Mech"
+        ],
+        "summary": [
+          "Curated",
+          "Curated",
+          "The Schölkopf-Smola-Müller kernel eigenvalue construction generalizes ordinary PCA to a kernel-defined feature space. It includes linear PCA as a special ",
+          "The feature-space covariance interpretation requires a positive-semidefinite kernel. The paper lists sigmoid similarities, but arbitrary tanh parameters d",
+          "Curated Limitations & Negative Results"
+        ],
+        "review": [
+          "DRAFT",
+          "Curation Provenance",
+          "Created: 2026-10-12T02:05:59Z"
+        ],
+        "notices": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "graphs": [
+          {
+            "shapes": 6,
+            "arrows": 3,
+            "labels": 7,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 22,
+          "sample": [
+            [
+              "data/curated/KernelPCA.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/KernelPCA.yaml"
+            ],
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ],
+            [
+              "ProteinTraitsMech (ESM-2 pLM)",
+              "https://culturebotai.github.io/proteintraitsmech/"
+            ],
+            [
+              "DUFMech (Domain pLM)",
+              "https://culturebotai.github.io/DUFMech/"
+            ],
+            [
+              "TraitMech",
+              "https://culturebotai.github.io/TraitMech/"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "data/curated/KernelPCA.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/KernelPCA.yaml"
+            ],
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "data/curated/KernelPCA.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/curated/KernelPCA.yaml"
+            ],
+            [
+              "curated_concept.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/curated_concept.yaml"
+            ],
+            [
+              "index.json",
+              "../index.json"
+            ],
+            [
+              "corpus_map.json",
+              "../corpus_map.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 4,
+          "sample": [
+            [
+              "Network graph",
+              "../graph.html"
+            ],
+            [
+              "Open in interactive network graph →",
+              "../graph.html?q=AIMech%3AKernelPCA"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 3,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/AIMech/pages/graph.html": {
+        "title": "Ontology & Grounding Network Graph — AIMech",
+        "chars": 1261,
+        "links": 32,
+        "theme": "dark",
+        "headings": [
+          "Ontology & Grounding Network Graph",
+          "Filter network"
+        ],
+        "summary": [
+          "Curated",
+          "Interactive topology of 1952 AIMech nodes and 4262 grounding & axiomatic edges connecting curated AI concepts, concept kinds, AIO ontology classes, and AI",
+          "Curated Concepts & Kinds",
+          "Curated Concepts",
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "review": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "notices": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            858,
+            566
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 16,
+          "sample": [
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ],
+            [
+              "MediaIngredientMech",
+              "https://culturebotai.github.io/MediaIngredientMech/"
+            ],
+            [
+              "CommunityMech",
+              "https://culturebotai.github.io/CommunityMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 3,
+          "sample": [
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "index.json",
+              "index.json"
+            ],
+            [
+              "corpus_map.json",
+              "corpus_map.json"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "Network graph",
+              "graph.html"
+            ],
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "Search AI concepts",
+            "Search",
+            "graph-search",
+            "graph-origin",
+            "graph-type",
+            "graph-reset",
+            "theme-toggle"
+          ],
+          "labels": [
+            "Interactive topology of 1952 AIMech nodes and 4262 grounding & axiomatic edges connecting curated AI",
+            "1952 / 1952 nodes shown · 4262 edges",
+            "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · co"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html": {
+        "title": "TrainingStrategy · AIO Ontology Class · AIMech",
+        "chars": 18352,
+        "links": 97,
+        "theme": "dark",
+        "headings": [
+          "TrainingStrategy",
+          "Ontology Structure & Relationships",
+          "Annotations & Sources",
+          "Curated AIMech Concepts Grounded to this Class",
+          "Ontology & Grounding Topology",
+          "Import Provenance & Upstream Synchronization",
+          "Explore across X-Mech"
+        ],
+        "summary": [
+          "Curated",
+          "Curated AIMech Concepts Grounded to this Class",
+          "Curated Concept\tKind\tMapping Relation\tRationale",
+          "Algorithms\trelated_match\tThe local identity is a specified parameter-fitting algorithm. The pinned target uses a broad preprocessing/training description,",
+          "50 curated · 0 rels"
+        ],
+        "review": [
+          "NOT_REVIEWED",
+          "Import Provenance & Upstream Synchronization",
+          "Imported At: 2026-10-10T07:34:10Z"
+        ],
+        "notices": [
+          "License: CC-BY-4.0",
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "graphs": [
+          {
+            "shapes": 6,
+            "arrows": 3,
+            "labels": 7,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 22,
+          "sample": [
+            [
+              "data/aio/TrainingStrategy.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/aio/TrainingStrategy.yaml"
+            ],
+            [
+              "aimech.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "ProteinTraitsMech (ESM-2 pLM)",
+              "https://culturebotai.github.io/proteintraitsmech/"
+            ],
+            [
+              "DUFMech (Domain pLM)",
+              "https://culturebotai.github.io/DUFMech/"
+            ],
+            [
+              "TraitMech",
+              "https://culturebotai.github.io/TraitMech/"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "aimech.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "data/aio/TrainingStrategy.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/aio/TrainingStrategy.yaml"
+            ],
+            [
+              "aimech.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "data/aio/TrainingStrategy.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/data/aio/TrainingStrategy.yaml"
+            ],
+            [
+              "aimech.yaml",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "index.json",
+              "../index.json"
+            ],
+            [
+              "corpus_map.json",
+              "../corpus_map.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 4,
+          "sample": [
+            [
+              "Network graph",
+              "../graph.html"
+            ],
+            [
+              "Open in interactive network graph →",
+              "../graph.html?q=AIO%3ATrainingStrategy"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 3,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/AIMech/pages/map.html": {
+        "title": "Text Embedding Map — AIMech",
+        "chars": 1683,
+        "links": 32,
+        "theme": "dark",
+        "headings": [
+          "Concept Embedding Map",
+          "Filter map"
+        ],
+        "summary": [
+          "Curated",
+          "1259 AIMech concepts (curated records and AIO ontology classes) embedded with BAAI/bge-large-en-v1.5 over names, definitions, synonyms, classification, co",
+          "Curated",
+          "Curated · 567",
+          "Curated · 71"
+        ],
+        "review": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "notices": [
+          "AIMech · Artificial Intelligence Ontology Grounding & Curated Claim Evidence · data: index.json · corpus_map.json · LinkML schema · CC BY 4.0 / BSD-3-Clau"
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            858,
+            566
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 16,
+          "sample": [
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ],
+            [
+              "MediaIngredientMech",
+              "https://culturebotai.github.io/MediaIngredientMech/"
+            ],
+            [
+              "CommunityMech",
+              "https://culturebotai.github.io/CommunityMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 3,
+          "sample": [
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/AIMech/blob/main/LICENSE-DATA"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "index.json",
+              "index.json"
+            ],
+            [
+              "corpus_map.json",
+              "corpus_map.json"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/AIMech/blob/main/src/aimech/schema/aimech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "Network graph",
+              "graph.html"
+            ],
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "Search AI concepts",
+            "Search",
+            "map-search",
+            "pill active",
+            "pill",
+            "pill",
+            "pill map-all",
+            "pill facet-pill",
+            "pill facet-pill",
+            "pill facet-pill",
+            "pill facet-pill",
+            "pill facet-pill",
+            "pill facet-pill",
+            "pill facet-pill",
+            "pill facet-pill"
+          ],
+          "labels": [
+            "1259 AIMech concepts (curated records and AIO ontology classes) embedded with BAAI/bge-large-en-v1.5",
+            "1259 concepts shown",
+            "AIO · 61",
+            "AIO · 168"
+          ]
+        }
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/AIMech/pages/concept-tree.html#group=curated&category=algorithm",
+      "id": "AIMech:ZeroOneAdamLinearizedLocalStepCompressedAdam",
+      "detail": "https://culturebotai.github.io/AIMech/pages/concept-tree.html#group=curated&category=algorithm&record=AIMech%3AZeroOneAdamLinearizedLocalStepCompressedAdam",
+      "target": "https://culturebotai.github.io/AIMech/pages/curated/ZeroOneAdamLinearizedLocalStepCompressedAdam.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/AIMech/pages/index.html",
+        390,
+        390,
+        6916
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/browse.html",
+        390,
+        390,
+        603741
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+        390,
+        390,
+        3787
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/concept-tree.html",
+        390,
+        390,
+        1242
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/map.html",
+        390,
+        390,
+        1683
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/graph.html",
+        390,
+        390,
+        1261
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/AIMech/pages/browse.html",
+        0,
+        "1-bit Adam (Two-Stage Preconditioner-Frozen Error-Compensated Adam)",
+        "1-bit LAMB (Error-Compensated LAMB-Preconditioned Large-Batch Compressed Optimization)",
+        "An episodic tabular on-policy control algorithm that propagates each selected-next-action temporal-difference error through accumu"
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/curated/Adam.html",
+        0,
+        "The reported counterexample is an existence result for the analyzed Adam setting, not a statement that Adam fails on every trainin"
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/map.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/AIMech/pages/graph.html",
+        0
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "mobile": [
+        [
+          "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html",
+          390,
+          412,
+          18352
+        ]
+      ],
+      "sha": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+      "before": {
+        "id": 8612874436,
+        "sha": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+        "created": "2026-12-16T20:44:01Z",
+        "success": "2026-12-16T20:44:33Z",
+        "served": "Wed, 16 Dec 2026 20:44:25 GMT",
+        "request": "E920:1670B2:27FB98:2DD19E:6B279875"
+      },
+      "after": {
+        "id": 8612874436,
+        "sha": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+        "created": "2026-12-16T20:44:01Z",
+        "success": "2026-12-16T20:44:33Z",
+        "served": "Wed, 16 Dec 2026 20:44:25 GMT",
+        "request": "E920:1670B2:27FB98:2DD19E:6B279875"
+      },
+      "started_at": "2026-12-20T09:01:54.714Z",
+      "finished_at": "2026-12-20T09:02:04.881Z"
+    }
+  }
+}

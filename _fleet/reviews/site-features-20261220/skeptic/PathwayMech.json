@@ -1,0 +1,967 @@
+{
+  "name": "PathwayMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6",
+  "deployment": {
+    "id": 8613795198,
+    "revision": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6",
+    "created_at": "2026-12-16T21:22:52Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 21:24:37 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The MetaCyc identifier returned one record and trehalose returned three.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "Changing the sort selection reordered the listing.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&q=trehalose&has=publications"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The listing covers 330 entries and has working individual routes.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "Grounding and evidence are linked in some sections. Other pathway identifiers remain plain text.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled detail links the cited sources alongside its evidence.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "review_status": {
+      "status": "missing",
+      "note": "Sampled pathway records did not show an overall review status.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The detail includes dated curation events with attribution and actions.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0036040.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The record view links to the corresponding repository file.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The shared maps load 270 text points and a sequence dataset of 994 proteins with a 216-pathway view.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "note": "The pathway records link to outside authorities and repository sources without a direct sibling record.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 330 entries.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html#group=MetaCyc&category=amino-acid-biosynthesis"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    },
+    "downloads": {
+      "status": "present",
+      "note": "A linked machine-readable export covers the catalogue.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The schema is available as source YAML.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The landing page states data rights without the code licence. The listing and record views lack a complete notice.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "note": "Upstream source versions appear without a consistent deployment identifier.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "note": "The theme attribute persisted on navigation, but the measured light background remained unchanged after selecting dark.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled listing, tree and detail pages fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Both blocked map indexes displayed a fetch failure and Retry.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "All 330 rows have labelled strips. The publications field selected 211 pathways with entries and 119 without. The separate unassessed option was disabled.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The sampled MetaCyc record displays sixteen SVG arrows beside its evidence. All 32 local diagram targets resolved.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
+    },
+    "shared_map": {
+      "status": "present",
+      "note": "The text, protein and pathway-centroid views share the CLAW viewer. In each view, activating a result with Enter opened a populated record.",
+      "url": "https://culturebotai.github.io/PathwayMech/pages/map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": true,
+      "before": [
+        null,
+        "rgb(248, 250, 252)"
+      ],
+      "toggled": [
+        "dark",
+        "rgb(248, 250, 252)"
+      ],
+      "listing": [
+        "dark",
+        "rgb(248, 250, 252)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+        "counts": [
+          "330 of 330 pathways match"
+        ],
+        "resultLinks": 333,
+        "firstLink": "records/GO_0042351.html",
+        "strips": 0,
+        "content": []
+      },
+      "controls": {
+        "sort": [
+          "pathway-sort"
+        ],
+        "panels": [],
+        "content": [
+          [
+            "publications",
+            "",
+            "present",
+            "missing",
+            "unassessed"
+          ],
+          [
+            "protein-grounded",
+            "",
+            "present",
+            "missing",
+            "unassessed"
+          ],
+          [
+            "reaction-mechanisms",
+            "",
+            "present",
+            "missing",
+            "unassessed"
+          ],
+          [
+            "gene-clusters",
+            "",
+            "present",
+            "missing",
+            "unassessed"
+          ]
+        ],
+        "clear": [
+          "Reset"
+        ]
+      },
+      "MetaCyc:PWY-6543": {
+        "query": "MetaCyc:PWY-6543",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=MetaCyc%3APWY-6543",
+        "counts": [
+          "1 of 330 pathways match"
+        ],
+        "resultLinks": 4,
+        "firstLink": "records/MetaCyc_PWY-6543.html",
+        "strips": 0,
+        "content": []
+      },
+      "trehalose": {
+        "query": "trehalose",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=trehalose",
+        "counts": [
+          "3 of 330 pathways match"
+        ],
+        "resultLinks": 6,
+        "firstLink": "records/Reactome_R-MTU-868688.html",
+        "strips": 0,
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?q=absent-58010x",
+        "counts": [
+          "0 of 330 pathways match"
+        ],
+        "resultLinks": 3,
+        "strips": 0,
+        "content": []
+      },
+      "sort": {
+        "options": [
+          "label-asc",
+          "label-desc",
+          "edges-desc",
+          "edges-asc",
+          "id-asc",
+          "type-asc"
+        ],
+        "query": "",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc",
+        "counts": [
+          "330 of 330 pathways match"
+        ],
+        "resultLinks": 333,
+        "firstLink": "records/MetaCyc_DARABCAT-PWY.html",
+        "strips": 0,
+        "content": []
+      },
+      "field": "publications",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&has=publications",
+        "counts": [
+          "211 of 330 pathways match"
+        ],
+        "resultLinks": 214,
+        "firstLink": "records/MetaCyc_P321-PWY.html",
+        "strips": 0,
+        "content": [
+          [
+            "publications",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&missing=publications",
+        "counts": [
+          "119 of 330 pathways match"
+        ],
+        "resultLinks": 122,
+        "firstLink": "records/MetaCyc_DARABCAT-PWY.html",
+        "strips": 0,
+        "content": [
+          [
+            "publications",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc",
+        "counts": [
+          "330 of 330 pathways match"
+        ],
+        "resultLinks": 333,
+        "firstLink": "records/MetaCyc_DARABCAT-PWY.html",
+        "strips": 0,
+        "content": []
+      },
+      "combined": {
+        "query": "trehalose",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&q=trehalose&has=publications",
+        "counts": [
+          "3 of 330 pathways match"
+        ],
+        "resultLinks": 6,
+        "firstLink": "records/MetaCyc_TRESYN-PWY.html",
+        "strips": 0,
+        "content": [
+          [
+            "publications",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "trehalose",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html?sort=type-asc&q=trehalose&has=publications",
+        "counts": [
+          "3 of 330 pathways match"
+        ],
+        "resultLinks": 6,
+        "firstLink": "records/MetaCyc_TRESYN-PWY.html",
+        "strips": 0,
+        "content": [
+          [
+            "publications",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html#group=MetaCyc&category=amino-acid-biosynthesis",
+      "id": "MetaCyc:ARO-PWY",
+      "destination": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_ARO-PWY.html",
+      "status": 200
+    },
+    "pages": {
+      "https://culturebotai.github.io/PathwayMech/pages/index.html": {
+        "title": "PathwayMech",
+        "width": 390,
+        "heading": "PathwayMech",
+        "words": [
+          "Downloads & Schema",
+          "Source",
+          "Explore microbial pathways, their molecular participants, and the evidence behind their mechani",
+          "Find a pathway, explore embedding spaces, follow its evidence, or contribute a record.",
+          "Source records & curation",
+          "Inspect the underlying YAML records and learn how to attach mechanistic evidence to individual ",
+          "Explore source records →",
+          "Downloads, schema & complete pathway graph",
+          "KGX TSV exports from the same 330 pathway records shown here: All nodes (TSV), All edges (TSV),",
+          "LinkML Schema & Data Model: PathwayMech LinkML schema (pathwaymech.yaml) · Shared X-Mech primit",
+          "Graph version: ec2bc56fdea3b62e75c2bed485d85526218c49c2ed68adce4c9f76198dfe6510. Data: CC BY 4."
+        ],
+        "tail": "uthority registry (sources.yaml) · Corpus text embedding coordinates (JSON) · ESM-2 sequence embedding coordinates (JSON).\n\nGraph version: ec2bc56fdea3b62e75c2bed485d85526218c49c2ed68adce4c9f76198dfe6510. Data: CC BY 4.0; upstream source terms still apply.\n\nPart of the CultureBotAI Mech knowledge bases. Explore all Mech projects",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/src/pathwaymech/schema/pathwaymech.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/src/pathwaymech/schema/mech_shared.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/src/pathwaymech/schema/history.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/conf/sources.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/PathwayMech/pages/index.html#main-content",
+          "https://culturebotai.github.io/PathwayMech/pages/index.html",
+          "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/src/pathwaymech/schema/pathwaymech.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/src/pathwaymech/schema/mech_shared.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/PathwayMech/pages/index.html#downloads-title",
+          "https://culturebotai.github.io/PathwayMech/pages/downloads/nodes.tsv"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/PathwayMech/pages/map.html",
+          "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/data/embeddings/corpus_map.json",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/data/embeddings/sequence_map.json"
+        ],
+        "nav": [
+          "PathwayMech overview",
+          "Browse pathways",
+          "Text map",
+          "Sequence map (pLM)",
+          "Downloads & Schema",
+          "Source",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(248, 250, 252)"
+      },
+      "https://culturebotai.github.io/PathwayMech/pages/browse.html": {
+        "title": "PathwayMech records",
+        "width": 390,
+        "heading": "PathwayMech records",
+        "words": [
+          "Downloads & Schema",
+          "Source",
+          "Not recorded (119)",
+          "Not recorded (9)",
+          "Not recorded (329)",
+          "Not recorded (326)",
+          "+ Present · − Not recorded · ? Not assessed"
+        ],
+        "tail": "b\n+Prot\n−Rxn\n−BGC\nvery long chain fatty acid biosynthesis I\ngomodel:YeastPathways_PWY-5080-1 — 42 mechanistic edges\n−Pub\n+Prot\n−Rxn\n−BGC\nxylose metabolism\ngomodel:YeastPathways_PWY3O-8 — 19 mechanistic edges\n−Pub\n+Prot\n−Rxn\n−BGC\nzymosterol biosynthesis\ngomodel:YeastPathways_PWY-6074-1 — 101 mechanistic edges\n−Pub\n+Prot\n−Rxn\n−BGC",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/PathwayMech/pages/browse.html#main-content",
+          "https://culturebotai.github.io/PathwayMech/pages/index.html",
+          "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://culturebotai.github.io/PathwayMech/pages/index.html#downloads-title"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/PathwayMech/pages/map.html",
+          "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "PathwayMech overview",
+          "Browse pathways",
+          "Text map",
+          "Sequence map (pLM)",
+          "Downloads & Schema",
+          "Source",
+          "All Mech projects",
+          "PathwayMech"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(248, 250, 252)"
+      },
+      "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html": {
+        "title": "Pathway tree",
+        "width": 390,
+        "heading": "Pathway tree",
+        "words": [
+          "Downloads & Schema",
+          "Source",
+          "Browse pathways by identifier source and recorded pathway type."
+        ],
+        "tail": "330 records · 170 categories across 8 groups\n\namino-acid-biosynthesis\nMetaCyc\n17\ncarbohydrate-degradation\nMetaCyc\n14\nlipid-biosynthesis\ngomodel\n14\ncofactor-biosynthesis\nMetaCyc\n12\namino-acid-biosynthesis\ngomodel\n10\naromatic-compound-catabolism\nMetaCyc\n8\namino-acid-degradation\ngomodel\n7\ndegradation\nMetaCyc\n7\n\nLargest categories",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/PathwayMech/pages/pathway-tree.html#main-content",
+          "https://culturebotai.github.io/PathwayMech/pages/index.html",
+          "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://culturebotai.github.io/PathwayMech/pages/index.html#downloads-title"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/PathwayMech/pages/map.html",
+          "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "PathwayMech overview",
+          "Browse pathways",
+          "Text map",
+          "Sequence map (pLM)",
+          "Downloads & Schema",
+          "Source",
+          "All Mech projects",
+          "PathwayMech",
+          "Pathway records",
+          "aerobactin-biosynthesis1",
+          "amino-acid-biosynthesis1",
+          "amino-acid-degradation2",
+          "antibiotic-biosynthesis1",
+          "aromatic-compound-catabolism1",
+          "biosynthesis6",
+          "carbohydrate-degradation4"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(248, 250, 252)"
+      },
+      "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html": {
+        "title": "4-aminobenzoate biosynthesis I",
+        "width": 390,
+        "heading": "4-aminobenzoate biosynthesis I",
+        "words": [
+          "Downloads & Schema",
+          "Source",
+          "Read the source YAML",
+          "Arrows show recorded subject → object relationships, not necessarily metabolic flow. Select a n",
+          "Declared biological components and source reaction directions",
+          "Node\tKind or role\tSource direction",
+          "Mechanistic edges and their cited evidence",
+          "Subject\tPredicate and description\tObject\tEvidence",
+          "Source assertion: Rhea lists CHEBI:29748 on the substrates side of RHEA:11673 in this directed ",
+          "Source location",
+          "Source assertion: Rhea lists CHEBI:58359 on the substrates side of RHEA:11673 in this directed ",
+          "Source location"
+        ],
+        "tail": "titles (UniProtKB:P00903 ('UniProtKB:P00903 authority record' -> 'Aminodeoxychorismate synthase component 2'); UniProtKB:P05041 ('UniProtKB:P05041 authority record' -> 'Aminodeoxychorismate synthase component 1'); UniProtKB:P28305 ('UniProtKB:P28305 authority record' -> 'Aminodeoxychorismate lyase')).\n\nRead this curation session",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/data/pathways/4-aminobenzoate-biosynthesis-i.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/history/records/4-aminobenzoate-biosynthesis-i/2026-10-05T062552Z-codex-4ff6ca.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/history/records/4-aminobenzoate-biosynthesis-i/2026-10-22T151500Z-antigravity-a1d1e5.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/history/records/4-aminobenzoate-biosynthesis-i/2026-10-23T201000Z-antigravity-a1d1e5.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html#main-content",
+          "https://culturebotai.github.io/PathwayMech/pages/index.html",
+          "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+        ],
+        "literature": [
+          "https://pubmed.ncbi.nlm.nih.gov/2251281/",
+          "https://pubmed.ncbi.nlm.nih.gov/1644759/"
+        ],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://culturebotai.github.io/PathwayMech/pages/index.html#downloads-title",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/data/pathways/4-aminobenzoate-biosynthesis-i.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/PathwayMech/pages/map.html",
+          "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "PathwayMech overview",
+          "Browse pathways",
+          "Text map",
+          "Sequence map (pLM)",
+          "Downloads & Schema",
+          "Source",
+          "All Mech projects",
+          "PathwayMech",
+          "Browse pathways"
+        ],
+        "causal": {
+          "graphics": 1,
+          "arrows": 16,
+          "localLinks": 32,
+          "missingTargets": 0,
+          "diagramTitles": [
+            "Pathway network"
+          ]
+        },
+        "background": "rgb(248, 250, 252)"
+      },
+      "https://culturebotai.github.io/PathwayMech/pages/records/GO_0036040.html": {
+        "title": "curcumin catabolic process",
+        "width": 390,
+        "heading": "curcumin catabolic process",
+        "words": [
+          "Downloads & Schema",
+          "Source",
+          "The complete two-step reductive curcumin pathway converts curcumin through dihydrocurcumin to t",
+          "Read the source YAML",
+          "Arrows show recorded subject → object relationships, not necessarily metabolic flow. Select a n",
+          "Declared biological components and source reaction directions",
+          "Node\tKind or role\tSource direction",
+          "Mechanistic edges and their cited evidence",
+          "Subject\tPredicate and description\tObject\tEvidence",
+          "Source assertion: Rhea RHEA:34821 assigns CHEBI:3962 to its substrates, with coefficient 1 in r",
+          "Source location",
+          "Source assertion: Rhea RHEA:34821 assigns CHEBI:57783 to its substrates, with coefficient 1 in "
+        ],
+        "tail": "ECO:0000269 on both single-ECO UniProtKB:P76113 evidence items (curcumin-edge-011[1] and curcumin-edge-012[1]), and populated EvidenceItem.assay_taxon: NCBITaxon:83333 on all 3 Escherichia coli K-12 UniProtKB:P76113 evidence items (curcumin-edge-011[1], curcumin-edge-011[4], and curcumin-edge-012[1]).\n\nRead this curation session",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/data/pathways/curcumin-degradation.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/history/records/curcumin-degradation/2026-10-11T004235Z-codex-ff6241.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/history/records/curcumin-degradation/2026-10-23T133000Z-antigravity-a1d1e5.yaml",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/history/records/curcumin-degradation/2026-10-30T170500Z-antigravity-a1d1e5.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/PathwayMech/pages/records/GO_0036040.html#main-content",
+          "https://culturebotai.github.io/PathwayMech/pages/index.html",
+          "https://culturebotai.github.io/PathwayMech/pages/browse.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://culturebotai.github.io/PathwayMech/pages/index.html#downloads-title",
+          "https://github.com/CultureBotAI/PathwayMech/blob/main/data/pathways/curcumin-degradation.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/PathwayMech/pages/map.html",
+          "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "PathwayMech overview",
+          "Browse pathways",
+          "Text map",
+          "Sequence map (pLM)",
+          "Downloads & Schema",
+          "Source",
+          "All Mech projects",
+          "PathwayMech",
+          "Browse pathways"
+        ],
+        "causal": {
+          "graphics": 1,
+          "arrows": 17,
+          "localLinks": 29,
+          "missingTargets": 0,
+          "diagramTitles": [
+            "Pathway network"
+          ]
+        },
+        "background": "rgb(248, 250, 252)"
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/PathwayMech/pages/map.html",
+        "title": "Pathway text map | PathwayMech",
+        "index": "map-preview/pathway-text-index.json",
+        "assets": [
+          "https://culturebotai.github.io/PathwayMech/pages/map-preview/route.js"
+        ],
+        "graphics": [
+          [
+            "CANVAS",
+            1152,
+            495
+          ]
+        ],
+        "snippets": [
+          "The text map covers 270 of 330 pathways. It shows a 2D PaCMAP projection of BAAI/bge-large-en-v1.5 text embeddings.",
+          "Search map records",
+          "All pathway classes (270)",
+          "All organisms / taxa (270)",
+          "Saccharomyces cerevisiae S288C (85)",
+          "Escherichia coli str. K-12 substr. MG1655 (28)",
+          "Escherichia coli BW25113 (3)",
+          "Rhodospirillum rubrum ATCC 11170 (3)"
+        ],
+        "selectors": [
+          [
+            "BUTTON",
+            "theme-toggle",
+            "theme-toggle",
+            "Toggle dark mode"
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            "Search map records"
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ]
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html",
+        "title": "Protein sequence map | PathwayMech",
+        "index": "map-preview/protein-sequence-index.json",
+        "assets": [
+          "https://culturebotai.github.io/PathwayMech/pages/map-preview/route.js"
+        ],
+        "graphics": [
+          [
+            "CANVAS",
+            1152,
+            495
+          ]
+        ],
+        "snippets": [
+          "This PaCMAP projection shows 994 proteins embedded with facebook/esm2_t33_650M_UR50D (1280 dimensions). Protein coordina",
+          "Search map records",
+          "All pathway classes (216)",
+          "All organisms / taxa (216)",
+          "Acetivibrio thermocellus (strain ATCC 27405 / DSM 1237 / JCM 9322 / NBRC 103400 / NCIMB 10682 / NRRL B-4536 / VPI 7372) ",
+          "Acetobacterium woodii (strain ATCC 29683 / DSM 1030 / JCM 2381 / KCTC 1655 / WB1) (1)",
+          "Aspergillus fumigatus (strain ATCC MYA-4609 / CBS 101355 / FGSC A1100 / Af293) (1)",
+          "Bacillus subtilis (strain 168) (2)"
+        ],
+        "selectors": [
+          [
+            "BUTTON",
+            "theme-toggle",
+            "theme-toggle",
+            "Toggle dark mode"
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            "Search map records"
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html",
+        "blocked": [],
+        "count": 0,
+        "before": [],
+        "after": []
+      },
+      {
+        "url": "https://culturebotai.github.io/PathwayMech/pages/map.html",
+        "blocked": [
+          "https://culturebotai.github.io/PathwayMech/pages/map-preview/pathway-text-index.json"
+        ],
+        "count": 1,
+        "before": [
+          "Map unavailable. Failed to fetch",
+          "Retry"
+        ],
+        "after": [
+          "Map unavailable. Failed to fetch",
+          "Retry"
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html",
+        "blocked": [
+          "https://culturebotai.github.io/PathwayMech/pages/map-preview/protein-sequence-index.json"
+        ],
+        "count": 1,
+        "before": [
+          "Map unavailable. Failed to fetch",
+          "Retry"
+        ],
+        "after": [
+          "Map unavailable. Failed to fetch",
+          "Retry"
+        ]
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/PathwayMech/pages/index.html",
+      "observed": "The landing page reports 330 pathways, 130 taxa and 16,450 mechanistic edges. The stated text-map coverage is 270 of 330."
+    },
+    "additional": {
+      "examples": [
+        {
+          "route": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+          "width": 390,
+          "headings": [],
+          "arrows": [
+            16
+          ],
+          "descriptions": [
+            "16 nodes · 16 asserted directed edges. Every arrow links to its evidence table row; nodes link"
+          ],
+          "localLinks": 32,
+          "valid": 32,
+          "hasEvidence": true,
+          "evidenceAnchors": 20
+        }
+      ],
+      "strips": 330,
+      "example": "Publication IDs: present. Protein participants: present. Detailed reaction mechanisms: not recorded. Biosynthetic gene clusters: not recorded",
+      "unassessedFields": [],
+      "maps": [
+        {
+          "route": "https://culturebotai.github.io/PathwayMech/pages/map.html",
+          "point": "GO:0010139",
+          "index": "map-preview/pathway-text-index.json",
+          "mode": [],
+          "color": "rgb(248, 250, 252)",
+          "summary": [
+            "270 of 330 shown · eligible unknown (The saved projection does not enumerate its eligible "
+          ],
+          "dest": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0010139.html",
+          "status": 200,
+          "title": "pyrimidine deoxyribonucleotide salvage"
+        },
+        {
+          "route": "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html?mode=pathways",
+          "point": "GO:0010139",
+          "index": "map-preview/protein-sequence-index.json",
+          "mode": [
+            "pathways"
+          ],
+          "color": "rgb(248, 250, 252)",
+          "summary": [
+            "216 of 330 shown."
+          ],
+          "dest": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0010139.html",
+          "status": 200,
+          "title": "pyrimidine deoxyribonucleotide salvage"
+        },
+        {
+          "route": "https://culturebotai.github.io/PathwayMech/pages/sequence-map.html?mode=proteins",
+          "point": "UniProtKB:A0A0E3ELC2",
+          "index": "map-preview/protein-sequence-index.json",
+          "mode": [
+            "proteins"
+          ],
+          "color": "rgb(248, 250, 252)",
+          "summary": [
+            "994 shown · total unknown (The source counts plotted proteins only.) · eligible unknown (T"
+          ],
+          "dest": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6993.html",
+          "status": 200,
+          "title": "nicotine degradation II (pyrrolidine pathway)"
+        }
+      ]
+    }
+  }
+}

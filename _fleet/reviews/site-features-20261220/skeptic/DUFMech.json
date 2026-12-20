@@ -1,0 +1,1029 @@
+{
+  "name": "DUFMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf",
+  "deployment": {
+    "id": 8587714499,
+    "revision": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf",
+    "created_at": "2026-12-16T02:34:36Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 02:34:53 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The Pfam accession and the full DUF397 family name each returned one family.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "Changing the sort selection reordered the listing.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1&content-citation=present&q=Domain#families"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The listing covers 8,296 entries and has working individual routes.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF18141.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "Record terms include readable labels and links to the corresponding identifier resources.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF04149.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled detail links the cited sources alongside its evidence.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF02698.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record view exposes its recorded curation or review status.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF18141.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The detail includes dated curation events with attribution and actions.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF04149.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The record view links to the corresponding repository file.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF04149.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The family records have domain tracks and the catalogue offers an embedding map.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF04149.html"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "Family pages use links to specific protein trait records.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF04149.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 8,296 entries.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/DUFMech/family-tree.html#group=UNKNOWN_CANDIDATE&category=SEEDED"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "downloads": {
+      "status": "present",
+      "note": "The site links a JSON export covering all 8,296 families.",
+      "url": "https://culturebotai.github.io/DUFMech/sources.html"
+    },
+    "schema_docs": {
+      "status": "present",
+      "note": "The site links rendered schema documentation.",
+      "url": "https://culturebotai.github.io/DUFMech/schema.html"
+    },
+    "license": {
+      "status": "present",
+      "note": "Published notices identify data and code licensing.",
+      "url": "https://culturebotai.github.io/DUFMech/sources.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The site provides a dated or versioned view of its own records.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The selected theme carries across navigations.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled listing, tree and detail pages fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF04149.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "With the catalogue blocked, the site reported unavailable search and offered static pagination.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/DUFMech/family-tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The citation filter returned 2,035 families with citations and 6,261 without.",
+      "url": "https://culturebotai.github.io/DUFMech/"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "A subset of families has diagrams. The four diagrams on PF01207 and PF01940 linked to five local evidence targets. All five resolved.",
+      "url": "https://culturebotai.github.io/DUFMech/families/PF01207.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The tested corpus map uses its own renderer.",
+      "url": "https://culturebotai.github.io/DUFMech/map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": false,
+      "before": [
+        null,
+        "rgb(246, 248, 250)"
+      ],
+      "toggled": [
+        null,
+        "rgb(21, 25, 27)"
+      ],
+      "listing": [
+        null,
+        "rgb(21, 25, 27)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/DUFMech/",
+        "counts": [
+          "8,296 of 8,296 families match.",
+          "Previous Page 1 of 166 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed",
+        "content": []
+      },
+      "controls": {
+        "sort": [
+          "family-sort"
+        ],
+        "panels": [
+          "DUF examples curated in other Mechs"
+        ],
+        "content": [
+          [
+            "citation",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "interpro",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "example",
+            "",
+            "present",
+            "missing",
+            "unassessed"
+          ]
+        ],
+        "clear": [
+          "Clear search and filters"
+        ]
+      },
+      "PF04149": {
+        "query": "PF04149",
+        "url": "https://culturebotai.github.io/DUFMech/?q=PF04149&seed=&sort=proteins-desc&page=1#families",
+        "counts": [
+          "1 of 8,296 families match.",
+          "Previous Page 1 of 1 Next"
+        ],
+        "resultLinks": 28,
+        "firstLink": "families/PF03235.html",
+        "strips": 1,
+        "sampleStrip": "Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded",
+        "content": []
+      },
+      "Domain of unknown function (DUF397)": {
+        "query": "Domain of unknown function (DUF397)",
+        "url": "https://culturebotai.github.io/DUFMech/?q=Domain+of+unknown+function+%28DUF397%29&seed=&sort=proteins-desc&page=1#families",
+        "counts": [
+          "1 of 8,296 families match.",
+          "Previous Page 1 of 1 Next"
+        ],
+        "resultLinks": 28,
+        "firstLink": "families/PF03235.html",
+        "strips": 1,
+        "sampleStrip": "Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not recorded",
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/DUFMech/?q=absent-58010x&seed=&sort=proteins-desc&page=1#families",
+        "counts": [
+          "0 of 8,296 families match.",
+          "Previous Page 1 of 1 Next"
+        ],
+        "resultLinks": 27,
+        "firstLink": "families/PF03235.html",
+        "strips": 0,
+        "content": []
+      },
+      "sort": {
+        "options": [
+          "proteins-desc",
+          "proteins-asc",
+          "pfam_id-asc",
+          "name-asc",
+          "structures-desc"
+        ],
+        "query": "",
+        "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1#families",
+        "counts": [
+          "8,296 of 8,296 families match.",
+          "Previous Page 1 of 166 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed",
+        "content": []
+      },
+      "field": "citation",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1&content-citation=present#families",
+        "counts": [
+          "2,035 of 8,296 families match.",
+          "Previous Page 1 of 41 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed",
+        "content": [
+          [
+            "citation",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1&content-citation=missing#families",
+        "counts": [
+          "6,261 of 8,296 families match.",
+          "Previous Page 1 of 126 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Not recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Recorded",
+        "content": [
+          [
+            "citation",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1#families",
+        "counts": [
+          "8,296 of 8,296 families match.",
+          "Previous Page 1 of 166 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed",
+        "content": []
+      },
+      "combined": {
+        "query": "Domain",
+        "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1&content-citation=present&q=Domain#families",
+        "counts": [
+          "572 of 8,296 families match.",
+          "Previous Page 1 of 12 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed",
+        "content": [
+          [
+            "citation",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "Domain",
+        "url": "https://culturebotai.github.io/DUFMech/?seed=&sort=structures-desc&page=1&content-citation=present&q=Domain#families",
+        "counts": [
+          "572 of 8,296 families match.",
+          "Previous Page 1 of 12 Next"
+        ],
+        "resultLinks": 77,
+        "firstLink": "families/PF03235.html",
+        "strips": 50,
+        "sampleStrip": "Citation in description: Recorded. Integrated InterPro entry: Recorded. Cross-Mech example: Not assessed",
+        "content": [
+          [
+            "citation",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/DUFMech/family-tree.html#group=UNKNOWN_CANDIDATE&category=SEEDED",
+      "id": "PF18926",
+      "destination": "https://culturebotai.github.io/DUFMech/families/PF18926.html",
+      "status": 200
+    },
+    "pages": {
+      "https://culturebotai.github.io/DUFMech/": {
+        "title": "Family catalogue | DUFMech",
+        "width": 390,
+        "heading": "DUFMech",
+        "words": [
+          "Sources & schema",
+          "Download the complete family index (JSON)",
+          "Seed status",
+          "All seed statuses",
+          "Curation status",
+          "All curation statuses",
+          "Citation in description",
+          "Recorded (2035)",
+          "Not recorded (6261)",
+          "Recorded (8238)",
+          "Not recorded (58)",
+          "Recorded (1771)"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/TaxonMech/blob/700c6732cee83d9939c58e7e8c922c7c91b9fabf/data/taxa/bacteria/lactobacillus_delbrueckii.yaml",
+          "https://github.com/CultureBotAI/TaxonMech/blob/700c6732cee83d9939c58e7e8c922c7c91b9fabf/data/taxa/bacteria/lactobacillus_delbrueckii_subsp_lactis.yaml",
+          "https://github.com/CultureBotAI/TaxonMech/blob/700c6732cee83d9939c58e7e8c922c7c91b9fabf/data/taxa/bacteria/lactobacillus_leichmannii.yaml",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/55c4e773da4e6638a17ccc68780b3005f9f94e67/data/structures/ribonucleoprotein/h_body.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://github.com/CultureBotAI/TaxonMech/blob/700c6732cee83d9939c58e7e8c922c7c91b9fabf/data/taxa/bacteria/lactobacillus_delbrueckii.yaml",
+          "https://github.com/CultureBotAI/TaxonMech/blob/700c6732cee83d9939c58e7e8c922c7c91b9fabf/data/taxa/bacteria/lactobacillus_delbrueckii_subsp_lactis.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      },
+      "https://culturebotai.github.io/DUFMech/family-tree.html": {
+        "title": "Family tree | DUFMech",
+        "width": 390,
+        "heading": "Family tree",
+        "words": [
+          "Browse all DUFMech families by seed classification and curation status. Open a family for its n"
+        ],
+        "tail": "wn historical DUF\n373\nUnknown candidate\n6,127\nOpen a record by ID\nOpen\nLargest categories\n\n8,296 records · 6 categories across 3 groups\n\nSeeded\nUnknown candidate\n6,114\nSeeded\nEx-DUF\n1,669\nSeeded\nKnown historical DUF\n370\nIn progress\nEx-DUF\n127\nIn progress\nUnknown candidate\n13\nIn progress\nKnown historical DUF\n3\n\nLargest categories",
+        "suite": false,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/family-tree.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/categories.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [],
+        "maps": [],
+        "nav": [
+          "DUFMech",
+          "All families",
+          "All seed categories",
+          "Family tree",
+          "In progress 127",
+          "Seeded 1,669",
+          "In progress3",
+          "Seeded370",
+          "In progress13",
+          "Seeded6,114"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(16, 25, 23)"
+      },
+      "https://culturebotai.github.io/DUFMech/families/PF18141.html": {
+        "title": "PF18141: UPF1_1B_dom | DUFMech",
+        "width": 390,
+        "heading": "PF18141: UPF1_1B_dom",
+        "words": [
+          "Sources & schema",
+          "Curation status",
+          "Seed status",
+          "Source description",
+          "Evidence and references",
+          "InterPro entry and its literature references. PUB identifiers are internal InterPro references,",
+          "Frozen description source: InterPro/Pfam API",
+          "Source descriptions and links are provenance, not independent functional validation.",
+          "Evidence counts: not scored.",
+          "No curated causal graph supplied. This is not evidence of absence.",
+          "1 source reference",
+          "1 source reference"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/sequence/domain/pfam/upf1-1b-dom-pf18141.yaml",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/families/PF18141.yaml",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/families/PF18141.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://rest.uniprot.org/uniprotkb/O76512.json",
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/sequence/domain/pfam/upf1-1b-dom-pf18141.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      },
+      "https://culturebotai.github.io/DUFMech/families/PF04149.html": {
+        "title": "PF04149: DUF397 | DUFMech",
+        "width": 390,
+        "heading": "PF04149: DUF397",
+        "words": [
+          "Sources & schema",
+          "Curation status",
+          "Seed status",
+          "Source description",
+          "Evidence and references",
+          "Frozen description source: InterPro/Pfam API",
+          "Source descriptions and links are provenance, not independent functional validation.",
+          "Evidence counts: not scored.",
+          "Source\tRelation\tTarget\tSupport\tMechanism and evidence",
+          "Evidence (2)",
+          "Source\tRelation\tTarget\tSupport\tMechanism and evidence",
+          "Evidence (2)"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/71499ae52aa05d60c781991df5cbf8dcc20eca10/data/traits/sequence/domain/interpro/domain-of-unknown-function-duf397-ipr007278.yaml",
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/71499ae52aa05d60c781991df5cbf8dcc20eca10/data/traits/sequence/domain/pfam/duf397-pf04149.yaml",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/history/records/PF04149/2026-10-07T122602Z-codex-3e2c16.yaml",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/history/records/PF04149/2026-10-11T040001Z-codex-e346d1.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/families/PF04149.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://rest.uniprot.org/uniprotkb/Q9KZY4.json",
+          "https://rest.uniprot.org/uniprotkb/Q9F3E1.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      },
+      "https://culturebotai.github.io/DUFMech/families/PF02698.html": {
+        "title": "PF02698: DUF218 | DUFMech",
+        "width": 390,
+        "heading": "PF02698: DUF218",
+        "words": [
+          "Sources & schema",
+          "Curation status",
+          "Seed status",
+          "Source description",
+          "Evidence and references",
+          "InterPro entry and its literature references. PUB identifiers are internal InterPro references,",
+          "Frozen description source: InterPro/Pfam API",
+          "Source descriptions and links are provenance, not independent functional validation.",
+          "Evidence counts: not scored.",
+          "No curated causal graph supplied. This is not evidence of absence.",
+          "6 source references",
+          "5 source references"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/function/pathway/go/gram-negative-bacterium-type-cell-wall-biogenesis-go0043164.yaml",
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/function/protein_family/ncbifam/envelope-biogenesis-factor-elyc-nf007794.yaml",
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/sequence/domain/cdd/ydcf-like-ydcf-like-is-a-large-family-of-mainly-bacterial-proteins-wit-cd06259.yaml",
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/sequence/domain/interpro/domain-of-unknown-function-duf218-ipr003848.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/families/PF02698.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://rest.uniprot.org/uniprotkb/P0AB01.json",
+          "https://github.com/CultureBotAI/proteintraitsmech/blob/70edd6f8458845f7d7783ac4f416df519f5e1de6/data/traits/function/pathway/go/gram-negative-bacterium-type-cell-wall-biogenesis-go0043164.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      },
+      "https://culturebotai.github.io/DUFMech/sources.html": {
+        "title": "Sources and schema | DUFMech",
+        "width": 390,
+        "heading": "Sources and schema",
+        "words": [
+          "Sources & schema",
+          "Sources and schema",
+          "schema: src/dufmech/schema/dufmech.yaml",
+          "shared_schema: src/dufmech/schema/mech_shared.yaml",
+          "Generated: 2026-10-07T07:39:51.164664Z. Worklist seed: interpro-pfam-duf-2026-10-05. SHA-256: 8",
+          "Download frozen member rows (JSON) | Download checksum manifest (JSON)",
+          "Download member table (TSV)",
+          "Source: InterPro Pfam members, UniProtKB and UniRef. Pfam membership and match coordinates: Int",
+          "UniProt Consortium, CC BY 4.0. Sequence examples are family-membership references, not function",
+          "Site build 65029bf49c08f8ef. Source links are pinned to the supplied or verified source commits",
+          "Retained reviews",
+          "Scope: Review/history implementation, retained-report semantics, and repository skill contracts"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/cross_mech/cross-mech-duf-examples-2026-10-10.json",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/pfam-uniprot-uniref90-2026-10-07.json",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/protein_examples/duf-protein-examples-direct-2026-10-13.json",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/src/dufmech/schema/dufmech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/sources.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/src/dufmech/schema/dufmech.yaml",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/src/dufmech/schema/mech_shared.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/DUFMech/index.json",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/cross_mech/cross-mech-duf-examples-2026-10-10.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      },
+      "https://culturebotai.github.io/DUFMech/schema.html": {
+        "title": "LinkML schema | DUFMech",
+        "width": 390,
+        "heading": "DUFMech LinkML schema",
+        "words": [
+          "Sources & schema",
+          "DUFMech LinkML schema",
+          "Download LinkML schema",
+          "A source-derived family projection; SEEDED is not scientific review.",
+          "seed_status\tSeedStatus\tRequired",
+          "characterization_status\tCharacterizationStatus\tRequired",
+          "curation_status\tCurationStatus\tRequired",
+          "review_id\tstring\tOptional\tRetained completed record report; required with matching content and ",
+          "curation_history\tstring\tOptional\tStable directory containing canonical append-only history for ",
+          "curation_events\tCurationEvent\tOptional\tRead-only index derived from validated canonical history",
+          "description\tstring\tOptional\tImported source description, not a verified functional assertion.",
+          "source_url\turi\tRequired"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/schema.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://culturebotai.github.io/DUFMech/schema.html#main",
+          "https://culturebotai.github.io/DUFMech/schema/dufmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/DUFMech/schema/dufmech.yaml",
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      },
+      "https://culturebotai.github.io/DUFMech/categories.html": {
+        "title": "Categories | DUFMech",
+        "width": 390,
+        "heading": "Family categories",
+        "words": [
+          "Sources & schema",
+          "Status and evidence",
+          "Seed status",
+          "A name-based classification of frozen InterPro/Pfam metadata. UNKNOWN CANDIDATE means the metad",
+          "A separate evidence-scoring result. UNSCORED means no score has been calculated; it is not evid",
+          "Evidence counts",
+          "Source-specific signals, not unique proteins, publications, or confidence scores. Known counts ",
+          "Curation status",
+          "Reported separately from seed classification and characterization. SNAPSHOT ONLY means no curat",
+          "Not available means the source did not supply that counter. A zero is a reported count. Not sco",
+          "Site build 65029bf49c08f8ef. Corpus source e196664d3b49",
+          "Project data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicab"
+        ],
+        "tail": "d3b49\ncross_mech: cross-mech-duf-examples-2026-10-10 / members: pfam-uniprot-uniref90-2026-10-07 / protein_examples: duf-protein-examples-direct-2026-10-13 / worklist: interpro-pfam-duf-2026-10-10\n\nProject data: CC BY 4.0. Code: BSD 3-Clause. Redistributed source material retains its applicable third-party terms. License policy.",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/DUFMech/categories.html#main",
+          "https://culturebotai.github.io/DUFMech/index.html",
+          "https://culturebotai.github.io/DUFMech/index.html#families"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [
+          "https://github.com/CultureBotAI/DUFMech/blob/e196664d3b49e3f0f0be127e0a8b1137b852144e/data/worklists/interpro-pfam-duf-2026-10-10.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/DUFMech/map.html",
+          "https://culturebotai.github.io/DUFMech/sequence-map.html"
+        ],
+        "nav": [
+          "DUFMech",
+          "Browse families",
+          "Text map",
+          "Sequence map (pLM)",
+          "Categories",
+          "Sources & schema",
+          "Repository",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(21, 25, 27)"
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/DUFMech/map.html",
+        "title": "Text embedding map | DUFMech",
+        "assets": [
+          "https://culturebotai.github.io/DUFMech/theme.js",
+          "https://culturebotai.github.io/DUFMech/dashboard.js"
+        ],
+        "graphics": [
+          [
+            "CANVAS",
+            946,
+            651.6875
+          ]
+        ],
+        "snippets": [
+          "Interactive 2D PaCMAP projection of 8,296 DUF/Pfam family records embedded with BAAI/bge-small-en-v1.5 (384-dimensional ",
+          "All records",
+          "UNKNOWN CANDIDATE (6,127)",
+          "EX DUF (1,796)",
+          "KNOWN HISTORICAL DUF (373)",
+          "Showing 8,296 of 8,296 DUF/Pfam families.",
+          "A name-based classification of frozen InterPro/Pfam metadata. UNKNOWN CANDIDATE means the metadata explicitly says the f",
+          "Reported separately from seed classification and characterization. SNAPSHOT ONLY means no curated metadata was supplied "
+        ],
+        "selectors": [
+          [
+            "INPUT",
+            "",
+            "",
+            "Search DUF/Pfam families"
+          ],
+          [
+            "BUTTON",
+            "",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "theme-control",
+            "",
+            "Color theme"
+          ],
+          [
+            "INPUT",
+            "map-search",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-color",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-seed",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-curation",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-cross-mech",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "map-reset",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "legend-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "legend-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "legend-pill",
+            null
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/DUFMech/",
+        "blocked": [
+          "https://culturebotai.github.io/DUFMech/catalogue.json"
+        ],
+        "count": 1,
+        "before": [
+          "Search is unavailable because the catalogue could not be loaded. The table below is the static catalogue page; sear",
+          "Not available means the source did not supply that counter. A zero is a reported count. Not scored means evidence c"
+        ],
+        "after": [
+          "Search is unavailable because the catalogue could not be loaded. The table below is the static catalogue page; sear",
+          "Not available means the source did not supply that counter. A zero is a reported count. Not scored means evidence c"
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/DUFMech/map.html",
+        "blocked": [
+          "https://culturebotai.github.io/DUFMech/text-map.json"
+        ],
+        "count": 1,
+        "before": [
+          "Text embedding map could not be loaded. Retry",
+          "Not available means the source did not supply that counter. A zero is a reported count. Not scored means evidence c"
+        ],
+        "after": [
+          "Text embedding map could not be loaded. Retry",
+          "Not available means the source did not supply that counter. A zero is a reported count. Not scored means evidence c"
+        ]
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/DUFMech/",
+      "observed": "The catalogue lists 8,296 families. The landing page also shows counts of families linked to InterPro and structures."
+    },
+    "additional": {
+      "examples": [
+        {
+          "route": "https://culturebotai.github.io/DUFMech/families/PF01207.html",
+          "width": 390,
+          "theme": "dark",
+          "headings": [
+            "H2",
+            "H2",
+            "status-guide"
+          ],
+          "arrows": [
+            1,
+            1
+          ],
+          "descriptions": [
+            null,
+            null
+          ],
+          "localLinks": 2,
+          "valid": 2,
+          "hasEvidence": true,
+          "evidenceAnchors": 2
+        },
+        {
+          "route": "https://culturebotai.github.io/DUFMech/families/PF01940.html",
+          "width": 390,
+          "theme": "dark",
+          "headings": [
+            "H2",
+            "H2",
+            "status-guide"
+          ],
+          "arrows": [
+            1,
+            2
+          ],
+          "descriptions": [
+            null,
+            null
+          ],
+          "localLinks": 3,
+          "valid": 3,
+          "hasEvidence": true,
+          "evidenceAnchors": 2
+        }
+      ]
+    }
+  }
+}

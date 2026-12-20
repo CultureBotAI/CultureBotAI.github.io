@@ -1,0 +1,1603 @@
+{
+  "name": "HabitatMech",
+  "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
+  "repository": "https://github.com/CultureBotAI/HabitatMech",
+  "started_at": "2026-12-20T08:44:02.505Z",
+  "finished_at": "2026-12-20T08:44:49.360Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "9fcb3683a8218d62d9463a99a01093183e532109",
+  "before": {
+    "id": 8614129228,
+    "sha": "9fcb3683a8218d62d9463a99a01093183e532109",
+    "created": "2026-12-16T21:36:18Z",
+    "success": "2026-12-16T21:36:53Z",
+    "served": "Wed, 16 Dec 2026 21:36:38 GMT",
+    "request": "7F02:B7F1B:26F4B4:2CC0FA:6B27955E"
+  },
+  "after": {
+    "id": 8614129228,
+    "sha": "9fcb3683a8218d62d9463a99a01093183e532109",
+    "created": "2026-12-16T21:36:18Z",
+    "success": "2026-12-16T21:36:53Z",
+    "served": "Wed, 16 Dec 2026 21:36:37 GMT",
+    "request": "87F2:15D546:2774F8:2D3FFE:6B279581"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and BTO:0003167. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/tree.html#group=Habitats&category=HOST_ASSOCIATED"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Broader habitats strip segment follows both filter states. The menu offers Recorded (2791) and Not recorded (429). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
+    },
+    "shared_map": {
+      "status": "present",
+      "note": "The shared text map loaded its index and point data. A sampled record link returned the full habitat page.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/text-map/"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The agricultural soil page renders a series of arrows between labelled nodes with supporting PMID references.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/agricultural-soil-envo-00002259.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "At a 390-pixel viewport the linked page expands to 404 pixels and requires horizontal scrolling.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (assertions-asc).",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the marine sediment search restored its query.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=marine+sediment"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "note": "The core pages share a theme control. The standalone map source uses a separate presentation without that control.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The sampled record displays dated curation actions with the responsible curator and a description of each change.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "Records expose curation status. The site lists 1,418 REVIEWED entries and distinguishes workflow status from human review.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "evidence": {
+      "status": "partial",
+      "note": "The sampled habitat page shows identifiers for citations without corresponding PubMed or DOI anchors.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The core templates identify the data and code licences. The standalone map source omits them.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/text-map-source/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links LinkML schema source but no rendered guide to its classes or slots.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "note": "Upstream dates and map metadata are available. The catalogue has no complete dated site revision.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "search": {
+      "status": "partial",
+      "note": "ENVO:03000033 returned one record and marine sediment returned three. Large filtered lists showed 200 rows, including a selection with 1,046 matches.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The text map reports coverage of all 3,220 habitats. Agricultural soil shows a separate directed graph.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/text-map/"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "Eight category listings provide access to the 3,220 habitats beyond the limit on search results.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "Marine sediment links its ENVO identity. The sampled mechanism sections mix resolver links with plain identifiers.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The landing shows 3,220 habitats, 2,067 ontology-grounded and 1,418 with REVIEWED status.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "cross_mech_links": {
+      "status": "partial",
+      "note": "The associated taxa section identifies specific taxa but links TaxonMech searches instead of individual taxon records.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The category indexes and semantic map data contain compact records or coordinates. They omit full habitat details.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/index.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "When data requests fail, the text map reports a fetch error and the browser offers a retry for unavailable category indexes.",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/category/host-associated.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "HabitatMech — microbial habitats, harmonized",
+      "chars": 4189,
+      "links": 52,
+      "theme": "rgb(255, 255, 255)",
+      "headings": [
+        "Microbial habitats, harmonized",
+        "What HabitatMech adds",
+        "Browse by category",
+        "What the grounding status means",
+        "Data downloads & LinkML schema"
+      ],
+      "summary": [
+        "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ◐ Auto",
+        "The same habitat has three different names depending on who is describing it. HabitatMech resolves them onto one ontology-grounded record and keeps every ",
+        "HABITAT RECORDS",
+        "Explore the semantic text map. The text map covers 3,220 of 3,220 habitat records.",
+        "RECORDS\tASSERTIONS\tSTATUS"
+      ],
+      "review": [
+        "REVIEWED STATUS",
+        "RECORDS\tASSERTIONS\tSTATUS",
+        "What the grounding status means"
+      ],
+      "notices": [
+        "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 11,
+        "sample": [
+          [
+            "src/habitatmech/schema/habitatmech.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ],
+          [
+            "src/habitatmech/schema/mech_shared.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/mech_shared.yaml"
+          ],
+          [
+            "src/habitatmech/schema/history.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/history.yaml"
+          ],
+          [
+            "data/habitats/",
+            "https://github.com/CultureBotAI/HabitatMech/tree/main/data/habitats"
+          ],
+          [
+            "data/term_requests.tsv",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/data/term_requests.tsv"
+          ],
+          [
+            "TaxonMech",
+            "https://culturebotai.github.io/TaxonMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 5,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ],
+          [
+            "src/habitatmech/schema/habitatmech.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 7,
+        "sample": [
+          [
+            "src/habitatmech/schema/habitatmech.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ],
+          [
+            "src/habitatmech/schema/mech_shared.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/mech_shared.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 17,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ],
+          [
+            "src/habitatmech/schema/habitatmech.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ],
+          [
+            "src/habitatmech/schema/mech_shared.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/mech_shared.yaml"
+          ],
+          [
+            "src/habitatmech/schema/history.yaml",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/history.yaml"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 1,
+        "sample": [
+          [
+            "kg-microbe",
+            "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "themeAfter": "light",
+    "controls": {
+      "fields": [
+        "content-broader",
+        "content-related",
+        "content-aliases",
+        "browse-q",
+        "browse-grounding",
+        "browse-sort"
+      ],
+      "buttons": [
+        "Reset filters"
+      ]
+    },
+    "browse": {
+      "title": "Browse — HabitatMech",
+      "chars": 1970,
+      "links": 32,
+      "theme": "light",
+      "headings": [
+        "Browse",
+        "Filter habitats"
+      ],
+      "summary": [
+        "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+        "3220 habitat records across 8 categories.",
+        "Record content",
+        "Recorded (2791)",
+        "Not recorded (429)"
+      ],
+      "review": [
+        "GROUNDING STATUS",
+        "Grounding status (A–Z)",
+        "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+      ],
+      "notices": [
+        "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 2,
+        "sample": [
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "LinkML Schema",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 2,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ],
+          [
+            "LinkML Schema",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 2,
+        "sample": [
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "LinkML Schema",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 3,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ],
+          [
+            "LinkML Schema",
+            "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+          ],
+          [
+            "Downloads",
+            "index.html#downloads"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 1,
+        "sample": [
+          [
+            "kg-microbe",
+            "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 1,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+        "counts": [],
+        "strips": 0,
+        "first": "",
+        "links": 32,
+        "rows": 8
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=ENVO%3A03000033",
+        "counts": [
+          "Showing 1 of 1 matching habitats"
+        ],
+        "strips": 1,
+        "first": "Broader habitats: Recorded. Related terms: Not recorded. Alternative names: Recorded",
+        "links": 34,
+        "rows": 9
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=marine+sediment",
+        "counts": [
+          "Showing 3 of 3 matching habitats"
+        ],
+        "strips": 3,
+        "first": "Broader habitats: Recorded. Related terms: Not recorded. Alternative names: Recorded",
+        "links": 38,
+        "rows": 11
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=zzzzzHubZero20261220",
+        "counts": [
+          "Showing 0 of 0 matching habitats"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 32,
+        "rows": 8
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=marine+sediment",
+        "query": "marine sediment",
+        "counts": [
+          "Showing 3 of 3 matching habitats"
+        ],
+        "strips": 3,
+        "first": "Broader habitats: Recorded. Related terms: Not recorded. Alternative names: Recorded",
+        "links": 38,
+        "rows": 11
+      }
+    },
+    "sort": {
+      "option": "assertions-asc",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?sort=assertions-asc",
+      "counts": [],
+      "strips": 0,
+      "first": "",
+      "links": 32,
+      "rows": 8
+    },
+    "native": {
+      "option": "UNGROUNDED",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?sort=assertions-asc&grounding=UNGROUNDED",
+      "counts": [
+        "Showing 200 of 1046 matching habitats"
+      ],
+      "strips": 200,
+      "first": "Broader habitats: Not recorded. Related terms: Not recorded. Alternative names: Not recorded",
+      "links": 432,
+      "rows": 208
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+      "counts": [],
+      "strips": 0,
+      "first": "",
+      "links": 32,
+      "rows": 8
+    },
+    "content": {
+      "field": {
+        "key": "broader",
+        "label": "Broader habitats",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (2791)"
+          ],
+          [
+            "missing",
+            "Not recorded (429)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?content-broader=present",
+        "counts": [
+          "Showing 200 of 2791 matching habitats"
+        ],
+        "strips": 200,
+        "first": "Broader habitats: Recorded. Related terms: Not recorded. Alternative names: Recorded",
+        "links": 432,
+        "rows": 208
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?content-broader=missing",
+        "counts": [
+          "Showing 200 of 429 matching habitats"
+        ],
+        "strips": 200,
+        "first": "Broader habitats: Not recorded. Related terms: Not recorded. Alternative names: Not recorded",
+        "links": 432,
+        "rows": 208
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+        "counts": [],
+        "strips": 0,
+        "first": "",
+        "links": 32,
+        "rows": 8
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/HabitatMech/pages/category/aquatic.html": {
+        "title": "AQUATIC — HabitatMech",
+        "chars": 33348,
+        "links": 325,
+        "theme": "light",
+        "headings": [
+          "AQUATIC",
+          "Filter AQUATIC"
+        ],
+        "summary": [
+          "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+          "468 habitat records. Marine, freshwater and other water-column or aquatic-sediment environments.",
+          "The source path is shown because a record's label is only the last step of it: \"Cattle barn\" under Air is the air sampled in a cattle barn, not the barn. ",
+          "Record content",
+          "Recorded (405)"
+        ],
+        "review": [
+          "GROUNDING STATUS",
+          "Grounding status (A–Z)",
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "notices": [
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 2,
+          "sample": [
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 2,
+          "sample": [
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ],
+            [
+              "Downloads",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "hydrographic feature",
+              "../habitats/hydrographic-feature-envo-00000012.html"
+            ],
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html": {
+        "title": "marine sediment — HabitatMech",
+        "chars": 14324,
+        "links": 53,
+        "theme": "light",
+        "headings": [
+          "marine sediment",
+          "Source attestations",
+          "Broader habitats",
+          "Environmental parameters",
+          "Causal graphs",
+          "Marine sediment sulfate sulfur cycling",
+          "Associated taxa",
+          "Also called",
+          "Curation",
+          "Explore across X-Mech",
+          "Provenance"
+        ],
+        "summary": [
+          "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+          "SEEDED workflow status. The source-seeding rules supplied this record; consult its curation history for later attributed changes. This status does not est",
+          "Taxa reported from this habitat, which is weaker than being characteristic of it. rank is out of pool: a high rank in a pool of thousands of near-tied sco",
+          "What a curator decided about this record, and why. A record built from several source concepts can carry one decision per concept.",
+          "Generated by scripts/seed_from_sources.py from the committed inventories in data/raw/. View the record · LinkML Schema."
+        ],
+        "review": [
+          "ENVO:03000033 ·resolve ·AQUATIC ·EXACT SEEDED",
+          "SEEDED workflow status. The source-seeding rules supplied this record; consult its curation history for later attributed changes. This status does not est",
+          "ADD_CAUSAL_GRAPH 2026-09-04 · codex"
+        ],
+        "notices": [
+          "Generated by scripts/seed_from_sources.py from the committed inventories in data/raw/. View the record · LinkML Schema.",
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "graphs": [
+          {
+            "shapes": 29,
+            "arrows": 15,
+            "labels": 46,
+            "targets": 0,
+            "linked": 0,
+            "id": "mechanism-svg"
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 1,
+          "sample": [
+            [
+              "resolve",
+              "http://purl.obolibrary.org/obo/ENVO_03000033"
+            ]
+          ]
+        },
+        "related": {
+          "count": 34,
+          "sample": [
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=verrucosispora_maris"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Kordiimonas%20aestuarii"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Muricauda%20taeanensis"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=roseovarius_lutimaris"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=flexibacter_tractuosus"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Pusillimonas%20sp.%20T7-7"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 4,
+          "sample": [
+            [
+              "View the record",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/data/habitats/aquatic/marine_sediment.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "View the record",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/data/habitats/aquatic/marine_sediment.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/HabitatMech/pages/text-map/": {
+        "title": "Semantic text map — HabitatMech",
+        "chars": 2253,
+        "links": 49,
+        "theme": "light",
+        "headings": [
+          "Semantic text map"
+        ],
+        "summary": [
+          "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+          "The text map covers 3,220 of 3,220 habitat records.",
+          "Search map records",
+          "3,220 of 3,220 shown · 3,220 eligible · 3,220 embedded.",
+          "3,220 matching records. Showing 1–20."
+        ],
+        "review": [
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply.",
+          "Workflow status does not establish human review. Grounding is by lexical match against ontology labels except where a curation decision says otherwise; tr"
+        ],
+        "notices": [
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            922,
+            462
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 23,
+          "sample": [
+            [
+              "sequencing batch enhanced biological phosphorus removal bioreactor (",
+              "https://culturebotai.github.io/HabitatMech/pages/habitats/sequencing-batch-enhanced-biological-phosphorus-removal-bioreactor-habitatmech-gold-f3de85dd9b.html"
+            ],
+            [
+              "oil reservoir produced water (habitatmech:GOLD.72719ea056)",
+              "https://culturebotai.github.io/HabitatMech/pages/habitats/oil-reservoir-produced-water-habitatmech-gold-72719ea056.html"
+            ],
+            [
+              "Tailings pond (habitatmech:GOLD.84053fba17)",
+              "https://culturebotai.github.io/HabitatMech/pages/habitats/tailings-pond-habitatmech-gold-84053fba17.html"
+            ],
+            [
+              "whale fall (ENVO:01000140)",
+              "https://culturebotai.github.io/HabitatMech/pages/habitats/whale-fall-envo-01000140.html"
+            ],
+            [
+              "Tubeworm bush (habitatmech:GOLD.b36274f0b9)",
+              "https://culturebotai.github.io/HabitatMech/pages/habitats/tubeworm-bush-habitatmech-gold-b36274f0b9.html"
+            ],
+            [
+              "Tongue dorsum (habitatmech:GOLD.ecaa6eddbf)",
+              "https://culturebotai.github.io/HabitatMech/pages/habitats/tongue-dorsum-habitatmech-gold-ecaa6eddbf.html"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 2,
+          "sample": [
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "Projection manifest",
+              "https://culturebotai.github.io/HabitatMech/pages/text-map-source/manifest.json"
+            ],
+            [
+              "download all plotted points",
+              "../text-map-source/points.json"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          2,
+          [
+            200,
+            "https://culturebotai.github.io/HabitatMech/pages/text-map/index.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/HabitatMech/pages/text-map-source/points.json"
+          ]
+        ],
+        "map": {
+          "scripts": [
+            "../theme-toggle.js"
+          ],
+          "index": "index.json",
+          "controls": [
+            "theme-toggle",
+            "Search all habitat records",
+            "Search",
+            "facet-pill",
+            "facet-pill",
+            "facet-pill",
+            "facet-pill",
+            "facet-pill",
+            "facet-pill",
+            "facet-pill",
+            "Habitat record descriptions",
+            "",
+            "Reset search",
+            "Retry",
+            "Previous"
+          ],
+          "labels": [
+            "The text map covers 3,220 of 3,220 habitat records.",
+            "1655",
+            "488",
+            "468"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/HabitatMech/pages/text-map-source/index.html": {
+        "title": "Semantic text map",
+        "chars": 1268,
+        "links": 21,
+        "theme": "rgba(0, 0, 0, 0)",
+        "headings": [
+          "Semantic text map"
+        ],
+        "summary": [
+          "Showing 3,220 of 3,220 input records. PaCMAP positions summarize similarity between record descriptions.",
+          "Find a record",
+          "Select a point to open its record.",
+          "3,220 matching records. Showing the first 20 links; narrow the search to find a record."
+        ],
+        "review": [
+          "Map provenance and coverage"
+        ],
+        "notices": [],
+        "graphs": [],
+        "canvas": [
+          [
+            1216,
+            462
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 0,
+          "sample": []
+        },
+        "schema": {
+          "count": 0,
+          "sample": []
+        },
+        "source": {
+          "count": 0,
+          "sample": []
+        },
+        "exports": {
+          "count": 1,
+          "sample": [
+            [
+              "Map provenance and coverage",
+              "manifest.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 0,
+          "sample": []
+        },
+        "themeControls": [],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/HabitatMech/pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html": {
+        "title": "aquatic macrophyte-associated environment — HabitatMech",
+        "chars": 6204,
+        "links": 53,
+        "theme": "light",
+        "headings": [
+          "aquatic macrophyte-associated environment",
+          "Source attestations",
+          "Broader habitats",
+          "Associated taxa",
+          "Curation",
+          "Explore across X-Mech",
+          "Provenance"
+        ],
+        "summary": [
+          "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+          "Taxa reported from this habitat, which is weaker than being characteristic of it. rank is out of pool: a high rank in a pool of thousands of near-tied sco",
+          "What a curator decided about this record, and why. A record built from several source concepts can carry one decision per concept.",
+          "Confirmed UNGROUNDED: no ontology term fits this concept. Grounding-cohort review (#62): was FOODON:03401156 '50122200 - aquatic plants prepared/processed",
+          "Generated by scripts/seed_from_sources.py from the committed inventories in data/raw/. View the record · LinkML Schema."
+        ],
+        "review": [
+          "habitatmech:BACDIVE.38260eea00 ·HOST_ASSOCIATED ·UNGROUNDED REVIEWED",
+          "CONFIRM_UNGROUNDED 2026-08-14 · claude-opus-5",
+          "DEFINED 2026-10-04 · codex-gpt-5"
+        ],
+        "notices": [
+          "Generated by scripts/seed_from_sources.py from the committed inventories in data/raw/. View the record · LinkML Schema.",
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 1,
+          "sample": [
+            [
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=3208",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=3208"
+            ]
+          ]
+        },
+        "related": {
+          "count": 33,
+          "sample": [
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Myxococcus%20xanthus"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Paenilisteria%20weihenstephanensis"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Corallococcus%20coralloides"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Myxococcus%20fulvus"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Erythrobacter%20longus"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Geomobilimonas%20luticola"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 4,
+          "sample": [
+            [
+              "View the record",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/data/habitats/host_associated/aquatic_plant.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "View the record",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/data/habitats/host_associated/aquatic_plant.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/HabitatMech/pages/category/host-associated.html": {
+        "title": "HOST_ASSOCIATED — HabitatMech",
+        "chars": 26790,
+        "links": 329,
+        "theme": "light",
+        "headings": [
+          "HOST_ASSOCIATED",
+          "Filter HOST_ASSOCIATED"
+        ],
+        "summary": [
+          "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+          "1655 habitat records. Habitats defined by a living host, including anatomical sites.",
+          "The source path is shown because a record's label is only the last step of it: \"Cattle barn\" under Air is the air sampled in a cattle barn, not the barn. ",
+          "Record content",
+          "Recorded (1434)"
+        ],
+        "review": [
+          "GROUNDING STATUS",
+          "Grounding status (A–Z)",
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "notices": [
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 2,
+          "sample": [
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 2,
+          "sample": [
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ],
+            [
+              "Downloads",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/HabitatMech/pages/habitats/agricultural-soil-envo-00002259.html": {
+        "title": "agricultural soil — HabitatMech",
+        "chars": 11653,
+        "links": 53,
+        "theme": "light",
+        "headings": [
+          "agricultural soil",
+          "Source attestations",
+          "Broader habitats",
+          "Environmental parameters",
+          "Causal graphs",
+          "Agricultural nitrogen nitrification loss",
+          "Associated taxa",
+          "Also called",
+          "Curation",
+          "Explore across X-Mech",
+          "Provenance"
+        ],
+        "summary": [
+          "Semantic text map Overview Browse ENVO term requests Downloads & Schema Source All Mech projects ☀︎ Light",
+          "Taxa reported from this habitat, which is weaker than being characteristic of it. rank is out of pool: a high rank in a pool of thousands of near-tied sco",
+          "What a curator decided about this record, and why. A record built from several source concepts can carry one decision per concept.",
+          "Reviewed and endorsed the seeder's own resolution. Multi-source review pass: this record is attested by more than one independent vocabulary, and this sou",
+          "Grounded to ENVO:00002259 'agricultural soil' (EXACT). Review #2434. The GOLD hierarchy and leaf support agricultural soil. In the normalized Soil > Agric"
+        ],
+        "review": [
+          "ENVO:00002259 ·resolve ·TERRESTRIAL ·EXACT REVIEWED",
+          "REVIEW 2026-08-13 · claude-opus-5",
+          "Reviewed and endorsed the seeder's own resolution. Multi-source review pass: this record is attested by more than one independent vocabulary, and this sou"
+        ],
+        "notices": [
+          "Generated by scripts/seed_from_sources.py from the committed inventories in data/raw/. View the record · LinkML Schema.",
+          "Generated from kg-microbe on 2026-08-16. Project data: CC BY 4.0; code: BSD-3-Clause · LinkML Schema · Downloads. Third-party terms apply."
+        ],
+        "graphs": [
+          {
+            "shapes": 19,
+            "arrows": 10,
+            "labels": 28,
+            "targets": 0,
+            "linked": 0,
+            "id": "mechanism-svg"
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 1,
+          "sample": [
+            [
+              "resolve",
+              "http://purl.obolibrary.org/obo/ENVO_00002259"
+            ]
+          ]
+        },
+        "related": {
+          "count": 34,
+          "sample": [
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=actinomyces_griseus"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Pseudomonas%20fluorescens%20Pf0-1"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Candidatus%20Solibacter%20usitatus%20Ellin6076"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Burkholderia%20thailandensis%20E264"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Methanocella%20paludicola%20SANAE"
+            ],
+            [
+              "TaxonMech ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=Burkholderia%20cenocepacia%20HI2424"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10",
+              "https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10003af58fc13b578b7e53c/data/raw/gold_ecosystem_paths.tsv#L159"
+            ],
+            [
+              "View the record",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/data/habitats/terrestrial/agricultural_soil.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 6,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10",
+              "https://github.com/CultureBotAI/HabitatMech/blob/01c5b20ba65fe77ec10003af58fc13b578b7e53c/data/raw/gold_ecosystem_paths.tsv#L159"
+            ],
+            [
+              "View the record",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/data/habitats/terrestrial/agricultural_soil.yaml"
+            ],
+            [
+              "LinkML Schema",
+              "https://github.com/CultureBotAI/HabitatMech/blob/main/src/habitatmech/schema/habitatmech.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/HabitatMech/pages/tree.html#group=Habitats&category=HOST_ASSOCIATED",
+      "id": "BTO:0003167",
+      "detail": "https://culturebotai.github.io/HabitatMech/pages/tree.html#group=Habitats&category=HOST_ASSOCIATED&record=BTO%3A0003167",
+      "target": "https://culturebotai.github.io/HabitatMech/pages/habitats/143-b-cell-bto-0003167.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/index.html",
+        390,
+        390,
+        4191
+      ],
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+        390,
+        390,
+        1970
+      ],
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+        390,
+        390,
+        14324
+      ],
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/tree.html",
+        390,
+        390,
+        587
+      ],
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/text-map/",
+        390,
+        390,
+        2063
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/browse.html",
+        0,
+        "OTHER\t175\t100\tRecords the category heuristic could not place."
+      ],
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/habitats/marine-sediment-envo-03000033.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/HabitatMech/pages/text-map/",
+        1,
+        "Map unavailable. Failed to fetch"
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "mobile": [
+        [
+          "https://culturebotai.github.io/HabitatMech/pages/habitats/aquatic-macrophyte-associated-environment-habitatmech-bacdive-38260eea00.html",
+          390,
+          404,
+          6202
+        ]
+      ],
+      "mapNavigation": {
+        "href": "https://culturebotai.github.io/HabitatMech/pages/habitats/sequencing-batch-enhanced-biological-phosphorus-removal-bioreactor-habitatmech-gold-f3de85dd9b.html",
+        "status": 200
+      },
+      "large": [
+        "",
+        "Showing 200 of 310 matching habitats"
+      ],
+      "afterReset": "",
+      "failed": [
+        "",
+        "Category indexes unavailable. Retry"
+      ],
+      "sha": "9fcb3683a8218d62d9463a99a01093183e532109",
+      "before": {
+        "id": 8614129228,
+        "sha": "9fcb3683a8218d62d9463a99a01093183e532109",
+        "created": "2026-12-16T21:36:18Z",
+        "success": "2026-12-16T21:36:53Z",
+        "served": "Wed, 16 Dec 2026 21:36:38 GMT",
+        "request": "2400:30B5D4:2801D5:2DD574:6B2797F5"
+      },
+      "after": {
+        "id": 8614129228,
+        "sha": "9fcb3683a8218d62d9463a99a01093183e532109",
+        "created": "2026-12-16T21:36:18Z",
+        "success": "2026-12-16T21:36:53Z",
+        "served": "Wed, 16 Dec 2026 21:36:38 GMT",
+        "request": "2400:30B5D4:2801D5:2DD574:6B2797F5"
+      },
+      "started_at": "2026-12-20T09:01:11.321Z",
+      "finished_at": "2026-12-20T09:01:31.682Z"
+    }
+  }
+}

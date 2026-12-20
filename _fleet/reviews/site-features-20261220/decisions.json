@@ -1,0 +1,75 @@
+{
+  "AIMech": {
+    "responsive": {
+      "use": "skeptic",
+      "reason": "The imported TrainingStrategy page was 412 CSS pixels wide at 390. See verify-AIMech.json and AIMech issue 510."
+    }
+  },
+  "AntibioticMech": {
+    "load_failure": {
+      "use": "skeptic",
+      "reason": "Link directly to the failing sequence view. The chemical view retains its error. See AntibioticMech issue 1401."
+    },
+    "search": {
+      "use": "skeptic",
+      "reason": "The independent repeat found 500 visible strips for 553 hits and no visible expansion control. See verify-AntibioticMech.json and AntibioticMech issue 1400."
+    }
+  },
+  "PathwayMech": {
+    "shared_map": {
+      "use": "editor",
+      "reason": "The two reviews opened records in all three modes. The different point types require separate counts.",
+      "verdict": {
+        "status": "present",
+        "note": "The shared viewer shows 270 of 330 pathways on the text map. The sequence map shows 216 pathway centroids or 994 protein points. In each view, pressing Enter on a result opened its pathway.",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/map.html"
+      }
+    }
+  },
+  "TraitMech": {
+    "shared_map": {
+      "use": "skeptic",
+      "reason": "The second review identifies the four site-specific layouts separately."
+    }
+  },
+  "TaxonMech": {
+    "shareable_state": {
+      "use": "editor",
+      "reason": "A domain selected before the dynamic list initialized was lost. After waiting for the interactive controls, a fresh tab restored the Bacteria selection. See verify-TaxonMech.json.",
+      "verdict": {
+        "status": "present",
+        "note": "The combined search, sort and synonym filter restored 79 results. The domain filter also restored Bacteria in a fresh tab.",
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?domain=BACTERIA"
+      }
+    }
+  },
+  "ProteinTraitsMech": {
+    "responsive": {
+      "use": "skeptic",
+      "reason": "Expanding the Category control increased document width from 390 to 400 pixels. See verify-ProteinTraitsMech.json and ProteinTraitsMech issue 1117."
+    }
+  },
+  "HabitatMech": {
+    "shared_map": {
+      "use": "skeptic",
+      "reason": "The keyboard test includes the index size and verifies navigation from the map."
+    },
+    "responsive": {
+      "use": "skeptic",
+      "reason": "Two pill links on the aquatic macrophyte record extended past the viewport. See verify-HabitatMech.json and HabitatMech issue 2527."
+    },
+    "search": {
+      "use": "editor",
+      "reason": "Show more reached the last row and its destination responded with HTTP 200. See verify-HabitatSearch.json.",
+      "verdict": {
+        "status": "present",
+        "note": "The ENVO identifier matched one record and marine sediment matched three. For water, Show more expanded 200 results to all 310 and the last record opened.",
+        "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=water"
+      }
+    },
+    "load_failure": {
+      "use": "skeptic",
+      "reason": "The browser reported an unavailable index and offered Retry for a typed query, a linked query and a single category query. See verify-HabitatTypedFailure.json, verify-HabitatBrowseFailure.json and verify-HabitatCategoryFailure.json."
+    }
+  }
+}

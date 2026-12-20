@@ -1,0 +1,994 @@
+{
+  "name": "CultureMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "3d84470ad97751a3003a76ec968cbaa0ed969646",
+  "deployment": {
+    "id": 8588394658,
+    "revision": "3d84470ad97751a3003a76ec968cbaa0ed969646",
+    "created_at": "2026-12-16T03:14:45Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 03:14:59 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The recipe identifier matched one normalized recipe. Halophilic medium matched four.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
+    },
+    "sorting": {
+      "status": "missing",
+      "note": "The main browser offers no record sort selector.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html?content-identifier=present&q=Halophilic"
+    },
+    "full_catalogue": {
+      "status": "partial",
+      "note": "The catalogue gives 15,915 normalized recipes. The distinct merged recipe collection is not exposed through the same listing.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/index.html"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "Many terms resolve, but some medium identifiers remain plain text.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "evidence": {
+      "status": "partial",
+      "note": "DOI links are present alongside unlinked references in notes.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "review_status": {
+      "status": "missing",
+      "note": "The sampled recipe does not state a whole-record review status.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000038.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The detail includes dated curation events with attribution and actions.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "source_link": {
+      "status": "partial",
+      "note": "The footer names the individual YAML file but does not directly link it.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The recipe site displays a text projection and ingredient comparisons.",
+      "url": "https://culturebotai.github.io/CultureMech/app/text_map.html"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "A normalized recipe links a particular community record.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/015438.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 15,915 entries.",
+      "url": "https://culturebotai.github.io/CultureMech/app/"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/CultureMech/app/tree.html#group=recipes&category=Source+catalogue+unrecorded"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/CultureMech/app/"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The JSON index has 15,915 rows with recipe fields and ingredient names. Full compositions and evidence require individual records.",
+      "url": "https://culturebotai.github.io/CultureMech/app/recipes.json"
+    },
+    "schema_docs": {
+      "status": "present",
+      "note": "The site links rendered schema documentation.",
+      "url": "https://culturebotai.github.io/CultureMech/app/schema.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The main footers do not separately explain data rights and code licensing.",
+      "url": "https://culturebotai.github.io/CultureMech/app/"
+    },
+    "build_provenance": {
+      "status": "missing",
+      "note": "The sampled catalogue and individual recipe did not show their build or revision.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "note": "The core catalogue supports dark mode, but the linked growth review has independent styling.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/media_growth_review.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "The media growth report measured 520 pixels in a 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/media_growth_review.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Blocking the catalogue script displayed an explicit recipe loading failure.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/CultureMech/app/tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The identifier selector returned 10,592 recipes with identifiers and 5,323 without.",
+      "url": "https://culturebotai.github.io/CultureMech/app/browser.html"
+    },
+    "causal_diagrams": {
+      "status": "missing",
+      "note": "The recipe presents composition and properties without a record-level directed causal diagram.",
+      "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The tested corpus map uses its own renderer.",
+      "url": "https://culturebotai.github.io/CultureMech/app/text_map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": true,
+      "before": [
+        null,
+        "rgb(205, 235, 197)"
+      ],
+      "toggled": [
+        "dark",
+        "rgb(18, 22, 15)"
+      ],
+      "listing": [
+        "dark",
+        "rgb(18, 22, 15)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 31832,
+        "firstLink": "recipes.json",
+        "strips": 15915,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": []
+      },
+      "controls": {
+        "sort": [],
+        "panels": [
+          "Recipe filters"
+        ],
+        "content": [
+          [
+            "identifier",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "original",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "citations",
+            "",
+            "present",
+            "missing"
+          ]
+        ],
+        "clear": [
+          "Clear All"
+        ]
+      },
+      "CultureMech:000252": {
+        "query": "CultureMech:000252",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?q=CultureMech%3A000252",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 4,
+        "firstLink": "recipes.json",
+        "strips": 1,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": []
+      },
+      "Halophilic medium": {
+        "query": "Halophilic medium",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?q=Halophilic+medium",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 10,
+        "firstLink": "recipes.json",
+        "strips": 4,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?q=absent-58010x",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 2,
+        "firstLink": "recipes.json",
+        "strips": 0,
+        "content": []
+      },
+      "field": "identifier",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?content-identifier=present",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 21186,
+        "firstLink": "recipes.json",
+        "strips": 10592,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": [
+          [
+            "identifier",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?content-identifier=missing",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 10648,
+        "firstLink": "recipes.json",
+        "strips": 5323,
+        "sampleStrip": "External record identifier: Not recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": [
+          [
+            "identifier",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 31832,
+        "firstLink": "recipes.json",
+        "strips": 15915,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": []
+      },
+      "combined": {
+        "query": "Halophilic",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?content-identifier=present&q=Halophilic",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 34,
+        "firstLink": "recipes.json",
+        "strips": 16,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": [
+          [
+            "identifier",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "Halophilic",
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html?content-identifier=present&q=Halophilic",
+        "counts": [
+          "14332",
+          "747",
+          "455",
+          "255"
+        ],
+        "resultLinks": 34,
+        "firstLink": "recipes.json",
+        "strips": 16,
+        "sampleStrip": "External record identifier: Recorded. Distinct original name: Recorded. PMID or DOI tags in curation notes: Not recorded",
+        "content": [
+          [
+            "identifier",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/CultureMech/app/tree.html#group=recipes&category=Source+catalogue+unrecorded",
+      "id": "CultureMech:015450",
+      "destination": "https://culturebotai.github.io/CultureMech/pages/normalized/015450.html",
+      "status": 200
+    },
+    "pages": {
+      "https://culturebotai.github.io/CultureMech/app/": {
+        "title": "CultureMech — culture media",
+        "width": 390,
+        "heading": "CultureMech",
+        "words": [
+          "Schema",
+          "LinkML Schema →",
+          "Schema & Downloads",
+          "Browse the LinkML data model (classes, slots, and controlled vocabularies) or download the comp",
+          "Source code, data, schema, and the curation workflow.",
+          "All Mech projects · LinkML Schema · Download JSON · Download TSV",
+          "kg-microbe·METPO·GitHub (CultureBotAI/CultureMech)·Schema: https://w3id.org/culturebotai/cultur"
+        ],
+        "tail": "ode, data, schema, and the curation workflow.\n\nAll Mech projects · LinkML Schema · Download JSON · Download TSV\n\nKG-Microbe Mechs: CultureMech·MediaIngredientMech·CommunityMech·TraitMech·ProteinTraitsMech\nkg-microbe·METPO·GitHub (CultureBotAI/CultureMech)·Schema: https://w3id.org/culturebotai/culturemech (v0.1.0, BSD-3-Clause)\n☀",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html",
+          "https://culturebotai.github.io/CultureMech/app/tree.html"
+        ],
+        "literature": [],
+        "ontology": [
+          "https://bioportal.bioontology.org/ontologies/METPO"
+        ],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CultureMech/app/recipes.json",
+          "https://culturebotai.github.io/CultureMech/app/recipes.tsv"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html#umap-derived",
+          "https://culturebotai.github.io/CultureMech/app/umap.html#umap-direct"
+        ],
+        "nav": [
+          "Home",
+          "Browse Recipes",
+          "Recipe tree",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "All Mech projects ↗"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      },
+      "https://culturebotai.github.io/CultureMech/app/browser.html": {
+        "title": "CultureMech - Microbial Growth Media Browser",
+        "width": 390,
+        "heading": "CultureMech",
+        "words": [
+          "Schema",
+          "Download JSON",
+          "Download TSV",
+          "Export Filtered JSON",
+          "Export Filtered TSV",
+          "ID = External record identifier · Name = Distinct original name · Tag = PMID or DOI tags in cur",
+          "+ Recorded · − Not recorded · ? Not assessed · / Inapplicable",
+          "MediaIngredientMech: See source for composition ↗",
+          "komodo.medium:1018 (historic source entry unavailable)",
+          "komodo.medium:1043 (historic source entry unavailable)",
+          "komodo.medium:1083 (historic source entry unavailable)",
+          "komodo.medium:1090 (historic source entry unavailable)"
+        ],
+        "tail": "bacterium\nMediaIngredientMech: L-Histidine ↗\nZMB noFolicAcid\n−ID\n−Name\n−Tag\nspecialized\ndefined\nState:\nliquid\nView in Text Map →\nMedia for culturing Bifidobacterium minus folic acid\nMediaIngredientMech: ZMB ↗\n\nCultureMech · LinkML Schema · JSON · TSV · GitHub (CultureBotAI/CultureMech) · CultureBotAI Mech Suite · BSD-3-Clause\n\n☀",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html",
+          "https://culturebotai.github.io/CultureMech/app/tree.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CultureMech/app/recipes.json",
+          "https://culturebotai.github.io/CultureMech/app/recipes.tsv"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html",
+          "https://culturebotai.github.io/CultureMech/app/text_map.html?q=1_1_dyiii_pea_gr_medium",
+          "https://culturebotai.github.io/CultureMech/app/text_map.html?q=1_2_chev_diatom_medium"
+        ],
+        "nav": [
+          "Home",
+          "Browse Recipes",
+          "Recipe tree",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      },
+      "https://culturebotai.github.io/CultureMech/app/tree.html": {
+        "title": "Recipe tree · CultureMech",
+        "width": 390,
+        "heading": "Recipe tree",
+        "words": [
+          "Browse normalized recipes by source catalogue. Cross-listed recipes appear under each recorded ",
+          "Source catalogue unrecorded",
+          "Source catalogue unrecorded"
+        ],
+        "tail": "ories across 1 group\n\nSource catalogue unrecorded\nNormalized recipes\n4,787\nkomodo.medium\nNormalized recipes\n3,637\nmediadive.medium\nNormalized recipes\n3,331\nTOGO\nNormalized recipes\n2,917\nMEDIADB\nNormalized recipes\n469\nCultureBotHT\nNormalized recipes\n380\nCCAP\nNormalized recipes\n117\nUTEX\nNormalized recipes\n99\n\nLargest categories\n\n☀",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/app/tree.html#main",
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [],
+        "downloads": [],
+        "maps": [],
+        "nav": [
+          "CultureMech",
+          "Recipe browser",
+          "All Mech projects",
+          "Normalized recipes",
+          "CCAP 117",
+          "CommunityMech 8",
+          "CultureBotHT 380",
+          "MEDIADB 469",
+          "SAG 30",
+          "Source catalogue unrecorded 4,787",
+          "TOGO 2,917",
+          "UTEX 99",
+          "jcm.grmd 65",
+          "komodo.medium 3,637",
+          "mediadive.medium 3,331",
+          "nbrc.medium 75"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(16, 25, 23)"
+      },
+      "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html": {
+        "title": "halophilic_medium (CultureMech:000252) — CultureMech",
+        "width": 390,
+        "heading": "halophilic_medium",
+        "words": [
+          "Home · Browse media · Text Map · Media PaCMAP · Media Graph · Ingredient PaCMAP · Schema · Medi",
+          "mediadive.medium:1399 (source link unavailable) — HALOPHILIC MEDIUM",
+          "Source: DSMZ | Link: https://www.dsmz.de/microorganisms/medium/pdf/DSMZ_Medium1399.pdf",
+          "5 G_PER_L\t\tSource material: Proteose peptone no. 3 (Difco).",
+          "FeCl3 x 6 H2O\t\tSource dose: 9 drops of FeCl3 x 6 H2O solution (source attribute: 0,5 %) per pre",
+          "No target organisms are recorded.",
+          "TIMESTAMP\tCURATOR\tACTION\tNOTES",
+          "2026-01-26T17:53:14.311815Z\tmediadive-import\tImported from MediaDive\tSource: DSMZ, ID: 1399",
+          "2026-10-07T10:22:32.742479+00:00\tcodex\tRESTORED_DSMZ1399_STOCK_BOUNDARY_AND_DROP_DOSE\tExact med",
+          "Generated from data/normalized_yaml/archaea/DSMZ_1399_HALOPHILIC_MEDIUM.yaml · LinkML Schema · "
+        ],
+        "tail": "basis and drop volume remain unknown.\n2026-10-21T03:04:48.273866+00:00\tstage5-remediation-v1.0\tCURATED\tResolved Stage 4 finding CM-C1S4-008 on CultureMech:000252 (Issues #634, #635, #645).\nGenerated from data/normalized_yaml/archaea/DSMZ_1399_HALOPHILIC_MEDIUM.yaml · LinkML Schema · JSON / TSV · GitHub · BSD-3-Clause\nLight mode",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html#main-content",
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html"
+        ],
+        "literature": [],
+        "ontology": [
+          "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_17234",
+          "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_2509"
+        ],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CultureMech/app/recipes.json",
+          "https://culturebotai.github.io/CultureMech/app/recipes.tsv"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html"
+        ],
+        "nav": [
+          "Home",
+          "Browse media",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "Media Index",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      },
+      "https://culturebotai.github.io/CultureMech/pages/normalized/015438.html": {
+        "title": "nitrogen_free_plant_nutrient_solution_for_soybean_growth (CultureMech:015438) — CultureMech",
+        "width": 390,
+        "heading": "nitrogen_free_plant_nutrient_solution_for_soybean_growth",
+        "words": [
+          "Home · Browse media · Text Map · Media PaCMAP · Media Graph · Ingredient PaCMAP · Schema · Medi",
+          "No target organisms are recorded.",
+          "TIMESTAMP\tCURATOR\tACTION\tNOTES",
+          "2026-05-24T04:38:33.294104+00:00\tbackfill_source_environment.py\tBACKFILLED_SOURCE_ENVIRONMENT\ta",
+          "2026-09-13T00:00:00-07:00\trepair_communitymech_sources_score10_batch10.py\tADDED_COMMUNITYMECH_S",
+          "Generated from data/normalized_yaml/specialized/Nitrogen_free_plant_nutrient_solution_for_soybe"
+        ],
+        "tail": "_sources_score10_batch10.py\tADDED_COMMUNITYMECH_STRUCTURED_SOURCES_BATCH10\tPromoted CommunityMech upstream IDs into sources[] for source-provenance scoring.\nGenerated from data/normalized_yaml/specialized/Nitrogen_free_plant_nutrient_solution_for_soybean_growth.yaml · LinkML Schema · JSON / TSV · GitHub · BSD-3-Clause\nLight mode",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CommunityMech/blob/42261c6808d6bffba59380b922156fc5c3805871/kb/communities/Soybean_N_Fixation_sfSynCom.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/pages/normalized/015438.html#main-content",
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html"
+        ],
+        "literature": [],
+        "ontology": [
+          "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_131527",
+          "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_32599"
+        ],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://github.com/CultureBotAI/CommunityMech/blob/42261c6808d6bffba59380b922156fc5c3805871/kb/communities/Soybean_N_Fixation_sfSynCom.yaml",
+          "https://culturebotai.github.io/CultureMech/app/recipes.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html"
+        ],
+        "nav": [
+          "Home",
+          "Browse media",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "Media Index",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      },
+      "https://culturebotai.github.io/CultureMech/pages/normalized/000038.html": {
+        "title": "2asw (CultureMech:000038) — CultureMech",
+        "width": 390,
+        "heading": "2asw",
+        "words": [
+          "Home · Browse media · Text Map · Media PaCMAP · Media Graph · Ingredient PaCMAP · Schema · Medi",
+          "From CCAP Medium MR_2ASW.pdf; Curated from CCAP Medium MR_2ASW.pdf specification; Identity veri",
+          "Target organisms and growth evidence",
+          "Evidence",
+          "Evidence",
+          "Evidence",
+          "Evidence",
+          "The source supports growth on the F/2ASW variant. The NCBI reference genome identifiers availab",
+          "Evidence",
+          "Evidence",
+          "The source supports growth on the F/2ASW variant for the same strain represented by NCBI Taxono",
+          "Evidence"
+        ],
+        "tail": "tus asserted.\n2026-11-17T00:06:56.981737+00:00\tcodex\tVARIANT_INGREDIENT_COMPLETENESS\tLLM-assisted reviewed variant ingredient amounts, unresolved names and exact source corrections; no human review status asserted.\nGenerated from data/normalized_yaml/algae/2asw.yaml · LinkML Schema · JSON / TSV · GitHub · BSD-3-Clause\nLight mode",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/pages/normalized/000038.html#main-content",
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html"
+        ],
+        "literature": [
+          "https://doi.org/10.1104/pp.18.00453",
+          "https://doi.org/10.1007/s10126-021-10037-4"
+        ],
+        "ontology": [
+          "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_63005",
+          "https://www.ebi.ac.uk/ols4/ontologies/chebi/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_34683"
+        ],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CultureMech/app/recipes.json",
+          "https://culturebotai.github.io/CultureMech/app/recipes.tsv"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html"
+        ],
+        "nav": [
+          "Home",
+          "Browse media",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "Media Index",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      },
+      "https://culturebotai.github.io/CultureMech/app/schema.html": {
+        "title": "CultureMech - Microbial Growth Media Schema — CultureMech",
+        "width": 390,
+        "heading": "CultureMech - Microbial Growth Media Schema",
+        "words": [
+          "CultureMech - Microbial Growth Media Schema",
+          "LinkML schema for modeling microbial culture media recipes and formulations. Follows the dismec",
+          "Schema URI: https://w3id.org/culturemech · License: BSD-3-Clause · Download LinkML YAML ↓",
+          "Schema",
+          "54 classes · 39 enums · Download JSON · Download TSV",
+          "Attribute\tRange\tCardinality\tStatus\tDescription",
+          "id_lineage_token\tstring\tsingle\toptional\tInternal immutable lineage witness for legacy records t",
+          "original_name\tstring\tsingle\toptional\tOriginal name from source database before filename sanitiz",
+          "source_environment\tSourceEnvironmentDescriptor\tlist\toptional\tEnvironment(s) from which target o",
+          "record_kind\tRecordKindEnum\tsingle\toptional\tWhat kind of record this is: a growth MEDIUM, or a s",
+          "medium_type\tMediumTypeEnum\tsingle\toptional\tMAINTAINED compatibility axis, derived from composit",
+          "references\tPublicationReference\tlist\toptional\tOriginal literature sources"
+        ],
+        "tail": "r uptake system mediates transport of the object medium nutrient across the cell envelope.\nAFFECTS\tbiolink:affects\tSubject causally alters or modulates the object state, growth metric, or physiological response in the medium.\n\nCultureMech · Home · Browse Recipes · LinkML YAML · GitHub (CultureBotAI/CultureMech) · BSD-3-Clause\n\n☀",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/app/culturemech.yaml",
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CultureMech/app/culturemech.yaml",
+          "https://culturebotai.github.io/CultureMech/app/recipes.json"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html"
+        ],
+        "nav": [
+          "Download LinkML YAML ↓",
+          "Home",
+          "Browse Recipes",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "All Mech projects ↗"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      },
+      "https://culturebotai.github.io/CultureMech/pages/normalized/index.html": {
+        "title": "CultureMech — Media index",
+        "width": 390,
+        "heading": "CultureMech — Media index",
+        "words": [
+          "Home · Browse media · Text Map · Media PaCMAP · Media Graph · Ingredient PaCMAP · Schema · All ",
+          "Media growth evidence review",
+          "ID = External record identifier · Name = Distinct original name · Tag = PMID or DOI tags in cur",
+          "+ Recorded · − Not recorded · ? Not assessed · / Inapplicable",
+          "CultureMech:005588 — medium_with_edta_as_carbon_source",
+          "CultureMech:001602 — medium_with_edta_as_carbon_source",
+          "CultureMech:005589 — medium_with_polyhydroxybutyric_acid_as_carbon_source",
+          "CultureMech:001603 — medium_with_polyhydroxybutyric_acid_as_carbon_source",
+          "CultureMech:005573 — mineral_medium_with_benzylcyanide_as_nitrogen_source",
+          "CultureMech:001589 — mineral_medium_with_benzylcyanide_as_nitrogen_source",
+          "CultureMech:005576 — mineral_medium_with_cyanuric_acid_as_nitrogen_source",
+          "CultureMech:001592 — mineral_medium_with_cyanuric_acid_as_nitrogen_source"
+        ],
+        "tail": "B ALS noUracil \n−ID\n−Name\n−Tag\nCultureMech:015827 — ZMB ALS noValine \n−ID\n−Name\n−Tag\nCultureMech:015828 — ZMB Gut \n−ID\n−Name\n−Tag\nCultureMech:015829 — ZMB no carbon \n−ID\n−Name\n−Tag\nCultureMech:015830 — ZMB noFolicAcid \n−ID\n−Name\n−Tag\n15,915 CultureMech media records · LinkML Schema · JSON / TSV · GitHub · BSD-3-Clause\nLight mode",
+        "suite": true,
+        "repos": [],
+        "siblings": [
+          "https://culturebotai.github.io/CultureMech/pages/normalized/index.html#main-content",
+          "https://culturebotai.github.io/CultureMech/app/index.html",
+          "https://culturebotai.github.io/CultureMech/app/browser.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://culturebotai.github.io/CultureMech/app/schema.html"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CultureMech/app/recipes.json",
+          "https://culturebotai.github.io/CultureMech/app/recipes.tsv"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CultureMech/app/text_map.html",
+          "https://culturebotai.github.io/CultureMech/app/umap.html",
+          "https://culturebotai.github.io/CultureMech/app/umap_graph.html",
+          "https://culturebotai.github.io/CultureMech/app/ingredient_umap.html"
+        ],
+        "nav": [
+          "Home",
+          "Browse media",
+          "Text Map",
+          "Media PaCMAP",
+          "Media Graph",
+          "Ingredient PaCMAP",
+          "Schema",
+          "All Mech projects",
+          "Media growth evidence review"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 22, 15)"
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/CultureMech/app/text_map.html",
+        "title": "CultureMech - Text Embedding Map",
+        "assets": [
+          "https://culturebotai.github.io/CultureMech/app/d3.v7.min.js",
+          "https://culturebotai.github.io/CultureMech/app/theme-toggle.js"
+        ],
+        "graphics": [
+          [
+            "svg",
+            896,
+            638
+          ]
+        ],
+        "snippets": [
+          "5250",
+          "553",
+          "356",
+          "101",
+          "5038",
+          "1282",
+          "4622",
+          "1696"
+        ],
+        "selectors": [
+          [
+            "BUTTON",
+            "reset-facets-btn",
+            "facet-reset-btn",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ],
+          [
+            "INPUT",
+            "",
+            "",
+            null
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/CultureMech/app/browser.html",
+        "blocked": [
+          "https://culturebotai.github.io/CultureMech/app/data.js"
+        ],
+        "count": 1,
+        "before": [
+          "Recipes could not be loaded.",
+          "The catalog is unavailable. Retry loading recipes"
+        ],
+        "after": [
+          "Recipes could not be loaded.",
+          "The catalog is unavailable. Retry loading recipes"
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/CultureMech/app/text_map.html",
+        "blocked": [],
+        "count": 0,
+        "before": [],
+        "after": []
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/CultureMech/app/",
+      "observed": "The landing page separately counts 6,325 merged records and 15,915 normalized recipes in five populated categories. The browser uses the normalized total."
+    },
+    "additional": {
+      "examples": [
+        {
+          "route": "https://culturebotai.github.io/CultureMech/pages/media_growth_review.html",
+          "width": 520,
+          "headings": [
+            "H1"
+          ],
+          "arrows": [],
+          "descriptions": [],
+          "localLinks": 0,
+          "valid": 0,
+          "hasEvidence": true,
+          "evidenceAnchors": 0
+        }
+      ]
+    }
+  }
+}
