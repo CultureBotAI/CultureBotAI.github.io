@@ -45,6 +45,21 @@ class SiteFeatureTests(unittest.TestCase):
     def published(self, features=None):
         return [m for m in (features or self.features)["mechs"].values() if m.get("site") is not None]
 
+    def test_explore_has_separate_evidence_for_records_and_viewers(self):
+        expected = ["catalogue_tree", "content_profile", "causal_diagrams", "shared_map"]
+        group = next(g for g in self.features["groups"] if g["title"] == "Explore")
+        self.assertEqual(group["features"], expected)
+        for site in self.published():
+            for key in expected:
+                with self.subTest(site=site["site"], feature=key):
+                    verdict = site["features"][key]
+                    self.assertTrue(verdict["note"].strip())
+                    self.assertTrue(verdict["url"].startswith("https://"))
+        for page in ["index.md", "resources.md"]:
+            text = (ROOT / page).read_text()
+            self.assertIn("](/mechs/#website-features)", text)
+            self.assertIn("](/mechs/trees/)", text)
+
     def without_site(self, name="DUFMech"):
         changed = deepcopy(self.features)
         changed["mechs"][name] = {"site": None, "repository": self.features["mechs"][name]["repository"],

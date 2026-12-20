@@ -28,12 +28,17 @@ Verify a tree on its native site before marking its route published.
   criteria on each of 16 catalogue sites, for 384 verdicts.
 - **December 2026.** Nine sites received follow-up checks on December 4. Chrome checks
   covered all 16 catalogues on December 10 Pacific, with further checks on seven newer
-  deployments on December 11 Pacific. See [the feature evidence](data/site_features.json)
-  for each site's `checked_on`, `scope` and `deployed_revision`. Preserve the common baseline
-  when a later check covers only one site.
+  deployments on December 11 Pacific.
+- **December 20.** The [full audit](reviews/site-features-20261220/README.md) covers
+  448 verdicts across 16 sites. The four new columns distinguish record trees,
+  card strips with filters, evidence-linked diagrams and adoption of CLAW's map
+  viewer. The [feature evidence](data/site_features.json) gives each site's
+  `deployed_revision`. Preserve the common baseline when a later check covers
+  only one site. The [refresh record](reviews/refresh-20261220/README.md) describes
+  corpus changes and how we checked the deployment of ProteinTraitsMech.
 
-The December 11 UTC snapshot pins `culturebotai-claw` at
-`952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. The corpus acquisition bound was 06:03 UTC.
+The December 20 UTC snapshot pins `culturebotai-claw` at
+`eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f`. The corpus acquisition bound was 08:35 UTC.
 The [site audit](data/site_audit.json) identifies the sources used for the figures below.
 
 ## Build outputs and the heatmap
@@ -92,8 +97,8 @@ totals and overlap indexes.
 ## Census pins, figures and cross-reference evidence
 
 All sixteen corpus projects participate in the census, overlap assets and repository statistics.
-The December 11 pins include 330 PathwayMech records, 8,296 DUFMech seed families, 122 cofactors,
-713 CMMMech material records, 10 AssayMech records and 1,932 AIMech concepts. TraitMech has
+The December 20 pins include 330 PathwayMech records, 8,296 DUFMech seed families, 122 cofactors,
+713 CMMMech material records, 12 AssayMech records and 1,932 AIMech concepts. TraitMech has
 1,162 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in #87.
 Shared identifiers draw vocabulary chords. Direct-reference arrows require committed evidence
 as described in [the pipeline guide](README.md). Keep source pins and link bases for DUFMech's

@@ -40,11 +40,12 @@ def translated_line(repo, path, old, new, line):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
+    parser.add_argument("--base", default=BASE, help="Hub commit containing the prior site audit")
     parser.add_argument("--only", choices=FILES)
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     pins = json.loads((args.snapshot / "revisions.json").read_text())["mechs"]
-    old_rows = json.loads(git(ROOT, "show", BASE + ":_fleet/data/site_audit.json"))["repositories"]
+    old_rows = json.loads(git(ROOT, "show", args.base + ":_fleet/data/site_audit.json"))["repositories"]
     old_by_repo = {row["repo"].lower(): row["sha"] for row in old_rows}
     planned = {}
     for name, row in pins.items():

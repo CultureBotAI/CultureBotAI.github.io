@@ -1,0 +1,856 @@
+{
+  "name": "CMMMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "7f6bff1be7291381b3a5c770df2f3de029c061ac",
+  "deployment": {
+    "id": 8587024774,
+    "revision": "7f6bff1be7291381b3a5c770df2f3de029c061ac",
+    "created_at": "2026-12-16T01:55:30Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 02:02:14 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The cobalt identifier returned one material and the name returned 24.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "Changing the sort selection reordered the listing.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc&content-criticality=present&q=Cobalt"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The listing covers 713 entries and has working individual routes.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "Record terms include readable labels and links to the corresponding identifier resources.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/akaganeite.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled detail links the cited sources alongside its evidence.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/akaganeite.html"
+    },
+    "review_status": {
+      "status": "missing",
+      "note": "The sampled material has references and history without a single overall review status.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The detail includes dated curation events with attribution and actions.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The record view links to the corresponding repository file.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The material map shows 602 items. The akaganeite record has a directed mechanism diagram.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/map.html"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "note": "The record pages link to other resources and searches, without a corresponding specific sibling record.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/akaganeite.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 713 entries.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/index.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/catalogue-tree.html#group=Materials&category=mineral"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/index.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The index is linked, but the complete source catalogue requires the repository.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The visible schema link opens LinkML source.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/index.html"
+    },
+    "license": {
+      "status": "present",
+      "note": "Published notices identify data and code licensing.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The site provides a dated or versioned view of its own records.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The selected theme carries across navigations.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/index.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "Cobalt measured 597 pixels and akaganeite 669 at a 390 pixel viewport.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "note": "Blocking data requests on the listing and embedding map intercepted no requests.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/catalogue-tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The criticality field returned 90 materials with a recorded value and 623 without.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/browse.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The akaganeite diagram has four arrows and nine links to supporting entries. All nine local targets exist.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/materials/akaganeite.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The tested corpus map uses its own renderer.",
+      "url": "https://culturebotai.github.io/CMMMech/pages/map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": true,
+      "before": [
+        null,
+        "rgb(245, 235, 225)"
+      ],
+      "toggled": [
+        "dark",
+        "rgb(31, 27, 24)"
+      ],
+      "listing": [
+        "dark",
+        "rgb(31, 27, 24)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html",
+        "counts": [
+          "713 of 713 materials shown"
+        ],
+        "resultLinks": 716,
+        "firstLink": "materials/acanthite.html",
+        "strips": 713,
+        "sampleStrip": "Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": []
+      },
+      "controls": {
+        "sort": [
+          "record-sort"
+        ],
+        "panels": [
+          "Record content"
+        ],
+        "content": [
+          [
+            "criticality",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "symbol",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "diagram",
+            "",
+            "present",
+            "missing"
+          ]
+        ],
+        "clear": [
+          "Clear filters"
+        ]
+      },
+      "CHEBI:27638": {
+        "query": "CHEBI:27638",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?q=CHEBI%3A27638",
+        "counts": [
+          "1 of 713 materials shown"
+        ],
+        "resultLinks": 4,
+        "firstLink": "materials/cobalt.html",
+        "strips": 1,
+        "sampleStrip": "Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": []
+      },
+      "Cobalt": {
+        "query": "Cobalt",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?q=Cobalt",
+        "counts": [
+          "24 of 713 materials shown"
+        ],
+        "resultLinks": 27,
+        "firstLink": "materials/asbolane.html",
+        "strips": 24,
+        "sampleStrip": "Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Recorded",
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?q=absent-58010x",
+        "counts": [
+          "0 of 713 materials shown"
+        ],
+        "resultLinks": 3,
+        "strips": 0,
+        "content": []
+      },
+      "sort": {
+        "options": [
+          "name-asc",
+          "name-desc",
+          "mechs-desc",
+          "orgs-desc",
+          "kind-asc",
+          "crit-desc"
+        ],
+        "query": "",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc",
+        "counts": [
+          "713 of 713 materials shown"
+        ],
+        "resultLinks": 716,
+        "firstLink": "materials/alumina.html",
+        "strips": 713,
+        "sampleStrip": "Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": []
+      },
+      "field": "criticality",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc&content-criticality=present",
+        "counts": [
+          "90 of 713 materials shown"
+        ],
+        "resultLinks": 93,
+        "firstLink": "materials/alumina.html",
+        "strips": 90,
+        "sampleStrip": "Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": [
+          [
+            "criticality",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc&content-criticality=missing",
+        "counts": [
+          "623 of 713 materials shown"
+        ],
+        "resultLinks": 626,
+        "firstLink": "materials/acanthite.html",
+        "strips": 623,
+        "sampleStrip": "Criticality designations: Not recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": [
+          [
+            "criticality",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc",
+        "counts": [
+          "713 of 713 materials shown"
+        ],
+        "resultLinks": 716,
+        "firstLink": "materials/alumina.html",
+        "strips": 713,
+        "sampleStrip": "Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": []
+      },
+      "combined": {
+        "query": "Cobalt",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc&content-criticality=present&q=Cobalt",
+        "counts": [
+          "1 of 713 materials shown"
+        ],
+        "resultLinks": 4,
+        "firstLink": "materials/cobalt.html",
+        "strips": 1,
+        "sampleStrip": "Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": [
+          [
+            "criticality",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "Cobalt",
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html?sort=crit-desc&content-criticality=present&q=Cobalt",
+        "counts": [
+          "1 of 713 materials shown"
+        ],
+        "resultLinks": 4,
+        "firstLink": "materials/cobalt.html",
+        "strips": 1,
+        "sampleStrip": "Criticality designations: Recorded. IMA mineral symbol: Not recorded. Causal diagram: Not recorded",
+        "content": [
+          [
+            "criticality",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/CMMMech/pages/catalogue-tree.html#group=Materials&category=mineral",
+      "id": "cmmmech:acanthite",
+      "destination": "https://culturebotai.github.io/CMMMech/pages/materials/acanthite.html",
+      "status": 200
+    },
+    "pages": {
+      "https://culturebotai.github.io/CMMMech/pages/index.html": {
+        "title": "CMMMech · Critical Materials, Minerals & Microbial Mechanisms",
+        "width": 390,
+        "heading": "Critical Materials, Minerals & Microbial Mechanisms",
+        "words": [
+          "Schema",
+          "An evidence-backed knowledge base for critical minerals and materials, connecting strategic com",
+          "Records distinguish chemical elements, mineral species and groups, commodities, and primary and",
+          "Naturally occurring crystalline inorganic substances with defined IMA mineral status.",
+          "Secondary Resources",
+          "Primary Resources",
+          "Mechanism records describe biological and abiotic processes, with experimental materials, condi",
+          "Representative materials spanning battery elements, rare earths, platinum group metals, and sec",
+          "Material\tKind\tCriticality\tKey Mechanisms\tCurated Evidence Boundary",
+          "Spent fluorescent-lamp phosphor powder\tSecondary Resource\t—\tBioleaching\tLaboratory assays used ",
+          "GaAs wafer-production hydroxide sludge\tSecondary Resource\t—\tBioleaching\tThe study used type str",
+          "Download JSON (713)"
+        ],
+        "tail": "materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest ca4e8e5f93ec)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nkg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CMMMech/pages/index.html",
+          "https://culturebotai.github.io/CMMMech/pages/browse.html",
+          "https://culturebotai.github.io/CMMMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CMMMech/pages/index.json",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CMMMech/pages/map.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html",
+          "https://culturebotai.github.io/CMMMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "CMMMech",
+          "Home",
+          "Browse",
+          "Text map",
+          "Mechanism graph",
+          "JSON",
+          "Schema",
+          "GitHub",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(31, 27, 24)"
+      },
+      "https://culturebotai.github.io/CMMMech/pages/browse.html": {
+        "title": "Browse Materials · CMMMech",
+        "width": 390,
+        "heading": "Browse Critical Materials and Minerals",
+        "words": [
+          "Schema",
+          "Explore all 713 materials, minerals, and resources with their criticality assessments and micro",
+          "Secondary resource (111)",
+          "Primary resource (31)",
+          "Download index.json",
+          "+ Recorded · − Not recorded · ? Not assessed · / Inapplicable",
+          "Acidic, metal- and sulfate-bearing drainage generated when mining exposes sulfide-bearing mater",
+          "Secondary Resource\t—\t2",
+          "Akaganeite is a distinct iron oxyhydroxide mineral species, listed with formula (Fe(III),Ni(II)",
+          "Albite is the triclinic sodium feldspar mineral with ideal formula NaAlSi3O8. The September 202",
+          "Alburnite is the natural silver-germanium sulfide-telluride mineral Ag8GeTe2S4, listed as appro",
+          "An approved sodium-strontium-yttrium-lanthanum carbonate mineral, IMA 2021-047, with ideal IMA-"
+        ],
+        "tail": "materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest ca4e8e5f93ec)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nkg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CMMMech/pages/index.html",
+          "https://culturebotai.github.io/CMMMech/pages/browse.html",
+          "https://culturebotai.github.io/CMMMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CMMMech/pages/index.json",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CMMMech/pages/map.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html",
+          "https://culturebotai.github.io/CMMMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "CMMMech",
+          "Home",
+          "Browse",
+          "Text map",
+          "Mechanism graph",
+          "JSON",
+          "Schema",
+          "GitHub",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(31, 27, 24)"
+      },
+      "https://culturebotai.github.io/CMMMech/pages/catalogue-tree.html": {
+        "title": "Material tree · CMMMech",
+        "width": 390,
+        "heading": "Material tree",
+        "words": [
+          "Schema",
+          "Browse materials by their recorded material kind.",
+          "primary resource",
+          "secondary resource",
+          "secondary resource",
+          "primary resource",
+          "CMMMech · Critical Materials and Minerals Mechanism Ontology · data: CC BY 4.0 · code: BSD-3-Cl"
+        ],
+        "tail": "materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest ca4e8e5f93ec)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nkg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CMMMech/pages/index.html",
+          "https://culturebotai.github.io/CMMMech/pages/browse.html",
+          "https://culturebotai.github.io/CMMMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CMMMech/pages/index.json",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CMMMech/pages/map.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html",
+          "https://culturebotai.github.io/CMMMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "CMMMech",
+          "Home",
+          "Browse",
+          "Text map",
+          "Mechanism graph",
+          "JSON",
+          "Schema",
+          "GitHub",
+          "All Mech projects",
+          "Material tree overview",
+          "commodity 36",
+          "element 66",
+          "mineral 462",
+          "mineral group 7",
+          "primary resource 31",
+          "secondary resource 111"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(31, 27, 24)"
+      },
+      "https://culturebotai.github.io/CMMMech/pages/materials/cobalt.html": {
+        "title": "Cobalt · CMMMech",
+        "width": 597,
+        "heading": "Cobalt Element Critical Material",
+        "words": [
+          "Schema",
+          "Cobalt (Co), atomic number 27. This element-level record uses the ChEBI cobalt-atom identifier ",
+          "Jurisdiction\tList Name\tEdition / Document\tClassification\tSource",
+          "An adapted Lake Hromnice acidophilic consortium mobilized cobalt from pretreated spent nickel-m",
+          "CURATED EVIDENCE POINTS:",
+          "Source: lalropuia_2024",
+          "Sources & References",
+          "Curation History",
+          "Timestamp\tCurator\tAction\tSummary",
+          "2026-10-08T02:35:57Z\tCodex (GPT-6; Codex)\tProvenance_adoption\tAppended canonical history refere",
+          "2026-10-09T04:45:25Z\tCodex (GPT-6; Codex)\tCriticality_addition\tAdded the US 2025 cobalt commodi",
+          "Record source: data/records/cobalt.yaml"
+        ],
+        "tail": "materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest ca4e8e5f93ec)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nkg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/data/records/cobalt.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CMMMech/pages/index.html",
+          "https://culturebotai.github.io/CMMMech/pages/browse.html",
+          "https://culturebotai.github.io/CMMMech/pages/map.html"
+        ],
+        "literature": [
+          "https://doi.org/10.3389/fmicb.2024.1347072"
+        ],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CMMMech/pages/index.json",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CMMMech/pages/map.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html?q=Cobalt",
+          "https://culturebotai.github.io/CMMMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "CMMMech",
+          "Home",
+          "Browse",
+          "Text map",
+          "Mechanism graph",
+          "JSON",
+          "Schema",
+          "GitHub",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(31, 27, 24)"
+      },
+      "https://culturebotai.github.io/CMMMech/pages/materials/akaganeite.html": {
+        "title": "Akaganeite · CMMMech",
+        "width": 669,
+        "heading": "Akaganeite Mineral",
+        "words": [
+          "Schema",
+          "Akaganeite is a distinct iron oxyhydroxide mineral species, listed with formula (Fe(III),Ni(II)",
+          "Grounded to Geobacter sulfurreducens PCA reference proteome UP000000577 (NCBITaxon:243231, locu",
+          "Grounded to Geobacter sulfurreducens PCA reference proteome UP000000577 (NCBITaxon:243231, locu",
+          "CURATED EVIDENCE POINTS:",
+          "Source: levar_2017",
+          "Methods and Results, Evidence that the electron transfer pathway changes even in the absence of",
+          "Source: levar_2017",
+          "The discussion explicitly states that mineral redox potentials cannot be directly measured in t",
+          "Source: sklute_2023",
+          "Directed causal graph modeling condition-dependent inner-membrane ImcH (GSU3259) and CbcL (GSU0",
+          "Arrows point to their targets. Select a node for its definition or a relationship for its recor"
+        ],
+        "tail": "materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest ca4e8e5f93ec)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nkg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/data/records/akaganeite.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CMMMech/pages/index.html",
+          "https://culturebotai.github.io/CMMMech/pages/browse.html",
+          "https://culturebotai.github.io/CMMMech/pages/map.html"
+        ],
+        "literature": [
+          "https://doi.org/10.1038/ismej.2016.146",
+          "https://doi.org/10.3389/fmicb.2023.1272245"
+        ],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CMMMech/pages/index.json",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CMMMech/pages/map.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html?q=Akaganeite",
+          "https://culturebotai.github.io/CMMMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "CMMMech",
+          "Home",
+          "Browse",
+          "Text map",
+          "Mechanism graph",
+          "JSON",
+          "Schema",
+          "GitHub",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 1,
+          "arrows": 4,
+          "localLinks": 9,
+          "missingTargets": 0,
+          "diagramTitles": [
+            "Condition-dependent ImcH and CbcL electron-transfer pathways for akaganeite reduction"
+          ]
+        },
+        "background": "rgb(31, 27, 24)"
+      },
+      "https://culturebotai.github.io/CMMMech/pages/kinds/mineral.html": {
+        "title": "Minerals · CMMMech",
+        "width": 390,
+        "heading": "Minerals",
+        "words": [
+          "Schema",
+          "Naturally occurring crystalline inorganic substances with defined IMA mineral status.",
+          "Secondary resource (111)",
+          "Primary resource (31)",
+          "Download index.json",
+          "+ Recorded · − Not recorded · ? Not assessed · / Inapplicable",
+          "Akaganeite is a distinct iron oxyhydroxide mineral species, listed with formula (Fe(III),Ni(II)",
+          "Albite is the triclinic sodium feldspar mineral with ideal formula NaAlSi3O8. The September 202",
+          "Alburnite is the natural silver-germanium sulfide-telluride mineral Ag8GeTe2S4, listed as appro",
+          "An approved sodium-strontium-yttrium-lanthanum carbonate mineral, IMA 2021-047, with ideal IMA-",
+          "Aluminosugilite (IMA 2018-142) is an IMA-accepted potassium-sodium-aluminium-lithium double-rin",
+          "Amblygonite is the fluorine-dominant lithium aluminium phosphate mineral with ideal formula LiA"
+        ],
+        "tail": "materials · 609 mechanisms · latest curation 2026-11-11 · corpus digest ca4e8e5f93ec)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech · NaturalProductMech · DUFMech · PathwayMech · TaxonMech · HabitatMech · AIMech · CMMMech\n\nkg-microbe · All Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CMMMech/pages/index.html",
+          "https://culturebotai.github.io/CMMMech/pages/browse.html",
+          "https://culturebotai.github.io/CMMMech/pages/map.html"
+        ],
+        "literature": [],
+        "ontology": [],
+        "schema": [
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CMMMech/pages/index.json",
+          "https://github.com/CultureBotAI/CMMMech/blob/main/src/cmmmech/schema/cmmmech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CMMMech/pages/map.html",
+          "https://culturebotai.github.io/CMMMech/pages/graph.html",
+          "https://culturebotai.github.io/CMMMech/pages/corpus_map.json"
+        ],
+        "nav": [
+          "CMMMech",
+          "Home",
+          "Browse",
+          "Text map",
+          "Mechanism graph",
+          "JSON",
+          "Schema",
+          "GitHub",
+          "All Mech projects"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(31, 27, 24)"
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/CMMMech/pages/map.html",
+        "title": "Text Embedding Map · CMMMech",
+        "assets": [
+          "https://culturebotai.github.io/CMMMech/pages/theme-toggle.js"
+        ],
+        "graphics": [
+          [
+            "CANVAS",
+            847,
+            559
+          ]
+        ],
+        "snippets": [
+          "602 CMMMech materials, minerals, commodities, and resources embedded with BAAI/bge-large-en-v1.5 over names, description",
+          "602 materials shown",
+          "354",
+          "111",
+          "CMMMech · Critical Materials and Minerals Mechanism Ontology · data: CC BY 4.0 · code: BSD-3-Clause · Download index.jso"
+        ],
+        "selectors": [
+          [
+            "INPUT",
+            "map-search",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-process-filter",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill map-all",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "pill facet-pill",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "theme-toggle",
+            "Toggle dark mode"
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/CMMMech/pages/browse.html",
+        "blocked": [],
+        "count": 0,
+        "before": [
+          "Grandfathered hydrated ammonium pentaborate mineral with current September 2026 IMA-CNMNC approved formula (NH4)3B1",
+          "A natural cerium-strontium carbonate mineral with the ideal IMA-CNMNC September 2026 formula CeSr(CO3)2(OH)(H2O). T",
+          "IMA-approved super-reduced titanium phosphide mineral (IMA 2019-076; symbol Bdz in the September 2026 IMA Master Li",
+          "IMA-approved hydrated aluminium sulfate mineral containing the octameric [Al8(OH)14(H2O)18]10+ polyoxocation (IMA 2"
+        ],
+        "after": [
+          "IMA-approved monoclinic hydrated cobalt-copper hydroxy-sulfate mineral and Co-dominant analogue of ktenasite (IMA 2"
+        ]
+      },
+      {
+        "url": "https://culturebotai.github.io/CMMMech/pages/map.html",
+        "blocked": [],
+        "count": 0,
+        "before": [],
+        "after": []
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/CMMMech/pages/index.html",
+      "observed": "713 materials and commodities, including 500 with mechanisms. The site identifies 609 curated mechanisms."
+    }
+  }
+}

@@ -70,12 +70,13 @@ flow from recipes to ingredients to communities.
 `_fleet/mechs_template.md` (prose, cards, the cross-reference list), `_fleet/fleet_fragment.html`
 (the self-contained graph: `MECHS`, `XREFS`, `HUB`), and the data in `_fleet/data/`, assembled by
 `scripts/fleet/assemble_page.py`. The pipeline is `prefix_census.py` then `build_subsets.py`,
-`build_cells.py`, `build_data.py`, `mech_stats.py`, `build_site_audit.py` and `assemble_page.py`;
+`build_cells.py`, `build_data.py`, `mech_stats.py`, `recent_terms.py`, `build_site_audit.py` and `assemble_page.py`.
 `_fleet/README.md` describes it, and `.claude/skills/update-xmech-page/` is the refresh procedure.
 
-Last refreshed on December 11, 2026 (UTC). The corpus acquisition bound was 06:03 UTC.
-The CLAW pin is `952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. Website features have a
-November 19 baseline (#627) and separately dated site checks through December 11.
+Last refreshed on December 20, 2026 (UTC). The corpus acquisition bound was 08:35 UTC.
+The CLAW pin is `eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f`. The December 20
+[website audit](_fleet/reviews/site-features-20261220/README.md) covers 28 features
+per corpus site, including trees, content filters, causal diagrams and shared maps.
 Keep this summary and the refresh record in the notes in sync.
 
 Read [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) before you refresh, check or audit the suite

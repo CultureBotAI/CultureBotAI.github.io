@@ -1,0 +1,113 @@
+// December 20, 2026 X-Mech refresh. Test the live baseline, a Jekyll CI
+// artifact plus local fleet assets, or the released site. Print JSON checks
+// for each supplied width. Usage: --baseline|--preview DIR|--live 390 ...
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {execFileSync} = require("node:child_process");
+const {chromium} = require("playwright");
+const root = path.resolve(__dirname, "../..");
+const origin = "https://culturebotai.github.io";
+const args = process.argv.slice(2);
+const mode = args.shift();
+assert.ok(["--plan","--preview","--live","--baseline"].includes(mode));
+const preview = mode === "--preview" ? path.resolve(args.shift()) : null;
+const base = "039e1672dd4d60f015b0307c4f216e39a7289522";
+const bytes = file => mode === "--baseline" ?
+  execFileSync("git", ["show",base + ":" + file], {cwd:root,maxBuffer:8*1024*1024}) :
+  fs.readFileSync(path.join(root,file));
+const data = stem => JSON.parse(bytes("_fleet/data/" + stem + ".json"));
+const sites = data("site_features");
+const stats = data("mech_stats");
+const graph = data("fleet_data");
+const recent = data("recent_terms");
+const sample = "assets/fleet/cells/AssayMech--METPO.json";
+const edge = "assets/fleet/edges/TraitMech--AssayMech.json";
+const expectLinks = JSON.parse(bytes(sample)).records.length;
+
+async function check(browser,width) {
+  const page = await browser.newPage({viewport:{width,height:900}});
+  const errors = [];
+  page.on("pageerror", e => errors.push(e.message));
+  if (preview) {
+    await page.route(origin + "/**", route => {
+      const url = new URL(route.request().url());
+      const file = url.pathname === "/mechs/" ? "/mechs/index.html" : url.pathname;
+      if (/^\/assets\/fleet\/(edges|cells)\/[\w.-]+\.json$/.test(file))
+        return route.fulfill({path:path.join(root,file)});
+      if (["/mechs/index.html","/assets/main.css","/assets/custom.css"].includes(file))
+        return route.fulfill({path:path.join(preview,file)});
+      return route.continue();
+    });
+  }
+  const response = await page.goto(origin+"/mechs/",{waitUntil:"domcontentloaded",timeout:90000});
+  assert.equal(response.status(),200);
+  await page.locator("#fleet-heat tbody button").first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const summary = await page.evaluate(() => {
+    const all = sel => [...document.querySelectorAll(sel)];
+    const numbers = sel => all(sel).map(el => Number(el.textContent.replaceAll(",","")));
+    const figures = numbers(".mech-card[data-mech] .num b");
+    const rows = all("table.fleet-site tbody tr");
+    const anchorNames = ["projects","website-features","recent-additions","mech-repository-support-matrix"];
+    return {
+      width:document.documentElement.scrollWidth,
+      stats:numbers(".fleet-stats b"),
+      directory:all("#projects li a").length,
+      cards:all("article.mech-card").length,
+      total:figures.reduce((a,b)=>a+b,0),
+      recent:all(".fleet-recent-card li a").map(el => el.getAttribute("href")),
+      top:all(".fleet-recent-suite li a").map(el => el.getAttribute("href")),
+      rows:rows.length, judgments:all("table.fleet-site tbody td [role=img]").length,
+      anchors:anchorNames.filter(id => !document.getElementById(id)),
+      cells:all("#fleet-heat tbody tr").length,
+      trees:all('a[href="/mechs/trees/"]').length,
+      chords:all("path.edge.vocab").length
+    };
+  });
+  const {recent:links,top,...view} = summary;
+  console.log(JSON.stringify({width,mode,view,links:links.length,top:top.length}));
+  assert.equal(view.width,width);
+  assert.equal(view.directory,19);
+  assert.equal(view.cards,19);
+  assert.equal(view.rows,19);
+  assert.equal(view.judgments,16*Object.keys(sites.catalogue).length);
+  assert.deepEqual(view.anchors,[]);
+  assert.deepEqual(view.stats,[19,17,16,view.total,graph.voc.length,stats.merged_prs_total]);
+  assert.ok(view.total > 1000000 && view.trees > 0 && view.chords > 0);
+  assert.equal(view.cells,17);
+  assert.deepEqual(links.sort(),recent.mechs.flatMap(m => m.records.map(r => r.url)).sort());
+  assert.deepEqual(top,recent.latest_across_suite.map(r => r.url));
+  const vocab = page.locator('button[data-layer="vocab"]');
+  if (await vocab.getAttribute("aria-pressed") !== "true") await vocab.click();
+  for (const [file,trigger,loaded] of [
+    [edge,'path.edge.vocab[aria-label^="TraitMech and AssayMech:"]',"#fleet-termbox ol li"],
+    [sample,'#fleet-heat button[data-mech="AssayMech"][data-voc="METPO"]',"#fleet-cell-panel .reclist a"]
+  ]) {
+    const [result] = await Promise.all([
+      page.waitForResponse(res => new URL(res.url()).pathname === "/" + file),
+      page.locator(trigger).first().press("Enter")
+    ]);
+    assert.equal(result.status(),200,file);
+    assert.ok(bytes(file).equals(await result.body()),file);
+    await page.locator(loaded).first().waitFor();
+    if (file === sample) assert.equal(await page.locator(loaded).count(),expectLinks);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  }
+  assert.deepEqual(errors,[]);
+  console.log("Verified",width,expectLinks,"assay links and overlap data");
+  await page.close();
+}
+
+(async()=>{
+  if (mode === "--plan") return console.log({sample,edge,expectLinks,criteria:Object.keys(sites.catalogue).length});
+  const widths = args.map(Number);
+  assert.ok(widths.length && widths.every(n=>n>=320 && n<=2000));
+  const browser = await chromium.launch({channel:"chrome"});
+  try {
+    for (const width of widths) await check(browser,width);
+  } finally {
+    await browser.close();
+  }
+})().catch(e=>{console.error(e);process.exitCode=1;});

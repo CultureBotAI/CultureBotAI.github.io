@@ -1,0 +1,441 @@
+{
+  "name": "AssayMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "e0feaa4845d1a0b5735992054098ebb3230ff80f",
+  "deployment": {
+    "id": 8612591686,
+    "revision": "e0feaa4845d1a0b5735992054098ebb3230ff80f",
+    "created_at": "2026-12-16T20:32:02Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 20:32:09 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "A full catalogue identifier and its label each returned the catalase record. An unmatched term returned zero.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record kind reduced the listing to six operational assays. Reset restored twelve.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result line matched the visible row count through the search, filter and reset checks.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "sorting": {
+      "status": "missing",
+      "note": "The listing has search and filters but fixed row order. No sorting control appeared.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Reloading the generated URL restored the query, record kind and Linked records selection with three matches.",
+      "url": "https://culturebotai.github.io/AssayMech/?kind=OPERATIONAL_ASSAY&content-linked-records=present&q=AssayMech%3A"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The twelve unique catalogue links match the manifest count. Each record returned HTTP 200.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "Each record has a separate URL and can be opened directly.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "The catalase page places a label beside the METPO identifier and links the ontology source. The identifier itself is unlinked.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html#groundings"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The record evidence section on the catalase page links a source reference.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html#record-evidence"
+    },
+    "review_status": {
+      "status": "missing",
+      "note": "The record kind appears at the top, with events further down. The sampled record has no overall review status.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The curation table has UTC timestamps, actions and curator information.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html#history"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The catalase page links its YAML file at the published revision.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "A directed measurement diagram connects the catalase nodes and links their evidence.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html#causal-graph"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "Three records link to four distinct pinned CMMMech records. The Ax17 page links two of them.",
+      "url": "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html#relationships"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The manifest gives six ontology assay concepts and six operational assays. Nine of the twelve records are in microbial characterization.",
+      "url": "https://culturebotai.github.io/AssayMech/site-manifest.json"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The catalogue links to an assay tree. Category links lead to subsets that open individual records.",
+      "url": "https://culturebotai.github.io/AssayMech/tree.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "Main navigation links All Mech projects directly to the directory.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The records offer individual YAML downloads. The catalogue links a manifest, without a full bulk export.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The footer provides the raw LinkML schema. It offers no rendered class or slot documentation.",
+      "url": "https://culturebotai.github.io/AssayMech/schema/assaymech.yaml"
+    },
+    "license": {
+      "status": "present",
+      "note": "The footer identifies CC BY 4.0 data and CC0 code and schemas, with a link to licensing terms.",
+      "url": "https://culturebotai.github.io/AssayMech/LICENSE.txt"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The manifest revision matches the successful deployment. Footer stamps identify the corpus and schema.",
+      "url": "https://culturebotai.github.io/AssayMech/site-manifest.json"
+    },
+    "theme_toggle": {
+      "status": "missing",
+      "note": "The catalogue has no theme switch. The operating system colour preference test returned the same background.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The catalogue, tree and twelve record pages fit the 390 pixel viewport.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "note": "The catalogue search and tree displayed results with data requests blocked. No separate fetch was required for the sampled record.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "A keyboard selection opened a subset, then a record summary and its full detail page.",
+      "url": "https://culturebotai.github.io/AssayMech/tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "All twelve rows have labelled strips. The Linked records filter shows three with links and nine without.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The catalase SVG includes 2 directed edges with matching evidence destinations.",
+      "url": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html#causal-graph"
+    },
+    "shared_map": {
+      "status": "not_applicable",
+      "note": "No corpus map was offered in the catalogue or tree.",
+      "url": "https://culturebotai.github.io/AssayMech/"
+    }
+  },
+  "checks": {
+    "catalogue": {
+      "heading": "Explore 12 curated assay records for microbial characterization, bioprocessing, biotransformation and bioaccumulation.",
+      "badges": [],
+      "selectors": [
+        "category",
+        "kind",
+        "content-linked-records",
+        "content-ontology",
+        "content-publications",
+        "content-licences"
+      ],
+      "records": [
+        "https://culturebotai.github.io/AssayMech/records/anammox-15n-isotope-pairing-gc-irms-assay/index.html",
+        "https://culturebotai.github.io/AssayMech/records/bacteriochlorophyll-carotenoid-hplc-pigment-assay/index.html",
+        "https://culturebotai.github.io/AssayMech/records/batch-ammonia-oxidation-nitrification-assay/index.html",
+        "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html",
+        "https://culturebotai.github.io/AssayMech/records/nd-bioleaching-icp-ms/index.html",
+        "https://culturebotai.github.io/AssayMech/records/indole-test/index.html",
+        "https://culturebotai.github.io/AssayMech/records/methyl-red-test/index.html",
+        "https://culturebotai.github.io/AssayMech/records/ax17-extracted-feii-ferrozine/index.html",
+        "https://culturebotai.github.io/AssayMech/records/oxidase-test/index.html",
+        "https://culturebotai.github.io/AssayMech/records/fusarium-intracellular-bi-tem-eds/index.html",
+        "https://culturebotai.github.io/AssayMech/records/urease-test/index.html",
+        "https://culturebotai.github.io/AssayMech/records/voges-proskauer-test/index.html"
+      ],
+      "strips": 12,
+      "suite": "https://culturebotai.github.io/mechs/",
+      "sort": 0,
+      "theme": 0,
+      "linkedTree": "https://culturebotai.github.io/AssayMech/tree.html",
+      "licence": "Curated records use CC-BY-4.0 with upstream attribution. Original AssayMech code and schemas use CC0. Licence and notices · Data attribution and source rights · Shared tree viewer licence.",
+      "footerLinks": [
+        "Licence and notices",
+        "Data attribution and source rights",
+        "Shared tree viewer licence",
+        "LinkML schema",
+        "Corpus manifest",
+        "Seed provenance and limitations",
+        "e0feaa4845d1a0b5735992054098ebb3230ff80f"
+      ]
+    },
+    "totals": {
+      "categories": {
+        "BIOACCUMULATION": 1,
+        "BIOPROCESSING": 1,
+        "BIOTRANSFORMATION": 1,
+        "MICROBIAL_CHARACTERIZATION": 9
+      },
+      "record_kinds": {
+        "ONTOLOGY_ASSAY_CONCEPT": 6,
+        "OPERATIONAL_ASSAY": 6
+      },
+      "record_count": 12
+    },
+    "schema": true,
+    "licence": "CC0 1.0 Universal",
+    "search": {
+      "AssayMech:catalase-test": 1,
+      "catalase test": 1,
+      "missing-xyz343": 0
+    },
+    "filteredURL": "https://culturebotai.github.io/AssayMech/?kind=OPERATIONAL_ASSAY&content-linked-records=present&q=AssayMech%3A",
+    "counts": {
+      "operational": 6,
+      "linkedOperationalRestored": 3,
+      "reset": 12,
+      "withoutLink": 9
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/AssayMech/tree.html#group=Ontology+assay+concept&category=Microbial+characterization",
+      "id": "AssayMech:catalase-test",
+      "destination": "https://culturebotai.github.io/AssayMech/records/catalase-test/index.html",
+      "status": 200
+    },
+    "pages": [
+      {
+        "path": "./",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 0,
+        "source": false,
+        "history": false,
+        "review": 0,
+        "linkedEvidence": 0,
+        "grounding": false,
+        "stamp": true
+      },
+      {
+        "path": "tree.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 0,
+        "source": false,
+        "history": false,
+        "review": 0,
+        "linkedEvidence": 0,
+        "grounding": false,
+        "stamp": true
+      },
+      {
+        "path": "records/anammox-15n-isotope-pairing-gc-irms-assay/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 2,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 5,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/bacteriochlorophyll-carotenoid-hplc-pigment-assay/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 6,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/batch-ammonia-oxidation-nitrification-assay/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 2,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 8,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/catalase-test/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 2,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/nd-bioleaching-icp-ms/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [
+          "https://github.com/CultureBotAI/CMMMech/blob/df061de720fb9884dcc6e41369a3049cef52a059/data/records/neodymium.yaml"
+        ],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 4,
+        "grounding": false,
+        "stamp": true
+      },
+      {
+        "path": "records/indole-test/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 2,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/methyl-red-test/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/ax17-extracted-feii-ferrozine/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [
+          "https://github.com/CultureBotAI/CMMMech/blob/df061de720fb9884dcc6e41369a3049cef52a059/data/records/iron.yaml",
+          "https://github.com/CultureBotAI/CMMMech/blob/df061de720fb9884dcc6e41369a3049cef52a059/data/records/ferrihydrite.yaml"
+        ],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/oxidase-test/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/fusarium-intracellular-bi-tem-eds/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [
+          "https://github.com/CultureBotAI/CMMMech/blob/df061de720fb9884dcc6e41369a3049cef52a059/data/records/bismuth.yaml"
+        ],
+        "edges": 2,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/urease-test/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      },
+      {
+        "path": "records/voges-proskauer-test/index.html",
+        "response": 200,
+        "width": 390,
+        "cmm": [],
+        "edges": 3,
+        "source": true,
+        "history": true,
+        "review": 0,
+        "linkedEvidence": 2,
+        "grounding": true,
+        "stamp": true
+      }
+    ],
+    "sample": {
+      "width": 390,
+      "history": true,
+      "cmm": [],
+      "source": "https://github.com/CultureBotAI/AssayMech/blob/e0feaa4845d1a0b5735992054098ebb3230ff80f/data/assays/catalase-test.yaml",
+      "graph": 2,
+      "target": true,
+      "terms": "catalase test · METPO:1007080",
+      "termsLinked": false,
+      "evidence": 2,
+      "historyHeaders": "UTC timestamp\tAction and curator\tSummary\n",
+      "review": 0,
+      "stamp": true
+    },
+    "distinctLinks": 4,
+    "relatedRecords": 3,
+    "light": "rgb(245, 248, 250)",
+    "dark": "rgb(245, 248, 250)",
+    "blocked": [],
+    "blockedSearch": 1
+  }
+}

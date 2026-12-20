@@ -9,9 +9,9 @@ permalink: /mediaingredientmech/
 
 ## Overview
 
-**MediaIngredientMech** is an autonomous knowledge factory for culture-media ingredient identity and ontology mappings, with LLM-assisted curation and human oversight. It maintains ingredient records, synonyms, mapping quality, environmental context, and an audit trail for curation decisions. [Repository overview](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/README.md).
+**MediaIngredientMech** is an autonomous knowledge factory for culture-media ingredient identity and ontology mappings, with LLM-assisted curation and human oversight. It maintains ingredient records, synonyms, mapping quality, environmental context, and an audit trail for curation decisions. [Repository overview](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/README.md).
 
-The published browser contains **2,956 ingredients: 2,611 MAPPED, 262 UNMAPPED, 82 REJECTED, and 1 AMBIGUOUS**, giving **88% mapped coverage** after rounding. These figures were checked on December 11, 2026 (UTC) against the [browser's live data index](https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json).
+The published browser contains **2,956 ingredients: 2,611 MAPPED, 262 UNMAPPED, 82 REJECTED, and 1 AMBIGUOUS**, giving **88% mapped coverage** after rounding. These figures were checked on December 20, 2026 (UTC) against the [browser's live data index](https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json).
 
 ## Explore the Published Site
 
@@ -21,19 +21,19 @@ The published browser contains **2,956 ingredients: 2,611 MAPPED, 262 UNMAPPED, 
 
 ## Recent Additions
 
-Five most recently added ingredient records in the pinned repository snapshot ([`865c13d`](https://github.com/CultureBotAI/MediaIngredientMech/tree/865c13d8e6be03144d555babcc4e916ba98eef68)):
+Five most recently added ingredient records in the pinned repository snapshot ([`468999a`](https://github.com/CultureBotAI/MediaIngredientMech/tree/468999a218feda6871451e71d41268bdc6262819)):
 
-1. **[2,5-didehydro-D-gluconate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/25-didehydro-D-gluconate.yaml)** (`MIM:0000104`, added 2026-11-02)
-2. **[Na2MoO4 x H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Na2moo4_X_H2o.yaml)** (`MIM:0002864`, added 2026-11-01)
-3. **[Trisodium citrate x 3 H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml)** (`MIM:0002928`, added 2026-11-01)
-4. **[Na2-citrate](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Na2-citrate.yaml)** (`MIM:0001790`, added 2026-09-24)
-5. **[Nitrilotriacetic acid, trisodium salt](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml)** (`MIM:0001903`, added 2026-09-22)
+1. **[2,5-didehydro-D-gluconate](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/ingredients/mapped/25-didehydro-D-gluconate.yaml)** (`MIM:0000104`, added 2026-11-02)
+2. **[Na2MoO4 x H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/ingredients/unmapped/Na2moo4_X_H2o.yaml)** (`MIM:0002864`, added 2026-11-01)
+3. **[Trisodium citrate x 3 H2O](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/ingredients/unmapped/Trisodium_Citrate_X_3_H2o.yaml)** (`MIM:0002928`, added 2026-11-01)
+4. **[Na2-citrate](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/ingredients/mapped/Na2-citrate.yaml)** (`MIM:0001790`, added 2026-09-24)
+5. **[Nitrilotriacetic acid, trisodium salt](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/ingredients/mapped/Nitrilotriacetic_Acid_Trisodium_Salt.yaml)** (`MIM:0001903`, added 2026-09-22)
 
 Browse [recent additions across the corpus catalogues](/mechs/#recent-additions).
 
 ## What a Record Represents
 
-An ingredient record identifies a practical reagent or formulation used in media. Curation distinguishes salts, hydrates, mixtures, and other forms, preserves raw names as synonyms, and records the convention used when sources are ambiguous. Mapping quality and curation status are separate fields. [Mapping semantics](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/MAPPING_SEMANTICS.md).
+An ingredient record identifies a practical reagent or formulation used in media. Curation distinguishes salts, hydrates, mixtures, and other forms, preserves raw names as synonyms, and records the convention used when sources are ambiguous. Mapping quality and curation status are separate fields. [Mapping semantics](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/MAPPING_SEMANTICS.md).
 
 The current model includes:
 
@@ -43,13 +43,13 @@ The current model includes:
 - **Curation events** that record provenance and LLM assistance.
 - **Component relationships** for ingredients made of other components, with evidence and validation.
 
-See the [schema reference](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/SCHEMA_REFERENCE.md), [environmental-context model](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/schema/environmental_context.md), and [component model](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/stock_components.md).
+See the [schema reference](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/SCHEMA_REFERENCE.md), [environmental-context model](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/schema/environmental_context.md), and [component model](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/stock_components.md).
 
 ## Curation Workflow
 
 Curators compare upstream recipe changes with the tracked ingredient corpus, make scoped updates with provenance, and validate ontology identifiers and labels through OAK/OLS. Ingredient occurrence counts help prioritize unmapped records. Validated mapping artifacts can then support coordinated downstream updates to [CultureMech](/culturemech/).
 
-The former CultureMech collection writers are retired because their aggregate projections could overwrite ingredient curation. Current guidance is to review upstream changes and apply scoped updates to MIM-owned records. [Current workflow and migration status](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/README.md#use-the-curated-corpus).
+The former CultureMech collection writers are retired because their aggregate projections could overwrite ingredient curation. Current guidance is to review upstream changes and apply scoped updates to MIM-owned records. [Current workflow and migration status](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/README.md#use-the-curated-corpus).
 
 ## Getting Started
 
@@ -71,21 +71,21 @@ just curate
 just report
 ```
 
-These are the repository's documented commands. See the [curation guide](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/CURATION_GUIDE.md) and [role-curation workflow](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/ROLE_CURATION_WORKFLOW.md) for record editing and validation.
+These are the repository's documented commands. See the [curation guide](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/CURATION_GUIDE.md) and [role-curation workflow](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/ROLE_CURATION_WORKFLOW.md) for record editing and validation.
 
 ## Exports and Integration
 
-The project provides YAML records, browser JSON, generated inventories, SSSOM mappings, and a [standalone KGX ingredient graph](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/KGX_EXPORT.md). The [reviewed SSSOM release](https://github.com/CultureBotAI/MediaIngredientMech/releases/tag/mim-sssom-2026-09-21) holds 1,763 supported mappings. It keeps the 1,255 withheld mappings in a separate file. An [earlier release](https://github.com/CultureBotAI/MediaIngredientMech/releases/tag/mim-supported-2026-09-21) carries a KGX snapshot limited to supported assertions. SSSOM predicates preserve distinctions between exact, close, broader, and narrower matches. Registry identity mappings and ontology assertions have different meanings; downstream consumers should follow the [mapping contract](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/MAPPING_SEMANTICS.md).
+The project provides YAML records, browser JSON, generated inventories, SSSOM mappings, and a [standalone KGX ingredient graph](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/KGX_EXPORT.md). The [reviewed SSSOM release](https://github.com/CultureBotAI/MediaIngredientMech/releases/tag/mim-sssom-2026-09-21) holds 1,763 supported mappings. It keeps the 1,255 withheld mappings in a separate file. An [earlier release](https://github.com/CultureBotAI/MediaIngredientMech/releases/tag/mim-supported-2026-09-21) carries a KGX snapshot limited to supported assertions. SSSOM predicates preserve distinctions between exact, close, broader, and narrower matches. Registry identity mappings and ontology assertions have different meanings; downstream consumers should follow the [mapping contract](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/MAPPING_SEMANTICS.md).
 
 kg-microbe stages reviewed ingredient mappings as candidates; production integration still requires its separate review and validation steps. [Current integration status](https://github.com/Knowledge-Graph-Hub/kg-microbe/blob/eea874265c1a08d02aa84ed55f61350b30eb4407/docs/MIM_REVIEWED_RELEASE.md#status-and-scope).
 
-Deep-research tools help select providers and prepare ingredient research. Their results remain curation proposals until identity and evidence are validated. [Provider workflow](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/README.md#deep-research-provider-triage).
+Deep-research tools help select providers and prepare ingredient research. Their results remain curation proposals until identity and evidence are validated. [Provider workflow](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/README.md#deep-research-provider-triage).
 
 ## Repository & Documentation
 
 - **[Repository](https://github.com/CultureBotAI/MediaIngredientMech)** and **[published site](https://culturebotai.github.io/MediaIngredientMech/)**
-- **[Current mapping inventory](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/data/curated/ALL_INGREDIENTS.md)**
-- **[Workflow guide](https://github.com/CultureBotAI/MediaIngredientMech/blob/865c13d8e6be03144d555babcc4e916ba98eef68/docs/WORKFLOWS.md)**
+- **[Current mapping inventory](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/curated/ALL_INGREDIENTS.md)**
+- **[Workflow guide](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/docs/WORKFLOWS.md)**
 - **Licensing policy:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for data; [BSD-3-Clause](https://opensource.org/license/bsd-3-clause) for code. Redistributed source material retains its applicable terms.
 
 ---

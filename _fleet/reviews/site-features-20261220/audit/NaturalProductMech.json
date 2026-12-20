@@ -1,0 +1,1812 @@
+{
+  "name": "NaturalProductMech",
+  "site": "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+  "repository": "https://github.com/CultureBotAI/NaturalProductMech",
+  "started_at": "2026-12-20T08:51:20.741Z",
+  "finished_at": "2026-12-20T08:52:16.489Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "2f567597fccbac73df9af045181745343e925cb3",
+  "before": {
+    "id": 8587265608,
+    "sha": "2f567597fccbac73df9af045181745343e925cb3",
+    "created": "2026-12-16T02:09:26Z",
+    "success": "2026-12-16T02:09:47Z",
+    "served": "Wed, 16 Dec 2026 02:09:38 GMT",
+    "request": "084C:2EC84C:280E6F:2DDC40:6B279632"
+  },
+  "after": {
+    "id": 8587265608,
+    "sha": "2f567597fccbac73df9af045181745343e925cb3",
+    "created": "2026-12-16T02:09:26Z",
+    "success": "2026-12-16T02:09:47Z",
+    "served": "Wed, 16 Dec 2026 02:09:38 GMT",
+    "request": "084C:2EC84C:280E6F:2DDC40:6B279632"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and naturalproductmech:mibig-543520f6e9. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/product-tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/product-tree.html#group=Amino+acids+and+peptides&category=Oligopeptides"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Cross-references strip segment follows both filter states. The menu offers Recorded (2459) and Not recorded (677). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The beta-carotene page renders two directed mechanism diagrams alongside their evidence tables. These graphs cover one selected compound.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/terpenoids/carotene.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "At a 390-pixel viewport the linked page expands to 409 pixels and requires horizontal scrolling.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (label-desc).",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the marneral search restored its query.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=marneral"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The theme setting selected on the landing page carried over to the catalogue and the sampled record.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+    },
+    "curation_history": {
+      "status": "missing",
+      "note": "Sampled compounds link provenance and source history without displaying an attributed chronology of curation actions.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/staurosporine-2.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record shows its curation status separately from its source references.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+    },
+    "evidence": {
+      "status": "partial",
+      "note": "The sampled anisomycin page displays literature identifiers as text. The detail has no PubMed or DOI anchors.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+    },
+    "license": {
+      "status": "present",
+      "note": "Core site pages state CC BY 4.0 for data and BSD-3-Clause for code, with upstream terms retained.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links LinkML schema source but no rendered guide to its classes or slots.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "note": "The sampled pages provide a digest or upstream version details without dating the published site build.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "search": {
+      "status": "present",
+      "note": "CHEBI:338412 and marneral each returned a single matching compound.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The compound collection provides a chemical map alongside text and protein projections.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The browser shows all 3,136 compounds with links and individual content indicators.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "The sampled producer and biosynthetic sections show several unlinked taxonomy and sequence identifiers.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/rebeccamycin.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The catalogue reports 3,136 compounds. The alkaloid selection returns 512.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "Anisomycin links the matching AntibioticMech compound by chemical identifier.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The linked chemistry and map files cover selected attributes and projections. They omit complete record evidence.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/index.html"
+    },
+    "load_failure": {
+      "status": "partial",
+      "note": "The maps initially report failed requests. A search in the failed sequence view can replace the error with a zero-result count.",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "NaturalProductMech",
+      "chars": 2836,
+      "links": 33,
+      "theme": "rgb(255, 255, 255)",
+      "headings": [
+        "NaturalProductMech",
+        "Explore maps & browse",
+        "By filing pathway",
+        "What the corpus holds",
+        "Downloads & Schema"
+      ],
+      "summary": [
+        "Downloads & Schema",
+        "3136 natural product structures, one record per Standard InChIKey, harmonized from 10 adopted sources.",
+        "A producer is not an occurrence. This corpus keeps the two apart because most sources do not. 3441 producer claims say a taxon makes the compound, and onl",
+        "2D projection of curated mechanism & producer descriptions",
+        "The pathway is NPClassifier's, so it is computed, pinned per record and versioned. The asserted classifications live beside it on each record."
+      ],
+      "review": [
+        "Source provenance registry and data/raw/MANIFEST.yaml",
+        "Generated from sources retrieved 2026-10-31 (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52).",
+        "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+      ],
+      "notices": [
+        "Generated from sources retrieved 2026-10-31 (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52).",
+        "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 9,
+        "sample": [
+          [
+            "LinkML Schema (YAML)",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/naturalproductmech.yaml"
+          ],
+          [
+            "mech_shared.yaml",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/mech_shared.yaml"
+          ],
+          [
+            "history.yaml",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/history.yaml"
+          ],
+          [
+            "Curated YAML Corpus (3136 records)",
+            "https://github.com/CultureBotAI/NaturalProductMech/tree/main/data/natural_products"
+          ],
+          [
+            "Adopted Sources & Manifest",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/conf/sources.yaml"
+          ],
+          [
+            "data/raw/MANIFEST.yaml",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/raw/MANIFEST.yaml"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 4,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ],
+          [
+            "LinkML Schema (YAML)",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/naturalproductmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 9,
+        "sample": [
+          [
+            "LinkML Schema (YAML)",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/naturalproductmech.yaml"
+          ],
+          [
+            "mech_shared.yaml",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/mech_shared.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 9,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ],
+          [
+            "LinkML Schema (YAML)",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/naturalproductmech.yaml"
+          ],
+          [
+            "mech_shared.yaml",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/mech_shared.yaml"
+          ],
+          [
+            "history.yaml",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/src/naturalproductmech/schema/history.yaml"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 0,
+        "sample": []
+      },
+      "nav": {
+        "count": 1,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "themeAfter": "dark",
+    "controls": {
+      "fields": [
+        "browse-query",
+        "facet-pathway",
+        "facet-claim",
+        "facet-sort",
+        "content-xrefs",
+        "content-grounding",
+        "content-questions",
+        ""
+      ],
+      "buttons": [
+        "Reset"
+      ]
+    },
+    "browse": {
+      "title": "Browse — NaturalProductMech",
+      "chars": 103015,
+      "links": 3148,
+      "theme": "dark",
+      "headings": [
+        "Browse",
+        "Alkaloids 512",
+        "Amino acids and peptides 661",
+        "Carbohydrates 104",
+        "Fatty acids 87",
+        "Polyketides 869",
+        "Shikimates and phenylpropanoids 64",
+        "Terpenoids 213",
+        "Unclassified 626"
+      ],
+      "summary": [
+        "Downloads & Schema",
+        "3136 records across 8 filing pathways.",
+        "All records",
+        "Curated annotations",
+        "Record content"
+      ],
+      "review": [
+        "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+      ],
+      "notices": [
+        "CC-1065",
+        "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 3,
+        "sample": [
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "ATTRIBUTION.md",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/ATTRIBUTION.md"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 1,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ]
+        ]
+      },
+      "source": {
+        "count": 3,
+        "sample": [
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 1,
+        "sample": [
+          [
+            "Downloads & Schema",
+            "index.html#downloads"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 0,
+        "sample": []
+      },
+      "nav": {
+        "count": 1,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+        "counts": [
+          "3136 of 3136 compounds match"
+        ],
+        "strips": 3136,
+        "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 3148,
+        "rows": 0
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=CHEBI%3A338412",
+        "counts": [
+          "1 of 3136 compounds match"
+        ],
+        "strips": 1,
+        "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 13,
+        "rows": 0
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=marneral",
+        "counts": [
+          "1 of 3136 compounds match"
+        ],
+        "strips": 1,
+        "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 13,
+        "rows": 0
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=zzzzzHubZero20261220",
+        "counts": [
+          "0 of 3136 compounds match"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 12,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?q=marneral",
+        "query": "marneral",
+        "counts": [
+          "1 of 3136 compounds match"
+        ],
+        "strips": 1,
+        "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 13,
+        "rows": 0
+      }
+    },
+    "sort": {
+      "option": "label-desc",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?sort=label-desc",
+      "counts": [
+        "3136 of 3136 compounds match"
+      ],
+      "strips": 3136,
+      "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Recorded",
+      "links": 3148,
+      "rows": 0
+    },
+    "native": {
+      "option": "alkaloids",
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?sort=label-desc&pathway=alkaloids",
+      "counts": [
+        "512 of 3136 compounds match"
+      ],
+      "strips": 512,
+      "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Recorded",
+      "links": 524,
+      "rows": 0
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+      "counts": [
+        "3136 of 3136 compounds match"
+      ],
+      "strips": 3136,
+      "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+      "links": 3148,
+      "rows": 0
+    },
+    "content": {
+      "field": {
+        "key": "xrefs",
+        "label": "Cross-references",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (2459)"
+          ],
+          [
+            "missing",
+            "Not recorded (677)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?content-xrefs=present",
+        "counts": [
+          "2459 of 3136 compounds match"
+        ],
+        "strips": 2459,
+        "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 2471,
+        "rows": 0
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html?content-xrefs=missing",
+        "counts": [
+          "677 of 3136 compounds match"
+        ],
+        "strips": 677,
+        "first": "Cross-references: Not recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 689,
+        "rows": 0
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+        "counts": [
+          "3136 of 3136 compounds match"
+        ],
+        "strips": 3136,
+        "first": "Cross-references: Recorded. Identifier grounding note: Not recorded. Open questions: Not recorded",
+        "links": 3148,
+        "rows": 0
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html": {
+        "title": "(−)-anisomycin — NaturalProductMech",
+        "chars": 2874,
+        "links": 21,
+        "theme": "dark",
+        "headings": [
+          "(−)-anisomycin",
+          "Structure",
+          "Filing pathway",
+          "Producer organisms 1",
+          "Occurrences 3",
+          "Biosynthetic gene clusters 1",
+          "Mechanism & Biosynthesis Overview",
+          "Elsewhere in the fleet",
+          "Explore across X-Mech",
+          "Provenance"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "0 curated pathway steps",
+          "This page is generated from data/natural_products/alkaloids/anisomycin.yaml, which is generated from the committed inventories. Neither is edited by hand.",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "review": [
+          "CHEBI:338412 EXACT SEEDED antiviral",
+          "What these status tags mean",
+          "Alkaloids — computed by NPClassifier npclassifier.gnps2.org@2026-09-07, which is why it is pinned rather than recomputed. The gene cluster's asserted clas"
+        ],
+        "notices": [
+          "This page is generated from data/natural_products/alkaloids/anisomycin.yaml, which is generated from the committed inventories. Neither is edited by hand.",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "graphs": [
+          {
+            "shapes": 8,
+            "arrows": 4,
+            "labels": 13,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 10,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/anisomycin.yaml"
+            ],
+            [
+              "CHEBI:338412",
+              "https://culturebotai.github.io/AntibioticMech/pages/antiviral/anisomycin.html"
+            ],
+            [
+              "AntibioticMech ((−)-anisomycin) ↗",
+              "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=YKJYKKNCCRKFSL-RDBSUJKOSA-N"
+            ],
+            [
+              "MediaIngredientMech (CHEBI:338412) ↗",
+              "https://culturebotai.github.io/MediaIngredientMech/app/?search=CHEBI%3A338412"
+            ],
+            [
+              "TaxonMech: Streptomyces hygrospinosus (NCBITaxon:516360) ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=NCBITaxon%3A516360"
+            ],
+            [
+              "PathwayMech (mibig:BGC0001510) ↗",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=mibig%3ABGC0001510"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/anisomycin.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/anisomycin.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/anisomycin.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/anisomycin.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/anisomycin.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/anisomycin.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/rebeccamycin.html": {
+        "title": "rebeccamycin — NaturalProductMech",
+        "chars": 19998,
+        "links": 20,
+        "theme": "dark",
+        "headings": [
+          "rebeccamycin",
+          "Structure",
+          "Filing pathway",
+          "Producer organisms 1",
+          "Occurrences 6",
+          "Biosynthetic gene clusters 1",
+          "Biosynthesis curated",
+          "Mechanism & Biosynthesis Overview",
+          "Causal graph — biosynthesis 3 nodes, 2 edges",
+          "Causal graph — biosynthesis 3 nodes, 2 edges",
+          "Causal graph — biosynthesis 11 nodes, 10 edges",
+          "Causal graph — biosynthesis 8 nodes, 8 edges",
+          "Causal graph — biosynthesis 8 nodes, 8 edges",
+          "Causal graph — biosynthesis 5 nodes, 4 edges",
+          "Causal graph — biosynthesis 5 nodes, 4 edges",
+          "Causal graph — biosynthesis 8 nodes, 7 edges"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "Biosynthesis curated",
+          "Written by a curator with claim-level evidence on each step; not derived from a source. This is what the rest of the record exists to support.",
+          "2 curated pathway steps",
+          "Separate RebO/RebD coupled reconstitutions from 7-chloro-L-tryptophan or L-tryptophan, not direct RebD turnover of an amino acid. SI pp. S4-S5: 0.5 uM Reb"
+        ],
+        "review": [
+          "CHEBI:135511 EXACT SEEDED",
+          "What these status tags mean",
+          "Alkaloids — computed by NPClassifier npclassifier.gnps2.org@2026-09-07, which is why it is pinned rather than recomputed. The gene cluster's asserted clas"
+        ],
+        "notices": [
+          "ATCC 39243 RebF/RebH reconstitution, not a demonstrated physical complex. Canonical parent IDs are retained with REVIEW_NEEDED for recombinant termini: pr",
+          "N-His-RebF assay construct\tcatalyzes\tNADH-dependent FAD reduction\tN-His pET28a construct from ATCC 39243 genomic DNA, expressed in E. coli BL21(DE3). Assa",
+          "C-His-RebO assay construct\tcatalyzes\tRebO unchlorinated-substrate assay\tpDHS5514/pET24b from CLA14 cosmid, ATCC 39243. C-terminal KLAAALEHHHHHH extension ",
+          "His-tagged RebD assay construct\tcontributes to\tUnchlorinated RebO/RebD assay\tSI pp. S1-S3: pDHS5525/pET24b from ATCC 39243 CLA14; His-tagged protein. Publ",
+          "RebD assay supplied with indolepyruvic acid and ammonium, explicitly separated from a native substrate assignment. The tandem-study abstract favors the im"
+        ],
+        "graphs": [
+          {
+            "shapes": 8,
+            "arrows": 4,
+            "labels": 13,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 9,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/rebeccamycin.yaml"
+            ],
+            [
+              "AntibioticMech (rebeccamycin) ↗",
+              "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=QEHOIJJIZXRMAN-QZQSLCQPSA-N"
+            ],
+            [
+              "MediaIngredientMech (CHEBI:135511) ↗",
+              "https://culturebotai.github.io/MediaIngredientMech/app/?search=CHEBI%3A135511"
+            ],
+            [
+              "TaxonMech: Lechevalieria aerocolonigenes (NCBITaxon:68170) ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=NCBITaxon%3A68170"
+            ],
+            [
+              "PathwayMech (mibig:BGC0000821) ↗",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=mibig%3ABGC0000821"
+            ],
+            [
+              "data/natural_products/alkaloids/rebeccamycin.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/rebeccamycin.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/rebeccamycin.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/rebeccamycin.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/rebeccamycin.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/rebeccamycin.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/rebeccamycin.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/rebeccamycin.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/staurosporine-2.html": {
+        "title": "staurosporine — NaturalProductMech",
+        "chars": 23362,
+        "links": 20,
+        "theme": "dark",
+        "headings": [
+          "staurosporine",
+          "Structure",
+          "Filing pathway",
+          "Producer organisms 1",
+          "Occurrences 21",
+          "Biosynthetic gene clusters 1",
+          "Mechanism & Biosynthesis Overview",
+          "Causal graph — bioactivity 2 nodes, 1 edge",
+          "Causal graph — bioactivity 4 nodes, 3 edges",
+          "Causal graph — bioactivity 5 nodes, 4 edges",
+          "Causal graph — bioactivity 2 nodes, 1 edge",
+          "Causal graph — bioactivity 3 nodes, 2 edges",
+          "Causal graph — bioactivity 2 nodes, 1 edge",
+          "Causal graph — bioactivity 2 nodes, 1 edge",
+          "Causal graph — bioactivity 2 nodes, 1 edge",
+          "Causal graph — bioactivity 2 nodes, 1 edge"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "Grounding review: No 3-star ChEBI entry shares this structure, so the record keeps a content-hashed identifier.",
+          "0 curated pathway steps",
+          "Macrophage colony-stimulating factor 1 receptor [538-678,753-922]",
+          "Macrophage colony-stimulating factor 1 receptor [538-678,753-922]"
+        ],
+        "review": [
+          "naturalproductmech:mibig-c702c4be08 MINTED SEEDED cytotoxicenzyme inhibitor",
+          "What these status tags mean",
+          "Alkaloids — computed by NPClassifier npclassifier.gnps2.org@2026-09-07, which is why it is pinned rather than recomputed. The gene cluster's asserted clas"
+        ],
+        "notices": [
+          "This page is generated from data/natural_products/alkaloids/staurosporine-2.yaml, which is generated from the committed inventories. Neither is edited by ",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "graphs": [
+          {
+            "shapes": 8,
+            "arrows": 4,
+            "labels": 13,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 9,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/staurosporine-2.yaml"
+            ],
+            [
+              "AntibioticMech (staurosporine) ↗",
+              "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=HKSZLNNOFSGOKW-UHFFFAOYSA-N"
+            ],
+            [
+              "MediaIngredientMech (naturalproductmech:mibig-c702c4be08) ↗",
+              "https://culturebotai.github.io/MediaIngredientMech/app/?search=naturalproductmech%3Amibig-c702c4be08"
+            ],
+            [
+              "TaxonMech: Streptomyces sp. TP-A0274 (NCBITaxon:171258) ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=NCBITaxon%3A171258"
+            ],
+            [
+              "PathwayMech (mibig:BGC0000825) ↗",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=mibig%3ABGC0000825"
+            ],
+            [
+              "data/natural_products/alkaloids/staurosporine-2.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/staurosporine-2.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/staurosporine-2.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/staurosporine-2.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/staurosporine-2.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/staurosporine-2.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/staurosporine-2.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/staurosporine-2.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html": {
+        "title": "Chemical structure map — NaturalProductMech",
+        "chars": 1603,
+        "links": 11,
+        "theme": "dark",
+        "headings": [
+          "Chemical structure map",
+          "Select a compound",
+          "Search results"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "This view places 3136 records using chemical structure only: chiral Morgan count fingerprints and Tanimoto distance, projected to two dimensions with UMAP",
+          "Read local neighborhoods, not the axes or global spacing. UMAP preserves nearby structure better than map-wide distance. Current full-corpus trustworthine",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "review": [
+          "Method and provenance",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "notices": [
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            624,
+            620
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 3,
+          "sample": [
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "ATTRIBUTION.md",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/ATTRIBUTION.md"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 3,
+          "sample": [
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          2,
+          [
+            200,
+            "https://culturebotai.github.io/NaturalProductMech/pages/data/chemical-structure-map.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/NaturalProductMech/pages/data/chemical-search.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js",
+            "chemical-map.js"
+          ],
+          "index": "",
+          "controls": [
+            "map-search",
+            "map-class",
+            "map-color",
+            "map-reset",
+            "map-show-more",
+            "theme-toggle"
+          ],
+          "labels": [
+            "This view places 3136 records using chemical structure only: chiral Morgan count fingerprints and Ta",
+            "Read local neighborhoods, not the axes or global spacing. UMAP preserves nearby structure better tha",
+            "Showing 3136 of 3136 compounds.",
+            "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-2"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html": {
+        "title": "dehydrohistidyltryptophanyldiketopiperazine — NaturalProductMech",
+        "chars": 2667,
+        "links": 20,
+        "theme": "dark",
+        "headings": [
+          "dehydrohistidyltryptophanyldiketopiperazine",
+          "Structure",
+          "Filing pathway",
+          "Producer organisms 1",
+          "Occurrences 0",
+          "Biosynthetic gene clusters 1",
+          "Mechanism & Biosynthesis Overview",
+          "Explore across X-Mech",
+          "Provenance"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "Grounding review: No 3-star ChEBI entry shares this structure, so the record keeps a content-hashed identifier.",
+          "0 curated pathway steps",
+          "This page is generated from data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml, which is generated from the committed invent",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "review": [
+          "naturalproductmech:mibig-9fae2cc0f2 MINTED SEEDED",
+          "What these status tags mean",
+          "Alkaloids — computed by NPClassifier npclassifier.gnps2.org@2026-09-07, which is why it is pinned rather than recomputed. The gene cluster's asserted clas"
+        ],
+        "notices": [
+          "This page is generated from data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml, which is generated from the committed invent",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "graphs": [
+          {
+            "shapes": 8,
+            "arrows": 4,
+            "labels": 13,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 9,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml"
+            ],
+            [
+              "AntibioticMech (dehydrohistidyltryptophanyldiketopiperazine) ↗",
+              "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=ITXQTTPWGBFRNK-GIDUJCDVSA-N"
+            ],
+            [
+              "MediaIngredientMech (naturalproductmech:mibig-9fae2cc0f2) ↗",
+              "https://culturebotai.github.io/MediaIngredientMech/app/?search=naturalproductmech%3Amibig-9fae2cc0f2"
+            ],
+            [
+              "TaxonMech: Penicillium rubens Wisconsin 54-1255 (NCBITaxon:500485) ↗",
+              "https://culturebotai.github.io/TaxonMech/browse.html?q=NCBITaxon%3A500485"
+            ],
+            [
+              "PathwayMech (mibig:BGC0000420) ↗",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=mibig%3ABGC0000420"
+            ],
+            [
+              "data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopip",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopip",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml"
+            ],
+            [
+              "data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopip",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/map.html": {
+        "title": "Corpus map — NaturalProductMech",
+        "chars": 1996,
+        "links": 12,
+        "theme": "dark",
+        "headings": [
+          "Corpus map"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "3114 compounds projected from their record text into two dimensions (PACMAP over BAAI/bge-large-en-v1.5).",
+          "Hover a point for its name; click to open the record.",
+          "The scatter is a visual aid, and mouse-driven: its points are canvas pixels, not focusable links, so it is not navigable by keyboard or screen reader. Not",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "review": [
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "notices": [
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            900,
+            620
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 3,
+          "sample": [
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "ATTRIBUTION.md",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/ATTRIBUTION.md"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 3,
+          "sample": [
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "corpus-map-q",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "theme-toggle"
+          ],
+          "labels": [
+            "3114 compounds projected from their record text into two dimensions (PACMAP over BAAI/bge-large-en-v",
+            "Pathways separate without the projection being told them: 84% of a compound's ten nearest neighbours",
+            "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-2"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html": {
+        "title": "Protein sequence map (pLM) — NaturalProductMech",
+        "chars": 4007,
+        "links": 13,
+        "theme": "dark",
+        "headings": [
+          "Protein sequence map (pLM)",
+          "Cytochrome P450 monooxygenase fogE",
+          "Natural product records (1)",
+          "Matching proteins"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "763 unique proteins across 303 natural product records (4541 protein–record mentions), embedded with facebook/esm2_t33_650M_UR50D (revision 08e4846e537177",
+          "501-1,022 aa",
+          "> 1,022 aa",
+          "Natural product records (1)"
+        ],
+        "review": [
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "notices": [
+          "763 unique proteins across 303 natural product records (4541 protein–record mentions), embedded with facebook/esm2_t33_650M_UR50D (revision 08e4846e537177",
+          "Generated from the committed corpus (3136 records · from sources retrieved 2026-10-31 · corpus SHA-256 2838a2004e52). Every page is derived; edit the reco"
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            624,
+            620
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 3,
+          "sample": [
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "ATTRIBUTION.md",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/ATTRIBUTION.md"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 3,
+          "sample": [
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-CODE"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "index.html#downloads"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/NaturalProductMech/pages/data/sequence_map.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "seq-search",
+            "seq-color",
+            "seq-group",
+            "seq-role",
+            "seq-channel",
+            "seq-length",
+            "seq-reset",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend",
+            "pill plain legend"
+          ],
+          "labels": [
+            "763 unique proteins across 303 natural product records (4541 protein–record mentions), embedded with",
+            "Positions depend only on amino-acid sequence via the protein language model facebook/esm2_t33_650M_U",
+            "<= 200 aa",
+            "201-500 aa"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/NaturalProductMech/pages/terpenoids/carotene.html": {
+        "title": "β-carotene — NaturalProductMech",
+        "chars": 97988,
+        "links": 19,
+        "theme": "dark",
+        "headings": [
+          "β-carotene",
+          "Structure",
+          "Filing pathway",
+          "Producer organisms 0",
+          "Occurrences 25",
+          "Biosynthetic gene clusters 1",
+          "Biosynthesis curated",
+          "Mechanism & Biosynthesis Overview",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges",
+          "Causal graph — biosynthesis 4 nodes, 3 edges"
+        ],
+        "summary": [
+          "Downloads & Schema",
+          "Biosynthesis curated",
+          "Written by a curator with claim-level evidence on each step; not derived from a source. This is what the rest of the record exists to support.",
+          "9 curated pathway steps",
+          "Entries preserve source qualifiers, targets and evidence. Repeated assay names or values are not independent replications; inspect source detail for diffe"
+        ],
+        "review": [
+          "CHEBI:17579 EXACT SEEDED antiviralenzyme inhibitor",
+          "What these status tags mean",
+          "Terpenoids — computed by NPClassifier npclassifier.gnps2.org@2026-09-07, which is why it is pinned rather than recomputed. The gene cluster's asserted cla"
+        ],
+        "notices": [
+          "7\tCrtL (Synechococcus PCC 7942 reference)",
+          "CrtL (Synechococcus PCC 7942 reference): qualified terminal-cyclization annotation. Separate organism-specific database example of terminal gamma-carotene",
+          "CrtL (Synechococcus PCC 7942 reference)\tis_database_proposed_catalyst_of\tDatabase-proposed terminal carotene cyclization\tSeparate organism-specific databa",
+          "DcLcyB2 heterologous expression\thas_reported_product\tbeta-carotene\tReported chromatographic assignment, not independently demonstrated isomer purity, ster",
+          "This page is generated from data/natural_products/terpenoids/carotene.yaml, which is generated from the committed inventories. Neither is edited by hand."
+        ],
+        "graphs": [
+          {
+            "shapes": 8,
+            "arrows": 4,
+            "labels": 13,
+            "targets": 0,
+            "linked": 0,
+            "id": ""
+          },
+          {
+            "shapes": 8,
+            "arrows": 4,
+            "labels": 14,
+            "targets": 0,
+            "linked": 0,
+            "id": "mechanism-svg"
+          },
+          {
+            "shapes": 6,
+            "arrows": 3,
+            "labels": 10,
+            "targets": 0,
+            "linked": 0,
+            "id": "mechanism-svg"
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 0,
+          "sample": []
+        },
+        "related": {
+          "count": 8,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/terpenoids/carotene.yaml"
+            ],
+            [
+              "AntibioticMech (β-carotene) ↗",
+              "https://culturebotai.github.io/AntibioticMech/pages/browse.html?q=OENHQHLEOONYIE-JLTXGRSLSA-N"
+            ],
+            [
+              "MediaIngredientMech (CHEBI:17579) ↗",
+              "https://culturebotai.github.io/MediaIngredientMech/app/?search=CHEBI%3A17579"
+            ],
+            [
+              "PathwayMech (mibig:BGC0000646) ↗",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=mibig%3ABGC0000646"
+            ],
+            [
+              "data/natural_products/terpenoids/carotene.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/terpenoids/carotene.yaml"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/LICENSE-DATA"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/terpenoids/carotene.yaml"
+            ],
+            [
+              "data/natural_products/terpenoids/carotene.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/terpenoids/carotene.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 3,
+          "sample": [
+            [
+              "Downloads & Schema",
+              "../index.html#downloads"
+            ],
+            [
+              "record history",
+              "https://github.com/CultureBotAI/NaturalProductMech/commits/main/data/natural_products/terpenoids/carotene.yaml"
+            ],
+            [
+              "data/natural_products/terpenoids/carotene.yaml",
+              "https://github.com/CultureBotAI/NaturalProductMech/blob/main/data/natural_products/terpenoids/carotene.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 0,
+          "sample": []
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/NaturalProductMech/pages/product-tree.html#group=Amino+acids+and+peptides&category=Oligopeptides",
+      "id": "naturalproductmech:mibig-543520f6e9",
+      "detail": "https://culturebotai.github.io/NaturalProductMech/pages/product-tree.html#group=Amino+acids+and+peptides&category=Oligopeptides&record=naturalproductmech%3Amibig-543520f6e9",
+      "target": "https://culturebotai.github.io/NaturalProductMech/pages/amino_acids_and_peptides/ditryptophenaline.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/index.html",
+        390,
+        390,
+        2836
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+        390,
+        390,
+        103015
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+        390,
+        409,
+        2874
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/product-tree.html",
+        390,
+        390,
+        1260
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html",
+        390,
+        464,
+        2667
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html",
+        390,
+        390,
+        1603
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/map.html",
+        390,
+        390,
+        1996
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html",
+        390,
+        390,
+        4007
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/browse.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/chemical-map.html",
+        1,
+        "Chemical map could not be loaded: Failed to fetch"
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/map.html",
+        0,
+        "The scatter is a visual aid, and mouse-driven: its points are canvas pixels, not focusable links, so it is not navigable by keyboa"
+      ],
+      [
+        "https://culturebotai.github.io/NaturalProductMech/pages/sequence-map.html",
+        1,
+        "Sequence map could not be loaded: Failed to fetch"
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "before": {
+        "id": 8587265608,
+        "sha": "2f567597fccbac73df9af045181745343e925cb3",
+        "created": "2026-12-16T02:09:26Z",
+        "success": "2026-12-16T02:09:47Z",
+        "served": "Wed, 16 Dec 2026 02:09:38 GMT",
+        "request": "084C:2EC84C:280E6F:2DDC40:6B279632"
+      },
+      "after": {
+        "id": 8587265608,
+        "sha": "2f567597fccbac73df9af045181745343e925cb3",
+        "created": "2026-12-16T02:09:26Z",
+        "success": "2026-12-16T02:09:47Z",
+        "served": "Wed, 16 Dec 2026 02:09:38 GMT",
+        "request": "084C:2EC84C:280E6F:2DDC40:6B279632"
+      },
+      "sha": "2f567597fccbac73df9af045181745343e925cb3",
+      "started_at": "2026-12-20T09:02:59.283Z",
+      "finished_at": "2026-12-20T09:03:09.350Z"
+    }
+  }
+}

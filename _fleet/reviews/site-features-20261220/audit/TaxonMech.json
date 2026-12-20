@@ -1,0 +1,1541 @@
+{
+  "name": "TaxonMech",
+  "site": "https://culturebotai.github.io/TaxonMech/pages/index.html",
+  "repository": "https://github.com/CultureBotAI/TaxonMech",
+  "started_at": "2026-12-20T09:00:01.499Z",
+  "finished_at": "2026-12-20T09:01:00.385Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "583754945aa97b9251ba089c906c147d5fc164a5",
+  "before": {
+    "id": 8590122896,
+    "sha": "583754945aa97b9251ba089c906c147d5fc164a5",
+    "created": "2026-12-16T04:57:59Z",
+    "success": "2026-12-16T05:01:27Z",
+    "served": "Wed, 16 Dec 2026 05:01:30 GMT",
+    "request": "50E2:2DDDFC:27A73D:2D76EF:6B2796FB"
+  },
+  "after": {
+    "id": 8590122896,
+    "sha": "583754945aa97b9251ba089c906c147d5fc164a5",
+    "created": "2026-12-16T04:57:59Z",
+    "success": "2026-12-16T05:01:27Z",
+    "served": "Wed, 16 Dec 2026 05:01:30 GMT",
+    "request": "50E2:2DDDFC:27A73D:2D76EF:6B2796FB"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and NCBITaxon:3108182. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html#group=BACTERIA&category=SPECIES"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Synonym listing strip segment follows both filter states. The menu offers Recorded (138499) and Not recorded (487549). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/map.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The Escherichia coli page renders a directed lactose transport and catabolism graph with evidence. The other two sampled taxa did not display diagrams.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:562"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled landing, listing, tree and record views fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (label_asc).",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Reloading restored the query and, in a separate test, all three domain, rank and source filters.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?domain=BACTERIA&rank=SPECIES&source=NCBITAXON"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The theme setting selected on the landing page carried over to the catalogue and the sampled record.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/index.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:562"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The sampled record displays dated curation actions with the responsible curator and a description of each change.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record shows its curation status separately from its source references.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:81464"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled page links source references alongside record evidence.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173"
+    },
+    "license": {
+      "status": "present",
+      "note": "Core site pages state CC BY 4.0 for data and BSD-3-Clause for code, with upstream terms retained.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links LinkML schema source but no rendered guide to its classes or slots.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "note": "The sampled pages provide a digest or upstream version details without dating the published site build.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/sources.html"
+    },
+    "search": {
+      "status": "present",
+      "note": "NCBITaxon:2173 returned 32 rows. Methanobrevibacter smithii returned 26, including after reload.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The map displays 31,258 embedded taxa from 626,048 catalogue records. Taxon pages provide lineage and strain information.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The index makes 626,048 records available across 3,131 browser pages.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "The sampled records link labeled lineage terms, nomenclature and taxonomy mappings.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The landing and browser report 626,048 taxon records. The browser lists 605,695 in Bacteria.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/index.html"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "note": "Sampled taxon pages link project and sibling search pages without identifying specific related records.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The downloadable compressed index covers the catalogue and detail routes. Full taxon details are separate.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/sources.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Search falls back to paginated browsing with an explicit warning. Blocked record and map data also produce visible errors.",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "TaxonMech — microbial taxa and strains",
+      "chars": 2348,
+      "links": 49,
+      "theme": "rgb(207, 237, 217)",
+      "headings": [
+        "TaxonMech",
+        "Source records live on the taxon",
+        "Record browser & embedding map",
+        "By domain",
+        "Source, schema & bulk downloads",
+        "Domains"
+      ],
+      "summary": [
+        "Microbial taxa and the strains behind them — NCBI Taxonomy identity, GTDB genomes, LPSN nomenclature and BacDive culture-collection strains, harmonized in",
+        "TAXON RECORDS",
+        "Source records live on the taxon",
+        "Every strain row carries its own genome and related records inline: NCBI, GTDB, BV-BRC/PATRIC, IMG and AllTheBacteria assemblies, and StrainInfo strain an",
+        "Browse records"
+      ],
+      "review": [
+        "Sources and provenance",
+        "Records are LinkML-validated YAML under data/taxa/, seeded from committed inventories of kg-microbe's transforms. Download the complete harmonized taxon i"
+      ],
+      "notices": [
+        "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 1,
+        "sample": [
+          [
+            "NCBI Taxonomy",
+            "https://www.ncbi.nlm.nih.gov/taxonomy"
+          ]
+        ]
+      },
+      "related": {
+        "count": 14,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 3,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 5,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 8,
+        "sample": [
+          [
+            "Index JSON.gz",
+            "index.json.gz"
+          ],
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "Download index (JSON.gz)",
+            "index.json.gz"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 1,
+        "sample": [
+          [
+            "kg-microbe",
+            "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "themeAfter": "dark",
+    "controls": {
+      "fields": [
+        "taxon-query",
+        "taxon-domain-filter",
+        "taxon-rank-filter",
+        "taxon-source-filter",
+        "taxon-type-filter",
+        "taxon-status-filter",
+        "content-synonyms",
+        "content-strains",
+        "content-mappings",
+        "taxon-sort"
+      ],
+      "buttons": [
+        "Reset filters"
+      ]
+    },
+    "browse": {
+      "title": "Browse · TaxonMech",
+      "chars": 20252,
+      "links": 232,
+      "theme": "dark",
+      "headings": [
+        "All records"
+      ],
+      "summary": [
+        "TaxonMech › All records",
+        "All records",
+        "All records",
+        "Content counts cover all 626,048 records in this listing.",
+        "Record content"
+      ],
+      "review": [
+        "STATUS",
+        "Seeded",
+        "Taxon\tIdentifier\tRank\tDomain\tSources\tStrains\tGTDB mappings\tStatus"
+      ],
+      "notices": [
+        "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 1,
+        "sample": [
+          [
+            "NCBI Taxonomy",
+            "https://www.ncbi.nlm.nih.gov/taxonomy"
+          ]
+        ]
+      },
+      "related": {
+        "count": 13,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-DATA"
+          ],
+          [
+            "BSD-3-Clause",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-CODE"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "CultureMech",
+            "https://culturebotai.github.io/CultureMech/"
+          ],
+          [
+            "MediaIngredientMech",
+            "https://culturebotai.github.io/MediaIngredientMech/"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 2,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "LinkML schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 4,
+        "sample": [
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "CC BY 4.0",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-DATA"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 5,
+        "sample": [
+          [
+            "Index JSON.gz",
+            "index.json.gz"
+          ],
+          [
+            "Schema",
+            "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+          ],
+          [
+            "Index JSON.gz",
+            "index.json.gz"
+          ],
+          [
+            "Manifest",
+            "index.json"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 1,
+        "sample": [
+          [
+            "kg-microbe",
+            "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+          ]
+        ]
+      },
+      "nav": {
+        "count": 2,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        1,
+        [
+          200,
+          "https://culturebotai.github.io/TaxonMech/pages/index.json.gz"
+        ]
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html",
+        "counts": [
+          "626048 of 626048 records match · page 1 of 3131."
+        ],
+        "strips": 200,
+        "first": "Synonym listing: Recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Not recorded",
+        "links": 231,
+        "rows": 200
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?q=NCBITaxon%3A2173",
+        "counts": [
+          "32 of 626048 records match · page 1 of 1."
+        ],
+        "strips": 32,
+        "first": "Synonym listing: Recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Recorded",
+        "links": 63,
+        "rows": 32
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?q=Methanobrevibacter+smithii",
+        "counts": [
+          "26 of 626048 records match · page 1 of 1."
+        ],
+        "strips": 26,
+        "first": "Synonym listing: Recorded. Strain entries: Recorded. GTDB taxonomy mappings: Recorded",
+        "links": 57,
+        "rows": 26
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?q=zzzzzHubZero20261220",
+        "counts": [
+          "0 of 626048 records match · page 1 of 1."
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 31,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?q=Methanobrevibacter+smithii",
+        "query": "Methanobrevibacter smithii",
+        "counts": [
+          "26 of 626048 records match · page 1 of 1."
+        ],
+        "strips": 26,
+        "first": "Synonym listing: Recorded. Strain entries: Recorded. GTDB taxonomy mappings: Recorded",
+        "links": 57,
+        "rows": 26
+      }
+    },
+    "sort": {
+      "option": "label_asc",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?sort=label_asc",
+      "counts": [
+        "626048 of 626048 records match · page 1 of 3131."
+      ],
+      "strips": 200,
+      "first": "Synonym listing: Not recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Not recorded",
+      "links": 231,
+      "rows": 200
+    },
+    "native": {
+      "option": "BACTERIA",
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?sort=label_asc&domain=BACTERIA",
+      "counts": [
+        "605695 of 626048 records match · page 1 of 3029."
+      ],
+      "strips": 200,
+      "first": "Synonym listing: Not recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Not recorded",
+      "links": 231,
+      "rows": 200
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html",
+      "counts": [
+        "626048 of 626048 records match · page 1 of 3131."
+      ],
+      "strips": 200,
+      "first": "Synonym listing: Recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Not recorded",
+      "links": 231,
+      "rows": 200
+    },
+    "content": {
+      "field": {
+        "key": "synonyms",
+        "label": "Synonym listing",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (138499)"
+          ],
+          [
+            "missing",
+            "Not recorded (487549)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?content-synonyms=present",
+        "counts": [
+          "138499 of 626048 records match · page 1 of 693."
+        ],
+        "strips": 200,
+        "first": "Synonym listing: Recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Not recorded",
+        "links": 231,
+        "rows": 200
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?content-synonyms=missing",
+        "counts": [
+          "487549 of 626048 records match · page 1 of 2438."
+        ],
+        "strips": 200,
+        "first": "Synonym listing: Not recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Recorded",
+        "links": 231,
+        "rows": 200
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html",
+        "counts": [
+          "626048 of 626048 records match · page 1 of 3131."
+        ],
+        "strips": 200,
+        "first": "Synonym listing: Recorded. Strain entries: Not recorded. GTDB taxonomy mappings: Not recorded",
+        "links": 231,
+        "rows": 200
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173": {
+        "title": "Methanobrevibacter smithii · TaxonMech",
+        "chars": 6868,
+        "links": 823,
+        "theme": "dark",
+        "headings": [
+          "Methanobrevibacter smithii",
+          "Source attestations",
+          "Nomenclature (LPSN)",
+          "Taxonomy mappings",
+          "Strains",
+          "Curation history"
+        ],
+        "summary": [
+          "TaxonMech › Browse › Taxon record",
+          "25 child taxon records",
+          "GOLD\tNCBITaxon:2173\tMethanobrevibacter smithii\t\t88\tORGANISM\tRecords filed directly under this taxon; descendant taxa are not gathered.",
+          "MADIN\tNCBITaxon:2173\tMethanobrevibacter smithii\t\t8\tTRAIT_ASSERTION\tRecords filed directly under this taxon; descendant taxa are not gathered.",
+          "NCBI assemblies appear first, followed by GTDB, BV-BRC/PATRIC, IMG and AllTheBacteria genome records. Links retain evidence from NCBI Assembly, BacDive, G"
+        ],
+        "review": [
+          "NCBITaxon:2173 · SPECIES · ARCHAEA · SEEDED · grounding EXACT",
+          "NCBITAXON\tNCBITaxon:2173\tMethanobrevibacter smithii\t\t1\tNAME\tNCBI taxonomy snapshot: 2026-09-13.",
+          "Curation history"
+        ],
+        "notices": [
+          "Type strain: ATCC-35061 = DSM-861",
+          "NCBI assemblies appear first, followed by GTDB, BV-BRC/PATRIC, IMG and AllTheBacteria genome records. Links retain evidence from NCBI Assembly, BacDive, G",
+          "bacdive:6963\tPS\tATCC-35061, DSM-861, JCM-30028, OCM-144\ttype strain",
+          "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 22,
+          "sample": [
+            [
+              "DOI:10.1099/00207713-31-2-215",
+              "https://doi.org/10.1099/00207713-31-2-215"
+            ],
+            [
+              "DOI:10.1128/mr.43.2.260-296.1979",
+              "https://doi.org/10.1128/mr.43.2.260-296.1979"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 180,
+          "sample": [
+            [
+              "NCBITaxon:2173",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=2173"
+            ],
+            [
+              "root",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1"
+            ]
+          ]
+        },
+        "related": {
+          "count": 24,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CultureMech media",
+              "https://culturebotai.github.io/CultureMech/browser.html?q=Methanobrevibacter%20smithii"
+            ],
+            [
+              "CommunityMech communities",
+              "https://culturebotai.github.io/CommunityMech/browser.html?q=NCBITaxon%3A2173"
+            ],
+            [
+              "HabitatMech habitats",
+              "https://culturebotai.github.io/HabitatMech/browse.html?q=NCBITaxon%3A2173"
+            ],
+            [
+              "PathwayMech pathways",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=NCBITaxon%3A2173"
+            ],
+            [
+              "NaturalProductMech BGCs",
+              "https://culturebotai.github.io/NaturalProductMech/browse.html?q=NCBITaxon%3A2173"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 10,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "NCBI assembly inventory",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/raw/strain_assemblies.tsv"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 9,
+          "sample": [
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ],
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "NCBI assembly inventory",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/raw/strain_assemblies.tsv"
+            ],
+            [
+              "other genome-record inventory",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/raw/strain_genome_records.tsv"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/TaxonMech/pages/taxon-details/0002.json.gz"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:81464": {
+        "title": "Anaeromusa acidaminophila · TaxonMech",
+        "chars": 2117,
+        "links": 58,
+        "theme": "dark",
+        "headings": [
+          "Anaeromusa acidaminophila",
+          "Source attestations",
+          "Nomenclature (LPSN)",
+          "Curation history"
+        ],
+        "summary": [
+          "TaxonMech › Browse › Taxon record",
+          "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+        ],
+        "review": [
+          "NCBITAXON\tNCBITaxon:81464\tAnaeromusa acidaminophila\t\t1\tNAME\tRetired NCBI identifier; merged into NCBITaxon:82376. Prior taxonomy values retained from 2026",
+          "Curation history",
+          "2026-09-13T17:54:04Z · seed_from_sources · SEEDED_FROM_SOURCES — Seeded from data/raw/, data/atb/ and data/straininfo/ inventories; attested by LPSN, MADI"
+        ],
+        "notices": [
+          "Type strain: ATCC-43704 = DSM-3853",
+          "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 3,
+          "sample": [
+            [
+              "DOI:10.1099/00207713-49-3-969",
+              "https://doi.org/10.1099/00207713-49-3-969"
+            ],
+            [
+              "DOI:10.1099/00207713-49-4-1327",
+              "https://doi.org/10.1099/00207713-49-4-1327"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 13,
+          "sample": [
+            [
+              "NCBITaxon:81464",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=81464"
+            ],
+            [
+              "root",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1"
+            ]
+          ]
+        },
+        "related": {
+          "count": 19,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CultureMech media",
+              "https://culturebotai.github.io/CultureMech/browser.html?q=Anaeromusa%20acidaminophila"
+            ],
+            [
+              "CommunityMech communities",
+              "https://culturebotai.github.io/CommunityMech/browser.html?q=NCBITaxon%3A81464"
+            ],
+            [
+              "HabitatMech habitats",
+              "https://culturebotai.github.io/HabitatMech/browse.html?q=NCBITaxon%3A81464"
+            ],
+            [
+              "PathwayMech pathways",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=NCBITaxon%3A81464"
+            ],
+            [
+              "NaturalProductMech BGCs",
+              "https://culturebotai.github.io/NaturalProductMech/browse.html?q=NCBITaxon%3A81464"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 5,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "data/taxa/bacteria/anaeromusa_acidaminophila.yaml",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/taxa/bacteria/anaeromusa_acidaminophila.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 6,
+          "sample": [
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ],
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "data/taxa/bacteria/anaeromusa_acidaminophila.yaml",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/taxa/bacteria/anaeromusa_acidaminophila.yaml"
+            ],
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/TaxonMech/pages/taxon-details/0081.json.gz"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:562": {
+        "title": "Escherichia coli · TaxonMech",
+        "chars": 79637,
+        "links": 25283,
+        "theme": "dark",
+        "headings": [
+          "Escherichia coli",
+          "Source attestations",
+          "Nomenclature (LPSN)",
+          "Taxonomy mappings",
+          "Strains",
+          "Causal graphs",
+          "LacY/LacZ-mediated lactose transport and catabolism",
+          "Curation history"
+        ],
+        "summary": [
+          "TaxonMech › Browse › Taxon record",
+          "3175 child taxon records",
+          "MEDIADIVE\tNCBITaxon:562\tEscherichia coli\t\t21\tMEDIUM\tRecords filed directly under this taxon; descendant taxa are not gathered.",
+          "GOLD\tNCBITaxon:562\tEscherichia coli\t\t18302\tORGANISM\tRecords filed directly under this taxon; descendant taxa are not gathered.",
+          "MADIN\tNCBITaxon:562\tEscherichia coli\t\t18\tTRAIT_ASSERTION\tRecords filed directly under this taxon; descendant taxa are not gathered."
+        ],
+        "review": [
+          "NCBITaxon:562 · SPECIES · BACTERIA · SEEDED · grounding EXACT",
+          "NCBITAXON\tNCBITaxon:562\tEscherichia coli\t\t1\tNAME\tNCBI taxonomy snapshot: 2026-09-13.",
+          "Curation history"
+        ],
+        "notices": [
+          "Synonyms: \"Bacillus coli\" Migula 1895 (NCBITaxon); \"Bacterium coli commune\" Escherich 1885 (NCBITaxon); \"Bacterium coli\" (Migula 1895) Lehmann and Neumann",
+          "Type strain: ATCC-11775 = CCUG-24 = CCUG-29300 = CIP-54 = DSM-30083 = JCM-1649 = LMG-2092 = NBRC-102203 = NCTC-9001",
+          "NCBI assemblies appear first, followed by GTDB, BV-BRC/PATRIC, IMG and AllTheBacteria genome records. Links retain evidence from NCBI Assembly, BacDive, G",
+          "bacdive:4907\tU5/41, U 5/41\tATCC-11775, BCRC-10675, CCM-5172, CCUG-24, CCUG-29300, CECT-515, CGMCC-1.2993, CIP-54.8, DSM-30083, IAM-12119, JCM-1649, KCTC-2",
+          "bacdive:4427\tSeattle 1946\tATCC-25922, CCM-3954, CCUG-17620, CCUG-21456, CCUG-7736, CIP-76.24, DSM-1103, IFO-15034, JCM-5491, KCTC-1682, LMG-8223, NBRC-150"
+        ],
+        "graphs": [
+          {
+            "shapes": 67,
+            "arrows": 49,
+            "labels": 248,
+            "targets": 0,
+            "linked": 0,
+            "id": "mechanism-svg"
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 1511,
+          "sample": [
+            [
+              "DOI:10.1099/00207713-30-1-225",
+              "https://doi.org/10.1099/00207713-30-1-225"
+            ],
+            [
+              "DOI:10.60712/SI-ID14277.3",
+              "https://doi.org/10.60712/SI-ID14277.3"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 4504,
+          "sample": [
+            [
+              "NCBITaxon:562",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=562"
+            ],
+            [
+              "root",
+              "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1"
+            ]
+          ]
+        },
+        "related": {
+          "count": 24,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CultureMech media",
+              "https://culturebotai.github.io/CultureMech/browser.html?q=Escherichia%20coli"
+            ],
+            [
+              "CommunityMech communities",
+              "https://culturebotai.github.io/CommunityMech/browser.html?q=NCBITaxon%3A562"
+            ],
+            [
+              "HabitatMech habitats",
+              "https://culturebotai.github.io/HabitatMech/browse.html?q=NCBITaxon%3A562"
+            ],
+            [
+              "PathwayMech pathways",
+              "https://culturebotai.github.io/PathwayMech/browse.html?q=NCBITaxon%3A562"
+            ],
+            [
+              "NaturalProductMech BGCs",
+              "https://culturebotai.github.io/NaturalProductMech/browse.html?q=NCBITaxon%3A562"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 10,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "NCBI assembly inventory",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/raw/strain_assemblies.tsv"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 61,
+          "sample": [
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ],
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "NCBI assembly inventory",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/raw/strain_assemblies.tsv"
+            ],
+            [
+              "other genome-record inventory",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/data/raw/strain_genome_records.tsv"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/TaxonMech/pages/taxon-details/0000.json.gz"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/TaxonMech/pages/sources.html": {
+        "title": "Source coverage · TaxonMech",
+        "chars": 8971,
+        "links": 241,
+        "theme": "dark",
+        "headings": [
+          "Source coverage",
+          "Attribution",
+          "Catalogs",
+          "Coverage boundaries and other resources"
+        ],
+        "summary": [
+          "These sources are published under licences that require attribution. Their metadata appears inline on the strain rows of the taxon records that classify t",
+          "Species, strains, deposits and assemblies are different kinds of records. These catalogs retain source identifiers and assertions even when they cannot be",
+          "Coverage and refresh guide · Download the source manifest · Download harmonized taxon index (index.json.gz) · Index integrity manifest (index.json)",
+          "Source\tRecords\tCoverage\tDownloads",
+          "AllTheBacteria full catalog\t3,227,665\tEvery source sample/assembly row, including all unavailable statuses"
+        ],
+        "review": [
+          "StrainInfo\t2026-09-13\tCC-BY-4.0\thttps://doi.org/10.1093/database/baaf059",
+          "2026-09-13T17:17:21.092811+00:00",
+          "2026-09-13T17:50:44Z"
+        ],
+        "notices": [
+          "These sources are published under licences that require attribution. Their metadata appears inline on the strain rows of the taxon records that classify t",
+          "Source\tSnapshot\tLicence\tCitation",
+          "AllTheBacteria\t2025-05\tCC-BY-4.0\thttps://doi.org/10.1101/2024.03.08.584059",
+          "StrainInfo\t2026-09-13\tCC-BY-4.0\thttps://doi.org/10.1093/database/baaf059",
+          "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+        ],
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 2,
+          "sample": [
+            [
+              "https://doi.org/10.1101/2024.03.08.584059",
+              "https://doi.org/10.1101/2024.03.08.584059"
+            ],
+            [
+              "https://doi.org/10.1093/database/baaf059",
+              "https://doi.org/10.1093/database/baaf059"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 3,
+          "sample": [
+            [
+              "NCBI Taxonomy",
+              "https://www.ncbi.nlm.nih.gov/taxonomy"
+            ],
+            [
+              "ENA and DDBJ / INSDC",
+              "https://www.ebi.ac.uk/ena/browser/about/policies"
+            ]
+          ]
+        },
+        "related": {
+          "count": 14,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "Coverage and refresh guide",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/docs/SOURCE_COVERAGE.md"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 161,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "Coverage and refresh guide",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/docs/SOURCE_COVERAGE.md"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 179,
+          "sample": [
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ],
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "Download the source manifest",
+              "https://raw.githubusercontent.com/CultureBotAI/TaxonMech/main/data/catalog/MANIFEST.json"
+            ],
+            [
+              "Download harmonized taxon index (index.json.gz)",
+              "index.json.gz"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 2,
+          "sample": [
+            [
+              "MediaDive, Madin et al. and BactoTraits",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ],
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/TaxonMech/pages/map.html": {
+        "title": "Text embedding map · TaxonMech",
+        "chars": 1387,
+        "links": 30,
+        "theme": "dark",
+        "headings": [
+          "TaxonMech text embedding browser"
+        ],
+        "summary": [
+          "2D PaCMAP projection of BAAI/bge-small-en-v1.5 text embeddings across the core multi-source harmonized microbial taxa (NCBI Taxonomy, GTDB, LPSN, and BacD",
+          "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+        ],
+        "review": [
+          "TYPE STRAIN STATUS",
+          "Type strain status"
+        ],
+        "notices": [
+          "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source terms · Index JSON.gz · Manifest · LinkML schema · gener"
+        ],
+        "graphs": [],
+        "canvas": [
+          [
+            820,
+            580
+          ]
+        ],
+        "refs": {
+          "count": 0,
+          "sample": []
+        },
+        "terms": {
+          "count": 1,
+          "sample": [
+            [
+              "NCBI Taxonomy",
+              "https://www.ncbi.nlm.nih.gov/taxonomy"
+            ]
+          ]
+        },
+        "related": {
+          "count": 13,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-DATA"
+            ],
+            [
+              "BSD-3-Clause",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-CODE"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CultureMech",
+              "https://culturebotai.github.io/CultureMech/"
+            ],
+            [
+              "MediaIngredientMech",
+              "https://culturebotai.github.io/MediaIngredientMech/"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 2,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "LinkML schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 4,
+          "sample": [
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "CC BY 4.0",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/LICENSE-DATA"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 5,
+          "sample": [
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ],
+            [
+              "Schema",
+              "https://github.com/CultureBotAI/TaxonMech/blob/main/src/taxonmech/schema/taxonmech.yaml"
+            ],
+            [
+              "Index JSON.gz",
+              "index.json.gz"
+            ],
+            [
+              "Manifest",
+              "index.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 1,
+          "sample": [
+            [
+              "kg-microbe",
+              "https://github.com/Knowledge-Graph-Hub/kg-microbe"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 2,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/TaxonMech/pages/corpus_map.json.gz"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "theme-toggle.js",
+            "vendor/fflate-0.8.2.js",
+            "compressed-data.js?v=8a0a0a2982d58aa2"
+          ],
+          "index": "",
+          "controls": [
+            "Search all TaxonMech records",
+            "Browse search",
+            "map-search",
+            "map-domain",
+            "map-rank",
+            "map-source",
+            "map-typed",
+            "map-color",
+            "map-reset",
+            "theme-toggle"
+          ],
+          "labels": [
+            "2D PaCMAP projection of BAAI/bge-small-en-v1.5 text embeddings across the core multi-source harmoniz",
+            "31258 of 31258 embedded taxa shown.",
+            "TaxonMech · project-authored data CC BY 4.0; code BSD-3-Clause; upstream data retain their source te"
+          ]
+        }
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html#group=BACTERIA&category=SPECIES",
+      "id": "NCBITaxon:3108182",
+      "detail": "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html#group=BACTERIA&category=SPECIES&record=NCBITaxon%3A3108182",
+      "target": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon%3A3108182",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/index.html",
+        390,
+        390,
+        2348
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/browse.html",
+        390,
+        390,
+        20252
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173",
+        390,
+        390,
+        6868
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/taxon-tree.html",
+        390,
+        390,
+        549
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/sources.html",
+        390,
+        390,
+        8971
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/map.html",
+        390,
+        390,
+        1387
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/browse.html",
+        1,
+        "626048 records · page 1 of 3131. Search is unavailable; use the page links to browse all records."
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon:2173",
+        1,
+        "Could not load this taxon record. The data may be temporarily unavailable. Try again or use Browse.",
+        "Browse taxon recordsTry again"
+      ],
+      [
+        "https://culturebotai.github.io/TaxonMech/pages/map.html",
+        1,
+        "Embedding map data could not be loaded."
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "filtered": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?domain=BACTERIA&rank=SPECIES&source=NCBITAXON",
+        "selection": [
+          "BACTERIA",
+          "SPECIES",
+          "NCBITAXON"
+        ]
+      },
+      "restored": {
+        "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?domain=BACTERIA&rank=SPECIES&source=NCBITAXON",
+        "selection": [
+          "BACTERIA",
+          "SPECIES",
+          "NCBITAXON"
+        ]
+      },
+      "sha": "583754945aa97b9251ba089c906c147d5fc164a5",
+      "before": {
+        "id": 8590122896,
+        "sha": "583754945aa97b9251ba089c906c147d5fc164a5",
+        "created": "2026-12-16T04:57:59Z",
+        "success": "2026-12-16T05:01:27Z",
+        "served": "Wed, 16 Dec 2026 05:01:30 GMT",
+        "request": "50E2:2DDDFC:27A73D:2D76EF:6B2796FB"
+      },
+      "after": {
+        "id": 8590122896,
+        "sha": "583754945aa97b9251ba089c906c147d5fc164a5",
+        "created": "2026-12-16T04:57:59Z",
+        "success": "2026-12-16T05:01:27Z",
+        "served": "Wed, 16 Dec 2026 05:01:30 GMT",
+        "request": "50E2:2DDDFC:27A73D:2D76EF:6B2796FB"
+      },
+      "started_at": "2026-12-20T09:05:14.028Z",
+      "finished_at": "2026-12-20T09:05:25.607Z"
+    }
+  }
+}

@@ -47,11 +47,11 @@
   feature spot-check cannot redate the entire row. An entry without a published
   site cannot carry a website recheck. Adding these optional fields is a
   provenance assertion, not an automatic browser test or approval of a feature.
-  The November 19, 2026 feature audit set the common baseline for all sixteen
-  corpus sites. The [maintainer notes](AGENT_NOTES.md) summarize the December
-  follow-up checks. The retained
-  [observations, independent reviews and arbitration](reviews/site-features-20261119/README.md)
-  document that baseline. EdgeMech publishes a [release-edge sample browser](https://culturebotai.github.io/EdgeMech/)
+  The [December 20, 2026 audit](reviews/site-features-20261220/README.md) covers
+  28 features on all sixteen corpus sites. It adds record trees, content strips
+  with filters, causal diagrams and shared maps to the 24 criteria from the
+  [November audit](reviews/site-features-20261119/README.md).
+  EdgeMech publishes a [release-edge sample browser](https://culturebotai.github.io/EdgeMech/)
   in its role as infrastructure. The feature matrix covers the sixteen corpus sites.
 - `audit_notes.json` — hand-checked explanations of each source and its counted
   entities. PathwayMech records, DUFMech seed families, CofactorMech cofactors
@@ -74,8 +74,8 @@ Infrastructure links come from `infrastructure.json`. Links outside CLAW are mai
 `DIRECTORY_LINKS` in `scripts/fleet/assemble_page.py`. When a listed project
 joins the corpus or infrastructure roster, move it out of the directory-only
 list and update its directory entry.
-The December 11, 2026 UTC refresh pins CLAW at
-`952f1c614e083a4ba7fbec8d47fe3fa22399b53c`. The canonical snapshot declares
+The December 20, 2026 UTC refresh pins CLAW at
+`eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f`. The canonical snapshot declares
 17 public members (all sixteen corpus Mechs plus EdgeMech infrastructure), 26 governed
 artifacts and 29 capabilities, including record-review declarations and the
 `evidence_reference_validation` contract (enabled for MediaIngredientMech,
@@ -264,9 +264,9 @@ These evidence leads do not establish functional validation or kg-microbe ingest
 
 ## Vocabulary census updates
 
-The December 11, 2026 (UTC) census measures all sixteen Mechs. PathwayMech contributes
+The December 20, 2026 (UTC) census measures all sixteen Mechs. PathwayMech contributes
 330 pathway records. CofactorMech contributes 122 cofactor records and AssayMech
-contributes 10 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
+contributes 12 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
 JSON worklist, with Pfam and InterPro identifiers read from their typed fields.
 A worklist row is one measured family; the JSON container and its redundant TSV
 copy are not additional records. TaxonMech joined the census in #87; its 626,048 records are species-level and infraspecific taxa keyed by NCBI Taxonomy
@@ -311,6 +311,7 @@ python3 scripts/fleet/build_subsets.py    # assets/fleet/edges/*.json + subsets_
 python3 scripts/fleet/build_cells.py      # assets/fleet/cells/*.json + cells_summary.json
 python3 scripts/fleet/build_data.py       # _fleet/data/fleet_data.json
 python3 scripts/fleet/mech_stats.py       # _fleet/data/mech_stats.json (needs gh)
+python3 scripts/fleet/recent_terms.py     # _fleet/data/recent_terms.json
 python3 scripts/fleet/build_site_audit.py --snapshot "$SNAP" # after the source audit
 python3 scripts/fleet/assemble_page.py    # mechs.md
 ```
@@ -326,7 +327,7 @@ shared-term summary; provenance checks reject a missing or inconsistent input.
 but writes only edge assets, so an overlap scan cannot overwrite complete
 heatmap lists.
 
-The December 11 snapshot includes 26 TraitMech records in aggregate counts only.
+The December 20 snapshot includes 26 TraitMech records in aggregate counts only.
 They contribute to corpus totals, heatmap occurrences and distinct matching
 record counts. The graph excludes them before extracting shared terms, choosing
 labels or linking records. Heatmap lists and recent entries draw their links
@@ -444,12 +445,14 @@ defines the namespace and the same model/reaction identifiers carried by
 PathwayMech. The identifier namespace is counted separately from ontology
 terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
 
-## Published-site refresh (December 11, 2026 (UTC))
+## Published-site refresh (December 20, 2026 (UTC))
 
-Since December 5, the cards gained 108 cofactors, 45 pathways, 32 traits and one assay. Feature observations use the review dates in
+Since December 11, the cards gained eleven habitats and two assays. Feature observations use the review dates in
 `data/site_features.json`.
 
-All sixteen corpus Mechs, EdgeMech and `culturebotai-claw` were pinned at their published `main` revisions on December 11, 2026 (UTC) (common acquisition bound 2026-12-11 06:03 UTC). The census, shared-term subsets, heatmap record lists,
+The sixteen corpus revisions were captured by 08:35 UTC on December 20, 2026.
+EdgeMech and `culturebotai-claw` were checked separately that day.
+The census, shared-term subsets, heatmap record lists,
 repository statistics and `data/site_audit.json` record the same revisions across all sixteen Mechs; provenance checks reject a
 mixture of snapshots. The corpora are read from isolated snapshots of committed
 Git blobs, never from shared checkouts' uncommitted files.
@@ -458,8 +461,7 @@ counts queried during the refresh, rather than counts cut off at the pin time.
 The headline PR total includes all sixteen Mechs, `culturebotai-claw` and
 `CultureBotAI.github.io`. The two supporting repositories are stored in
 `mech_stats.json` under `additional_repositories`; each Mech card retains its
-own PR count. The stat strip lists one orchestrator and one project website
-alongside the sixteen knowledge factories.
+own PR count. The directory lists 19 public projects, including the 17 public CLAW members.
 `.claude/skills/update-xmech-page/` documents the refresh procedure.
 
 `data/site_audit.json` records each pinned revision, card source URL, count at the
@@ -477,7 +479,7 @@ describe metadata and naming history, not functional validation. All families
 remain UNSCORED. Native family records with schema, evidence and history do
 not replace the worklist in this census. AIMech counts 442 imported AIO concepts
 and 1,490 maintained concepts; their NOT_REVIEWED/DRAFT states do not imply
-scientific review. CofactorMech contributes 122 cofactor records (81 prosthetic groups, 30 coenzymes and 16 metal ions, with five records in two categories). AssayMech contributes 10 assay records (six METPO concepts and four operational assays). The aggregate label includes records, seed families and concepts.
+scientific review. CofactorMech contributes 122 cofactor records (81 prosthetic groups, 30 coenzymes and 16 metal ions, with five records in two categories). The cofactor records include 117 causal graphs across 116 entries. AssayMech contributes 12 assay records (six METPO concepts and six operational assays). The aggregate label includes records, seed families and concepts.
 PathwayMech contributes 330 records,
 16,450 mechanistic edges and 130 taxa. Its KGX and SSSOM products are available in
 the repository; their existence does not establish ingestion into kg-microbe.
@@ -510,7 +512,7 @@ REVIEWED-bearing status still receives its merged-PR count and pinned
 provenance, rather than an invented zero reviewed count. All sixteen repositories
 participate in statistics collection.
 
-The CLAW governance snapshot at 952f1c6 declares 17 public members (sixteen corpus
+The CLAW governance snapshot at eebaea9 declares 17 public members (sixteen corpus
 Mechs plus EdgeMech curation infrastructure), 26 governed artifacts and 29 capabilities,
 including record-review declarations. The added evidence-reference validation contract is
 enabled for MediaIngredientMech, CellStructureMech and HabitatMech; the other fourteen
@@ -519,7 +521,7 @@ The capability table preserves CLAW's full
 catalogue and recorded reasons. Capability adoption does not establish that all
 CLAW workflows execute unattended.
 
-The microbial Mechs license project-authored data under CC BY 4.0. ProteinTraitsMech attributes TIGRFAMs material in NCBI PGAP-derived records under CC BY-SA 4.0.
+The microbial Mechs license project-authored data under CC BY 4.0. ProteinTraitsMech attributes TIGRFAMs material in NCBI PGAP-derived records under CC BY-SA 4.0 and Pfam family data distributed through PGAP under CC0 1.0.
 CofactorMech and AssayMech use CC0 for their code and schemas. AIMech's LICENSE-DATA explicitly covers AIO source
 data and derived `data/aio` imports under CC BY 4.0; it does not specify a
 data-license grant for maintained `data/curated` concepts. AIMech code is

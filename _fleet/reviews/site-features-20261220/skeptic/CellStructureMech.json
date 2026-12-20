@@ -1,0 +1,841 @@
+{
+  "name": "CellStructureMech",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "570b7a29f6296b6eda9fdb8e1fecac864c479858",
+  "deployment": {
+    "id": 8587442016,
+    "revision": "570b7a29f6296b6eda9fdb8e1fecac864c479858",
+    "created_at": "2026-12-16T02:19:10Z",
+    "state": "success"
+  },
+  "last_modified": "Wed, 16 Dec 2026 02:19:36 GMT",
+  "features": {
+    "search": {
+      "status": "present",
+      "note": "The GO identifier and the label MitoStore each found one record.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "The content selector changes the matching results. Clearing the selection restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The page reports the current matching count for positive and unmatched queries.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "Changing the sort selection reordered the listing.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "Opening the saved URL restored the search and the selected content field.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&content-synonyms=present&q=MitoStore"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The listing covers 1,022 entries and has working individual routes.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL and the tree’s full record link both opened populated pages.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "Record terms include readable labels and links to the corresponding identifier resources.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/attachment_organelle_membrane.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled detail links the cited sources alongside its evidence.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "The record view exposes its recorded curation or review status.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The detail includes dated curation events with attribution and actions.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The record view links to the corresponding repository file.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "A populated SVG text map appears alongside the record browser.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "The S-layer record links the corresponding trait.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/envelope/s_layer.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The site reports a catalogue of 1,022 entries.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The tree opens a category subset with individual record links.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/catalogue-tree.html#group=Cell+structures&category=other"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links back to the X-Mech directory.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "downloads": {
+      "status": "present",
+      "note": "A linked machine-readable export covers the catalogue.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The schema links lead to source YAML.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "license": {
+      "status": "present",
+      "note": "Published notices identify data and code licensing.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The site provides a dated or versioned view of its own records.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "theme_toggle": {
+      "status": "present",
+      "note": "The selected theme carries across navigations.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled listing, tree and detail pages fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/cytoskeleton/stentor_myoneme_system.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Blocking the embedding artifacts caused an explicit map load error.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+    },
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Selecting a category and an entry with the keyboard opened its details and full record.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/catalogue-tree.html"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "Synonyms filtered 690 records with entries and 332 without.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html"
+    },
+    "causal_diagrams": {
+      "status": "missing",
+      "note": "The motor assembly mechanism is presented as tabular data. A proposal to render directed diagrams remains under review.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum_motor.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The tested corpus map uses its own renderer.",
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+    }
+  },
+  "checks": {
+    "theme": {
+      "toggle": true,
+      "before": [
+        null,
+        "rgb(207, 237, 217)"
+      ],
+      "toggled": [
+        "dark",
+        "rgb(18, 19, 32)"
+      ],
+      "listing": [
+        "dark",
+        "rgb(18, 19, 32)"
+      ]
+    },
+    "listing": {
+      "initial": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+        "counts": [
+          "1022 of 1022 records shown"
+        ],
+        "resultLinks": 1023,
+        "firstLink": "structures/appendage/9_2_motile_cilium.html",
+        "strips": 1022,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Not recorded",
+        "content": []
+      },
+      "controls": {
+        "sort": [
+          "record-sort"
+        ],
+        "panels": [
+          "Record content"
+        ],
+        "content": [
+          [
+            "synonyms",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "xrefs",
+            "",
+            "present",
+            "missing"
+          ],
+          [
+            "image",
+            "",
+            "present",
+            "missing"
+          ]
+        ],
+        "clear": [
+          "Clear filters"
+        ]
+      },
+      "GO:0097589": {
+        "query": "GO:0097589",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=GO%3A0097589",
+        "counts": [
+          "1 of 1022 records shown"
+        ],
+        "resultLinks": 2,
+        "firstLink": "structures/appendage/archaeal_type_flagellum.html",
+        "strips": 1,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Not recorded",
+        "content": []
+      },
+      "MitoStore": {
+        "query": "MitoStore",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=MitoStore",
+        "counts": [
+          "1 of 1022 records shown"
+        ],
+        "resultLinks": 2,
+        "firstLink": "structures/inclusion/mitostore.html",
+        "strips": 1,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Recorded",
+        "content": []
+      },
+      "absent-58010x": {
+        "query": "absent-58010x",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?q=absent-58010x",
+        "counts": [
+          "0 of 1022 records shown"
+        ],
+        "resultLinks": 1,
+        "strips": 0,
+        "content": []
+      },
+      "sort": {
+        "options": [
+          "",
+          "label-desc",
+          "id-asc",
+          "category-asc",
+          "kind-asc",
+          "status-asc"
+        ],
+        "query": "",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc",
+        "counts": [
+          "1022 of 1022 records shown"
+        ],
+        "resultLinks": 1023,
+        "firstLink": "structures/other/1_3_beta_d_glucan_synthase_complex.html",
+        "strips": 1022,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Not recorded",
+        "content": []
+      },
+      "field": "synonyms",
+      "present": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&content-synonyms=present",
+        "counts": [
+          "690 of 1022 records shown"
+        ],
+        "resultLinks": 691,
+        "firstLink": "structures/other/1_3_beta_d_glucan_synthase_complex.html",
+        "strips": 690,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Not recorded",
+        "content": [
+          [
+            "synonyms",
+            "present"
+          ]
+        ]
+      },
+      "missing": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&content-synonyms=missing",
+        "counts": [
+          "332 of 1022 records shown"
+        ],
+        "resultLinks": 333,
+        "firstLink": "structures/other/3_phenylpropionate_dioxygenase_complex.html",
+        "strips": 332,
+        "sampleStrip": "Synonyms: Not recorded. Cross-references: Not recorded. Hosted image: Not recorded",
+        "content": [
+          [
+            "synonyms",
+            "missing"
+          ]
+        ]
+      },
+      "reset": {
+        "query": "",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc",
+        "counts": [
+          "1022 of 1022 records shown"
+        ],
+        "resultLinks": 1023,
+        "firstLink": "structures/other/1_3_beta_d_glucan_synthase_complex.html",
+        "strips": 1022,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Not recorded",
+        "content": []
+      },
+      "combined": {
+        "query": "MitoStore",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&content-synonyms=present&q=MitoStore",
+        "counts": [
+          "1 of 1022 records shown"
+        ],
+        "resultLinks": 2,
+        "firstLink": "structures/inclusion/mitostore.html",
+        "strips": 1,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Recorded",
+        "content": [
+          [
+            "synonyms",
+            "present"
+          ]
+        ]
+      },
+      "reloaded": {
+        "query": "MitoStore",
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html?sort=status-asc&content-synonyms=present&q=MitoStore",
+        "counts": [
+          "1 of 1022 records shown"
+        ],
+        "resultLinks": 2,
+        "firstLink": "structures/inclusion/mitostore.html",
+        "strips": 1,
+        "sampleStrip": "Synonyms: Recorded. Cross-references: Not recorded. Hosted image: Recorded",
+        "content": [
+          [
+            "synonyms",
+            "present"
+          ]
+        ]
+      }
+    },
+    "tree": {
+      "subset": "https://culturebotai.github.io/CellStructureMech/pages/catalogue-tree.html#group=Cell+structures&category=other",
+      "id": "GO:0000148",
+      "destination": "https://culturebotai.github.io/CellStructureMech/pages/structures/other/1_3_beta_d_glucan_synthase_complex.html",
+      "status": 200
+    },
+    "pages": {
+      "https://culturebotai.github.io/CellStructureMech/pages/index.html": {
+        "title": "CellStructureMech — microbial cell structures",
+        "width": 390,
+        "heading": "CellStructureMech",
+        "words": [
+          "Schema",
+          "Organelles, envelope layers, appendages, microcompartments and multi-protein complexes of micro",
+          "Every structure in the corpus, with its category, kind, grounding status and definition, in one",
+          "LinkML schema",
+          "Source, downloads & schema",
+          "Records are LinkML-validated YAML under data/structures/. Download the complete corpus JSON exp",
+          "CellStructureMech · project data: CC BY 4.0 · code: BSD-3-Clause · third-party terms apply · co"
+        ],
+        "tail": "terms apply · corpus JSON · index JSON · LinkML schema · generated by scripts/render_pages.py · corpus as of 2026-12-01 05:43:16 UTC (digest 74dca7bfc39c, 1022 records)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech\n\nkg-microbe · METPO\n\nAll Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+        ],
+        "literature": [],
+        "ontology": [
+          "https://bioportal.bioontology.org/ontologies/METPO"
+        ],
+        "schema": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CellStructureMech/pages/corpus.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "CellStructureMech",
+          "Browse",
+          "Text map",
+          "Sequence map",
+          "Data JSON",
+          "Schema",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 19, 32)"
+      },
+      "https://culturebotai.github.io/CellStructureMech/pages/browse.html": {
+        "title": "Browse · CellStructureMech",
+        "width": 390,
+        "heading": "All records",
+        "words": [
+          "Browse Text map Sequence map Data JSON Schema All Mech projects GitHub",
+          "MAPPING STATUS",
+          "All statuses",
+          "Mapping status",
+          "+ Recorded · − Not recorded · ? Not assessed · / Inapplicable",
+          "Label and definition\tIdentifier\tCategory\tKind\tStatus",
+          "The rotary motility organelle of bacteria: a long helical filament of flagellin joined by a fle",
+          "The basal cell-envelope substructure of a bacterial flagellum, consisting of a rod, a series of",
+          "A flagellum-specific type III export apparatus at the bacterial basal body, comprising a membra",
+          "A complex usually comprising two gamma-tubulin molecules and two conserved non-tubulin proteins",
+          "The membrane-associated protein machine that builds the peptidoglycan division septum in FtsZ-d",
+          "A bacteriochlorophyll a-CsmA light-harvesting protein-pigment array on one face of green bacter"
+        ],
+        "tail": "terms apply · corpus JSON · index JSON · LinkML schema · generated by scripts/render_pages.py · corpus as of 2026-12-01 05:43:16 UTC (digest 74dca7bfc39c, 1022 records)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech\n\nkg-microbe · METPO\n\nAll Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+        ],
+        "literature": [],
+        "ontology": [
+          "https://bioportal.bioontology.org/ontologies/METPO"
+        ],
+        "schema": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CellStructureMech/pages/corpus.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "CellStructureMech",
+          "Browse",
+          "Text map",
+          "Sequence map",
+          "Data JSON",
+          "Schema",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 19, 32)"
+      },
+      "https://culturebotai.github.io/CellStructureMech/pages/catalogue-tree.html": {
+        "title": "Structure tree · CellStructureMech",
+        "width": 390,
+        "heading": "Structure tree",
+        "words": [
+          "Browse Text map Sequence map Data JSON Schema All Mech projects GitHub",
+          "CellStructureMech · project data: CC BY 4.0 · code: BSD-3-Clause · third-party terms apply · co"
+        ],
+        "tail": "terms apply · corpus JSON · index JSON · LinkML schema · generated by scripts/render_pages.py · corpus as of 2026-12-01 05:43:16 UTC (digest 74dca7bfc39c, 1022 records)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech\n\nkg-microbe · METPO\n\nAll Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+        ],
+        "literature": [],
+        "ontology": [
+          "https://bioportal.bioontology.org/ontologies/METPO"
+        ],
+        "schema": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CellStructureMech/pages/corpus.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "CellStructureMech",
+          "Browse",
+          "Text map",
+          "Sequence map",
+          "Data JSON",
+          "Schema",
+          "All Mech projects",
+          "GitHub",
+          "Structure tree overview",
+          "appendage 58",
+          "cytoskeleton 179",
+          "division machinery 5",
+          "energy complex 45",
+          "envelope 20",
+          "inclusion 20",
+          "membrane organelle 226"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 19, 32)"
+      },
+      "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum.html": {
+        "title": "archaeal-type flagellum · CellStructureMech",
+        "width": 390,
+        "heading": "archaeal-type flagellum",
+        "words": [
+          "Browse Text map Sequence map Data JSON Schema All Mech projects GitHub",
+          "UniProt location names: UniProt Consortium, CC BY 4.0. Reference label and route sources.",
+          "archaellin filament subunits\tProtein\tpart of\tReviewed label only (reviewed name; no accession a",
+          "DOI:10.3389/fmicb.2015.00023 Albers and Jarrell 2015 review prearchaellin processing, N-glycosy",
+          "ArlI/ArlJ archaellum motor core\tProtein complex\tpart of\tReviewed label only (reviewed name; no ",
+          "DOI:10.3389/fmicb.2015.00023 Albers and Jarrell 2015 review FlaI/ArlI as the assembly ATPase an",
+          "ArlX/ArlCDE cytosolic scaffold\tProtein complex\tpart of\tReviewed label only (reviewed name; no a",
+          "DOI:10.1111/febs.12534 The inspected abstract of Banerjee et al. 2013 reports that Sulfolobus a",
+          "Named proteins in which each component's role was established, with the organism the evidence c",
+          "UniProtKB:Q4J9K5\tFlagellin\tSaci_1178\tSulfolobus acidocaldarius DSM 639 (NCBITaxon:330779)\tUNREV",
+          "Role and evidence (1 reference)",
+          "UniProtKB:A0A8X6EH07\tFlagellin\tflaB\tMethanocaldococcus villosus (NCBITaxon:667126)\tUNREVIEWED"
+        ],
+        "tail": "terms apply · corpus JSON · index JSON · LinkML schema · generated by scripts/render_pages.py · corpus as of 2026-12-01 05:43:16 UTC (digest 74dca7bfc39c, 1022 records)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech\n\nkg-microbe · METPO\n\nAll Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/data/website/references.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/data/structures/appendage/archaeal_type_flagellum.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+        ],
+        "literature": [
+          "https://doi.org/10.1038/s41564-025-02110-8",
+          "https://doi.org/10.3389/fmicb.2015.00023"
+        ],
+        "ontology": [
+          "http://purl.obolibrary.org/obo/GO_0097589",
+          "http://purl.obolibrary.org/obo/NCBITaxon_330779"
+        ],
+        "schema": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CellStructureMech/pages/corpus.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "CellStructureMech",
+          "Browse",
+          "Text map",
+          "Sequence map",
+          "Data JSON",
+          "Schema",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 19, 32)"
+      },
+      "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/attachment_organelle_membrane.html": {
+        "title": "attachment organelle membrane · CellStructureMech",
+        "width": 390,
+        "heading": "attachment organelle membrane",
+        "words": [
+          "Browse Text map Sequence map Data JSON Schema All Mech projects GitHub",
+          "UniProt location names: UniProt Consortium, CC BY 4.0. Reference label and route sources.",
+          "attachment organelle lipid bilayer\tLipid\tpart of\tReviewed label only (reviewed name; no accessi",
+          "Subject\tPredicate\tObject\tEvidence",
+          "Evidence",
+          "DOI:10.1186/s12866-025-04320-w Chen et al. 2025 review distinct cytoskeletal motility structure",
+          "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=272634 NCBI full lineage checked 20",
+          "Curation history",
+          "2026-09-12T23:46:21Z codex · EXPANDED_RECORD — Added the UniProt SL xref, membrane parentage, a",
+          "2026-09-12T23:55:25Z codex · ADDRESS_REVIEW — Resolved #722 by adding GO:0005886 evidence to th",
+          "2026-10-10T19:30:14Z claude · ADDRESS_REVIEW — Addressed #2124: grounded the bounded distributi",
+          "Source: data/structures/appendage/attachment_organelle_membrane.yaml"
+        ],
+        "tail": "terms apply · corpus JSON · index JSON · LinkML schema · generated by scripts/render_pages.py · corpus as of 2026-12-01 05:43:16 UTC (digest 74dca7bfc39c, 1022 records)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech\n\nkg-microbe · METPO\n\nAll Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/data/website/references.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/data/structures/appendage/attachment_organelle_membrane.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+        ],
+        "literature": [
+          "https://doi.org/10.1186/s12866-025-04320-w",
+          "https://doi.org/10.1371/journal.ppat.1005299"
+        ],
+        "ontology": [
+          "http://purl.obolibrary.org/obo/GO_0033111",
+          "http://purl.obolibrary.org/obo/GO_0033099"
+        ],
+        "schema": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CellStructureMech/pages/corpus.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "CellStructureMech",
+          "Browse",
+          "Text map",
+          "Sequence map",
+          "Data JSON",
+          "Schema",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 19, 32)"
+      },
+      "https://culturebotai.github.io/CellStructureMech/pages/structures/envelope/s_layer.html": {
+        "title": "S-layer · CellStructureMech",
+        "width": 390,
+        "heading": "S-layer",
+        "words": [
+          "Browse Text map Sequence map Data JSON Schema All Mech projects GitHub",
+          "Electron cryotomogram video of a Caulobacter crescentus cell; the Atlas section shows the parac",
+          "UniProt location names: UniProt Consortium, CC BY 4.0. Reference label and route sources.",
+          "DOI:10.1111/1574-6976.12063 Sleytr et al. 2014 review SLP self-assembly and lattice types. The ",
+          "Named proteins in which each component's role was established, with the organism the evidence c",
+          "UniProtKB:P35828\tS-layer protein\trsaA\tCaulobacter vibrioides CB15 (NCBITaxon:190650)\tREVIEWED",
+          "Role and evidence (1 reference)",
+          "UniProtKB:Q45664\tSbsB protein\tsbsB\tGeobacillus stearothermophilus (NCBITaxon:1422)\tUNREVIEWED",
+          "Role and evidence (1 reference)",
+          "UniProtKB:Q45664\tSbsB protein\tsbsB\tGeobacillus stearothermophilus (NCBITaxon:1422)\tUNREVIEWED",
+          "Role and evidence (1 reference)",
+          "molecular sieving and surface interaction — Lattice pores can impose size exclusion, and partic"
+        ],
+        "tail": "terms apply · corpus JSON · index JSON · LinkML schema · generated by scripts/render_pages.py · corpus as of 2026-12-01 05:43:16 UTC (digest 74dca7bfc39c, 1022 records)\n\nCultureMech · MediaIngredientMech · CommunityMech · TraitMech · ProteinTraitsMech · AntibioticMech · CellStructureMech\n\nkg-microbe · METPO\n\nAll Mech projects\n\n☀",
+        "suite": true,
+        "repos": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/data/website/references.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/data/structures/envelope/s_layer.yaml"
+        ],
+        "siblings": [
+          "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html"
+        ],
+        "literature": [
+          "https://doi.org/10.1111/1574-6976.12063",
+          "https://doi.org/10.22002/D1.1355"
+        ],
+        "ontology": [
+          "http://purl.obolibrary.org/obo/GO_0030115",
+          "http://purl.obolibrary.org/obo/NCBITaxon_155892"
+        ],
+        "schema": [
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "downloads": [
+          "https://culturebotai.github.io/CellStructureMech/pages/corpus.json",
+          "https://github.com/CultureBotAI/CellStructureMech/blob/main/src/cellstructuremech/schema/cellstructuremech.yaml"
+        ],
+        "maps": [
+          "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+          "https://culturebotai.github.io/CellStructureMech/pages/sequence-map.html"
+        ],
+        "nav": [
+          "CellStructureMech",
+          "Browse",
+          "Text map",
+          "Sequence map",
+          "Data JSON",
+          "Schema",
+          "All Mech projects",
+          "GitHub"
+        ],
+        "causal": {
+          "graphics": 0,
+          "arrows": 0,
+          "localLinks": 0,
+          "missingTargets": 0,
+          "diagramTitles": []
+        },
+        "background": "rgb(18, 19, 32)"
+      }
+    },
+    "maps": [
+      {
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+        "title": "Text embedding map · CellStructureMech",
+        "assets": [
+          "https://culturebotai.github.io/CellStructureMech/pages/theme-toggle.js"
+        ],
+        "graphics": [
+          [
+            "svg",
+            945.625,
+            546.359375
+          ]
+        ],
+        "snippets": [
+          "An exploratory semantic view of the corpus. Each point embeds the record's definition, canonical components, functions, ",
+          "MATCHING STRUCTURES",
+          "9+2 motile cilium · GO:0097729",
+          "archaeal-type flagellum · GO:0097589",
+          "attachment organelle · GO:0033099",
+          "attachment organelle membrane · GO:0033111",
+          "bacterial-type flagellum · GO:0009288",
+          "bacterial-type flagellum basal body · GO:0009425"
+        ],
+        "selectors": [
+          [
+            "INPUT",
+            "map-query",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-category",
+            "",
+            null
+          ],
+          [
+            "SELECT",
+            "map-record",
+            "",
+            null
+          ],
+          [
+            "BUTTON",
+            "",
+            "theme-toggle",
+            "Toggle dark mode"
+          ]
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/browse.html",
+        "blocked": [],
+        "count": 0,
+        "before": [
+          "An error-prone eukaryotic DNA polymerase complex that carries out translesion DNA synthesis and damage-tolerance mu"
+        ],
+        "after": []
+      },
+      {
+        "url": "https://culturebotai.github.io/CellStructureMech/pages/embedding-map.html",
+        "blocked": [
+          "https://culturebotai.github.io/CellStructureMech/pages/data/structure_text_map.json",
+          "https://culturebotai.github.io/CellStructureMech/pages/data/structure_text_neighbors.json"
+        ],
+        "count": 2,
+        "before": [
+          "Could not load embedding artifacts: Failed to fetch"
+        ],
+        "after": [
+          "Could not load embedding artifacts: Failed to fetch"
+        ]
+      }
+    ],
+    "card": {
+      "url": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
+      "observed": "1,022 structures in 13 categories. The landing page reports 873 GO-grounded records."
+    },
+    "additional": {
+      "examples": [
+        {
+          "route": "https://culturebotai.github.io/CellStructureMech/pages/structures/appendage/archaeal_type_flagellum_motor.html",
+          "width": 390,
+          "headings": [
+            "H2",
+            "H2"
+          ],
+          "arrows": [],
+          "descriptions": [],
+          "localLinks": 0,
+          "valid": 0,
+          "hasEvidence": true,
+          "evidenceAnchors": 36
+        }
+      ]
+    }
+  }
+}

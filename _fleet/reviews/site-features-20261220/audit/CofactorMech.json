@@ -1,0 +1,922 @@
+{
+  "name": "CofactorMech",
+  "site": "https://culturebotai.github.io/CofactorMech/",
+  "repository": "https://github.com/CultureBotAI/CofactorMech",
+  "started_at": "2026-12-20T08:40:42.907Z",
+  "finished_at": "2026-12-20T08:41:16.211Z",
+  "checked_on": "2026-12-20",
+  "deployed_revision": "1919112e8b8a824d370def41ea549f67349aca0f",
+  "before": {
+    "id": 8587825319,
+    "sha": "1919112e8b8a824d370def41ea549f67349aca0f",
+    "created": "2026-12-16T02:41:11Z",
+    "success": "2026-12-16T02:41:23Z",
+    "served": "Wed, 16 Dec 2026 02:41:17 GMT",
+    "request": "B860:1DB481:280A37:2DD2AE:6B279486"
+  },
+  "after": {
+    "id": 8587825319,
+    "sha": "1919112e8b8a824d370def41ea549f67349aca0f",
+    "created": "2026-12-16T02:41:11Z",
+    "success": "2026-12-16T02:41:23Z",
+    "served": "Wed, 16 Dec 2026 02:41:17 GMT",
+    "request": "B860:1DB481:280A37:2DD2AE:6B279486"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and CofactorMech:bacteriochlorophyll-b. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/CofactorMech/tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/CofactorMech/tree.html#group=Cofactors&category=Prosthetic+group"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Linked records strip segment follows both filter states. The menu offers Recorded (102) and Not recorded (20). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "shared_map": {
+      "status": "not_applicable",
+      "note": "The catalogue offers a cofactor tree and individual diagrams, with no corpus map.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The biotin diagram links five node and edge targets. The second sampled cofactor diagram links three.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html#causal-graphs"
+    },
+    "responsive": {
+      "status": "present",
+      "note": "The sampled landing, listing, tree and record views fit the 390-pixel viewport.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "sorting": {
+      "status": "missing",
+      "note": "The fixed name listing provides no sort selector or sortable headers.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address records both the coenzyme category and the search term. Reload restored both selections.",
+      "url": "https://culturebotai.github.io/CofactorMech/?category=COENZYME&q=a"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "theme_toggle": {
+      "status": "missing",
+      "note": "The listing and sampled record offer no light or dark switch.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The biotin page shows dated curation provenance and links to its source history.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html#history"
+    },
+    "review_status": {
+      "status": "missing",
+      "note": "Verification labels belong to the relationships. The sampled record has no overall review status.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled page links source references alongside record evidence.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
+    },
+    "license": {
+      "status": "present",
+      "note": "The catalogue and biotin footers identify CC BY 4.0 data, CC0 code and schemas, and upstream attribution requirements.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "schema_docs": {
+      "status": "partial",
+      "note": "The site links LinkML schema source but no rendered guide to its classes or slots.",
+      "url": "https://culturebotai.github.io/CofactorMech/schema/cofactormech.yaml"
+    },
+    "build_provenance": {
+      "status": "present",
+      "note": "The footer shows the corpus and schema digests and the deployed repository revision.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "search": {
+      "status": "present",
+      "note": "Both CofactorMech:biotin and biotin found the same single record.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "Biotin has an SVG mechanism diagram with linked node definitions and relationship evidence.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html#causal-graphs"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The complete catalogue lists 122 records, each with a record link.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "Biotin links its ChEBI identity evidence. Some identifiers in its relation tables are plain text.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The catalogue reports 122 cofactors. Categories overlap and include 30 coenzymes.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    },
+    "cross_mech_links": {
+      "status": "present",
+      "note": "Biotin links specific ingredient, protein-trait and pathway files at pinned revisions.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html#relationships"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The biotin record links its own YAML. The corpus manifest lists the separate files without a bulk record archive.",
+      "url": "https://culturebotai.github.io/CofactorMech/records/biotin/index.html"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "note": "The listing and biotin detail use embedded data. Blocking fetch and XHR intercepted no data requests on those pages.",
+      "url": "https://culturebotai.github.io/CofactorMech/"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "Cofactor catalogue | CofactorMech",
+      "chars": 15989,
+      "links": 132,
+      "theme": "rgb(245, 248, 250)",
+      "headings": [
+        "Cofactors, with their context",
+        "Browse categories",
+        "Record catalogue"
+      ],
+      "summary": [
+        "MICROBIAL CHEMISTRY · CURATED SOURCES",
+        "30 records",
+        "16 records",
+        "81 records",
+        "Category counts can overlap when a record has more than one category."
+      ],
+      "review": [
+        "LinkML schema · Corpus manifest · Seed provenance and limitations"
+      ],
+      "notices": [
+        "Curated records: CC-BY-4.0, with upstream attribution. Code and schemas: CC0. Licence and notices.",
+        "Repository revision 1919112e8b8a824d370def41ea549f67349aca0f"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 2,
+        "sample": [
+          [
+            "Seed provenance and limitations",
+            "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/provenance/README.md"
+          ],
+          [
+            "1919112e8b8a824d370def41ea549f67349aca0f",
+            "https://github.com/CultureBotAI/CofactorMech/commit/1919112e8b8a824d370def41ea549f67349aca0f"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 1,
+        "sample": [
+          [
+            "LinkML schema",
+            "schema/cofactormech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 2,
+        "sample": [
+          [
+            "LinkML schema",
+            "schema/cofactormech.yaml"
+          ],
+          [
+            "Seed provenance and limitations",
+            "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/provenance/README.md"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 2,
+        "sample": [
+          [
+            "LinkML schema",
+            "schema/cofactormech.yaml"
+          ],
+          [
+            "Corpus manifest",
+            "site-manifest.json"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 0,
+        "sample": []
+      },
+      "nav": {
+        "count": 1,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [],
+      "fetches": [
+        0
+      ]
+    },
+    "controls": {
+      "fields": [
+        "query",
+        "category",
+        "content-linked-records",
+        "content-publications",
+        "content-gaps",
+        ""
+      ],
+      "buttons": [
+        "Reset filters"
+      ]
+    },
+    "browse": {
+      "title": "Cofactor catalogue | CofactorMech",
+      "chars": 15989,
+      "links": 132,
+      "theme": "rgb(245, 248, 250)",
+      "headings": [
+        "Cofactors, with their context",
+        "Browse categories",
+        "Record catalogue"
+      ],
+      "summary": [
+        "MICROBIAL CHEMISTRY · CURATED SOURCES",
+        "30 records",
+        "16 records",
+        "81 records",
+        "Category counts can overlap when a record has more than one category."
+      ],
+      "review": [
+        "LinkML schema · Corpus manifest · Seed provenance and limitations"
+      ],
+      "notices": [
+        "Curated records: CC-BY-4.0, with upstream attribution. Code and schemas: CC0. Licence and notices.",
+        "Repository revision 1919112e8b8a824d370def41ea549f67349aca0f"
+      ],
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0,
+        "sample": []
+      },
+      "terms": {
+        "count": 0,
+        "sample": []
+      },
+      "related": {
+        "count": 2,
+        "sample": [
+          [
+            "Seed provenance and limitations",
+            "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/provenance/README.md"
+          ],
+          [
+            "1919112e8b8a824d370def41ea549f67349aca0f",
+            "https://github.com/CultureBotAI/CofactorMech/commit/1919112e8b8a824d370def41ea549f67349aca0f"
+          ]
+        ]
+      },
+      "schema": {
+        "count": 1,
+        "sample": [
+          [
+            "LinkML schema",
+            "schema/cofactormech.yaml"
+          ]
+        ]
+      },
+      "source": {
+        "count": 2,
+        "sample": [
+          [
+            "LinkML schema",
+            "schema/cofactormech.yaml"
+          ],
+          [
+            "Seed provenance and limitations",
+            "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/provenance/README.md"
+          ]
+        ]
+      },
+      "exports": {
+        "count": 2,
+        "sample": [
+          [
+            "LinkML schema",
+            "schema/cofactormech.yaml"
+          ],
+          [
+            "Corpus manifest",
+            "site-manifest.json"
+          ]
+        ]
+      },
+      "domain": {
+        "count": 0,
+        "sample": []
+      },
+      "nav": {
+        "count": 1,
+        "sample": [
+          [
+            "All Mech projects",
+            "https://culturebotai.github.io/mechs/"
+          ]
+        ]
+      },
+      "themeControls": [],
+      "fetches": [
+        0
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/CofactorMech/",
+        "counts": [
+          "Showing 122 of 122 records."
+        ],
+        "strips": 122,
+        "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 132,
+        "rows": 122
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/CofactorMech/?q=CofactorMech%3Abiotin",
+        "counts": [
+          "Showing 1 of 122 records."
+        ],
+        "strips": 1,
+        "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 11,
+        "rows": 1
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/CofactorMech/?q=biotin",
+        "counts": [
+          "Showing 1 of 122 records."
+        ],
+        "strips": 1,
+        "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 11,
+        "rows": 1
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/CofactorMech/?q=zzzzzHubZero20261220",
+        "counts": [
+          "Showing 0 of 122 records."
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 10,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/CofactorMech/?q=biotin",
+        "query": "biotin",
+        "counts": [
+          "Showing 1 of 122 records."
+        ],
+        "strips": 1,
+        "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 11,
+        "rows": 1
+      }
+    },
+    "native": {
+      "option": "COENZYME",
+      "url": "https://culturebotai.github.io/CofactorMech/?category=COENZYME",
+      "counts": [
+        "Showing 30 of 122 records."
+      ],
+      "strips": 30,
+      "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+      "links": 40,
+      "rows": 30
+    },
+    "reset": {
+      "url": "https://culturebotai.github.io/CofactorMech/",
+      "counts": [
+        "Showing 122 of 122 records."
+      ],
+      "strips": 122,
+      "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+      "links": 132,
+      "rows": 122
+    },
+    "content": {
+      "field": {
+        "key": "linked-records",
+        "label": "Linked records",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (102)"
+          ],
+          [
+            "missing",
+            "Not recorded (20)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/CofactorMech/?content-linked-records=present",
+        "counts": [
+          "Showing 102 of 122 records."
+        ],
+        "strips": 102,
+        "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 112,
+        "rows": 102
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/CofactorMech/?content-linked-records=missing",
+        "counts": [
+          "Showing 20 of 122 records."
+        ],
+        "strips": 20,
+        "first": "Linked records: Not recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 30,
+        "rows": 20
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/CofactorMech/",
+        "counts": [
+          "Showing 122 of 122 records."
+        ],
+        "strips": 122,
+        "first": "Linked records: Recorded. Identity evidence with publication links: Not recorded. Documented research gaps: Recorded",
+        "links": 132,
+        "rows": 122
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/CofactorMech/records/biotin/index.html": {
+        "title": "biotin | CofactorMech",
+        "chars": 6336,
+        "links": 30,
+        "theme": "rgb(245, 248, 250)",
+        "headings": [
+          "biotin",
+          "Chemical identity evidence",
+          "Causal mechanisms",
+          "Biotin-dependent maturation of an E. coli carrier-protein domain",
+          "Scoped relationships",
+          "Supplied by · CHEBI:15956",
+          "Required by · proteintraitsmech:COFACTOR_REQ_CHEBI_15956",
+          "Conjugate form produced by · MetaCyc:BIOTIN-BIOSYNTHESIS-PWY",
+          "Research gaps",
+          "Curation provenance"
+        ],
+        "summary": [
+          "← Cofactor catalogue",
+          "Download source YAML · View source at this revision",
+          "Arrows point to their targets. Select a node for its definition or a relationship for its recorded details.",
+          "Linked source record: data/ingredients/mapped/Biotin.yaml",
+          "Linked source record: data/traits/function/cofactor_requirement/chebi/biotin-chebi15956.yaml"
+        ],
+        "review": [
+          "Curation provenance",
+          "2026-11-09T01:42:27Z\tCREATE · cofactor-stream-c\tCurate initial source-backed cofactor and scoped cross-corpus links",
+          "2026-12-10T08:53:37Z\tEDIT · codex\tAdd a source-scoped microbial cofactor causal graph"
+        ],
+        "notices": [
+          "Download source YAML · View source at this revision",
+          "Source reference · JSON Pointer /roles_classification · Source licence: CC-BY-4.0",
+          "Overexpressed C-terminal 87-residue biotin carboxyl carrier protein domain (BCCP87); lysate biotinylation with ATP and biotin, and conversion of isolated ",
+          "Source revision: 0529fc6bc065bfa04aba0aed234f6b0cfad6a142",
+          "Source reference · JSON Pointer /identifier · Source licence: CC-BY-4.0"
+        ],
+        "graphs": [
+          {
+            "shapes": 6,
+            "arrows": 3,
+            "labels": 10,
+            "targets": 5,
+            "linked": 5,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 7,
+          "sample": [
+            [
+              "Source reference",
+              "https://www.ebi.ac.uk/chebi/CHEBI:15956"
+            ],
+            [
+              "Source reference",
+              "https://pubmed.ncbi.nlm.nih.gov/7945216/"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 2,
+          "sample": [
+            [
+              "Source reference",
+              "https://www.ebi.ac.uk/chebi/CHEBI:15956"
+            ],
+            [
+              "Source reference",
+              "https://www.ebi.ac.uk/chebi/CHEBI:15956"
+            ]
+          ]
+        },
+        "related": {
+          "count": 11,
+          "sample": [
+            [
+              "View source at this revision",
+              "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/biotin.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/MediaIngredientMech/blob/0529fc6bc065bfa04aba0aed234f6b0cfad6a142/data/ingredients/mapped/Biotin.yaml"
+            ],
+            [
+              "Source reference",
+              "https://github.com/CultureBotAI/MediaIngredientMech/blob/0529fc6bc065bfa04aba0aed234f6b0cfad6a142/data/ingredients/mapped/Biotin.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/proteintraitsmech/blob/8d08b33cfbee1e9d1c2fdb2211b82b49dd0c8b1f/data/traits/function/cofactor_requirement/chebi/biotin-chebi15956.yaml"
+            ],
+            [
+              "Source reference",
+              "https://github.com/CultureBotAI/proteintraitsmech/blob/8d08b33cfbee1e9d1c2fdb2211b82b49dd0c8b1f/data/traits/function/cofactor_requirement/chebi/biotin-chebi15956.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/PathwayMech/blob/9584009d49579267233124f4a1057b9425a007d9/data/pathways/biotin-biosynthesis-i.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "LinkML schema",
+              "../../schema/cofactormech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 12,
+          "sample": [
+            [
+              "Download source YAML",
+              "../../sources/biotin.yaml"
+            ],
+            [
+              "View source at this revision",
+              "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/biotin.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 12,
+          "sample": [
+            [
+              "Download source YAML",
+              "../../sources/biotin.yaml"
+            ],
+            [
+              "View source at this revision",
+              "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/biotin.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/MediaIngredientMech/blob/0529fc6bc065bfa04aba0aed234f6b0cfad6a142/data/ingredients/mapped/Biotin.yaml"
+            ],
+            [
+              "Source reference",
+              "https://github.com/CultureBotAI/MediaIngredientMech/blob/0529fc6bc065bfa04aba0aed234f6b0cfad6a142/data/ingredients/mapped/Biotin.yaml"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 5,
+          "sample": [
+            [
+              "Free biotin suppliedfor ligase-dependentattachment",
+              "#record-graph-1-node-biotin"
+            ],
+            [
+              "ATP- andbiotin-ligase-dependent BCCP87 biotinylation",
+              "#record-graph-1-node-biotinylation"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/CofactorMech/records/5-10-methylenetetrahydrofolate/index.html": {
+        "title": "(6R)-5,10-methylenetetrahydrofolic acid | CofactorMech",
+        "chars": 9199,
+        "links": 34,
+        "theme": "rgb(245, 248, 250)",
+        "headings": [
+          "(6R)-5,10-methylenetetrahydrofolic acid",
+          "Chemical identity evidence",
+          "Causal mechanisms",
+          "Methylene tetrahydrofolate supports dTMP formation by reduced bac",
+          "Scoped relationships",
+          "Required by · proteintraitsmech:COFACTOR_REQ_CHEBI_1989",
+          "Produced by · WikiPathways:WP5019",
+          "Used by · WikiPathways:WP5019",
+          "Conjugate form used by · MetaCyc:PANTO-PWY",
+          "Research gaps",
+          "Curation provenance"
+        ],
+        "summary": [
+          "← Cofactor catalogue",
+          "(6R)-5,10-methylenetetrahydrofolic acid",
+          "(6R)-5,10-methylenetetrahydrofolic acid is represented by the precise ChEBI entity CHEBI:1989. (6R)-5,10-Methylenetetrahydrofolate serves as a one-carbon ",
+          "Download source YAML · View source at this revision",
+          "UniProt bacterial thymidylate synthase catalytic activity (P0A884) — UniProtKB:P0A884 (Escherichia coli K-12 ThyA) catalytic activity RHEA:12104 annotates"
+        ],
+        "review": [
+          "Curation provenance",
+          "2026-12-10T05:35:54Z\tCREATE · antigravity-curator\tCurate microbiology-domain cofactor with verified ChEBI, UniProt and cross-corpus links",
+          "2026-12-10T06:30:10Z\tEDIT · antigravity-curator\tRemove MTHF photolyase conflation and add ThyA and PathwayMech one-carbon links (M3)"
+        ],
+        "notices": [
+          "Download source YAML · View source at this revision",
+          "Source reference · JSON Pointer /roles_classification · Source licence: CC-BY-4.0",
+          "Source reference · JSON Pointer /comments/1 · Source licence: CC-BY-4.0",
+          "Source reference · JSON Pointer /features/3 · Source licence: CC-BY-4.0",
+          "Source reference · JSON Pointer /ontology_relations · Source licence: CC-BY-4.0"
+        ],
+        "graphs": [
+          {
+            "shapes": 4,
+            "arrows": 2,
+            "labels": 10,
+            "targets": 3,
+            "linked": 3,
+            "id": ""
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 10,
+          "sample": [
+            [
+              "Source reference",
+              "https://www.ebi.ac.uk/chebi/CHEBI:1989"
+            ],
+            [
+              "Source reference",
+              "https://rest.uniprot.org/uniprotkb/P0A884.json"
+            ]
+          ]
+        },
+        "terms": {
+          "count": 3,
+          "sample": [
+            [
+              "Source reference",
+              "https://www.ebi.ac.uk/chebi/CHEBI:1989"
+            ],
+            [
+              "Source reference",
+              "https://www.ebi.ac.uk/chebi/CHEBI:1989"
+            ]
+          ]
+        },
+        "related": {
+          "count": 15,
+          "sample": [
+            [
+              "View source at this revision",
+              "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/5-10-methylenetetrahydrofolate.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/proteintraitsmech/blob/8d08b33cfbee1e9d1c2fdb2211b82b49dd0c8b1f/data/traits/function/cofactor_requirement/chebi/6r-5-10-methylenetetrahydrofolic-acid-chebi1989.yaml"
+            ],
+            [
+              "Source reference",
+              "https://github.com/CultureBotAI/proteintraitsmech/blob/8d08b33cfbee1e9d1c2fdb2211b82b49dd0c8b1f/data/traits/function/cofactor_requirement/chebi/6r-5-10-methylenetetrahydrofolic-acid-chebi1989.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/PathwayMech/blob/9584009d49579267233124f4a1057b9425a007d9/data/pathways/acetogenesis.yaml"
+            ],
+            [
+              "Source reference",
+              "https://github.com/CultureBotAI/PathwayMech/blob/9584009d49579267233124f4a1057b9425a007d9/data/pathways/acetogenesis.yaml"
+            ],
+            [
+              "Linked source record",
+              "https://github.com/CultureBotAI/PathwayMech/blob/9584009d49579267233124f4a1057b9425a007d9/data/pathways/acetogenesis.yaml"
+            ]
+          ]
+        },
+        "schema": {
+          "count": 1,
+          "sample": [
+            [
+              "LinkML schema",
+              "../../schema/cofactormech.yaml"
+            ]
+          ]
+        },
+        "source": {
+          "count": 16,
+          "sample": [
+            [
+              "Download source YAML",
+              "../../sources/5-10-methylenetetrahydrofolate.yaml"
+            ],
+            [
+              "View source at this revision",
+              "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/5-10-methylenetetrahydrofolate.yaml"
+            ]
+          ]
+        },
+        "exports": {
+          "count": 18,
+          "sample": [
+            [
+              "Download source YAML",
+              "../../sources/5-10-methylenetetrahydrofolate.yaml"
+            ],
+            [
+              "View source at this revision",
+              "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/5-10-methylenetetrahydrofolate.yaml"
+            ],
+            [
+              "Source reference",
+              "https://rest.uniprot.org/uniprotkb/P0A884.json"
+            ],
+            [
+              "Source reference",
+              "https://rest.uniprot.org/uniprotkb/P0A884.json"
+            ]
+          ]
+        },
+        "domain": {
+          "count": 4,
+          "sample": [
+            [
+              "(6R)-5,10-methylenetetrahydrofolic acidreference form",
+              "#record-graph-1-node-methylene-thf"
+            ],
+            [
+              "dUMP-to-dTMPconversion in theoxidativehalf-reaction ofreduced T. mar",
+              "#record-graph-1-node-dtmp-formation"
+            ]
+          ]
+        },
+        "nav": {
+          "count": 1,
+          "sample": [
+            [
+              "All Mech projects",
+              "https://culturebotai.github.io/mechs/"
+            ]
+          ]
+        },
+        "themeControls": [],
+        "fetches": [
+          0
+        ]
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/CofactorMech/tree.html#group=Cofactors&category=Prosthetic+group",
+      "id": "CofactorMech:bacteriochlorophyll-b",
+      "detail": "https://culturebotai.github.io/CofactorMech/tree.html#group=Cofactors&category=Prosthetic+group&record=CofactorMech%3Abacteriochlorophyll-b",
+      "target": "https://culturebotai.github.io/CofactorMech/records/bacteriochlorophyll-b/index.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/CofactorMech/",
+        390,
+        390,
+        15989
+      ],
+      [
+        "https://culturebotai.github.io/CofactorMech/records/biotin/index.html",
+        390,
+        390,
+        6336
+      ],
+      [
+        "https://culturebotai.github.io/CofactorMech/tree.html",
+        390,
+        390,
+        887
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/CofactorMech/",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/CofactorMech/records/biotin/index.html",
+        0
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "filtered": {
+        "url": "https://culturebotai.github.io/CofactorMech/?category=COENZYME&q=a",
+        "category": "COENZYME",
+        "query": "a"
+      },
+      "restored": {
+        "url": "https://culturebotai.github.io/CofactorMech/?category=COENZYME&q=a",
+        "category": "COENZYME",
+        "query": "a"
+      },
+      "sha": "1919112e8b8a824d370def41ea549f67349aca0f",
+      "before": {
+        "id": 8587825319,
+        "sha": "1919112e8b8a824d370def41ea549f67349aca0f",
+        "created": "2026-12-16T02:41:11Z",
+        "success": "2026-12-16T02:41:23Z",
+        "served": "Wed, 16 Dec 2026 02:41:17 GMT",
+        "request": "A7C8:2E46E5:27D5E2:2DAF89:6B2799D7"
+      },
+      "after": {
+        "id": 8587825319,
+        "sha": "1919112e8b8a824d370def41ea549f67349aca0f",
+        "created": "2026-12-16T02:41:11Z",
+        "success": "2026-12-16T02:41:23Z",
+        "served": "Wed, 16 Dec 2026 02:41:17 GMT",
+        "request": "A7C8:2E46E5:27D5E2:2DAF89:6B2799D7"
+      },
+      "started_at": "2026-12-20T09:03:17.082Z",
+      "finished_at": "2026-12-20T09:03:24.848Z"
+    }
+  }
+}
