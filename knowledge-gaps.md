@@ -182,7 +182,7 @@ permalink: /knowledge-gaps/
   </div>
   <p id="gap-load-status" role="status" aria-live="polite">Loading the search index…</p>
   <button id="gap-retry" type="button" hidden>Retry loading</button>
-  <p class="gap-note">Each source below has its own observation date. For example, the November 14 HabitatMech snapshot covers 3,209 records. See the <a href="/mechs/">X-Mech directory</a> for current catalogue sizes.</p>
+  <p class="gap-note">The coverage summary shows how many records we inspected and when we checked each source. See the <a href="/mechs/">X-Mech directory</a> for current catalogue sizes.</p>
   <details class="gap-static"><summary id="gap-static-title" class="gap-section-target">Static coverage summary and source links</summary>{% include gaps-summary.html %}</details>
   <noscript><p>Interactive search needs JavaScript. Open the static coverage summary above to browse sources and inspect coverage.</p></noscript>
 </div>

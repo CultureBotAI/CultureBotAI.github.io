@@ -2,6 +2,7 @@
 Print a Markdown report or write the dated review counts.md with --write.
 """
 import argparse
+from datetime import datetime
 import json
 from pathlib import Path
 import subprocess
@@ -125,10 +126,16 @@ def comparison(a, b):
         out[-2:] = ["Shared identifier totals stayed the same for every pair."]
     out.extend(edge_changes())
     count = sum(len(row["records"]) for row in b["terms"]["mechs"])
+    highlights = b["terms"]["latest_across_suite"]
+    newest = [dict(row["records"][0], mech=row["mech"]) for row in b["terms"]["mechs"]]
+    newest.sort(key=lambda r: (datetime.fromisoformat(r["added_at"]), r["mech"], r["id"]),
+                reverse=True)
+    if highlights != newest[:5]:
+        raise ValueError("The five highlights must draw one latest addition per catalogue")
     out.extend(["", "## Recent additions", "",
                 f'The page lists {count} recent entries across the catalogues. '
-                'The five latest across the suite appear first.', ""])
-    for item in b["terms"]["latest_across_suite"]:
+                'The highlights show one entry from each of the five catalogues with the most recent additions.', ""])
+    for item in highlights:
         out.append(f'- {item["added_date"]} · {item["mech"]} · [{item["label"]}]({item["url"]})')
     return "\n".join(out) + "\n"
 

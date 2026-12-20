@@ -87,7 +87,7 @@ Shared identifiers or examples changed in 23 overlap files. Another 28 files cha
 
 ## Recent additions
 
-The page lists 80 recent entries across the catalogues. The five latest across the suite appear first.
+The page lists 80 recent entries across the catalogues. The highlights show one entry from each of the five catalogues with the most recent additions.
 
 - 2026-12-12 · AssayMech · [15N isotope-pairing Exetainer GC/IRMS anaerobic ammonium oxidation (anammox) assay](https://github.com/CultureBotAI/AssayMech/blob/e0feaa4845d1a0b5735992054098ebb3230ff80f/data/assays/anammox-15n-isotope-pairing-gc-irms-assay.yaml)
 - 2026-12-11 · HabitatMech · [agricultural loam soil](https://culturebotai.github.io/HabitatMech/pages/habitats/agricultural-loam-soil-habitatmech-gold-842c30e44d.html)
