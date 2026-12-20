@@ -110,15 +110,17 @@ local copy may be shallow, so clone it from GitHub at its pin (#130):
 ```bash
 claw=$(gh api repos/CultureBotAI/culturebotai-claw/commits/main --jq .sha)
 git init -q "$SNAP/claw"
-git -C "$SNAP/claw" fetch -q --depth 1 https://github.com/CultureBotAI/culturebotai-claw.git "$claw"
+git -C "$SNAP/claw" remote add origin https://github.com/CultureBotAI/culturebotai-claw.git
+git -C "$SNAP/claw" fetch -q --depth 1 origin "$claw"
 git -C "$SNAP/claw" -c advice.detachedHead=false checkout -q FETCH_HEAD
 python3 scripts/fleet/refresh_manifest.py --claw-root "$SNAP/claw" --check   # say what changed
 python3 scripts/fleet/refresh_manifest.py --claw-root "$SNAP/claw"
 ```
 
-Then, for each Mech in the refreshed `_fleet/data/manifest.json`:
-`git -C "$SRC/<Mech>" fetch -q origin`, take `origin/main`, and cross-check it
-against `gh api repos/CultureBotAI/<repo>/commits/main --jq .sha`. The
+For each corpus Mech in the refreshed `_fleet/data/manifest.json`, take the
+revision from `gh api repos/CultureBotAI/<repo>/commits/main --jq .sha`. If
+the local object store lacks the commit, fetch it from the project repository
+into the isolated clone before checkout in step 2. The
 repository name is not always the Mech name (`proteintraitsmech`). Write the
 pins and CLAW's to `$SNAP/revisions.json` with the pin time, in the layout
 `build_site_audit.py` reads in step 7 (#269):
@@ -179,6 +181,7 @@ MECHS_ROOT=$SNAP/mechs python3 scripts/fleet/build_subsets.py   # ~14 min
 MECHS_ROOT=$SNAP/mechs python3 scripts/fleet/build_cells.py     # all census cell lists
 python3 scripts/fleet/build_data.py
 MECHS_ROOT=$SNAP/mechs python3 scripts/fleet/mech_stats.py      # needs gh
+MECHS_ROOT=$SNAP/mechs python3 scripts/fleet/recent_terms.py    # needs full Git history
 ```
 
 After each, check the side effects, not the exit code: the file changed, it
@@ -468,7 +471,7 @@ about it; the reverse, pruning or deleting `$SRC` while a clone exists, is what
 would break a clone. A second refresh builds a fresh snapshot at its own pins
 (#174). A later PR that must rerun at these same pins builds one too, from the
 pins committed in `_fleet/data/site_audit.json`: create `$SNAP` as above, clone
-CLAW with step 1's three `git` commands but at the audit's `culturebotai-claw`
+CLAW with step 1's `git` commands but at the audit's `culturebotai-claw`
 sha rather than `main`, and run `refresh_manifest.py` only with `--check`, so the
 committed manifest stays at its pin. Write `$SNAP/revisions.json` from the
 audit, in the shape step 1 writes and step 7 reads:
