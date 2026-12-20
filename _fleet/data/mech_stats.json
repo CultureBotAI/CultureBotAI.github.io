@@ -1,15 +1,15 @@
 {
- "as_of": "2026-12-11",
- "merged_prs_total": 8507,
+ "as_of": "2026-12-20",
+ "merged_prs_total": 8620,
  "mechs": [
   {
    "mech": "HabitatMech",
    "repo": "HabitatMech",
-   "records": 3209,
-   "reviewed": 1301,
+   "records": 3220,
+   "reviewed": 1418,
    "status_field": "mapping_status",
-   "merged_prs": 1133,
-   "source_revision": "39384059ac5cb99733be91b58f54c837d5dc6c85"
+   "merged_prs": 1137,
+   "source_revision": "9fcb3683a8218d62d9463a99a01093183e532109"
   },
   {
    "mech": "CommunityMech",
@@ -17,8 +17,8 @@
    "records": 549,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 795,
-   "source_revision": "a8b26a5196e7652b88009087750fd0b594fdbaca"
+   "merged_prs": 798,
+   "source_revision": "a39992e59abe74ddc4a594ec3e62598234bb1c9a"
   },
   {
    "mech": "TraitMech",
@@ -26,8 +26,8 @@
    "records": 1162,
    "reviewed": 427,
    "status_field": "mapping_status",
-   "merged_prs": 1130,
-   "source_revision": "7e2fc591a322e19a40533d136323c3d3f1cb97e3"
+   "merged_prs": 1136,
+   "source_revision": "12ea142ccfd3416eb9ba1879be22905230ca830d"
   },
   {
    "mech": "PathwayMech",
@@ -35,8 +35,8 @@
    "records": 330,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 362,
-   "source_revision": "93e0c3e1c4833e39862c9957e8353dcdb845ef5a"
+   "merged_prs": 369,
+   "source_revision": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6"
   },
   {
    "mech": "CellStructureMech",
@@ -44,8 +44,8 @@
    "records": 1022,
    "reviewed": 0,
    "status_field": "mapping_status",
-   "merged_prs": 1149,
-   "source_revision": "e3dfd6825d4f452a5381eb843f3371bad1db6819"
+   "merged_prs": 1151,
+   "source_revision": "570b7a29f6296b6eda9fdb8e1fecac864c479858"
   },
   {
    "mech": "ProteinTraitsMech",
@@ -53,8 +53,8 @@
    "records": 429421,
    "reviewed": 39591,
    "status_field": "mapping_status",
-   "merged_prs": 519,
-   "source_revision": "b9b0b3836dde9fa7731f1f21c1c04421041f1697"
+   "merged_prs": 561,
+   "source_revision": "d3cbb624da941fd774ee191ca3f65a02e89f22b4"
   },
   {
    "mech": "DUFMech",
@@ -62,8 +62,8 @@
    "records": 8296,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 105,
-   "source_revision": "8b52214b7e3f0be0765088c8b58538ba43fce49c"
+   "merged_prs": 109,
+   "source_revision": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf"
   },
   {
    "mech": "NaturalProductMech",
@@ -71,8 +71,8 @@
    "records": 3136,
    "reviewed": 20,
    "status_field": "curation_status",
-   "merged_prs": 632,
-   "source_revision": "fb633bbe28a4a74e2916a8fb9cf572b98505312b"
+   "merged_prs": 637,
+   "source_revision": "2f567597fccbac73df9af045181745343e925cb3"
   },
   {
    "mech": "AntibioticMech",
@@ -80,8 +80,8 @@
    "records": 3125,
    "reviewed": 174,
    "status_field": "curation_status",
-   "merged_prs": 742,
-   "source_revision": "7e3b84e227dc09a7cd2125e8bce63663df3aa4b9"
+   "merged_prs": 744,
+   "source_revision": "f8aa4402a6e7059e42249bbfc5528074ab817d7b"
   },
   {
    "mech": "CMMMech",
@@ -89,8 +89,8 @@
    "records": 713,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 220,
-   "source_revision": "b4266e6202ce391f5e96ba7e11662ae3e53469c1"
+   "merged_prs": 223,
+   "source_revision": "7f6bff1be7291381b3a5c770df2f3de029c061ac"
   },
   {
    "mech": "MediaIngredientMech",
@@ -98,8 +98,8 @@
    "records": 2956,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 568,
-   "source_revision": "865c13d8e6be03144d555babcc4e916ba98eef68"
+   "merged_prs": 570,
+   "source_revision": "468999a218feda6871451e71d41268bdc6262819"
   },
   {
    "mech": "CultureMech",
@@ -107,8 +107,8 @@
    "records": 6325,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 299,
-   "source_revision": "13c710defa9eddf17dab531f40b915e449f68663"
+   "merged_prs": 301,
+   "source_revision": "3d84470ad97751a3003a76ec968cbaa0ed969646"
   },
   {
    "mech": "TaxonMech",
@@ -116,8 +116,8 @@
    "records": 626048,
    "reviewed": 0,
    "status_field": "mapping_status",
-   "merged_prs": 116,
-   "source_revision": "112cd752949da0fbb18cdfdeb1663b5dc5514c8f"
+   "merged_prs": 119,
+   "source_revision": "583754945aa97b9251ba089c906c147d5fc164a5"
   },
   {
    "mech": "AIMech",
@@ -125,8 +125,8 @@
    "records": 1932,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 326,
-   "source_revision": "7ea64992ae0eda4813e7855f4bf26510f4b0dc30"
+   "merged_prs": 328,
+   "source_revision": "c9d7a4c00c9fe7fd52119605312109e12686e701"
   },
   {
    "mech": "CofactorMech",
@@ -134,27 +134,27 @@
    "records": 122,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 6,
-   "source_revision": "1dda7641a8b00bed85e67435c209917c3895a172"
+   "merged_prs": 10,
+   "source_revision": "1919112e8b8a824d370def41ea549f67349aca0f"
   },
   {
    "mech": "AssayMech",
    "repo": "AssayMech",
-   "records": 10,
+   "records": 12,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 7,
-   "source_revision": "e4894a6be09f702de690858cd67af2602a45c418"
+   "merged_prs": 11,
+   "source_revision": "e0feaa4845d1a0b5735992054098ebb3230ff80f"
   }
  ],
  "additional_repositories": [
   {
    "repo": "culturebotai-claw",
-   "merged_prs": 308
+   "merged_prs": 315
   },
   {
    "repo": "CultureBotAI.github.io",
-   "merged_prs": 90
+   "merged_prs": 101
   }
  ]
 }
