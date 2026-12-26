@@ -115,6 +115,8 @@ class PagesActivityTests(unittest.TestCase):
                                "rows": {"ExampleMech": row}, "total": result})
         self.assertIn("0/1 verified (fleet size 17)", output.getvalue())
         self.assertIn("ExampleMech (deployment)", output.getvalue())
+        self.assertNotIn("MacBook", output.getvalue())
+        self.assertIn("| Hub refresh | 1 | 0 | 0 | 1 |", output.getvalue())
 
     @patch.object(activity, "deployment", return_value={"sha": HEAD, "since": START})
     def test_same_sha_and_later_native_window(self, deployment):

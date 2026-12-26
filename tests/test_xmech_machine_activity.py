@@ -1,6 +1,7 @@
 """Exercise per-Mac counts and failure handling for the Pages activity skill."""
 import contextlib
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -24,6 +25,54 @@ REMOTE = {"ssh": ["primary", "backup"], "host_key": "trusted.example"}
 
 
 class MachineTests(unittest.TestCase):
+    def test_offline_tables_include_all_members_machines_and_distinct_counts(self):
+        view = {"opened": 0, "merged": 0, "both": 0, "to_default": 0, "commits": 0}
+        rows = {name: {"repo": "CultureBotAI/" + name, "errors": {}, "hub": dict(view),
+                       "native": dict(view)} for name in (NAME, "IdleMech")}
+        report = {"since": START, "end": END, "refresh": A, "rows": rows, "fleet_size": 2,
+                  "total": activity.totals(list(rows.values())), "machines": {}}
+
+        def machine(revisions):
+            values = {name: {"commits": ids, "outside_main": ids, "since_site": [],
+                             "opened_prs": [], "unmatched": ids}
+                      for name, ids in [(NAME, revisions), ("IdleMech", [])]}
+            return {"status": "verified", "rows": values, "observed": machines.summarize(values)}
+
+        report["machines"] = {"First": machine([A, B]), "Second": machine([A, C]),
+                              "Third": machine([A]), "Offline": {"status": "unavailable"}}
+        report["machine_union"] = machine([A, B, C])
+        output = io.StringIO()
+        with patch.object(sys, "argv", ["activity", "--from-json", "input.json"]), \
+                patch.object(Path, "read_text", return_value=json.dumps(report)), \
+                patch.object(activity, "release") as release, patch.object(machines, "settings") as settings, \
+                contextlib.redirect_stdout(output):
+            self.assertEqual(activity.main(), 0)
+        release.assert_not_called()
+        settings.assert_not_called()
+        text = output.getvalue()
+        headings = [line for line in text.splitlines() if line.startswith("## ")]
+        self.assertEqual(headings, ["## Overall", "## By Mech since the hub refresh",
+                                    "## By MacBook since the hub refresh", "## Individual Pages deployments"])
+        self.assertIn("| Hub refresh | 0 | 0 | 0 | 0 | 3 |", text)
+        self.assertIn("| First | Second | Third | Offline | Distinct local | Outside default |", text)
+        self.assertIn("ExampleMech) | 0 | 0 | 0 | 0 | 2 | 2 | 1 | ? | 3 | 3 |", text)
+        self.assertIn("IdleMech) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ? | 0 | 0 |", text)
+        self.assertIn("| Distinct observed | 2/2 | 1 | 3 | 2 |", text)
+        self.assertIn("multiple MacBooks · 1", text)
+        self.assertIn("Offline (unavailable) | ?", text)
+
+    def test_missing_machine_history_is_unknown_even_in_total(self):
+        report = {"since": START, "end": END, "refresh": A, "fleet_size": 1,
+                  "rows": {NAME: {"repo": REPO, "errors": {}}},
+                  "machines": {"Offline": {"status": "unavailable"}},
+                  "machine_union": {"rows": {}, "observed": machines.summarize({})}}
+        report["total"] = activity.totals(list(report["rows"].values()))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            activity.markdown(report)
+        self.assertIn("| Distinct observed | 0/1 | ? | ? |", output.getvalue())
+        self.assertIn("| **Total** | ? | ? | ? | ? | ? | ? | ? |", output.getvalue())
+
     def test_duplicates_cross_hosts_and_offline_do_not_change_github(self):
         report = {"since": START, "end": END, "rows": {NAME: ROW}, "total": {"members": 1}}
         meta = {"clones": 1, "shallow": 0, "warnings": []}

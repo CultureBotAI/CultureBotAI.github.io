@@ -1,6 +1,6 @@
 ---
 name: check-xmech-activity
-description: Count new PRs, merges and commits across the public X-Mech fleet since the hub refresh and each member's GitHub Pages deployment. Include local branch and worktree activity on configured Macs, including the M5 and Intel when available. Use for activity totals, per-repository breakdowns, or how many commits each site trails its default branch.
+description: Count new PRs, merges and commits across the public X-Mech fleet since the hub refresh and each member's GitHub Pages deployment. Show overall totals, a Mech-by-MacBook table, then a MacBook breakdown with local branches and worktrees. Include the M5 and Intel when available. Use for activity reports or how many commits each site trails its default branch.
 ---
 
 # Check X-Mech activity
@@ -23,7 +23,10 @@ infrastructure. Report the catalogue subtotal separately when useful.
    python3.12 -B "$activity" --json --only ProteinTraitsMech
    ```
 
-2. Run `python3.12 -B "$activity" --json`. Omit `--json` for a Markdown table.
+2. Run `python3.12 -B "$activity"` for Markdown tables. To keep the evidence,
+   save `--json` output privately, then run
+   `python3.12 -B "$activity" --from-json REPORT.json` on that same snapshot.
+   This renders the tables offline without contacting GitHub or the Macs again.
    The start is the first successful build carrying the last published change
    to `mechs.md` or the audit pins, even if that change's own build failed.
    Later unrelated hub builds leave that start time intact. If the published
@@ -31,8 +34,9 @@ infrastructure. Report the catalogue subtotal separately when useful.
    fields marked unverified and cite any failed checks. GitHub failures exit 1
    and leave affected totals null. Optional Mac failures are reported separately.
 
-3. Lead with the UTC interval, verified count, fleet size and totals. Link the published
-   hub commit and give per-member counts. Each interval excludes its start and
+3. Use the table order below in the answer as well as in the saved report. Lead
+   with the UTC interval, verified count and fleet size. Link the published
+   hub commit. Each interval excludes its start and
    includes the cutoff. Opened and merged PRs overlap by `both`. Merges include
    earlier PRs and other base branches. `to_default` counts merges into the
    default branch. Never add these categories together.
@@ -46,6 +50,23 @@ infrastructure. Report the catalogue subtotal separately when useful.
 
 A commit gap alone cannot establish a visible change. For a content audit use
 `check-xmech-updates`. Do not dispatch a workflow or edit the site during this check.
+
+## Report tables
+
+1. **Overall.** Give the totals since the hub refresh and separately since
+   each site's own deployment. Include PRs opened and merged, merges to the
+   default branch, default-branch commits and distinct local commits.
+2. **By Mech.** Show every selected public member, including zero-activity
+   members, with GitHub counts and one local commit column per configured
+   MacBook. Include distinct commits across Macs, those outside the default
+   branch and a total row. Preserve unavailable columns.
+3. **By MacBook.** Include each configured machine, its coverage, active Mechs,
+   local commits, commits seen only there, commits outside the default branch,
+   new PR head matches and a distinct total. Give the number of commits shared
+   between machines. Use unknown for unread histories and zero for measured
+   inactivity. Call out partial coverage. Skip this table in GitHub-only mode.
+4. **Individual deployments.** Keep the per-site dates, PR counts and commit
+   gaps in the report. Link that report when summarizing the first three tables.
 
 ## Activity on the Macs
 

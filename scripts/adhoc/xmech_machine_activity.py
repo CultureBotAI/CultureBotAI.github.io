@@ -3,6 +3,7 @@ published roster, locally or via stdin on a configured Mac. Return commit
 metadata only. No fetch, status refresh, private paths or commit messages.
 """
 
+from collections import Counter
 import datetime as dt
 import json
 import os
@@ -232,21 +233,34 @@ def check(report, targets):
     report["machine_union"] = {"observed": summarize(merged), "rows": merged}
 
 
+def observed_commits(item):
+    return {(name, sha) for name, row in item.get("rows", {}).items() for sha in row.get("commits", [])}
+
+
 def markdown(report):
-    print("\n## Local branch and worktree history\n")
-    print("| Machine | Repos read | Commits | Outside main | New PR heads | Unmatched | Since own site |")
-    print("|---|---:|---:|---:|---:|---:|---:|")
+    copies = Counter(pair for host in report["machines"].values() for pair in observed_commits(host))
+    print("\n## By MacBook since the hub refresh\n")
+    print("| MacBook | Mechs read | Active Mechs | Commits | On one Mac | Outside default | New PR heads | Unmatched | Since own site |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
     for label, item in [*report["machines"].items(), ("Distinct observed", report["machine_union"])]:
         if "observed" not in item:
-            print(f"| {label} (unavailable) | ? | ? | ? | ? | ? | ? |")
+            print(f"| {label} (unavailable) | ? | ? | ? | ? | ? | ? | ? | ? |")
             continue
         values = item["observed"]
-        cells = [str(values[k]) if values[k] is not None else "?" for k in
-                 ("commits", "outside_main", "opened_prs", "unmatched", "since_site")]
+        active = sum(bool(row.get("commits")) for row in item["rows"].values()) if values["read"] else None
+        exclusive = sum(copies[pair] == 1 for pair in observed_commits(item)) if values["read"] else None
+        counts = [active, values["commits"], exclusive, values["outside_main"], values["opened_prs"],
+                  values["unmatched"], values["since_site"]]
+        cells = [str(value) if value is not None else "?" for value in counts]
         suffix = " (partial)" if item.get("status") == "partial" else ""
         print(f"| {label}{suffix} | {values['read']}/{len(report['rows'])} | " + " | ".join(cells) + " |")
-    print("\nCounts cover readable clones only. Do not add these counts to GitHub totals.")
-    print("Unmatched commits may still be pushed. PR head matches establish presence only.")
+    if report["machine_union"]["observed"]["read"]:
+        shared = sum(n > 1 for n in copies.values())
+        print(f"\nDistinct commits seen on multiple MacBooks · {shared}. "
+              "The one-Mac count covers only the histories read in this run.")
+    print("\nActive Mechs have at least one local commit in the window. New PR heads match recent local "
+          "commits and do not establish authorship. Unmatched commits are outside the default branch "
+          "with no observed link to a recent PR head. They may still be pushed.")
     for name, row in report["rows"].items():
         if "machine_warning" in row:
             print(f"\n- {name} — {row['machine_warning']}")

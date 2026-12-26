@@ -226,30 +226,76 @@ def totals(rows):
     return result
 
 
+def table_row(*cells):
+    print("| " + " | ".join("?" if c is None else str(c) for c in cells) + " |")
+
+
+def header(*cells):
+    table_row(*cells)
+    table_row("---", *(["---:"] * (len(cells) - 1)))
+
+
+def activity_cells(row, view):
+    return [row.get(view, {}).get(k) for k in ("opened", "merged", "to_default", "commits")]
+
+
+def local_count(item, name, field):
+    values = item.get("rows", {}).get(name, {}).get(field)
+    return len(values) if values is not None else None
+
+
 def markdown(report):
-    print(f"X-Mech activity after {report['since']} through {report['end']} (UTC)")
-    print(f"\n[Published refresh](https://github.com/{SITE_REPO}/commit/{report['refresh']})\n")
-    print("| Member | Opened | Merged | To default | Commits | Own Pages (UTC) | Opened | Merged | To default | Ahead |")
-    print("|---|---:|---:|---:|---:|---|---:|---:|---:|---:|")
-
-    def cells(row, view):
-        values = (row.get(view, {}).get(k) for k in ("opened", "merged", "to_default", "commits"))
-        return " | ".join("?" if n is None else str(n) for n in values)
-
-    for name, row in report["rows"].items():
-        when = row.get("deployment", {}).get("since", "?")
-        print(f"| [{name}](https://github.com/{row['repo']}) | {cells(row, 'hub')} | {when} | {cells(row, 'native')} |")
     total = report["total"]
-    label = f"{total['verified']}/{total['members']} verified (fleet size {report['fleet_size']})"
-    print(f"| {label} | {cells(total, 'hub')} | — | {cells(total, 'native')} |")
-    print("\nLeft columns use the hub release and default-branch committer dates, including merges.")
-    print("Right columns use each site's publication time for PRs and deployed SHA for commits.")
-    print("Opened and merged can overlap. A question mark means unverified.")
+    hosts = report.get("machines", {})
+    union = report.get("machine_union", {})
+    observed = union.get("observed", {})
+    print("# X-Mech activity\n")
+    print(f"After the [hub refresh](https://github.com/{SITE_REPO}/commit/{report['refresh']}) "
+          f"at {report['since']} through {report['end']} (UTC).")
+    print(f"\nGitHub and Pages checks · {total['verified']}/{total['members']} verified "
+          f"(fleet size {report['fleet_size']})")
+    if hosts:
+        reachable = sum("observed" in host for host in hosts.values())
+        print(f"\nMacBooks reached · {reachable}/{len(hosts)}. "
+              f"Readable local histories · {observed['read']}/{len(report['rows'])} Mechs.")
+
+    print("\n## Overall\n")
+    fields = ["PRs opened", "PRs merged", "To default", "Default commits"]
+    header("Since", *fields, *(["Distinct local commits"] if hosts else []))
+    for label, view, key in (("Hub refresh", "hub", "commits"), ("Each site's deployment", "native", "since_site")):
+        table_row(label, *activity_cells(total, view), *([observed[key]] if hosts else []))
+    print("\nOpened and merged PRs can overlap. A question mark means unavailable or unverified.")
+    print("Hub counts use default-branch committer dates, including merges. For each site, the default "
+          "column counts commits ahead of its deployed SHA. Site windows start at different times.")
+
+    print("\n## By Mech since the hub refresh\n")
+    local_fields = [*hosts, "Distinct local", "Outside default"] if hosts else []
+    header("Mech", *fields, *local_fields)
+    for name, row in report["rows"].items():
+        local = [local_count(host, name, "commits") for host in hosts.values()]
+        if hosts:
+            local.extend(local_count(union, name, key) for key in ("commits", "outside_main"))
+        table_row(f"[{name}](https://github.com/{row['repo']})", *activity_cells(row, "hub"), *local)
+    local = [host.get("observed", {}).get("commits") for host in hosts.values()]
+    if hosts:
+        local.extend([observed["commits"], observed["outside_main"]])
+    table_row("**Total**", *activity_cells(total, "hub"), *local)
+    if hosts:
+        print("\nMacBook columns count local commits. Distinct counts use each repository and SHA once "
+              "across readable histories. Local and default-branch commits can overlap.")
+        machines.markdown(report)
+
+    print("\n## Individual Pages deployments\n")
+    header("Mech", "Published (UTC)", *fields[:-1], "Ahead", *(["Distinct local"] if hosts else []))
+    for name, row in report["rows"].items():
+        when = row.get("deployment", {}).get("since")
+        local = [local_count(union, name, "since_site")] if hosts else []
+        table_row(f"[{name}]({row['site']})" if row.get("site") else name, when,
+                  *activity_cells(row, "native"), *local)
+    table_row("**Total**", "—", *activity_cells(total, "native"), *([observed["since_site"]] if hosts else []))
     for name, row in report["rows"].items():
         for key, reason in row["errors"].items():
             print(f"\n- {name} ({key}) {reason}")
-    if "machines" in report:
-        machines.markdown(report)
 
 
 def main():
@@ -258,7 +304,14 @@ def main():
     parser.add_argument("--plan", action="store_true", help="List the local HEAD scope offline")
     parser.add_argument("--json", action="store_true", help="Include PR numbers and commit IDs")
     parser.add_argument("--github-only", action="store_true", help="Skip all configured machine checks")
+    parser.add_argument("--from-json", type=Path, help="Render a saved activity report offline")
     args = parser.parse_args()
+    if args.from_json:
+        if args.plan or args.only or args.json or args.github_only:
+            parser.error("--from-json renders the saved selection and must be used alone")
+        report = json.loads(args.from_json.read_text())
+        markdown(report)
+        return 1 if any(row["errors"] for row in report["rows"].values()) else 0
     targets = {} if args.github_only else machines.settings()
     report = {} if args.plan else release()
     roster = members(report.get("live", "HEAD"))
