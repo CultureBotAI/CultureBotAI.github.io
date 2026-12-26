@@ -52,7 +52,8 @@ merge only with the maintainer's go-ahead. Changes merged to `main` deploy.
   checks and a Jekyll build, and nightly the checks against CLAW's live manifest and the Mech sites
 - `.claude/skills/` - `update-xmech-page` (the refresh procedure), `check-xmech-updates` (a
   read-only check of whether GitHub Pages serves `main` and what a refresh would change, using
-  `scripts/fleet/check_updates.py`) and `review-open-issues` (backlog triage)
+  `scripts/fleet/check_updates.py`), `check-xmech-activity` (PR and commit counts since the
+  hub refresh and individual Pages deployments) and `review-open-issues` (backlog triage)
 - The organization profile lives in `CultureBotAI/.github` at `profile/README.md` (#213).
 
 ## Architecture notes

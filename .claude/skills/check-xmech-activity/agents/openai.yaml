@@ -1,0 +1,4 @@
+interface:
+  display_name: "X-Mech Pages Activity"
+  short_description: "Count X-Mech PRs and commits since Pages updates"
+  default_prompt: "Use $check-xmech-activity to count new PRs and commits since the X-Mech Pages updates."

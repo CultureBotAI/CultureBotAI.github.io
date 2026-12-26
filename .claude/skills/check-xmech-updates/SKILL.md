@@ -11,6 +11,8 @@ so "out of date" always means "the Mechs have moved since those pins"; the
 question is whether the moves touch anything the page states.
 
 `update-xmech-page` is what acts on the answer. This skill only reports.
+For PR and commit counts since the hub refresh and each site's own deployment,
+use [check-xmech-activity](../check-xmech-activity/SKILL.md).
 
 ## Ground rules
 
