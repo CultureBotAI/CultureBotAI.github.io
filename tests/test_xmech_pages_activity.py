@@ -1,4 +1,6 @@
 """Check activity windows, scope and partial results without GitHub access."""
+import contextlib
+import io
 from pathlib import Path
 import sys
 import unittest
@@ -27,7 +29,7 @@ def commit(revision, when):
 
 
 class PagesActivityTests(unittest.TestCase):
-    @patch.object(activity, "git", side_effect=["false", BASE])
+    @patch.object(activity, "git", side_effect=["false", BASE, BASE])
     def test_unrelated_publish_and_rebuild_do_not_restart_window(self, git):
         api = Mock(return_value=[
             {"status": "errored", "commit": HEAD, "updated_at": LATE},
@@ -35,8 +37,21 @@ class PagesActivityTests(unittest.TestCase):
             {"status": "built", "commit": BASE, "updated_at": START},
             {"status": "built", "commit": BASE, "updated_at": EARLY},
         ])
-        self.assertEqual(activity.release(api), {"live": HEAD, "refresh": BASE, "since": EARLY})
-        self.assertIn(HEAD, git.call_args.args)
+        self.assertEqual(activity.release(api),
+                         {"live": HEAD, "refresh": BASE, "first_build": BASE, "since": EARLY})
+        self.assertIn(HEAD, git.call_args_list[1].args)
+
+    @patch.object(activity, "git", side_effect=["false", BASE, "c" * 40])
+    def test_skipped_build_first_publishes_in_followup_on_second_api_page(self, git):
+        api = Mock(side_effect=[
+            [{"status": "built", "commit": HEAD, "updated_at": END}] * 100,
+            [{"status": "built", "commit": HEAD, "updated_at": START},
+             {"status": "errored", "commit": BASE, "updated_at": EARLY},
+             {"status": "built", "commit": "c" * 40, "updated_at": EARLY}],
+        ])
+        self.assertEqual(activity.release(api),
+                         {"live": HEAD, "refresh": BASE, "first_build": HEAD, "since": START})
+        self.assertIn("/pages/builds?per_page=100&page=2", api.call_args.args[0])
 
     @patch.object(activity, "git", side_effect=["false", BASE])
     def test_unverified_refresh_is_an_error(self, git):
@@ -93,6 +108,13 @@ class PagesActivityTests(unittest.TestCase):
         self.assertIsNone(result["native"]["commits"])
         self.assertEqual(result["hub"]["opened"], 1)
         self.assertEqual(result["hub"]["commits"], 1)
+        self.assertEqual(result["verified"], 0)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            activity.markdown({"since": START, "end": END, "refresh": BASE, "fleet_size": 17,
+                               "rows": {"ExampleMech": row}, "total": result})
+        self.assertIn("0/1 verified (fleet size 17)", output.getvalue())
+        self.assertIn("ExampleMech (deployment)", output.getvalue())
 
     @patch.object(activity, "deployment", return_value={"sha": HEAD, "since": START})
     def test_same_sha_and_later_native_window(self, deployment):

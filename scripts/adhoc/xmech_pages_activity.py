@@ -38,20 +38,32 @@ def git(*args):
 
 
 def release(api=gh):
-    """Ignore subsequent builds for unrelated changes to the hub."""
+    """Walk the uninterrupted run of successful builds containing the same refresh."""
     if git("rev-parse", "--is-shallow-repository") != "false":
         raise ValueError("Use a full hub checkout to locate the published refresh")
-    builds = api(f"repos/{SITE_REPO}/pages/builds?per_page=100")
-    published = [b for b in builds if b["status"] == "built"]
-    if not published:
-        raise ValueError("No successful hub Pages build in the last 100 attempts")
-    live = sha(published[0]["commit"])
-    refresh = sha(git("log", "-1", "--first-parent", "--format=%H", live, "--",
-                      "mechs.md", "_fleet/data/site_audit.json"))
-    dates = [utc(b["updated_at"]) for b in published if b["commit"] == refresh]
-    if not dates:
-        raise ValueError(f"Cannot verify the publication time for {refresh}")
-    return {"live": live, "refresh": refresh, "since": min(dates)}
+
+    @functools.cache
+    def refresh_at(commit):
+        return sha(git("log", "-1", "--first-parent", "--format=%H", commit, "--",
+                       "mechs.md", "_fleet/data/site_audit.json"))
+
+    result = {}
+    for batch in pages(f"repos/{SITE_REPO}/pages/builds", api):
+        for build in batch:
+            if build["status"] != "built":
+                continue
+            rev = sha(build["commit"])
+            refresh = refresh_at(rev)
+            if not result:
+                result = {"live": rev, "refresh": refresh}
+            elif refresh != result["refresh"]:
+                return result
+            when = utc(build["updated_at"])
+            if "since" not in result or when < result["since"]:
+                result.update(since=when, first_build=rev)
+    if not result or result["first_build"] != result["refresh"]:
+        raise ValueError("Cannot verify the publication time from available Pages history")
+    return result
 
 
 def members(revision):
@@ -100,8 +112,9 @@ def ahead(repo, base, head, api):
 
 def pages(path, api):
     page = 1
+    separator = "&" if "?" in path else "?"
     while True:
-        items = api(f"{path}&per_page=100&page={page}")
+        items = api(f"{path}{separator}per_page=100&page={page}")
         if not isinstance(items, list) or len(items) > 100:
             raise ValueError("Unexpected GitHub page")
         if items:
@@ -192,7 +205,7 @@ def measure(name, member, since, end, fetch=gh):
 
 
 def totals(rows):
-    result = {"members": len(rows)}
+    result = {"members": len(rows), "verified": sum(not r["errors"] for r in rows)}
     for view in ("hub", "native"):
         result[view] = {}
         for field in ("opened", "merged", "both", "to_default", "commits"):
@@ -215,7 +228,8 @@ def markdown(report):
         when = row.get("deployment", {}).get("since", "?")
         print(f"| [{name}](https://github.com/{row['repo']}) | {cells(row, 'hub')} | {when} | {cells(row, 'native')} |")
     total = report["total"]
-    print(f"| All {total['members']} checked | {cells(total, 'hub')} | — | {cells(total, 'native')} |")
+    label = f"{total['verified']}/{total['members']} verified (fleet size {report['fleet_size']})"
+    print(f"| {label} | {cells(total, 'hub')} | — | {cells(total, 'native')} |")
     print("\nLeft columns use the hub release and default-branch committer dates, including merges.")
     print("Right columns use each site's publication time for PRs and deployed SHA for commits.")
     print("Opened and merged can overlap. A question mark means unverified.")
@@ -232,6 +246,7 @@ def main():
     args = parser.parse_args()
     report = {} if args.plan else release()
     roster = members(report.get("live", "HEAD"))
+    report["fleet_size"] = len(roster)
     if args.only:
         if args.only not in roster:
             parser.error("Choose one exact name from the public manifest")

@@ -24,13 +24,14 @@ infrastructure. Report the catalogue subtotal separately when useful.
    ```
 
 2. Run `python3.12 -B "$activity" --json`. Omit `--json` for a Markdown table.
-   The helper reads the last published change to `mechs.md` or the audit pins.
+   The start is the first successful build carrying the last published change
+   to `mechs.md` or the audit pins, even if that change's own build failed.
    Later unrelated hub builds leave that start time intact. If the published
    revision is missing locally, use a current full hub checkout. Keep unknown
    fields marked unverified and cite any failed checks. A partial run exits 1
    and leaves affected totals null.
 
-3. Lead with the UTC interval, member count and fleet totals. Link the published
+3. Lead with the UTC interval, verified count, fleet size and totals. Link the published
    hub commit and give per-member counts. Each interval excludes its start and
    includes the cutoff. Opened and merged PRs overlap by `both`. Merges include
    earlier PRs and other base branches. `to_default` counts merges into the
