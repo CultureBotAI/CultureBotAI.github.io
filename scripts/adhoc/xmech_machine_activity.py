@@ -86,6 +86,13 @@ def checkouts(root, name):
             yield path
 
 
+def combine(records, additions):
+    """A SHA at a shallow boundary can lose its parents in one copy."""
+    for revision, entry in additions.items():
+        if revision not in records or len(entry[1]) > len(records[revision][1]):
+            records[revision] = entry
+
+
 def collect(request):
     root = Path.home() / "Documents/VIMSS/ontology/Mechs"
     rows = {}
@@ -102,7 +109,7 @@ def collect(request):
                 row["clones"] += 1
                 row["worktrees"] += current["worktrees"]
                 row["shallow"] += int(current["shallow"])
-                row["records"].update(current["records"])
+                combine(row["records"], current["records"])
         if not row["clones"]:
             row["error"] = "No readable matching checkout"
         rows[name] = row
@@ -133,9 +140,35 @@ def read_machine(target, request):
     return None, "No verified SSH response"
 
 
+def valid_reply(raw, request):
+    if not isinstance(raw, dict) or raw.keys() != request["members"].keys():
+        return False
+    upper = epoch(request["end"])
+    for name, row in raw.items():
+        if not isinstance(row, dict) or not isinstance(row.get("warnings"), list):
+            return False
+        if not all(isinstance(w, str) for w in row["warnings"]):
+            return False
+        if "error" in row:
+            continue
+        if not all(type(row.get(k)) is int and row[k] >= 0 for k in ("clones", "worktrees", "shallow")):
+            return False
+        if not row["clones"] or not row["worktrees"] or not isinstance(row.get("records"), dict):
+            return False
+        lower = epoch(request["members"][name]["start"])
+        for sha, entry in row["records"].items():
+            if (not OID.fullmatch(sha) or not isinstance(entry, list) or len(entry) != 2
+                    or type(entry[0]) is not int or not lower < entry[0] <= upper
+                    or not isinstance(entry[1], list)
+                    or not all(isinstance(p, str) and OID.fullmatch(p) for p in entry[1])):
+                return False
+    return True
+
+
 def classify(row, records, start):
     """Intersect by repository and SHA. A match says nothing about authorship."""
-    recent = {sha for sha, (when, _) in records.items() if when > epoch(start)}
+    lower = epoch(start)
+    recent = {sha for sha, (when, _) in records.items() if when > lower}
     result = {"commits": sorted(recent)}
     hub = row.get("hub", {})
     if "revisions" in hub:
@@ -178,7 +211,7 @@ def check(report, targets):
     for label, target in targets.items():
         print(f"Checking {label}", file=sys.stderr, flush=True)
         raw, error = read_machine(target, request)
-        if not isinstance(raw, dict) or raw.keys() != request["members"].keys():
+        if not valid_reply(raw, request):
             machines[label] = {"status": "unavailable", "error": error or "Incomplete machine response"}
             continue
         rows = {}
@@ -189,7 +222,7 @@ def check(report, targets):
             records = data["records"]
             rows[name] = classify(report["rows"][name], records, report["since"])
             rows[name].update({key: data[key] for key in ("worktrees", "clones", "shallow", "warnings")})
-            union.setdefault(name, {}).update(records)
+            combine(union.setdefault(name, {}), records)
         status = "partial" if any(r.get("warnings") or r.get("shallow") or "error" in r
                                   for r in rows.values()) else "verified"
         machines[label] = {"status": status, "rows": rows, "observed": summarize(rows)}
@@ -214,6 +247,9 @@ def markdown(report):
         print(f"| {label}{suffix} | {values['read']}/{len(report['rows'])} | " + " | ".join(cells) + " |")
     print("\nCounts cover readable clones only. Do not add these counts to GitHub totals.")
     print("Unmatched commits may still be pushed. PR head matches establish presence only.")
+    for name, row in report["rows"].items():
+        if "machine_warning" in row:
+            print(f"\n- {name} — {row['machine_warning']}")
     for label, item in report["machines"].items():
         for name, row in item.get("rows", {}).items():
             if row.get("shallow"):

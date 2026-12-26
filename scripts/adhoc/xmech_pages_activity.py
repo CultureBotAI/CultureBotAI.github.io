@@ -137,7 +137,10 @@ def pull_events(repo, branch, since, end, api, heads=None):
             created = utc(pr["created_at"])
             merged = utc(pr["merged_at"]) if pr["merged_at"] is not None else None
             if heads is not None and created <= end:
-                heads[str(pr["number"])] = sha(pr["head"]["sha"])
+                try:
+                    heads[str(pr["number"])] = sha(pr["head"]["sha"])
+                except (KeyError, TypeError, ValueError):
+                    heads[str(pr["number"])] = None
             if since < created <= end or (merged and since < merged <= end):
                 events[pr["number"]] = (created, merged, pr["base"]["ref"] == branch)
     return events
@@ -187,7 +190,9 @@ def measure(name, member, since, end, fetch=gh, match_heads=False):
         heads = {} if match_heads else None
         events = pull_events(repo, row["branch"], start, end, api, heads)
         row["hub"] = counts(events, since, end)
-        if heads is not None:
+        if heads is not None and None in heads.values():
+            row["machine_warning"] = "Incomplete PR heads. Local PR matches are unknown."
+        elif heads is not None:
             row["pr_heads"] = heads
         if "deployment" in row:
             row["native"] = counts(events, live["since"], end)

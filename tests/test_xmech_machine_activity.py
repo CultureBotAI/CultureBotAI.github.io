@@ -54,6 +54,35 @@ class MachineTests(unittest.TestCase):
         self.assertIsNone(result["since_site"])
         self.assertIsNone(machines.summarize({})["commits"])
 
+    def test_incomplete_reply_preserves_public_results(self):
+        report = {"since": START, "end": END, "rows": {NAME: ROW}, "total": {"members": 1}}
+        with patch.object(machines, "read_machine", return_value=({NAME: {}}, None)), \
+                contextlib.redirect_stderr(io.StringIO()):
+            machines.check(report, {"Host": REMOTE})
+        self.assertEqual(report["machines"]["Host"]["status"], "unavailable")
+        self.assertEqual(report["total"], {"members": 1})
+        self.assertIsNone(report["machine_union"]["observed"]["commits"])
+
+    def test_absent_pr_head_preserves_creation_and_merge_counts(self):
+        api = Mock(side_effect=[{"private": False, "full_name": REPO, "default_branch": "main"},
+                                {"sha": A, "commit": {"committer": {"date": END}}}, [],
+                                [{"number": 10, "created_at": SITE, "updated_at": END,
+                                  "merged_at": END, "head": None, "base": {"ref": "main"}}], []])
+        result = activity.measure(NAME, {"repo": REPO, "pin": None, "site": None},
+                                  START, END, api, match_heads=True)
+        self.assertEqual(result["hub"]["opened"], 1)
+        self.assertEqual(result["hub"]["merged"], 1)
+        self.assertNotIn("pr_heads", result)
+        self.assertIn("machine_warning", result)
+
+    def test_shallow_copy_cannot_hide_a_known_parent(self):
+        complete = {B: [T, []], C: [T + 1, [B]]}
+        shallow = {C: [T + 1, []]}
+        for first, last in [(complete, shallow), (shallow, complete)]:
+            combined = dict(first)
+            machines.combine(combined, last)
+            self.assertEqual(machines.classify(ROW, combined, START)["unmatched"], [])
+
     def test_recent_branch_head_of_older_pr_is_match_but_not_new_pr(self):
         api = Mock(return_value=[{"number": 1, "created_at": START, "merged_at": None,
                                   "updated_at": END, "head": {"sha": B}, "base": {"ref": "main"}}])
