@@ -1,0 +1,4 @@
+interface:
+  display_name: "X-Mech Pages Activity"
+  short_description: "Show X-Mech activity overall, by Mech and by MacBook"
+  default_prompt: "Use $check-xmech-activity to show PR and commit tables overall, by Mech and by MacBook, including the M5 and Intel when available."
