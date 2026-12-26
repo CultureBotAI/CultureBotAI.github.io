@@ -1,0 +1,114 @@
+"""Exercise per-Mac counts and failure handling for the Pages activity skill."""
+import contextlib
+import io
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/adhoc"))
+import xmech_machine_activity as machines
+import xmech_pages_activity as activity
+
+NAME = "ExampleMech"
+REPO = "CultureBotAI/ExampleMech"
+START = "2026-01-01T00:00:00Z"
+SITE = "2026-01-02T00:00:00Z"
+END = "2026-01-03T00:00:00Z"
+A, B, C, D = (letter * 40 for letter in "abcd")
+T = machines.epoch(SITE)
+ROW = {"repo": REPO, "hub": {"revisions": [A], "opened_prs": [10, 11]},
+       "deployment": {"since": SITE}, "pr_heads": {"10": C, "11": D}}
+REMOTE = {"ssh": ["primary", "backup"], "host_key": "trusted.example"}
+
+
+class MachineTests(unittest.TestCase):
+    def test_duplicates_cross_hosts_and_offline_do_not_change_github(self):
+        report = {"since": START, "end": END, "rows": {NAME: ROW}, "total": {"members": 1}}
+        meta = {"clones": 1, "shallow": 0, "warnings": []}
+        left = {NAME: {**meta, "records": {A: [T, []], B: [T + 1, [A]]}, "worktrees": 1}}
+        right = {NAME: {**meta, "records": {B: [T + 1, [A]], C: [T + 2, [B]]}, "worktrees": 2}}
+        with patch.object(machines, "read_machine", side_effect=[
+                (left, None), (right, None), (None, "unavailable")]), contextlib.redirect_stderr(io.StringIO()):
+            machines.check(report, {"Local": {"local": True}, "Host": REMOTE, "Offline": REMOTE})
+        self.assertEqual(report["total"], {"members": 1})
+        self.assertEqual(report["machine_union"]["observed"], {
+            "commits": 3, "read": 1, "outside_main": 2, "unmatched": 0,
+            "opened_prs": 1, "since_site": 2})
+        self.assertEqual(report["machine_union"]["rows"][NAME]["opened_prs"], [10])
+        self.assertNotIn("observed", report["machines"]["Offline"])
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            machines.markdown(report)
+        self.assertIn("Offline (unavailable) | ?", output.getvalue())
+
+    def test_missing_evidence_does_not_turn_into_zero(self):
+        records = {B: [T + 1, []]}
+        row = machines.classify({}, records, START)
+        self.assertEqual(row["commits"], [B])
+        result = machines.summarize({NAME: row, "MissingMech": {"error": "missing"}})
+        self.assertEqual(result["read"], 1)
+        self.assertIsNone(result["outside_main"])
+        self.assertIsNone(result["opened_prs"])
+        self.assertIsNone(result["since_site"])
+        self.assertIsNone(machines.summarize({})["commits"])
+
+    def test_recent_branch_head_of_older_pr_is_match_but_not_new_pr(self):
+        api = Mock(return_value=[{"number": 1, "created_at": START, "merged_at": None,
+                                  "updated_at": END, "head": {"sha": B}, "base": {"ref": "main"}}])
+        heads = {}
+        events = activity.pull_events(REPO, "main", SITE, END, api, heads)
+        hub = activity.counts(events, SITE, END)
+        row = machines.classify({"hub": {**hub, "revisions": []}, "pr_heads": heads},
+                                {B: [T + 1, []], C: [T + 2, []]}, SITE)
+        self.assertEqual(row["opened_prs"], [])
+        self.assertEqual(row["unmatched"], [C])
+
+    def test_branch_and_detached_worktree_selection_and_dates(self):
+        answers = ["https://github.com/" + REPO + ".git\n", "false\n",
+                   f"worktree /main\0HEAD {A}\0branch refs/heads/main\0\0worktree /other\0HEAD {B}\0detached\0",
+                   f"{T} {A}\n{T+1} {B} {A}\n{machines.epoch(END)+1} {D}\n"]
+        with patch.object(Path, "exists", return_value=True), patch.object(
+                subprocess, "check_output", side_effect=answers) as git:
+            row = machines.checkout(Path("/test"), NAME, REPO, SITE, END)
+        self.assertEqual(row, {"worktrees": 2, "records": {B: [T+1, [A]]}, "shallow": False})
+        args = git.call_args.args[0]
+        self.assertIn("--branches", args)
+        self.assertIn(B, args)
+        self.assertNotIn("--all", args)
+        self.assertEqual(git.call_args.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+
+    def test_wrong_checkout_is_skipped(self):
+        with patch.object(Path, "exists", return_value=True), patch.object(
+                subprocess, "check_output", return_value="https://github.com/Other/ExampleMech.git") as git:
+            with self.assertRaisesRegex(ValueError, "origin"):
+                machines.checkout(Path("/test"), NAME, REPO, SITE, END)
+        self.assertEqual(git.call_count, 1)
+
+    def test_standalone_clones_deduplicate_and_keep_shallow_warning(self):
+        request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+        with patch.object(machines, "checkouts", return_value=["first", "second"]), patch.object(
+                machines, "checkout", side_effect=[
+                    {"worktrees": 2, "shallow": True, "records": {B: [T, []]}},
+                    {"worktrees": 1, "shallow": False, "records": {B: [T, []], C: [T+1, [B]]}}]):
+            row = machines.collect(request)[NAME]
+        self.assertEqual(row["shallow"], 1)
+        self.assertEqual(row["clones"], 2)
+        self.assertEqual(row["worktrees"], 3)
+        self.assertEqual(len(row["records"]), 2)
+
+    def test_ssh_fallback_checks_host_key_and_never_returns_raw_error(self):
+        with patch.object(subprocess, "run", side_effect=[
+                Mock(returncode=255, stderr=b"private hostname"), Mock(returncode=0, stdout=b"{}")]) as run:
+            self.assertEqual(machines.read_machine(REMOTE, {"members": {}}), ({}, None))
+        self.assertIn("backup", run.call_args.args[0])
+        self.assertIn("StrictHostKeyChecking=yes", run.call_args.args[0])
+        self.assertIn("HostKeyAlias=trusted.example", run.call_args.args[0])
+        self.assertEqual(run.call_args.kwargs["input"], Path(machines.__file__).read_bytes())
+
+    def test_configuration_rejects_ssh_options(self):
+        with patch.object(machines, "CONFIG") as config:
+            config.read_text.return_value = '{"machine": {"ssh":["-V"], "host_key":"example"}}'
+            with self.assertRaisesRegex(ValueError, "Invalid SSH"):
+                machines.settings()

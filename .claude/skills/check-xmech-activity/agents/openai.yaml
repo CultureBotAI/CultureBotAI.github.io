@@ -1,4 +1,4 @@
 interface:
   display_name: "X-Mech Pages Activity"
-  short_description: "Count X-Mech PRs and commits since Pages updates"
-  default_prompt: "Use $check-xmech-activity to count new PRs and commits since the X-Mech Pages updates."
+  short_description: "Count GitHub and local Mac activity since Pages updates"
+  default_prompt: "Use $check-xmech-activity to check X-Mech PRs and commits since the Pages updates, including the M5 and Intel when available."

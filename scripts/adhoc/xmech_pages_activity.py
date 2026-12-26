@@ -13,6 +13,8 @@ import subprocess
 import sys
 from urllib.parse import quote
 
+import xmech_machine_activity as machines
+
 sys.path.insert(0, str(Path.cwd() / "scripts/fleet"))
 from check_updates import SITE_REPO, Unchecked, gh, site_feature_check, timestamp
 from refresh_manifest import validate
@@ -124,7 +126,7 @@ def pages(path, api):
         page += 1
 
 
-def pull_events(repo, branch, since, end, api):
+def pull_events(repo, branch, since, end, api, heads=None):
     """Updated order also finds PRs created before the window and merged inside it."""
     events = {}
     path = f"repos/{repo}/pulls?state=all&sort=updated&direction=desc"
@@ -134,6 +136,8 @@ def pull_events(repo, branch, since, end, api):
                 return events
             created = utc(pr["created_at"])
             merged = utc(pr["merged_at"]) if pr["merged_at"] is not None else None
+            if heads is not None and created <= end:
+                heads[str(pr["number"])] = sha(pr["head"]["sha"])
             if since < created <= end or (merged and since < merged <= end):
                 events[pr["number"]] = (created, merged, pr["base"]["ref"] == branch)
     return events
@@ -153,7 +157,7 @@ def commits(repo, head, since, end, api):
                    if since < utc(c["commit"]["committer"]["date"]) <= end})
 
 
-def measure(name, member, since, end, fetch=gh):
+def measure(name, member, since, end, fetch=gh, match_heads=False):
     api = functools.lru_cache(maxsize=8)(fetch)
     repo = member["repo"]
     row = dict(member, errors={})
@@ -180,8 +184,11 @@ def measure(name, member, since, end, fetch=gh):
     except ERRORS as error:
         row["errors"]["deployment"] = str(error)
     try:
-        events = pull_events(repo, row["branch"], start, end, api)
+        heads = {} if match_heads else None
+        events = pull_events(repo, row["branch"], start, end, api, heads)
         row["hub"] = counts(events, since, end)
+        if heads is not None:
+            row["pr_heads"] = heads
         if "deployment" in row:
             row["native"] = counts(events, live["since"], end)
     except ERRORS as error:
@@ -236,6 +243,8 @@ def markdown(report):
     for name, row in report["rows"].items():
         for key, reason in row["errors"].items():
             print(f"\n- {name} ({key}) {reason}")
+    if "machines" in report:
+        machines.markdown(report)
 
 
 def main():
@@ -243,7 +252,9 @@ def main():
     parser.add_argument("--only", help="One public manifest member for a canary")
     parser.add_argument("--plan", action="store_true", help="List the local HEAD scope offline")
     parser.add_argument("--json", action="store_true", help="Include PR numbers and commit IDs")
+    parser.add_argument("--github-only", action="store_true", help="Skip all configured machine checks")
     args = parser.parse_args()
+    targets = {} if args.github_only else machines.settings()
     report = {} if args.plan else release()
     roster = members(report.get("live", "HEAD"))
     report["fleet_size"] = len(roster)
@@ -253,6 +264,7 @@ def main():
         roster = {args.only: roster[args.only]}
     if args.plan:
         print(*roster, sep="\n")
+        print("Machine checks", ", ".join(targets) or "disabled", file=sys.stderr)
         return 0
     end = dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     if report["since"] >= end:
@@ -260,9 +272,11 @@ def main():
     rows = {}
     for name, member in roster.items():
         print(name, file=sys.stderr, flush=True)
-        rows[name] = measure(name, member, report["since"], end)
+        rows[name] = measure(name, member, report["since"], end, match_heads=bool(targets))
     report.update(end=end, rows=rows, total=totals(list(rows.values())),
                   catalogues=totals([row for row in rows.values() if row["pin"]]))
+    if targets:
+        machines.check(report, targets)
     if args.json:
         print(json.dumps(report, indent=2))
     else:
