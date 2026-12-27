@@ -58,7 +58,13 @@ def checkout(path, name, repo, start, end, *, covered=None):
     if origin not in {prefix + repo.lower() for prefix in
                       ("https://github.com/", "git@github.com:", "ssh://git@github.com/")}:
         raise ValueError("Checkout origin differs from the public repository")
-    shallow = git("rev-parse", "--is-shallow-repository").strip() == "true"
+    # Registered paths can be stale or reused by another clone. Ask the
+    # checkout itself which repository owns it before skipping a second walk.
+    common, depth = git("rev-parse", "--path-format=absolute", "--git-common-dir",
+                        "--is-shallow-repository").rstrip("\n").rsplit("\n", 1)
+    if covered is not None and common in covered:
+        return None
+    shallow = depth == "true"
     fields = git("worktree", "list", "--porcelain", "-z").split("\0")
     heads = [f[5:] for f in fields if f.startswith("HEAD ")]
     if not heads or not all(OID.fullmatch(head) for head in heads):
@@ -74,7 +80,7 @@ def checkout(path, name, repo, start, end, *, covered=None):
     if covered is not None:
         # A successful walk includes every registered HEAD. A failed candidate
         # must not prevent another worktree from providing that history.
-        covered.update(Path(f[9:]) for f in fields if f.startswith("worktree "))
+        covered.add(common)
     return {"worktrees": len(heads), "records": records, "shallow": shallow}
 
 
@@ -107,8 +113,6 @@ def collect(request):
         covered = set()
         for path in checkouts(root, name):
             try:
-                if Path(path).resolve() in covered:
-                    continue
                 current = checkout(path, name, item["repo"], item["start"], request["end"],
                                    covered=covered)
             except ValueError as exc:
@@ -116,6 +120,8 @@ def collect(request):
             except (subprocess.SubprocessError, OSError):
                 row["warnings"].append("Could not read Git history")
             else:
+                if current is None:
+                    continue
                 row["clones"] += 1
                 row["worktrees"] += current["worktrees"]
                 row["shallow"] += int(current["shallow"])

@@ -60,6 +60,19 @@ class MachineTests(unittest.TestCase):
             self.assertEqual(set(row["records"]), {first, second})
             self.assertEqual(machines.classify(ROW, row["records"], SITE)["commits"], [second])
 
+            # The bare repository still lists the old path after a move outside Git.
+            reused = parent / "third"
+            git(shared, "worktree", "add", "--detach", str(reused), "main")
+            reused.rename(home / "moved")
+            git(home, "clone", str(seed), str(reused))
+            git(reused, "remote", "set-url", "origin", "https://github.com/" + REPO + ".git")
+            git(reused, "commit", "--allow-empty", "-m", "replacement", when=END)
+            third = git(reused, "rev-parse", "HEAD")
+            with patch.object(Path, "home", return_value=home):
+                replacement = machines.collect(request)[NAME]
+            self.assertEqual(replacement["clones"], 2)
+            self.assertEqual(set(replacement["records"]), {first, second, third})
+
     def test_offline_tables_include_all_members_machines_and_distinct_counts(self):
         view = {"opened": 0, "merged": 0, "both": 0, "to_default": 0, "commits": 0}
         rows = {name: {"repo": "CultureBotAI/" + name, "errors": {}, "hub": dict(view),
@@ -179,7 +192,7 @@ class MachineTests(unittest.TestCase):
         self.assertEqual(row["unmatched"], [C])
 
     def test_branch_and_detached_worktree_selection_and_dates(self):
-        answers = ["https://github.com/" + REPO + ".git\n", "false\n",
+        answers = ["https://github.com/" + REPO + ".git\n", "/main/.git\nfalse\n",
                    f"worktree /main\0HEAD {A}\0branch refs/heads/main\0\0worktree /other\0HEAD {B}\0detached\0",
                    f"{T} {A}\n{T+1} {B} {A}\n{machines.epoch(END)+1} {D}\n"]
         with patch.object(Path, "exists", return_value=True), patch.object(
