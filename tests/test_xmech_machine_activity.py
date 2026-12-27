@@ -2,9 +2,11 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -25,6 +27,39 @@ REMOTE = {"ssh": ["primary", "backup"], "host_key": "trusted.example"}
 
 
 class MachineTests(unittest.TestCase):
+    def test_external_bare_repository_discovered_through_two_linked_worktrees(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            seed, shared = home / "seed", home / "external.git"
+            parent = home / "agent-work" / NAME
+            topic, detached = parent / "topic", parent / "second"
+
+            def git(path, *args, when=START):
+                env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+                return subprocess.check_output(
+                    ["git", "-C", str(path), "-c", "user.name=Fixture", "-c",
+                     "user.email=fixture@example.invalid", "-c", "commit.gpgSign=false", *args],
+                    env=env, text=True, stderr=subprocess.PIPE).strip()
+
+            git(home, "init", "-b", "main", str(seed))
+            git(seed, "commit", "--allow-empty", "-m", "before both windows")
+            git(home, "clone", "--bare", str(seed), str(shared))
+            git(shared, "remote", "set-url", "origin", "https://github.com/" + REPO + ".git")
+            git(shared, "worktree", "add", "-b", "topic", str(topic), "main")
+            git(shared, "worktree", "add", "--detach", str(detached), "main")
+            git(topic, "commit", "--allow-empty", "-m", "first", when=SITE)
+            first = git(topic, "rev-parse", "HEAD")
+            git(detached, "commit", "--allow-empty", "-m", "second", when=END)
+            second = git(detached, "rev-parse", "HEAD")
+            git(topic, "commit", "--allow-empty", "-m", "later", when="2026-01-04T00:00:00Z")
+            request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+            with patch.object(Path, "home", return_value=home):
+                row = machines.collect(request)[NAME]
+            self.assertEqual(row["clones"], 1)
+            self.assertEqual(row["worktrees"], 2)
+            self.assertEqual(set(row["records"]), {first, second})
+            self.assertEqual(machines.classify(ROW, row["records"], SITE)["commits"], [second])
+
     def test_offline_tables_include_all_members_machines_and_distinct_counts(self):
         view = {"opened": 0, "merged": 0, "both": 0, "to_default": 0, "commits": 0}
         rows = {name: {"repo": "CultureBotAI/" + name, "errors": {}, "hub": dict(view),

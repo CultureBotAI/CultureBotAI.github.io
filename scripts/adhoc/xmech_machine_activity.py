@@ -41,7 +41,7 @@ def epoch(iso):
     return int(dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
 
 
-def checkout(path, name, repo, start, end):
+def checkout(path, name, repo, start, end, *, covered=None):
     """Read all local branch tips plus detached HEADs, excluding tracking refs."""
     if not re.fullmatch(r"[a-zA-Z0-9]+Mech", name) or repo.lower() != "culturebotai/" + name.lower():
         raise ValueError("Unexpected fleet member")
@@ -71,11 +71,15 @@ def checkout(path, name, repo, start, end):
         stamp, revision, *parents = line.split()
         if lower < int(stamp) <= upper:
             records[revision] = [int(stamp), parents]
+    if covered is not None:
+        # A successful walk includes every registered HEAD. A failed candidate
+        # must not prevent another worktree from providing that history.
+        covered.update(Path(f[9:]) for f in fields if f.startswith("worktree "))
     return {"worktrees": len(heads), "records": records, "shallow": shallow}
 
 
 def checkouts(root, name):
-    """Linked worktrees are already covered by their common Git directory."""
+    """A .git file can be the only entry point to a repository outside these roots."""
     yield root / name
     agent = Path.home() / "agent-work"
     folders = [agent / name, *agent.glob(name + "-*")]
@@ -83,7 +87,8 @@ def checkouts(root, name):
     for folder in folders:
         extra.extend(p.parent for p in folder.glob("*/.git"))
     for path in sorted(set(extra)):
-        if not path.is_symlink() and (path / ".git").is_dir():
+        marker = path / ".git"
+        if not path.is_symlink() and (marker.is_dir() or marker.is_file()):
             yield path
 
 
@@ -99,9 +104,13 @@ def collect(request):
     rows = {}
     for name, item in request["members"].items():
         row = {"worktrees": 0, "clones": 0, "shallow": 0, "records": {}, "warnings": []}
+        covered = set()
         for path in checkouts(root, name):
             try:
-                current = checkout(path, name, item["repo"], item["start"], request["end"])
+                if Path(path).resolve() in covered:
+                    continue
+                current = checkout(path, name, item["repo"], item["start"], request["end"],
+                                   covered=covered)
             except ValueError as exc:
                 row["warnings"].append(str(exc))
             except (subprocess.SubprocessError, OSError):
