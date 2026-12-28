@@ -36,6 +36,37 @@ def git(path, *args, when=START):
 
 
 class MachineTests(unittest.TestCase):
+    def test_nested_submodule_does_not_hide_independent_linked_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            primary = home / "Documents/VIMSS/ontology/Mechs" / NAME
+            parent = home / "agent-work" / NAME
+            dependency, shared = home / "dependency", home / "external.git"
+            for path in (primary, parent, dependency):
+                git(home, "init", "-b", "main", str(path))
+                git(path, "commit", "--allow-empty", "-m", path.name)
+            for path in (primary, parent):
+                git(path, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
+            git(parent, "-c", "protocol.file.allow=always", "submodule", "add", str(dependency), "lib")
+            self.assertTrue((parent / "lib/.git").is_file())
+            git(home, "clone", "--bare", str(primary), str(shared))
+            git(shared, "remote", "set-url", "origin", "https://github.com/" + REPO + ".git")
+            linked = parent / "linked"
+            git(shared, "worktree", "add", "--detach", str(linked), "main")
+            git(linked, "commit", "--allow-empty", "-m", "recent", when=END)
+            request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+            with patch.object(Path, "home", return_value=home):
+                row = machines.collect(request)[NAME]
+            self.assertEqual(row["warnings"], [])
+            self.assertEqual(row["clones"], 3)
+            self.assertEqual(set(row["records"]), {git(linked, "rev-parse", "HEAD")})
+
+            # A real foreign clone beside the submodule must still warn.
+            git(home, "clone", str(dependency), str(parent / "other"))
+            with patch.object(Path, "home", return_value=home):
+                row = machines.collect(request)[NAME]
+            self.assertEqual(row["warnings"], ["Checkout origin differs from the public repository"])
+
     def test_unborn_head_preserves_other_branches_and_empty_history(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp).resolve()

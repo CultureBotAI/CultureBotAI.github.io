@@ -54,6 +54,11 @@ def checkout(path, name, repo, start, end, *, covered=None):
             ["git", "--no-replace-objects", "-C", str(path), *args],
             env=env, stderr=subprocess.DEVNULL, timeout=30, text=True, errors="replace")
 
+    # Agent folders may themselves be checkouts. Skip only their registered
+    # submodules, keeping independent clones and linked worktrees beside them.
+    if (path.parent.parent == Path.home() / "agent-work" and (path.parent / ".git").exists()
+            and git("rev-parse", "--show-superproject-working-tree").strip()):
+        return None
     origin = git("config", "--get", "remote.origin.url").strip().lower().rstrip("/").removesuffix(".git")
     if origin not in {prefix + repo.lower() for prefix in
                       ("https://github.com/", "git@github.com:", "ssh://git@github.com/")}:

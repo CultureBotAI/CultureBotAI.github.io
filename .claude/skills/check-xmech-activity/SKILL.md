@@ -78,7 +78,8 @@ data private. Use `--github-only` when the user wants only published activity.
 - Check the canonical checkout in `~/Documents/VIMSS/ontology/Mechs` on each
   machine, sibling clones with a Mech-name prefix and checkouts in the
   corresponding `~/agent-work` folders or their immediate children. Include
-  linked worktrees even when their shared Git directory is elsewhere. Verify
+  linked worktrees even when their shared Git directory is elsewhere. Skip
+  registered submodules inside agent checkouts. Verify
   each origin. Include local branches and registered worktree heads, including
   detached heads. Exclude remote-tracking refs and uncommitted edits. Report
   shallow or skipped clones as partial. The probe reads Git history directly
