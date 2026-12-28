@@ -332,6 +332,18 @@ def site_schema_note(features, name):
             f'<a href="{escape(verdict["url"], quote=True)}">{escape(status)}</a>.')
 
 
+def project_check_dates(rows):
+    dates = sorted({_audit_date(row["checked_on"], name) for name, row in rows.items()
+                    if row.get("site")})
+    if not dates:
+        return ""
+    if len(dates) > 1:
+        return "Each additional site's check date appears with its evidence."
+    count = sum(bool(row.get("site")) for row in rows.values())
+    noun = "site" if count == 1 else "sites"
+    return f"We checked {number_word(count)} additional {noun} on {dates[0]:%B %-d, %Y}."
+
+
 def site_feature_key(features):
     """A legend for the statuses the table actually uses."""
     used = {verdict["status"] for mech in features["mechs"].values()
@@ -789,6 +801,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_SITE_EVIDENCE-->": site_feature_evidence(features, cards),
         "<!--FLEET_SITE_DATE-->": datetime.date.fromisoformat(features["checked_on"]).strftime("%B %-d, %Y"),
         "<!--FLEET_SITE_RECHECKS-->": site_feature_rechecks(features, cards),
+        "<!--FLEET_PROJECT_DATES-->": project_check_dates(extra),
         "<!--FLEET_DUF_SCHEMA_NOTE-->": site_schema_note(features, "DUFMech"),
         "<!--FLEET_SITE_COUNT_WORD-->": number_word(sum(m.get("site") is not None for m in all_sites["mechs"].values())),
         "<!--FLEET_SITE_FEATURE_COUNT_WORD-->": number_word(len(features["catalogue"])),
@@ -838,7 +851,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     ):
         screened = markup
         for project in projects:
-            screened = screened.replace(project.name, "")
+            screened = re.sub(rf"(?<![A-Za-z0-9]){re.escape(project.name)}(?![A-Za-z0-9])", "", screened)
         validate_public_output(screened)
         page = insert_public_section(page, marker, region, markup)
     page = insert_public_section(

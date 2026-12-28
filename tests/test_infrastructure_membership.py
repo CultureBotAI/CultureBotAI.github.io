@@ -110,6 +110,16 @@ class InfrastructureMembershipTests(unittest.TestCase):
             self.assertNotIn(f'data-recent-mech="{name}"', page)
             self.assertNotIn(f'data-mech="{name}"', page)
 
+    def test_website_evidence_does_not_authorize_a_longer_name_or_backdate_a_recheck(self):
+        entries = project_sites()
+        with mock.patch("assemble_page.project_sites", return_value=entries):
+            self.assertIn("December 28, 2026", self.render())
+            entries["GapMech"]["checked_on"] = "2026-12-29"
+            self.assertIn("Each additional site's check date", self.render())
+            entries["GapMech"]["features"]["search"]["note"] = "OtherGapMech"
+            with self.assertRaisesRegex(ValueError, "withheld Mech"):
+                self.render()
+
     def test_colored_cards_after_explorers_represent_all_public_projects(self):
         page = (ROOT / "mechs.md").read_text()
         cards = detailed_project_grid(page).findall("article")

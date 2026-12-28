@@ -185,7 +185,7 @@ The [project directory](#projects) links all <!--FLEET_PUBLIC_PROJECT_COUNT--> p
 ### Website features
 {: .fleet-section-target}
 
-Compare <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across all <!--FLEET_SITE_COUNT_WORD--> public sites. The <!--FLEET_SITE_DATE--> baseline covers the census catalogues. The last four rows were checked on December 28, 2026. The evidence below gives each site's scope and revision. Empty registries can offer a tree or documentation before there are records to open.
+Compare <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across all <!--FLEET_SITE_COUNT_WORD--> public sites. The <!--FLEET_SITE_DATE--> baseline covers the census catalogues. <!--FLEET_PROJECT_DATES--> The evidence below gives each site's scope and revision. Empty registries can offer a tree or documentation before there are records to open.
 <!--FLEET_SITE_RECHECKS-->
 
 Start with **Explore** to compare record trees, filters for the content shown on each card, causal diagrams and maps that use the shared CLAW viewer. A site can have a working map with its own viewer. A diagram marker means at least one record has a diagram. Open the [tree directory](/mechs/trees/) to browse individual collections.
