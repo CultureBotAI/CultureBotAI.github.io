@@ -41,7 +41,7 @@ def epoch(iso):
     return int(dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
 
 
-def checkout(path, name, repo, start, end):
+def checkout(path, name, repo, start, end, *, covered=None):
     """Read all local branch tips plus detached HEADs, excluding tracking refs."""
     if not re.fullmatch(r"[a-zA-Z0-9]+Mech", name) or repo.lower() != "culturebotai/" + name.lower():
         raise ValueError("Unexpected fleet member")
@@ -54,28 +54,46 @@ def checkout(path, name, repo, start, end):
             ["git", "--no-replace-objects", "-C", str(path), *args],
             env=env, stderr=subprocess.DEVNULL, timeout=30, text=True, errors="replace")
 
+    # Agent folders may themselves be checkouts. Skip only their registered
+    # submodules, keeping independent clones and linked worktrees beside them.
+    if (path.parent.parent == Path.home() / "agent-work" and (path.parent / ".git").exists()
+            and git("rev-parse", "--show-superproject-working-tree").strip()):
+        return None
     origin = git("config", "--get", "remote.origin.url").strip().lower().rstrip("/").removesuffix(".git")
     if origin not in {prefix + repo.lower() for prefix in
                       ("https://github.com/", "git@github.com:", "ssh://git@github.com/")}:
         raise ValueError("Checkout origin differs from the public repository")
-    shallow = git("rev-parse", "--is-shallow-repository").strip() == "true"
+    # Registered paths can be stale or reused by another clone. Ask the
+    # checkout itself which repository owns it before skipping a second walk.
+    common, depth = git("rev-parse", "--path-format=absolute", "--git-common-dir",
+                        "--is-shallow-repository").rstrip("\n").rsplit("\n", 1)
+    if covered is not None and common in covered:
+        return None
+    shallow = depth == "true"
     fields = git("worktree", "list", "--porcelain", "-z").split("\0")
     heads = [f[5:] for f in fields if f.startswith("HEAD ")]
     if not heads or not all(OID.fullmatch(head) for head in heads):
         raise ValueError("Invalid worktree HEAD")
+    # Git lists a worktree on an unborn branch with an all-zero HEAD. Count
+    # that checkout, but never pass the sentinel to rev-list as a commit.
+    tips = set(heads) - {"0" * 40}
     history = git("rev-list", "--timestamp", "--parents", "--branches",
-                  "--since-as-filter=" + start, *set(heads), "--")
+                  "--since-as-filter=" + start, *tips, "--")
     lower, upper = epoch(start), epoch(end)
     records = {}
     for line in history.splitlines():
         stamp, revision, *parents = line.split()
         if lower < int(stamp) <= upper:
             records[revision] = [int(stamp), parents]
+    if covered is not None:
+        # A successful walk includes every registered HEAD. A failed candidate
+        # must not prevent another worktree from providing that history.
+        covered.add(common)
     return {"worktrees": len(heads), "records": records, "shallow": shallow}
 
 
 def checkouts(root, name):
-    """Linked worktrees are already covered by their common Git directory."""
+    """A .git file can be the only entry point to a repository outside these roots."""
     yield root / name
     agent = Path.home() / "agent-work"
     folders = [agent / name, *agent.glob(name + "-*")]
@@ -83,7 +101,8 @@ def checkouts(root, name):
     for folder in folders:
         extra.extend(p.parent for p in folder.glob("*/.git"))
     for path in sorted(set(extra)):
-        if not path.is_symlink() and (path / ".git").is_dir():
+        marker = path / ".git"
+        if not path.is_symlink() and (marker.is_dir() or marker.is_file()):
             yield path
 
 
@@ -99,14 +118,18 @@ def collect(request):
     rows = {}
     for name, item in request["members"].items():
         row = {"worktrees": 0, "clones": 0, "shallow": 0, "records": {}, "warnings": []}
+        covered = set()
         for path in checkouts(root, name):
             try:
-                current = checkout(path, name, item["repo"], item["start"], request["end"])
+                current = checkout(path, name, item["repo"], item["start"], request["end"],
+                                   covered=covered)
             except ValueError as exc:
                 row["warnings"].append(str(exc))
             except (subprocess.SubprocessError, OSError):
                 row["warnings"].append("Could not read Git history")
             else:
+                if current is None:
+                    continue
                 row["clones"] += 1
                 row["worktrees"] += current["worktrees"]
                 row["shallow"] += int(current["shallow"])
