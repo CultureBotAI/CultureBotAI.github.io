@@ -26,6 +26,7 @@ Explore [<!--FLEET_COUNT--> corpus catalogues](#the-<!--FLEET_COUNT_WORD-->-mech
 <div class="mech-cards">
 <!--PUBLIC_DIRECTORY_CARDS-->
 <!--FLEET_INFRASTRUCTURE_CARDS-->
+<!--FLEET_NEW_CATALOGUES-->
   <article class="mech-card" data-mech="HabitatMech" style="--c: var(--mech-habitatmech); --ci: var(--mech-habitatmech-ink)">
     <header id="the-<!--FLEET_COUNT_WORD-->-mechs" class="fleet-section-target"><h3>HabitatMech</h3><span class="scale">Habitat</span></header>
     <p class="tag">Four habitat vocabularies harmonized into ontology-grounded records that keep every source's attestation.</p>
@@ -184,7 +185,7 @@ The [project directory](#projects) links all <!--FLEET_PUBLIC_PROJECT_COUNT--> p
 ### Website features
 {: .fleet-section-target}
 
-All <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects are listed here. The totals cover <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across the <!--FLEET_SITE_COUNT_WORD--> audited corpus sites, with a baseline audit dated <!--FLEET_SITE_DATE-->.
+Compare <!--FLEET_SITE_FEATURE_COUNT_WORD--> features across all <!--FLEET_SITE_COUNT_WORD--> public sites. The <!--FLEET_SITE_DATE--> baseline covers the census catalogues. <!--FLEET_PROJECT_DATES--> The evidence below gives each site's scope and revision. Empty registries can offer a tree or documentation before there are records to open.
 <!--FLEET_SITE_RECHECKS-->
 
 Start with **Explore** to compare record trees, filters for the content shown on each card, causal diagrams and maps that use the shared CLAW viewer. A site can have a working map with its own viewer. A diagram marker means at least one record has a diagram. Open the [tree directory](/mechs/trees/) to browse individual collections.
@@ -198,8 +199,7 @@ Hover over a marker or open the evidence below the table for the test, its scope
   <tbody>
 <!--FLEET_SITE_ROWS-->
   </tbody>
-  <tbody class="outside-audit">
-<!--FLEET_INFRASTRUCTURE_SITE_ROWS-->
+  <tbody class="project-sites">
 <!--PUBLIC_SITE_ROWS-->
   </tbody>
   <tfoot><!--FLEET_SITE_TOTALS--></tfoot>
@@ -209,6 +209,7 @@ Hover over a marker or open the evidence below the table for the test, its scope
 <details class="fleet-site-notes">
 <summary>Feature criteria and the evidence for each verdict</summary>
 <!--FLEET_SITE_EVIDENCE-->
+<!--PUBLIC_SITE_EVIDENCE-->
 </details>
 
 

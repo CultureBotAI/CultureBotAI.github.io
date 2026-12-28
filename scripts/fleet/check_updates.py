@@ -45,6 +45,7 @@ import urllib.request
 from pathlib import Path
 
 import check_cards
+from project_sites import OUTSIDE_CLAW, project_sites, reviewed_site
 from roots import EXCLUDE_DIRS, RECORD_GLOBS, SITE_URL, is_withheld
 
 UPDATE_RECORD_GLOBS = RECORD_GLOBS
@@ -310,7 +311,8 @@ def site_feature_check(features: dict, api=gh, opener=urllib.request.urlopen) ->
     """
     rows = []
     for mech, entry in sorted(features["mechs"].items()):
-        if is_withheld(mech):
+        external = mech in OUTSIDE_CLAW and reviewed_site(mech, entry)
+        if not external and is_withheld(mech):
             raise ValueError(f"{mech}: withheld Mech must not appear in website feature table")
         has_site = entry.get("site") is not None
         try:
@@ -318,7 +320,7 @@ def site_feature_check(features: dict, api=gh, opener=urllib.request.urlopen) ->
             if not (isinstance(repository, str) and
                     re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?", repository)):
                 raise ValueError("repository must be a GitHub repository URL")
-            if is_withheld(repository):
+            if not external and is_withheld(repository):
                 raise ValueError("withheld repository must not be queried")
             repo = repository.removeprefix("https://github.com/").rstrip("/")
             if has_site and not (isinstance(entry["site"], str) and SITE_URL.fullmatch(entry["site"])):
@@ -580,6 +582,7 @@ def main() -> int:
         print(line)
     print(f"{len(urls) - len(dead) - len(unchecked)} of {len(urls)} distinct links resolve.")
     features = json.loads(FEATURES.read_text())
+    features["mechs"].update(project_sites())
     print(f"\n## Website feature table (baseline audit: {features['checked_on']})\n")
     sites = site_feature_check(features)
     for status, mech, detail in sites:

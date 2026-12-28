@@ -1,9 +1,9 @@
 {
  "checked_at_utc": "2026-12-20T10:14:34+00:00",
- "membership_checked_at_utc": "2026-12-20T10:14:34+00:00",
+ "membership_checked_at_utc": "2026-12-28T20:19:20+00:00",
  "local_date": "2026-12-20",
  "pinned_at_utc": "2026-12-20T08:35:27.036700+00:00",
- "scope": "The December 20, 2026 UTC snapshot covers sixteen corpus repositories and CLAW. EdgeMech has a separate infrastructure check. Card counts use published sites or record inventories. Website features use the deployments observed in the browser. The vocabulary comparison uses the pinned kg-microbe release.",
+ "scope": "Retained public corpus figures, source pins, overlap assets and historical repository statistics keep their original corpus observation at 2026-12-20T10:14:34+00:00 and pin-time bound 2026-12-20T08:35:27.036700+00:00. Public fleet membership was checked separately at 2026-12-28T20:19:20+00:00 against CLAW 67d47940aa9e94e5dd783f8e514b6628bdfcc0cd. This membership-only refresh does not recount corpora, recheck live sites or refresh historical PR totals. Website feature verdicts retain their separately recorded dates and browser-review scope. The pinned kg-microbe comparison remains outside Mech statistics.",
  "repositories": [
   {
    "repo": "AIMech",
@@ -102,10 +102,10 @@
   },
   {
    "repo": "culturebotai-claw",
-   "sha": "eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f",
-   "commit_date": "2026-12-15T08:34:03Z",
-   "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f/README.md",
-   "notes": "The canonical public projection at eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f declares 17 members and 26 applicable governed artifacts. The sixteen corpus Mechs supply the scientific records and EdgeMech supplies release-edge accounting infrastructure."
+   "sha": "67d47940aa9e94e5dd783f8e514b6628bdfcc0cd",
+   "commit_date": "2026-12-27T16:30:28Z",
+   "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/67d47940aa9e94e5dd783f8e514b6628bdfcc0cd/README.md",
+   "notes": "The canonical public projection at 67d47940aa9e94e5dd783f8e514b6628bdfcc0cd declares 18 members and 26 applicable governed artifacts. The December 20 census covers sixteen catalogues. EdgeMech supplies infrastructure. RNATraitsMech joined for governed files after that census."
   },
   {
    "repo": "CultureMech",

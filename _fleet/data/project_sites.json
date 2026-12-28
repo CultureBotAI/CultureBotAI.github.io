@@ -1,0 +1,598 @@
+{
+  "EdgeMech": {
+    "site": "https://culturebotai.github.io/EdgeMech/",
+    "repository": "https://github.com/CultureBotAI/EdgeMech",
+    "checked_on": "2026-12-28",
+    "deployed_revision": "1dbc29388063999f7e44cdedb2ef4d65430c2512",
+    "scope": "Chrome at 1280 and 390 pixels. The unit is a published sample occurrence. The review history covers two selected cohorts of 50. The separate release census has a different denominator.",
+    "features": {
+      "catalogue_tree": {
+        "status": "present",
+        "note": "The disposition tree groups 8,500 retained and 1,500 omitted occurrences and provides record links.",
+        "url": "https://culturebotai.github.io/EdgeMech/tree.html"
+      },
+      "content_profile": {
+        "status": "present",
+        "note": "The assessed and unassessed views returned 100 and 9,900. The missing-change filter returned 8,441. The sampled row shows separate change, review and applicability marks.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "causal_diagrams": {
+        "status": "not_applicable",
+        "note": "This browser presents edge occurrences and their review scope. It does not model causal mechanisms.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "shared_map": {
+        "status": "not_applicable",
+        "note": "The sample has no corpus map.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "search": {
+        "status": "present",
+        "note": "Both the first occurrence URN and its bacdive_171442 label matched one result.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "facets": {
+        "status": "present",
+        "note": "Source, disposition and assessment filters have a reset button.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "result_counts": {
+        "status": "present",
+        "note": "The count changed with the query and kept the denominator of 10,000.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "sorting": {
+        "status": "missing",
+        "note": "The result table offers paging and filters without a sort control.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "shareable_state": {
+        "status": "present",
+        "note": "Opening the content-review query for unassessed records restored 9,900 results.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "full_catalogue": {
+        "status": "present",
+        "note": "The public sample spans 200 pages of 50. Next opened page two. A static paginated catalogue is also linked.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "record_pages": {
+        "status": "present",
+        "note": "The occurrence ID in the URL opened its detail panel directly.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "term_links": {
+        "status": "partial",
+        "note": "The first occurrence pairs METPO:2000511 with a label but its detail links lead to evidence files rather than term resolvers.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "evidence": {
+        "status": "present",
+        "note": "The sampled detail links its retained ledger and full source manifest with a one-based line number.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "review_status": {
+        "status": "present",
+        "note": "The results distinguish source fidelity and scientific support and identify unassessed occurrences.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "curation_history": {
+        "status": "partial",
+        "note": "The sampled assessment includes a cohort date, reviewer and finding. This history covers the reviewed subset.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "source_link": {
+        "status": "present",
+        "note": "The sampled occurrence links the pinned source manifest with the exact row.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "domain_view": {
+        "status": "present",
+        "note": "The detail separates the original edge, transform, release disposition, sampling weight and review decisions.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "cross_mech_links": {
+        "status": "missing",
+        "note": "The sample detail links led to evidence files without a sibling record destination.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "corpus_stats": {
+        "status": "present",
+        "note": "The browser reports the sample size and historical assessment counts.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "category_browse": {
+        "status": "present",
+        "note": "The tree offers retained and omitted groups for the derivative release.",
+        "url": "https://culturebotai.github.io/EdgeMech/tree.html"
+      },
+      "suite_nav": {
+        "status": "present",
+        "note": "The header links back to all Mech projects.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "downloads": {
+        "status": "present",
+        "note": "The downloads section offers JSON and CSV for the full public sample.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "schema_docs": {
+        "status": "missing",
+        "note": "The browser identifies its schema version without a LinkML documentation link.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "license": {
+        "status": "unknown",
+        "note": "The reviewed browser sections did not establish both code and data licensing.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "build_provenance": {
+        "status": "present",
+        "note": "The sample is dated November 12, 2026. The site lists source hashes separately.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "theme_toggle": {
+        "status": "missing",
+        "note": "No theme selector was visible in the browser or the tree.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "responsive": {
+        "status": "present",
+        "note": "The sample browser and tree fit 390 pixels. The wide results table scrolls inside its container.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      },
+      "load_failure": {
+        "status": "present",
+        "note": "Blocking sample.json triggered a visible error and pointed readers to the static catalogue and downloads.",
+        "url": "https://culturebotai.github.io/EdgeMech/"
+      }
+    }
+  },
+  "GapMech": {
+    "site": "https://culturebotai.github.io/GapMech/",
+    "repository": "https://github.com/CultureBotAI/GapMech",
+    "checked_on": "2026-12-28",
+    "deployed_revision": "a9feb35f66ed54632888cafc9c866ff42bb442d8",
+    "scope": "Chrome at 1280 and 390 pixels on the home, registry, status tree, corpus, download and schema pages. The cross-project gap browser and documentation search are separate from the empty native registry.",
+    "features": {
+      "catalogue_tree": {
+        "status": "partial",
+        "note": "The published tree identifies its grouping and explicitly reports zero curated records. A record link cannot yet be tested.",
+        "url": "https://culturebotai.github.io/GapMech/records/tree.html"
+      },
+      "content_profile": {
+        "status": "not_applicable",
+        "note": "There are no record cards to mark or filter.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "causal_diagrams": {
+        "status": "not_applicable",
+        "note": "No native records are published from which to draw a mechanism.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "shared_map": {
+        "status": "not_applicable",
+        "note": "An empty registry has no corpus map.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "search": {
+        "status": "not_applicable",
+        "note": "There are no record identifiers or labels to look up.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "facets": {
+        "status": "not_applicable",
+        "note": "No record properties are populated for filtering.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "result_counts": {
+        "status": "not_applicable",
+        "note": "The zero-record message is an inventory count. There is no result set.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "sorting": {
+        "status": "not_applicable",
+        "note": "There are no records to order.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "shareable_state": {
+        "status": "not_applicable",
+        "note": "There is no record search or filter state to restore.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "full_catalogue": {
+        "status": "not_applicable",
+        "note": "The registry contains zero records so record reachability cannot be assessed.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "record_pages": {
+        "status": "not_applicable",
+        "note": "There is no native record to open.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "term_links": {
+        "status": "not_applicable",
+        "note": "No record is available to test term resolution.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "evidence": {
+        "status": "not_applicable",
+        "note": "No record is available to test citation links.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "review_status": {
+        "status": "not_applicable",
+        "note": "There is no record with a review status.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "curation_history": {
+        "status": "not_applicable",
+        "note": "No record has published events.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "source_link": {
+        "status": "not_applicable",
+        "note": "No record is available for checking a source link.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "domain_view": {
+        "status": "not_applicable",
+        "note": "A domain view requires at least one record.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "cross_mech_links": {
+        "status": "not_applicable",
+        "note": "There is no native record from which to follow a sibling record link.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "category_browse": {
+        "status": "not_applicable",
+        "note": "No populated categories can be opened.",
+        "url": "https://culturebotai.github.io/GapMech/records/tree.html"
+      },
+      "corpus_stats": {
+        "status": "partial",
+        "note": "The registry shows zero knowledge gaps. The homepage describes the empty scaffold in prose.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      },
+      "suite_nav": {
+        "status": "missing",
+        "note": "The homepage points to the cross-project gap browser without a direct directory link.",
+        "url": "https://culturebotai.github.io/GapMech/"
+      },
+      "downloads": {
+        "status": "missing",
+        "note": "The download guide lists local export commands and explicitly says no release attaches those files.",
+        "url": "https://culturebotai.github.io/GapMech/downloads/"
+      },
+      "schema_docs": {
+        "status": "present",
+        "note": "The schema index documents classes, slots and enumerations.",
+        "url": "https://culturebotai.github.io/GapMech/elements/"
+      },
+      "license": {
+        "status": "present",
+        "note": "The home page identifies CC BY 4.0 for records and BSD-3-Clause for code.",
+        "url": "https://culturebotai.github.io/GapMech/"
+      },
+      "build_provenance": {
+        "status": "missing",
+        "note": "No current site revision or build date is shown on the homepage.",
+        "url": "https://culturebotai.github.io/GapMech/"
+      },
+      "theme_toggle": {
+        "status": "partial",
+        "note": "Documentation has a palette control. The standalone registry and status tree lack that control.",
+        "url": "https://culturebotai.github.io/GapMech/"
+      },
+      "responsive": {
+        "status": "present",
+        "note": "All six checked routes fit 390 pixels.",
+        "url": "https://culturebotai.github.io/GapMech/"
+      },
+      "load_failure": {
+        "status": "not_applicable",
+        "note": "The registry and tree render their empty state directly without a record data request.",
+        "url": "https://culturebotai.github.io/GapMech/records/"
+      }
+    }
+  },
+  "ScaleupMech": {
+    "site": "https://culturebotai.github.io/ScaleupMech/",
+    "repository": "https://github.com/CultureBotAI/ScaleupMech",
+    "checked_on": "2026-12-28",
+    "deployed_revision": "9152d1bca15f2f15419a2c59ff51b1cd0f6880c8",
+    "scope": "Chrome at 1280 and 390 pixels on the landing page and record-kind tree. The tree reports zero curated records. The linked repository directory is not a published catalogue.",
+    "features": {
+      "catalogue_tree": {
+        "status": "partial",
+        "note": "The published tree identifies its grouping and explicitly reports zero curated records. A record link cannot yet be tested.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "content_profile": {
+        "status": "not_applicable",
+        "note": "There are no record cards to mark or filter.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "causal_diagrams": {
+        "status": "not_applicable",
+        "note": "No native records are published from which to draw a mechanism.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "shared_map": {
+        "status": "not_applicable",
+        "note": "An empty registry has no corpus map.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "search": {
+        "status": "not_applicable",
+        "note": "There are no record identifiers or labels to look up.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "facets": {
+        "status": "not_applicable",
+        "note": "No record properties are populated for filtering.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "result_counts": {
+        "status": "not_applicable",
+        "note": "The zero-record message is an inventory count. There is no result set.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "sorting": {
+        "status": "not_applicable",
+        "note": "There are no records to order.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "shareable_state": {
+        "status": "not_applicable",
+        "note": "There is no record search or filter state to restore.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "full_catalogue": {
+        "status": "not_applicable",
+        "note": "The registry contains zero records so record reachability cannot be assessed.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "record_pages": {
+        "status": "not_applicable",
+        "note": "There is no native record to open.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "term_links": {
+        "status": "not_applicable",
+        "note": "No record is available to test term resolution.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "evidence": {
+        "status": "not_applicable",
+        "note": "No record is available to test citation links.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "review_status": {
+        "status": "not_applicable",
+        "note": "There is no record with a review status.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "curation_history": {
+        "status": "not_applicable",
+        "note": "No record has published events.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "source_link": {
+        "status": "not_applicable",
+        "note": "No record is available for checking a source link.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "domain_view": {
+        "status": "not_applicable",
+        "note": "A domain view requires at least one record.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "cross_mech_links": {
+        "status": "not_applicable",
+        "note": "There is no native record from which to follow a sibling record link.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "category_browse": {
+        "status": "not_applicable",
+        "note": "No populated categories can be opened.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "corpus_stats": {
+        "status": "partial",
+        "note": "The tree displays a generated zero. The landing page describes the project without totals.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      },
+      "suite_nav": {
+        "status": "missing",
+        "note": "Navigation links to the repository and native tree without a direct X-Mech directory link.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "downloads": {
+        "status": "missing",
+        "note": "The site points to the source directory without a bulk download.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "schema_docs": {
+        "status": "partial",
+        "note": "The record schema link opens the LinkML YAML file. No rendered reference is linked.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "license": {
+        "status": "missing",
+        "note": "The landing page and tree do not state code and data terms.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "build_provenance": {
+        "status": "missing",
+        "note": "The landing page and tree show no build date or revision.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "theme_toggle": {
+        "status": "missing",
+        "note": "The two published pages offer no theme control.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "responsive": {
+        "status": "present",
+        "note": "Both the home page and record-kind tree fit 390 pixels.",
+        "url": "https://culturebotai.github.io/ScaleupMech/"
+      },
+      "load_failure": {
+        "status": "not_applicable",
+        "note": "The landing page and tree display directly without fetching a record payload.",
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html"
+      }
+    }
+  },
+  "RNATraitsMech": {
+    "site": "https://culturebotai.github.io/RNATraitsMech/",
+    "repository": "https://github.com/CultureBotAI/RNATraitsMech",
+    "checked_on": "2026-12-28",
+    "deployed_revision": "e7de33d1aec6fb3d796f0c52a650bef56e514b46",
+    "scope": "Chrome at 1280 and 390 pixels on the home, catalogue, GNRA record, guide, exports, corpus and schema pages. Tested search, both content states, reload and sorting. All four traits are proposed.",
+    "features": {
+      "catalogue_tree": {
+        "status": "missing",
+        "note": "The catalogue lists four traits and offers an axis selector without a tree link.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "content_profile": {
+        "status": "present",
+        "note": "The multiple-publications filter found one card with the feature and three without. The corresponding strip marks agreed.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "causal_diagrams": {
+        "status": "missing",
+        "note": "The GNRA view shows evidence and sequence features without a directed mechanism diagram.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "shared_map": {
+        "status": "not_applicable",
+        "note": "This catalogue has no corpus map.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "search": {
+        "status": "present",
+        "note": "Searching for the GNRA label and its complete record ID each found one of four traits.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "facets": {
+        "status": "present",
+        "note": "Trait axis and content filters can be cleared with Reset.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "result_counts": {
+        "status": "present",
+        "note": "The result count changed from four to one and three under complementary filters.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "sorting": {
+        "status": "present",
+        "note": "Sorting by axis put GNRA and UNCG together. Name, category and status are also available.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "shareable_state": {
+        "status": "missing",
+        "note": "The filter left the URL unchanged. Reload discarded the selected content state.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "full_catalogue": {
+        "status": "present",
+        "note": "Four record links correspond to the four traits counted on the landing page.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "record_pages": {
+        "status": "present",
+        "note": "GNRA tetraloop has its own static record URL.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "term_links": {
+        "status": "present",
+        "note": "The GNRA record labels tetraloop and links SO:0001008 to Bioregistry.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "evidence": {
+        "status": "present",
+        "note": "The definition and sequence feature link to separate PubMed articles.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "review_status": {
+        "status": "present",
+        "note": "The record marks proposed status and explains that a human review is pending.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "curation_history": {
+        "status": "missing",
+        "note": "Creation and update dates appear without a history of individual changes and curators.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "source_link": {
+        "status": "partial",
+        "note": "The footer opens the repository root rather than the trait file.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "domain_view": {
+        "status": "partial",
+        "note": "The landing page illustrates the stem and loop. The sample detail describes the sequence feature in text.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/"
+      },
+      "cross_mech_links": {
+        "status": "missing",
+        "note": "The sampled record links to the directory but has no link to a specific sibling record.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+      },
+      "corpus_stats": {
+        "status": "present",
+        "note": "The landing page reports four traits, four publications and four proposed records.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/"
+      },
+      "category_browse": {
+        "status": "partial",
+        "note": "Axis filtering groups traits without separate category pages.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      },
+      "suite_nav": {
+        "status": "present",
+        "note": "The header links to X-Mech.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/"
+      },
+      "downloads": {
+        "status": "missing",
+        "note": "The downloads page explains local exports and says no release provides those files.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/downloads/"
+      },
+      "schema_docs": {
+        "status": "present",
+        "note": "The Schema link leads to a browsable class, slot and enumeration reference.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/elements/"
+      },
+      "license": {
+        "status": "present",
+        "note": "The guide states CC BY 4.0 for original curation and BSD-3-Clause for code and distinguishes imported material.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/guide/"
+      },
+      "build_provenance": {
+        "status": "missing",
+        "note": "The landing page counts traits but does not state a build date or source revision.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/"
+      },
+      "theme_toggle": {
+        "status": "partial",
+        "note": "The documentation has a palette control. It is absent from the catalogue and GNRA record.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/guide/"
+      },
+      "responsive": {
+        "status": "present",
+        "note": "All seven checked routes fit 390 pixels.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/"
+      },
+      "load_failure": {
+        "status": "not_applicable",
+        "note": "The catalogue filters inline records and detail pages are static.",
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+      }
+    }
+  }
+}

@@ -121,6 +121,12 @@
     "pr": 1591
   },
   {
+    "name": "RNATraitsMech",
+    "grouping": "Browse RNA traits by axis. A record tree is not yet available.",
+    "catalogue": "https://culturebotai.github.io/RNATraitsMech/records/",
+    "published": false
+  },
+  {
     "name": "ScaleupMech",
     "grouping": "Scale-up records by declared record kind.",
     "empty": true,

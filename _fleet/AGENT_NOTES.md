@@ -6,15 +6,15 @@ or licensing on another page. Keep both files current in the same pull request.
 
 ## Membership and refresh history
 
-The compact directory and the cards below the graph show 19 public projects. The
-[manifest snapshot](data/manifest.json) identifies 17 public CLAW members. These include
-the 16 corpus catalogues below and EdgeMech, whose browser shows KG-Microbe release-edge
+The compact directory and the cards below the graph show 20 public projects. The
+[manifest snapshot](data/manifest.json) identifies 18 public CLAW members. These include
+the 16 census catalogues below, RNATraitsMech and EdgeMech, whose browser shows KG-Microbe release-edge
 samples. See [the infrastructure declaration](infrastructure.json) for its scope.
 The two additional projects are listed in [the assembler](../scripts/fleet/assemble_page.py)
-under `DIRECTORY_LINKS`. Both comparison tables include all 19 projects.
+under `DIRECTORY_LINKS`. Both comparison tables include all 20 projects.
 Keep undeclared capabilities distinct from disabled or inapplicable capabilities.
 
-The 16 corpora supply record counts, graph nodes and website-feature totals. Three have
+The 16 census catalogues supply record counts and graph nodes. Three have
 overview pages here. The other thirteen link directly to native sites. The separate
 [tree directory](../mech-trees.md) reads [its own route list](../_data/mech_trees.json).
 Verify a tree on its native site before marking its route published.
@@ -37,8 +37,14 @@ Verify a tree on its native site before marking its route published.
   only one site. The [refresh record](reviews/refresh-20261220/README.md) describes
   corpus changes and how we checked the deployment of ProteinTraitsMech.
 
-The December 20 UTC snapshot pins `culturebotai-claw` at
-`eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f`. The corpus acquisition bound was 08:35 UTC.
+- **December 28.** The [additional website audits](data/project_sites.json) contribute
+  112 verdicts for the edge browser, question registry, RNA catalogue and scale-up site.
+  Keep the dated corpus rows intact when adding sites. The table now has 560 verdicts.
+  The [new member](https://github.com/CultureBotAI/culturebotai-claw/pull/1529)
+  publishes four proposed RNA traits and enables governed file synchronization.
+
+The December 28 membership check pins `culturebotai-claw` at
+`67d47940aa9e94e5dd783f8e514b6628bdfcc0cd`. The December 20 corpus acquisition bound was 08:35 UTC.
 The [site audit](data/site_audit.json) identifies the sources used for the figures below.
 
 ## Build outputs and the heatmap

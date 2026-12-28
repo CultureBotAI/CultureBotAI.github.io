@@ -113,7 +113,7 @@ class FleetPageTests(unittest.TestCase):
         page = self.render()
         self.assertIn(f'<b>{mech_total + 303:,}</b><span>Merged PRs</span>', page)
         self.assertIn('Across 18 repositories: the sixteen corpus projects, CLAW and this website', page)
-        self.assertIn('<b>17</b><span>public CLAW members</span>', page)
+        self.assertIn('<b>18</b><span>public CLAW members</span>', page)
         self.assertIn('<b>16</b><span>corpus catalogues</span>', page)
         self.assertEqual(len(card_names(page)), 16)
         self.assertNotIn('data-mech="culturebotai-claw"', page)
@@ -166,9 +166,9 @@ class FleetPageTests(unittest.TestCase):
 
     def test_directory_distinguishes_public_projects_claw_members_and_corpus_catalogues(self):
         page = self.render()
-        self.assertIn('# X-Mech directory of 19 public projects', page)
-        self.assertIn('<b>19</b><span>public Mech projects</span>', page)
-        self.assertIn('17 public CLAW members', page)
+        self.assertIn('# X-Mech directory of 20 public projects', page)
+        self.assertIn('<b>20</b><span>public Mech projects</span>', page)
+        self.assertIn('18 public CLAW members', page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
         self.assertIn('[16 corpus catalogues](#the-sixteen-mechs)', page)
         self.assertRegex(page, r'(?:id="the-sixteen-mechs"|\{:[^}\n]*#the-sixteen-mechs\b)')

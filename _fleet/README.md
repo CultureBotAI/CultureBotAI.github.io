@@ -52,7 +52,8 @@
   with filters, causal diagrams and shared maps to the 24 criteria from the
   [November audit](reviews/site-features-20261119/README.md).
   EdgeMech publishes a [release-edge sample browser](https://culturebotai.github.io/EdgeMech/)
-  in its role as infrastructure. The feature matrix covers the sixteen corpus sites.
+  in its role as infrastructure. The feature matrix also includes the four additional
+  websites in `data/project_sites.json`, each with its own check date and revision.
 - `audit_notes.json` — hand-checked explanations of each source and its counted
   entities. PathwayMech records, DUFMech seed families, CofactorMech cofactors
   and AssayMech assays use the same pinned census, statistics and site-audit
@@ -67,20 +68,21 @@ and reviewed links to other public projects. The compact links at `/mechs/#proje
 are alphabetical and share their colors with the full cards at
 `/mechs/#project-cards` below the vocabulary census and relationship graph.
 Only the corpus cards contribute scientific counts and offer graph controls.
-Both comparison tables cover the entire directory. A separate website table
-body identifies projects outside the audit and excludes them from feature totals.
+Both comparison tables cover the entire directory. Website totals include all 20
+sites. Use `scripts/fleet/project_sites.py` to validate the extra identities before
+accessing their sites. Those entries grant no permission to ingest scientific data.
 Projects outside the public manifest have undeclared capability rows.
 Infrastructure links come from `infrastructure.json`. Links outside CLAW are maintained in
 `DIRECTORY_LINKS` in `scripts/fleet/assemble_page.py`. When a listed project
 joins the corpus or infrastructure roster, move it out of the directory-only
 list and update its directory entry.
-The December 20, 2026 UTC refresh pins CLAW at
-`eebaea9bbd7b5afbe68ec3f179378ad8c1bbc38f`. The canonical snapshot declares
-17 public members (all sixteen corpus Mechs plus EdgeMech infrastructure), 26 governed
+The December 28, 2026 UTC membership check pins CLAW at
+`67d47940aa9e94e5dd783f8e514b6628bdfcc0cd`. The canonical snapshot declares
+18 public members (sixteen census Mechs, RNATraitsMech and EdgeMech), 26 governed
 artifacts and 29 capabilities, including record-review declarations and the
 `evidence_reference_validation` contract (enabled for MediaIngredientMech,
 CellStructureMech and HabitatMech, and disabled with explicit reasons for the
-other fourteen members).
+other fifteen members).
 Membership counts, badges and prose about
 undeclared projects come from `data/manifest.json`; suite coverage does not
 imply CLAW admission. A project's capability row remains undeclared until the
@@ -461,7 +463,7 @@ counts queried during the refresh, rather than counts cut off at the pin time.
 The headline PR total includes all sixteen Mechs, `culturebotai-claw` and
 `CultureBotAI.github.io`. The two supporting repositories are stored in
 `mech_stats.json` under `additional_repositories`; each Mech card retains its
-own PR count. The directory lists 19 public projects, including the 17 public CLAW members.
+own PR count. The directory lists 20 public projects, including the 18 public CLAW members.
 `.claude/skills/update-xmech-page/` documents the refresh procedure.
 
 `data/site_audit.json` records each pinned revision, card source URL, count at the
@@ -512,10 +514,10 @@ REVIEWED-bearing status still receives its merged-PR count and pinned
 provenance, rather than an invented zero reviewed count. All sixteen repositories
 participate in statistics collection.
 
-The CLAW governance snapshot at eebaea9 declares 17 public members (sixteen corpus
-Mechs plus EdgeMech curation infrastructure), 26 governed artifacts and 29 capabilities,
+The CLAW governance snapshot at 67d4794 declares 18 public members (sixteen census
+Mechs, RNATraitsMech and EdgeMech), 26 governed artifacts and 29 capabilities,
 including record-review declarations. The added evidence-reference validation contract is
-enabled for MediaIngredientMech, CellStructureMech and HabitatMech; the other fourteen
+enabled for MediaIngredientMech, CellStructureMech and HabitatMech. The other fifteen
 members record explicit reasons for leaving it disabled.
 The capability table preserves CLAW's full
 catalogue and recorded reasons. Capability adoption does not establish that all
