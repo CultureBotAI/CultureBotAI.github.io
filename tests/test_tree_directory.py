@@ -21,6 +21,12 @@ class TreeDirectoryTests(unittest.TestCase):
                 self.assertTrue(project["grouping"].strip())
                 self.assertIsInstance(project["published"], bool)
                 self.assertIsInstance(project.get("empty", False), bool)
+                if "catalogue" in project:
+                    self.assertFalse(project["published"])
+                    self.assertNotIn("tree", project)
+                    self.assertNotIn("pr", project)
+                    self.assertEqual(project["catalogue"], f"https://culturebotai.github.io/{project['name']}/records/")
+                    continue
                 self.assertIs(type(project["pr"]), int)
                 self.assertGreater(project["pr"], 0)
                 links = [project["tree"]]
@@ -70,8 +76,10 @@ class TreeDirectoryTests(unittest.TestCase):
                 name = project["name"]
                 self.assertEqual("The registry currently has no entries." in row.findtext("p"),
                                  project.get("empty", False))
-                repo = urlsplit(project["tree"]).path.split("/")[1]
-                if project["published"]:
+                repo = urlsplit(project.get("tree") or project["catalogue"]).path.split("/")[1]
+                if "catalogue" in project:
+                    expected = [(project["catalogue"], f"Browse {name} catalogue")]
+                elif project["published"]:
                     expected = [(project["tree"], f"Open {name} tree")]
                 else:
                     expected = [

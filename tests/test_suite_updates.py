@@ -849,6 +849,7 @@ class SuiteUpdateTests(unittest.TestCase):
         site_check = check_updates.site_feature_check
         output = io.StringIO()
         with (mock.patch.object(check_updates, "FEATURES") as source,
+              mock.patch.object(check_updates, "project_sites", return_value={}),
               mock.patch.object(check_updates, "drift", side_effect=lambda entry, mech, watched:
                                 drift(entry, mech, watched, api=lambda _: {"ahead_by": 0, "files": []})),
               mock.patch.object(check_updates, "pages_check", return_value=("current", "current")),

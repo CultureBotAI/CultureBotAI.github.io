@@ -19,6 +19,7 @@ import check_cards
 import check_updates
 import mech_stats
 import roots
+from project_sites import project_sites, reviewed_site
 from assemble_page import (
     DIRECTORY_LINKS, assemble, infrastructure_markup, pr_activity, validate_recent_terms, validate_site_features,
 )
@@ -64,11 +65,12 @@ class InfrastructureMembershipTests(unittest.TestCase):
         nav = project_directory(page)
         self.assertEqual(nav.get("aria-label"), "Public Mech projects")
         directory_start = page.index('id="projects"')
-        self.assertLess(page.index("# X-Mech directory of 19 public projects"), directory_start)
+        self.assertLess(page.index("# X-Mech directory of 20 public projects"), directory_start)
         self.assertLess(directory_start, page.index('<div class="fleet-stats"'))
         self.assertLess(directory_start, page.index('id="fleet-graph"'))
 
         expected = {
+            "Post-census catalogue": {"RNATraitsMech": "https://culturebotai.github.io/RNATraitsMech/"},
             "Outside CLAW": OUTSIDE_PROJECTS,
             "Shared infrastructure": {
                 name: item.get("site") or "https://github.com/" + item["repository"]
@@ -82,11 +84,11 @@ class InfrastructureMembershipTests(unittest.TestCase):
         links = [("".join(a.itertext()), a.get("href")) for a in nav.iter("a")]
         projects = [pair for group in expected.values() for pair in group.items()]
         self.assertEqual(links, sorted(projects, key=lambda item: item[0].casefold()))
-        self.assertEqual(len(links), 19)
+        self.assertEqual(len(links), 20)
         for row in nav.findall("./ul/li"):
             self.assertTrue(row.findtext("span", "").strip())
             self.assertTrue(row.get("style") or row.get("class"))
-        self.assertIn("<b>17</b><span>public CLAW members</span>", page)
+        self.assertIn("<b>18</b><span>public CLAW members</span>", page)
         self.assertIn("<b>16</b><span>corpus catalogues</span>", page)
 
     def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
@@ -98,10 +100,9 @@ class InfrastructureMembershipTests(unittest.TestCase):
             rows = [(re.sub("<[^>]*>", "", name), cells) for name, cells in rows]
             self.assertCountEqual([name for name, _ in rows], names)
             for name, cells in rows:
-                if table == "fleet-site" and name in {*OUTSIDE_PROJECTS, "EdgeMech"}:
-                    self.assertIn("Outside the corpus audit", cells)
-                    self.assertIn(f'colspan="{len(self.inputs[4]["catalogue"])}"', cells)
-                    self.assertNotIn('role="img"', cells)
+                if table == "fleet-site":
+                    self.assertEqual(cells.count('role="img"'), len(self.inputs[4]["catalogue"]))
+                    self.assertNotIn('colspan=', cells)
                 if table == "fleet-caps" and name in OUTSIDE_PROJECTS:
                     self.assertEqual(re.findall(r'<i class="(.*?)"', cells),
                                      ["u"] * len(self.inputs[1]["capability_catalogue"]))
@@ -113,7 +114,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         page = (ROOT / "mechs.md").read_text()
         cards = detailed_project_grid(page).findall("article")
         catalogue_names = set(self.inputs[4]["mechs"])
-        other_projects = OUTSIDE_PROJECTS | {"EdgeMech": self.infrastructure["members"]["EdgeMech"]["site"]}
+        other_projects = {name: row["site"] for name, row in project_sites().items()}
         names = [card.findtext("header/h3") for card in cards]
         self.assertCountEqual(names, [*catalogue_names, *other_projects])
         self.assertEqual(set(names[:len(other_projects)]), set(other_projects))
@@ -124,6 +125,8 @@ class InfrastructureMembershipTests(unittest.TestCase):
                 self.assertIn("mech-card", card.get("class", "").split())
                 if name in other_projects:
                     role = "Outside CLAW" if name in OUTSIDE_PROJECTS else "Shared infrastructure"
+                    if name == "RNATraitsMech":
+                        role = "RNA traits"
                     self.assertIn(role, " ".join(card.itertext()))
                     self.assertIn(other_projects[name], [link.get("href") for link in card.iter("a")])
                     self.assertNotIn("data-mech", card.attrib)
@@ -161,8 +164,8 @@ class InfrastructureMembershipTests(unittest.TestCase):
     def test_admission_is_not_inferred_from_infrastructure_description(self):
         self.inputs[1]["mechs"].pop("EdgeMech")
         page = self.render()
-        self.assertIn("# X-Mech directory of 19 public projects", page)
-        self.assertIn("16 public CLAW members", page)
+        self.assertIn("# X-Mech directory of 20 public projects", page)
+        self.assertIn("17 public CLAW members", page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
         self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
         self.assertIn("No infrastructure member has a manifest declaration.", page)
@@ -173,14 +176,14 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.inputs[1]["mechs"].pop("EdgeMech")
         self.infrastructure["members"].pop("EdgeMech")
         page = self.render()
-        self.assertIn("# X-Mech directory of 18 public projects", page)
-        self.assertIn("<b>18</b><span>public Mech projects</span>", page)
-        self.assertIn("16 public CLAW members", page)
+        self.assertIn("# X-Mech directory of 19 public projects", page)
+        self.assertIn("<b>19</b><span>public Mech projects</span>", page)
+        self.assertIn("17 public CLAW members", page)
         self.assertEqual(len(card_names(page)), 16)
-        self.assertIn("lists 16 public members among the 18 projects", page)
+        self.assertIn("lists 17 public members among the 19 projects", page)
         self.assertNotIn("EdgeMech", ["".join(a.itertext()) for a in project_directory(page).iter("a")])
         cards = detailed_project_grid(page).findall("article")
-        self.assertEqual(len(cards), 18)
+        self.assertEqual(len(cards), 19)
         self.assertNotIn("EdgeMech", [card.findtext("header/h3") for card in cards])
         self.assertNotIn("(#shared-curation-infrastructure)", page)
 
@@ -476,7 +479,7 @@ class WithheldMechExclusionTests(unittest.TestCase):
                     self.assertIn("GapMech</a> is outside the CLAW manifest.", coverage)
                 else:
                     self.assertNotIn("outside the CLAW manifest", coverage)
-                self.assertEqual(len(project_directory(page).findall(".//a")), 17 + len(remaining))
+                self.assertEqual(len(project_directory(page).findall(".//a")), 18 + len(remaining))
 
     def test_outside_sections_cannot_be_repeated_or_moved_out_of_their_regions(self):
         for marker, where in (("<!--PUBLIC_SUPPORT_ROWS-->", "template"), ("<!--PUBLIC_SITE_ROWS-->", "template"),
@@ -504,11 +507,29 @@ class WithheldMechExclusionTests(unittest.TestCase):
         for path in checked_paths:
             with self.subTest(path=path.relative_to(ROOT)):
                 text = path.read_text(encoding="utf-8")
+                if path == ROOT / "_fleet/data/project_sites.json":
+                    audited = project_sites()
+                    self.assertEqual(json.loads(text), audited)
+                    for name in OUTSIDE_PROJECTS:
+                        self.assertTrue(reviewed_site(name, audited[name]))
+                        for field in ("site", "repository"):
+                            with self.assertRaises(ValueError):
+                                reviewed_site(name, {**audited[name], field: "https://example.org/"})
+                        text = text.replace(name, "")
+                    self.assertFalse(roots.contains_unlisted_mech(text))
                 if path == ROOT / "mechs.md":
+                    # Only the bounded site-evidence block can repeat external
+                    # project names and link their native pages and revision.
+                    proof = re.search(r'<details class="fleet-site-notes">.*?</details>', text, re.S).group()
+                    for project in OUTSIDE_PROJECTS:
+                        self.assertEqual(proof.count(f'>{project}</a>'), 1)
+                        proof = proof.replace(project, "")
+                    self.assertFalse(roots.contains_unlisted_mech(proof))
+                    text = re.sub(r'<details class="fleet-site-notes">.*?</details>', "", text, flags=re.S)
                     for name, url in OUTSIDE_PROJECTS.items():
                         link = f'<a href="{url}">{name}</a>'
                         for pattern in (r'<nav id="projects".*?</nav>', r'<p id="project-coverage".*?</p>',
-                                        r'<tbody class="outside-audit">.*?</tbody>'):
+                                        r'<tbody class="project-sites">.*?</tbody>'):
                             self.assertEqual(re.search(pattern, text, re.S).group().count(link), 1)
                         self.assertEqual(text.count(link), 3)
                         text = text.replace(link, "")

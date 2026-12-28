@@ -213,8 +213,8 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertNotIn('role="img"', row)
         # One fewer than the table's published sites, whatever that count is (#404).
         published = sum(m.get("site") is not None for m in self.features["mechs"].values()) - 1
-        self.assertIn(f"across the {number_word(published)} audited corpus sites", page)
-        self.assertIn(f"of {published} sites", table.split("<tfoot>")[1])
+        self.assertIn(f"across all {number_word(published + 4)} public sites", page)
+        self.assertIn(f"of {published + 4} sites", table.split("<tfoot>")[1])
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         self.assertIn("<h4>DUFMech</h4><p>No published website yet.</p>", notes)
 
@@ -310,7 +310,8 @@ class SiteFeatureTests(unittest.TestCase):
         # #387, #374: the visible number, and a tooltip naming every status.
         foot = self.table().split("<tfoot>", 1)[1]
         cells = re.findall(r'<td[^>]* title="([^"]*)" aria-label="[^"]*">(\d+)</td>', foot)
-        sites = self.published()
+        from project_sites import project_sites
+        sites = self.published() + list(project_sites().values())
         columns = site_feature_columns(self.features)
         self.assertEqual(len(cells), len(columns))
         for (title, shown), (_, key) in zip(cells, columns):
@@ -347,10 +348,12 @@ class SiteFeatureTests(unittest.TestCase):
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         columns = site_feature_columns(self.features)
         blocks = re.findall(r'<h4><a href="([^"]*)">([^<]*)</a></h4>(?:<p>.*?</p>)?<ul>(.*?)</ul>', notes, re.S)
+        from project_sites import project_sites
+        extra = project_sites()
         self.assertEqual([name for _, name, _ in blocks],
-                         [name for name in self.order if self.features["mechs"][name].get("site")])
+                         [name for name in self.order if self.features["mechs"][name].get("site")] + sorted(extra))
         for site, name, items in blocks:
-            mech = self.features["mechs"][name]
+            mech = (extra | self.features["mechs"])[name]
             self.assertEqual(site, escape(mech["site"], quote=True))
             expected = [f'<b>{escape(self.features["catalogue"][key]["label"])}</b> '
                         f'<span>{escape(SITE_STATUSES[mech["features"][key]["status"]][1])}</span>: '
@@ -370,7 +373,7 @@ class SiteFeatureTests(unittest.TestCase):
     def test_the_table_states_its_own_check_date(self):
         # #366: the table's sentence, not the card paragraph's "checked on".
         def sentence(day):
-            return f"with a baseline audit dated {day:%B} {day.day}, {day.year}"
+            return f"The {day:%B} {day.day}, {day.year} baseline"
         day = datetime.date.fromisoformat(self.features["checked_on"])
         self.assertIn(sentence(day), self.render())
         moved = deepcopy(self.features)
@@ -391,7 +394,7 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertIn(escape(baseline["scope"].strip()), page)
         self.assertIn("<h4>Baseline audit</h4>", page)
         self.assertNotIn("Site-specific rechecks:", page)
-        self.assertNotIn("Site-specific check on", page)
+        self.assertEqual(page.count("Site-specific check on"), 4)
 
     def test_duf_recheck_is_dated_without_redating_other_sites_or_changing_verdicts(self):
         changed = deepcopy(self.features)
@@ -408,7 +411,7 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertIn(f"Site-specific rechecks: DUFMech ({day}).", page)
         self.assertIn("Other sites retain the baseline audit date and method.", page)
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
-        self.assertEqual(notes.count("Site-specific check on"), 1)
+        self.assertEqual(notes.count("Site-specific check on"), 5)
         self.assertIn(f"Site-specific check on {day}", notes)
         self.assertIn("DUF-only &lt;browser&gt; checks; no other sites rechecked.", notes)
         self.assertIn(f'{duf["repository"]}/tree/{"a" * 40}', notes)

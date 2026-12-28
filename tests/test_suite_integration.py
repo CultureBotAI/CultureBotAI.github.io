@@ -38,7 +38,7 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
                          len(set(figures) - members))
-        self.assertIn(f"lists {len(members)} public members among the 19 projects", page)
+        self.assertIn(f"lists {len(members)} public members among the 20 projects", page)
 
     def test_undeclared_duf_fixture_retains_a_seed_card_and_unknown_capabilities(self):
         self.inputs[1]["mechs"].pop("DUFMech", None)
@@ -66,7 +66,7 @@ class SuiteIntegrationTests(unittest.TestCase):
         page = self.render()
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(snapshot["mechs"]))
         self.assertNotIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("lists 17 public members among the 19 projects", page)
+        self.assertIn("lists 18 public members among the 20 projects", page)
         self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
         self.assertNotIn("The support matrix has no CLAW declaration for ", page)
         rows = capability_rows(snapshot, ["DUFMech"])

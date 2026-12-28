@@ -10,6 +10,7 @@ import re
 from card_markup import card_figures, card_names, card_scales, markup_problems
 from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
+from project_sites import NEW_CATALOGUES, OUTSIDE_CLAW, project_sites, reviewed_site
 from refresh_manifest import validate
 from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld, validate_public_sources
 
@@ -135,7 +136,7 @@ def site_feature_columns(features):
     return columns
 
 
-def validate_site_features(features, names):
+def validate_site_features(features, names, *, include_projects=False):
     """Fail closed: every suite Mech has a row, every row judges every feature."""
     baseline = _audit_date(features.get("checked_on"), "Site features")
     if not _text(features.get("scope")):
@@ -149,7 +150,8 @@ def validate_site_features(features, names):
     if set(features["mechs"]) != set(names):
         raise ValueError("Site features must cover every suite Mech exactly once")
     for name, mech in features["mechs"].items():
-        if is_withheld(name):
+        external = include_projects and name in OUTSIDE_CLAW and reviewed_site(name, mech)
+        if not external and is_withheld(name):
             raise ValueError(f"{name}: withheld Mech repository must not appear in site features")
         if "checked_on" in mech or "scope" in mech:
             checked = _audit_date(mech.get("checked_on"), name)
@@ -173,7 +175,7 @@ def validate_site_features(features, names):
         # when a Mech without a site starts publishing one (#405, #410).
         if not (isinstance(mech.get("repository"), str) and REPOSITORY.fullmatch(mech["repository"])):
             raise ValueError(f"{name}: repository must be a GitHub repository URL")
-        if is_withheld(mech["repository"]):
+        if not external and is_withheld(mech["repository"]):
             raise ValueError(f"{name}: repository must be in canonical public membership")
         if mech.get("site") is None:
             repository = mech["repository"].removeprefix("https://github.com/").rstrip("/")
@@ -273,7 +275,7 @@ def site_feature_totals(features):
     return "<tr>" + "".join(cells) + "</tr>"
 
 
-def site_feature_evidence(features, suite_order):
+def site_feature_evidence(features, suite_order, *, include_definitions=True):
     """The feature definitions and every verdict's note and evidence link, for
     readers who cannot hover: tooltips never appear on touch screens (#376)."""
     columns = site_feature_columns(features)
@@ -284,6 +286,8 @@ def site_feature_evidence(features, suite_order):
                      + (f' {escape(entry["criteria"])}' if entry.get("criteria") else "") + "</dd>")
     parts = [f'<h4>Baseline audit</h4><p>{escape(features["scope"].strip())}</p>',
              "<h4>Features</h4><dl>" + "".join(terms) + "</dl>"]
+    if not include_definitions:
+        parts = []
     for name in suite_order:
         mech = features["mechs"][name]
         if mech.get("site") is None:
@@ -565,24 +569,22 @@ def directory_item(name, url, label, color=None):
 
 def directory_items(features, scales, infrastructure):
     items = {name: directory_item(name, item["site"] or item["repository"], scales[name])
-             for name, item in features["mechs"].items()}
+             for name, item in features["mechs"].items() if name in scales}
     for name, item in infrastructure.items():
         url = item["site"] or "https://github.com/" + item["repository"]
         items[name] = directory_item(name, url, "Shared infrastructure", "infrastructure")
     items.update({project.name: marker for marker, project in DIRECTORY_LINKS.items()})
+    for name in NEW_CATALOGUES:
+        items[name] = directory_item(name, features["mechs"][name]["site"], "RNA traits", "rna")
     return "\n".join(items[name] for name in sorted(items, key=str.casefold))
 
 
-def unaudited_row(name, url, role, width):
-    return (f'<tr><th scope="row" class="mech"><a href="{escape(url, quote=True)}">{escape(name)}</a></th>'
-            f'<td colspan="{width}" class="none grp">Outside the corpus audit · {escape(role)}</td></tr>')
-
-
-def project_card(name, role, description, url, action, color):
+def project_card(name, role, description, url, action, color, *, member=False):
     """A directory card for a project outside the numeric corpus census."""
+    badge = '<span class="badge">in fleet manifest</span> ' if member else ''
     return (f'  <article class="mech-card project-{escape(color, quote=True)}">\n'
             f'    <header><h3>{escape(name)}</h3><span class="scale">{escape(role)}</span></header>\n'
-            f'    <p class="tag">{escape(description)}</p>\n'
+            f'    <p class="tag">{badge}{escape(description)}</p>\n'
             f'    <div class="row"><a class="primary" href="{escape(url, quote=True)}">{escape(action)}</a></div>\n'
             '  </article>')
 
@@ -635,8 +637,12 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     # A declared infrastructure project has no fabricated numeric corpus card,
     # biological graph node or historical audit row. Undeclared additions still
     # fail unless explicitly represented as infrastructure or a corpus.
-    names = (set(ORDER) | members) - infrastructure_names
-    matrix_names = names | infrastructure_names
+    # A newly registered catalogue can have a live website before the next
+    # scientific census. Keep the original observation and its scope intact.
+    if not NEW_CATALOGUES <= members or NEW_CATALOGUES & (set(ORDER) | infrastructure_names):
+        raise ValueError("Check the membership and census scope of new catalogues")
+    names = (set(ORDER) | members) - infrastructure_names - NEW_CATALOGUES
+    matrix_names = names | infrastructure_names | NEW_CATALOGUES
     directory_only = {project.name for project in DIRECTORY_LINKS.values()}
     if directory_only & matrix_names:
         raise ValueError("Move newly admitted projects out of the directory-only list")
@@ -696,6 +702,15 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         raise ValueError("Mech stats must cover every suite member exactly once")
     prs_total, pr_repo_count = pr_activity(stats)
     validate_site_features(features, names)
+    additional = project_sites()
+    project_order = sorted(infrastructure_names | NEW_CATALOGUES | directory_only)
+    extra = {name: additional[name] for name in project_order}
+    for name, item in infrastructure["members"].items():
+        if not item["site"]:
+            extra[name] = {"repository": additional[name]["repository"], "site": None,
+                           "note": "No published infrastructure browser was declared."}
+    all_sites = {**features, "mechs": {**features["mechs"], **extra}}
+    validate_site_features(all_sites, matrix_names | directory_only, include_projects=True)
     scales = card_scales(template)
     counts = fleet_records(template)
     if set(counts) != names:
@@ -719,21 +734,20 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
                    'identifiers and namespaces outside that registry. Links open external term pages '
                    'or the source release. This comparison does not add a Mech or scientific records '
                    'to the suite totals.</p>')
-    site_width = len(site_feature_columns(features))
     infra = infrastructure["members"]
     tokens = {
         "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | directory_only)),
         "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
         "<!--FLEET_INFRASTRUCTURE_INTRO-->": (
             " and [shared infrastructure](#shared-curation-infrastructure)" if infrastructure_names else ""),
-        "<!--FLEET_DIRECTORY-->": directory_items(features, scales, infra),
+        "<!--FLEET_DIRECTORY-->": directory_items(all_sites, scales, infra),
         "<!--FLEET_INFRASTRUCTURE_SCOPE-->": "".join(
             f'<a href="#shared-curation-infrastructure">{escape(name)}</a> provides shared infrastructure. '
             for name in sorted(infra)),
-        "<!--FLEET_INFRASTRUCTURE_SITE_ROWS-->": "\n".join(
-            unaudited_row(name, item["site"] or "https://github.com/" + item["repository"],
-                          "Shared infrastructure", site_width)
-            for name, item in sorted(infra.items())),
+        "<!--FLEET_NEW_CATALOGUES-->": project_card(
+            "RNATraitsMech", "RNA traits",
+            "Browse four proposed RNA traits, their sequence and structure features and the studies supporting each definition.",
+            extra["RNATraitsMech"]["site"], "Browse RNA traits", "rna", member=True),
         "<!--FLEET_INFRASTRUCTURE_CARDS-->": "\n".join(
             project_card(name, "Shared infrastructure", item["description"],
                          item["site"] or "https://github.com/" + item["repository"],
@@ -765,18 +779,18 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             + ", ".join(escape(name) for name in cards + sorted(infrastructure_names) if name not in members) + "."
             if matrix_names - members else ""),
         "<!--FLEET_MANIFEST_SOURCE-->": f'<a href="{escape(source["url"], quote=True)}">CLAW fleet manifest at {escape(source["revision"][:7])}</a>',
-        "<!--FLEET_CAPABILITIES-->": capability_rows(snapshot, cards + sorted(infrastructure_names)),
+        "<!--FLEET_CAPABILITIES-->": capability_rows(snapshot, cards + sorted(infrastructure_names | NEW_CATALOGUES)),
         "<!--FLEET_CAPABILITY_HEAD-->": capability_head(snapshot),
         "<!--FLEET_SITE_COLGROUPS-->": site_feature_colgroups(features),
         "<!--FLEET_SITE_HEAD-->": site_feature_head(features),
         "<!--FLEET_SITE_ROWS-->": site_feature_rows(features, cards),
-        "<!--FLEET_SITE_TOTALS-->": site_feature_totals(features),
-        "<!--FLEET_SITE_KEY-->": site_feature_key(features),
+        "<!--FLEET_SITE_TOTALS-->": site_feature_totals(all_sites),
+        "<!--FLEET_SITE_KEY-->": site_feature_key(all_sites),
         "<!--FLEET_SITE_EVIDENCE-->": site_feature_evidence(features, cards),
         "<!--FLEET_SITE_DATE-->": datetime.date.fromisoformat(features["checked_on"]).strftime("%B %-d, %Y"),
         "<!--FLEET_SITE_RECHECKS-->": site_feature_rechecks(features, cards),
         "<!--FLEET_DUF_SCHEMA_NOTE-->": site_schema_note(features, "DUFMech"),
-        "<!--FLEET_SITE_COUNT_WORD-->": number_word(sum(m.get("site") is not None for m in features["mechs"].values())),
+        "<!--FLEET_SITE_COUNT_WORD-->": number_word(sum(m.get("site") is not None for m in all_sites["mechs"].values())),
         "<!--FLEET_SITE_FEATURE_COUNT_WORD-->": number_word(len(features["catalogue"])),
         "<!--FLEET_RECENT_TERMS-->": recent_terms_markup(recent, cards, stats=stats),
     }
@@ -814,9 +828,19 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     page = insert_public_section(
         page, "<!--PUBLIC_COVERAGE-->", r'<p id="project-coverage"[^>]*>.*?</p>',
         coverage)
-    page = insert_public_section(
-        page, "<!--PUBLIC_SITE_ROWS-->", r'<tbody class="outside-audit">.*?</tbody>',
-        "\n".join(unaudited_row(p.name, p.url, p.topic, site_width) for p in projects))
+    # Screen all free text before inserting these two bounded sections. Only
+    # exact, reviewed public names and evidence under their Pages roots qualify.
+    for marker, region, markup in (
+        ("<!--PUBLIC_SITE_ROWS-->", r'<tbody class="project-sites">.*?</tbody>',
+         site_feature_rows(all_sites, project_order)),
+        ("<!--PUBLIC_SITE_EVIDENCE-->", r'<details class="fleet-site-notes">.*?</details>',
+         site_feature_evidence(all_sites, project_order, include_definitions=False)),
+    ):
+        screened = markup
+        for project in projects:
+            screened = screened.replace(project.name, "")
+        validate_public_output(screened)
+        page = insert_public_section(page, marker, region, markup)
     page = insert_public_section(
         page, "<!--PUBLIC_SUPPORT_ROWS-->", r'<table class="fleet-caps">.*?</table>',
         capability_rows(snapshot, [p.name for p in projects]))
