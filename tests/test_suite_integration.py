@@ -66,7 +66,7 @@ class SuiteIntegrationTests(unittest.TestCase):
         page = self.render()
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(snapshot["mechs"]))
         self.assertNotIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("lists 18 public members among the 20 projects", page)
+        self.assertIn("lists 19 public members among the 20 projects", page)
         self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
         self.assertNotIn("The support matrix has no CLAW declaration for ", page)
         rows = capability_rows(snapshot, ["DUFMech"])

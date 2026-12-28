@@ -10,7 +10,7 @@ import re
 from card_markup import card_figures, card_names, card_scales, markup_problems
 from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
-from project_sites import NEW_CATALOGUES, OUTSIDE_CLAW, project_sites, reviewed_site
+from project_sites import NEW_CATALOGUES, REGISTRIES, project_sites, reviewed_site
 from refresh_manifest import validate
 from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld, validate_public_sources
 
@@ -28,8 +28,7 @@ class DirectoryProject:
     topic: str
 
 
-# Directory-only projects are displayed on the page. Their names are never
-# inputs to data collection, graph construction or a CLAW membership decision.
+# These registries have no numeric census cards. Membership comes from CLAW.
 DIRECTORY_LINKS = {
     "<!--KNOWLEDGE_GAP_PROJECT-->": DirectoryProject(
         "GapMech", "https://culturebotai.github.io/GapMech/",
@@ -150,7 +149,7 @@ def validate_site_features(features, names, *, include_projects=False):
     if set(features["mechs"]) != set(names):
         raise ValueError("Site features must cover every suite Mech exactly once")
     for name, mech in features["mechs"].items():
-        external = include_projects and name in OUTSIDE_CLAW and reviewed_site(name, mech)
+        external = include_projects and name in REGISTRIES and reviewed_site(name, mech)
         if not external and is_withheld(name):
             raise ValueError(f"{name}: withheld Mech repository must not appear in site features")
         if "checked_on" in mech or "scope" in mech:
@@ -610,7 +609,7 @@ def validate_public_output(text):
         raise ValueError("withheld Mech must not appear in public output")
 
 
-def directory_only_card(project):
+def registry_card(project, *, member):
     fields = (project.description, project.action, project.color, project.topic)
     if not all(_text(value) for value in fields):
         raise ValueError("Directory card description, action and color must be non-empty text")
@@ -620,7 +619,8 @@ def directory_only_card(project):
     if "<!--" in copy or not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", project.color):
         raise ValueError("Invalid directory card text or color class")
     validate_public_output(copy)
-    card = project_card(project.name, "Outside CLAW", project.description, project.url, project.action, project.color)
+    card = project_card(project.name, project.topic if member else "Outside CLAW",
+                        project.description, project.url, project.action, project.color, member=member)
     # Only the exact project heading and link destination are approved here.
     # The renderer's remaining markup must pass the same check as the full page.
     screened = card.replace(f"<h3>{escape(project.name)}</h3>", "<h3></h3>", 1)
@@ -653,11 +653,13 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     # scientific census. Keep the original observation and its scope intact.
     if not NEW_CATALOGUES <= members or NEW_CATALOGUES & (set(ORDER) | infrastructure_names):
         raise ValueError("Check the membership and census scope of new catalogues")
-    names = (set(ORDER) | members) - infrastructure_names - NEW_CATALOGUES
+    registries = {project.name for project in DIRECTORY_LINKS.values()}
+    if not registries <= REGISTRIES or not (members & REGISTRIES) <= registries:
+        raise ValueError("Check the reviewed registry links against CLAW membership")
+    if registries & (set(ORDER) | infrastructure_names | NEW_CATALOGUES):
+        raise ValueError("Registry cards cannot duplicate another project")
+    names = (set(ORDER) | members) - infrastructure_names - NEW_CATALOGUES - registries
     matrix_names = names | infrastructure_names | NEW_CATALOGUES
-    directory_only = {project.name for project in DIRECTORY_LINKS.values()}
-    if directory_only & matrix_names:
-        raise ValueError("Move newly admitted projects out of the directory-only list")
     badges = re.findall(r"<!--FLEET_BADGE:([^>]+)-->", template)
     cards = card_names(template)
     metadata = fragment.split("var MECHS = {", 1)[1].split("\n  };", 1)[0]
@@ -715,14 +717,14 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     prs_total, pr_repo_count = pr_activity(stats)
     validate_site_features(features, names)
     additional = project_sites()
-    project_order = sorted(infrastructure_names | NEW_CATALOGUES | directory_only)
+    project_order = sorted(infrastructure_names | NEW_CATALOGUES | registries)
     extra = {name: additional[name] for name in project_order}
     for name, item in infrastructure["members"].items():
         if not item["site"]:
             extra[name] = {"repository": additional[name]["repository"], "site": None,
                            "note": "No published infrastructure browser was declared."}
     all_sites = {**features, "mechs": {**features["mechs"], **extra}}
-    validate_site_features(all_sites, matrix_names | directory_only, include_projects=True)
+    validate_site_features(all_sites, matrix_names | registries, include_projects=True)
     scales = card_scales(template)
     counts = fleet_records(template)
     if set(counts) != names:
@@ -748,7 +750,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
                    'to the suite totals.</p>')
     infra = infrastructure["members"]
     tokens = {
-        "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | directory_only)),
+        "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | registries)),
         "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
         "<!--FLEET_INFRASTRUCTURE_INTRO-->": (
             " and [shared infrastructure](#shared-curation-infrastructure)" if infrastructure_names else ""),
@@ -833,7 +835,8 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             raise ValueError(f"Expected one directory link marker {marker}")
         page = page.replace(marker, directory_item(project.name, project.url, project.topic, project.color))
     projects = list(DIRECTORY_LINKS.values())
-    links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>' for p in projects]
+    links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>'
+             for p in projects if p.name not in members]
     coverage = ""
     if links:
         verb = "is" if len(links) == 1 else "are"
@@ -862,7 +865,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             or page.count('<div class="mech-cards">') != 1
             or not re.search(r'<div class="mech-cards">\s*' + card_slot, page)):
         raise ValueError("Expected one directory card marker at the start of the project grid")
-    page = page.replace(card_slot, "\n".join(directory_only_card(project) for project in DIRECTORY_LINKS.values()))
+    page = page.replace(card_slot, "\n".join(registry_card(p, member=p.name in members) for p in projects))
     return page
 
 

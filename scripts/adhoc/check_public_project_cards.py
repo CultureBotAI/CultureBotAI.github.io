@@ -5,6 +5,8 @@ links, sticky-header clearance, and computed light/dark theme contrast. Pass
 --screenshots DIR to save phone and desktop views of the section.
 """
 import argparse
+from collections import Counter
+import json
 from pathlib import Path
 import re
 
@@ -81,6 +83,25 @@ def check_directory(page, cards, names):
     for table in (".fleet-site", ".fleet-caps"):
         rows = page.locator(f"{table} tbody th").all_text_contents()
         assert sorted(rows) == sorted(names), rows
+    # Compare the build or deployment with the intended checkout, so stale
+    # HTML cannot pass by reporting internally consistent old counts.
+    manifest = json.loads((Path(__file__).resolve().parents[2] / "_fleet/data/manifest.json").read_text())
+    members = manifest["mechs"]
+    counter = page.locator(".fleet-stats > div").filter(has_text="public CLAW members").locator("b")
+    expect(counter).to_have_text(str(len(members)))
+    marks = page.locator(".fleet-caps tbody tr").evaluate_all("""rows => Object.fromEntries(
+        rows.map(row => [row.querySelector('th').textContent,
+                         [...row.querySelectorAll('td i')].map(icon => icon.className)]))""")
+    classes = {"enabled": "e", "disabled": "d", "not_applicable": "n"}
+    for i, name in enumerate(names):
+        if name in members:
+            expected = Counter(classes[c["status"]] for c in members[name]["capabilities"].values())
+        else:
+            expected = Counter({"u": len(manifest["capability_catalogue"])})
+        assert Counter(marks[name]) == expected, name
+        article = (page.locator('[data-infrastructure="EdgeMech"]') if name == "EdgeMech" else cards.nth(i))
+        expect(article.locator(".badge").filter(has_text=re.compile("^in fleet manifest$"))).to_have_count(
+            int(name in members))
     expect(page.locator(".fleet-site .outside-audit tr")).to_have_count(0)
     judgements = page.locator(".fleet-site tbody tr").evaluate_all(
         "rows => rows.map(row => row.querySelectorAll('td i[title]').length)")

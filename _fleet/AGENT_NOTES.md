@@ -7,11 +7,12 @@ or licensing on another page. Keep both files current in the same pull request.
 ## Membership and refresh history
 
 The compact directory and the cards below the graph show 20 public projects. The
-[manifest snapshot](data/manifest.json) identifies 18 public CLAW members. These include
-the 16 census catalogues below, RNATraitsMech and EdgeMech, whose browser shows KG-Microbe release-edge
+[manifest snapshot](data/manifest.json) identifies 19 public CLAW members. These include
+the 16 census catalogues below, RNATraitsMech, GapMech and EdgeMech, whose browser shows KG-Microbe release-edge
 samples. See [the infrastructure declaration](infrastructure.json) for its scope.
-The two additional projects are listed in [the assembler](../scripts/fleet/assemble_page.py)
-under `DIRECTORY_LINKS`. Both comparison tables include all 20 projects.
+The two registry cards are listed in [the assembler](../scripts/fleet/assemble_page.py)
+under `DIRECTORY_LINKS`. GapMech participates in governed file synchronization.
+Both comparison tables include all 20 projects.
 Keep undeclared capabilities distinct from disabled or inapplicable capabilities.
 
 The 16 census catalogues supply record counts and graph nodes. Three have
