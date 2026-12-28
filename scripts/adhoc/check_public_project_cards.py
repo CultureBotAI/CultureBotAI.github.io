@@ -1,4 +1,4 @@
-"""Check rendered X-Mech cards and comparisons for #745 and #746 (2026-12-16).
+"""Check rendered X-Mech cards and comparisons for #745, #746 and #785 (2026-12-28).
 
 Input is the built or published /mechs/ URL. Report section order, keyboard
 links, sticky-header clearance, and computed light/dark theme contrast. Pass
@@ -11,6 +11,8 @@ import re
 from playwright.sync_api import expect, sync_playwright
 
 from check_mobile_directory import check_layout
+
+PROJECTS = ["GapMech", "ScaleupMech", "EdgeMech", "RNATraitsMech"]
 
 
 def luminance(color):
@@ -34,8 +36,8 @@ def check_theme(cards):
                 getComputedStyle(card).backgroundColor, link.color, link.backgroundColor];
     })""")
     assert len({row[0] for row in swatches}) == len(swatches), "duplicate accent stripe"
-    ratios = [contrast(ink, surface) for _, ink, surface, _, _ in swatches[:3]]
-    ratios += [contrast(label, fill) for _, _, _, label, fill in swatches[:3]]
+    ratios = [contrast(ink, surface) for _, ink, surface, _, _ in swatches[:len(PROJECTS)]]
+    ratios += [contrast(label, fill) for _, _, _, label, fill in swatches[:len(PROJECTS)]]
     assert min(ratios) >= 4.5, f"new card title or primary link contrast {min(ratios):.2f}"
     return min(ratios)
 
@@ -79,7 +81,10 @@ def check_directory(page, cards, names):
     for table in (".fleet-site", ".fleet-caps"):
         rows = page.locator(f"{table} tbody th").all_text_contents()
         assert sorted(rows) == sorted(names), rows
-    expect(page.locator(".fleet-site .outside-audit tr")).to_have_count(3)
+    expect(page.locator(".fleet-site .outside-audit tr")).to_have_count(0)
+    judgements = page.locator(".fleet-site tbody tr").evaluate_all(
+        "rows => rows.map(row => row.querySelectorAll('td i[title]').length)")
+    assert judgements == [28] * len(names), judgements
     expect(page.locator("#fleet-nodes a")).to_have_count(16)
     expect(page.locator(".fleet-recent-card")).to_have_count(16)
     return min(ratios)
@@ -90,8 +95,8 @@ def check(page, url, width, theme, screenshots):
     page.evaluate("document.fonts.ready")
     cards = page.locator(".mech-cards > article")
     names = cards.locator("h3").all_text_contents()
-    assert len(names) == len(set(names)) == 19, names
-    assert names[:3] == ["GapMech", "ScaleupMech", "EdgeMech"], names[:3]
+    assert len(names) == len(set(names)) == 20, names
+    assert names[:len(PROJECTS)] == PROJECTS, names[:len(PROJECTS)]
     sections = ["#projects", ".fleet-stats", ".fleet-section-nav", "#shared-vocabulary",
                 "#fleet-graph", "#project-cards", ".mech-cards", "#recent-additions"]
     tops = [page.locator(selector).bounding_box()["y"] for selector in sections]
@@ -120,7 +125,7 @@ def check(page, url, width, theme, screenshots):
     ratio = check_theme(cards)
     if screenshots:
         page.screenshot(path=screenshots / f"cards-{width}-{theme}.png")
-    for card in cards.all()[:3]:
+    for card in cards.all()[:len(PROJECTS)]:
         expect(card.locator('[data-show], a[href="#fleet-graph"], .num')).to_have_count(0)
         expect(card.locator("a.primary[href]")).to_have_count(1)
         for link in card.get_by_role("link").all():
@@ -128,13 +133,13 @@ def check(page, url, width, theme, screenshots):
             expect(link).to_be_focused()
     page.goto(f"{url}#the-sixteen-mechs", wait_until="domcontentloaded")
     check_bookmark(page, "#the-sixteen-mechs")
-    expect(page.locator("#the-sixteen-mechs h3")).to_have_text(names[3])
+    expect(page.locator("#the-sixteen-mechs h3")).to_have_text(names[len(PROJECTS)])
     card_link = page.locator('.mech-card[data-mech="PathwayMech"] [data-show]')
     card_link.focus()
     page.keyboard.press("Enter")
     check_bookmark(page, "#fleet-graph")
     expect(page.locator("#fleet-detail h3")).to_have_text("PathwayMech")
-    print(f"{width}px {theme}: 19 tiles, cards and rows per table. Both bookmarks and keyboard links passed. "
+    print(f"{width}px {theme}: {len(names)} tiles, cards and rows per table. Both bookmarks and keyboard links passed. "
           f"Minimum directory contrast {tile_ratio:.2f}:1. "
           f"Lowest new-card title or primary-link contrast {ratio:.2f}:1.", flush=True)
 

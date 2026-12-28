@@ -85,7 +85,7 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
        rather than borrowed from --card, which resolved inconsistently here. */
     --mech-onfill: #ffffff;
     --fleet-link: #994600;
-    --project-questions: #82475e; --project-scale-transfer: #755221;
+    --project-questions: #82475e; --project-scale-transfer: #755221; --project-rna: #135284;
     --sphere-hi: .42; --sphere-hi-mid: .12; --sphere-lo-mid: .12; --sphere-lo: .21;
     --fleet-edge: rgba(90, 99, 94, .34);
     --fleet-heat-hue: 150 22%;
@@ -110,7 +110,7 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
       --mech-aimech-ink: #aab7ff; --mech-cmmmech-ink: #f08c79; --mech-kgmicrobe-ink: #9fc4b1;
       --mech-onfill: #121714;
       --fleet-link: #FFA35C;
-      --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73;
+      --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73; --project-rna: #7cc6ff;
       --sphere-hi: .34; --sphere-hi-mid: .09; --sphere-lo-mid: .26; --sphere-lo: .44;
       --fleet-edge: rgba(160, 178, 168, .34);
       --fleet-heat-hue: 150 14%;
@@ -135,7 +135,7 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
     --mech-aimech-ink: #aab7ff; --mech-cmmmech-ink: #f08c79; --mech-kgmicrobe-ink: #9fc4b1;
     --mech-onfill: #121714;
     --fleet-link: #FFA35C;
-    --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73;
+    --project-questions: #eaa6bb; --project-scale-transfer: #e4bf73; --project-rna: #7cc6ff;
     --sphere-hi: .34; --sphere-hi-mid: .09; --sphere-lo-mid: .26; --sphere-lo: .44;
     --fleet-edge: rgba(160, 178, 168, .34);
     --fleet-heat-hue: 150 14%;
@@ -289,7 +289,7 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
   .project-questions { --c: var(--project-questions); --ci: var(--project-questions); }
   .project-scale-transfer { --c: var(--project-scale-transfer); --ci: var(--project-scale-transfer); }
   .project-infrastructure { --c: var(--mech-kgmicrobe); --ci: var(--mech-kgmicrobe-ink); }
-  .project-rna { --c: var(--mech-proteintraitsmech); --ci: var(--mech-proteintraitsmech-ink); }
+  .project-rna { --c: var(--project-rna); --ci: var(--project-rna); }
   .fleet-card-sources { margin: 0 0 1.6rem; color: var(--muted); font-size: .9rem; }
   .fleet-card-sources summary { cursor: pointer; color: var(--ink); font-weight: 650; }
   @media (max-width: 720px) { .mech-cards { grid-template-columns: minmax(0, 1fr); } }
