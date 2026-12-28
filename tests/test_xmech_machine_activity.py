@@ -26,20 +26,46 @@ ROW = {"repo": REPO, "hub": {"revisions": [A], "opened_prs": [10, 11]},
 REMOTE = {"ssh": ["primary", "backup"], "host_key": "trusted.example"}
 
 
+def git(path, *args, when=START):
+    env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+    return subprocess.check_output(
+        ["git", "-C", str(path), "-c", "user.name=Fixture", "-c",
+         "user.email=fixture@example.invalid", "-c", "commit.gpgSign=false",
+         "-c", "core.hooksPath=/dev/null", *args],
+        env=env, text=True, stderr=subprocess.PIPE).strip()
+
+
 class MachineTests(unittest.TestCase):
+    def test_unborn_head_preserves_other_branches_and_empty_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            primary = home / "Documents/VIMSS/ontology/Mechs" / NAME
+            linked = home / "agent-work" / NAME / "new"
+            request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+            git(home, "init", "-b", "main", str(primary))
+            git(primary, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
+            with patch.object(Path, "home", return_value=home):
+                empty = machines.collect(request)[NAME]
+            self.assertEqual((empty["clones"], empty["worktrees"]), (1, 1))
+            self.assertEqual(empty["records"], {})
+            self.assertEqual(empty["warnings"], [])
+
+            git(primary, "commit", "--allow-empty", "-m", "valid", when=SITE)
+            valid = git(primary, "rev-parse", "HEAD")
+            git(primary, "worktree", "add", "--detach", str(linked), "main")
+            git(linked, "switch", "--orphan", "new")
+            with patch.object(Path, "home", return_value=home):
+                row = machines.collect(request)[NAME]
+            self.assertEqual((row["clones"], row["worktrees"]), (1, 2))
+            self.assertEqual(set(row["records"]), {valid})
+            self.assertEqual(row["warnings"], [])
+
     def test_external_bare_repository_discovered_through_two_linked_worktrees(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp).resolve()
             seed, shared = home / "seed", home / "external.git"
             parent = home / "agent-work" / NAME
             topic, detached = parent / "topic", parent / "second"
-
-            def git(path, *args, when=START):
-                env = dict(os.environ, GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
-                return subprocess.check_output(
-                    ["git", "-C", str(path), "-c", "user.name=Fixture", "-c",
-                     "user.email=fixture@example.invalid", "-c", "commit.gpgSign=false", *args],
-                    env=env, text=True, stderr=subprocess.PIPE).strip()
 
             git(home, "init", "-b", "main", str(seed))
             git(seed, "commit", "--allow-empty", "-m", "before both windows")

@@ -69,8 +69,11 @@ def checkout(path, name, repo, start, end, *, covered=None):
     heads = [f[5:] for f in fields if f.startswith("HEAD ")]
     if not heads or not all(OID.fullmatch(head) for head in heads):
         raise ValueError("Invalid worktree HEAD")
+    # Git lists a worktree on an unborn branch with an all-zero HEAD. Count
+    # that checkout, but never pass the sentinel to rev-list as a commit.
+    tips = set(heads) - {"0" * 40}
     history = git("rev-list", "--timestamp", "--parents", "--branches",
-                  "--since-as-filter=" + start, *set(heads), "--")
+                  "--since-as-filter=" + start, *tips, "--")
     lower, upper = epoch(start), epoch(end)
     records = {}
     for line in history.splitlines():
