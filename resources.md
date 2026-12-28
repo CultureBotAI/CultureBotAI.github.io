@@ -133,6 +133,8 @@ The CultureBotAI toolkit consists of interconnected projects organized into a da
 
 Browse the [20 public projects](/mechs/#projects) or start with the [tree directory](/mechs/trees/). The [website features table](/mechs/#website-features) compares all 20 sites. The [recent additions](/mechs/#recent-additions) cover the December 20 census. [RNATraitsMech](https://culturebotai.github.io/RNATraitsMech/) joined CLAW after that census and publishes proposed RNA traits with their supporting studies.
 
+The [repository support matrix](/mechs/#mech-repository-support-matrix) shows what each of the 19 public CLAW members supports. [GapMech](https://culturebotai.github.io/GapMech/) joined for shared file updates. Its registry tracks open research questions across the Mechs.
+
 The **[X-Mech directory](/mechs/)** includes sixteen corpus projects. These are HabitatMech, CommunityMech, TaxonMech, TraitMech, PathwayMech, CellStructureMech, ProteinTraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech, CMMMech, AssayMech, MediaIngredientMech, CultureMech and AIMech. Their curation workflows turn microbial-science and AI evidence into structured, machine-readable records. The [relationship graph](/mechs/#fleet-graph) shows their shared vocabularies and documented connections. The [culturebotai-claw](https://github.com/CultureBotAI/culturebotai-claw) manifest includes these corpus projects, EdgeMech and RNATraitsMech.
 
 The figures below were refreshed on December 20, 2026 (UTC). DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.

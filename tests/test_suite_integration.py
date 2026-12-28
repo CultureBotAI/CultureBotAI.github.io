@@ -23,6 +23,12 @@ class SuiteIntegrationTests(unittest.TestCase):
                        ("fleet_data.json", "manifest.json", "mech_stats.json", "prefix_census.json",
                                      "site_features.json")]
 
+    def test_membership_copy_tracks_the_published_snapshot(self):
+        snapshot = self.inputs[1]["mechs"]
+        for filename in ("index.md", "resources.md", "CLAUDE.md", "_fleet/AGENT_NOTES.md", "_fleet/README.md"):
+            with self.subTest(filename=filename):
+                self.assertIn(f"{len(snapshot)} public CLAW members", (ROOT / filename).read_text())
+
     def render(self):
         return assemble(self.template, self.fragment, *self.inputs)
 

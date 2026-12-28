@@ -90,8 +90,8 @@ the pins, cross-reference evidence rules and the sixteen corpus descriptions and
 
 ### Project scope and evidence
 
-- The directory covers 20 public projects. The 18 public CLAW members include the 16
-  census catalogues, EdgeMech as infrastructure and RNATraitsMech for governed files.
+- The directory covers 20 public projects. The 19 public CLAW members include the 16
+  census catalogues, EdgeMech as infrastructure, and RNATraitsMech and GapMech for governed files.
   Both comparison tables cover all 20. The December 20 census supplies record totals and
   graph nodes. The four December 28 website audits in `_fleet/data/project_sites.json`
   use the same 28 criteria as the baseline and count toward the website totals.
