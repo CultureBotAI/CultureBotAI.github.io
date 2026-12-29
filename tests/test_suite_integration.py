@@ -28,6 +28,12 @@ class SuiteIntegrationTests(unittest.TestCase):
         for filename in ("index.md", "resources.md", "CLAUDE.md", "_fleet/AGENT_NOTES.md", "_fleet/README.md"):
             with self.subTest(filename=filename):
                 self.assertIn(f"{len(snapshot)} public CLAW members", (ROOT / filename).read_text())
+        for filename, target in (("CLAUDE.md", "_fleet/data/manifest.json"),
+                                 ("_fleet/AGENT_NOTES.md", "data/manifest.json")):
+            guide = ROOT / filename
+            self.assertIn(f"[membership snapshot]({target}) records the CLAW commit in `source.revision`",
+                          guide.read_text())
+            self.assertEqual(json.loads((guide.parent / target).read_text())["source"], self.inputs[1]["source"])
 
     def render(self):
         return assemble(self.template, self.fragment, *self.inputs)
@@ -44,7 +50,10 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
                          len(set(figures) - members))
-        self.assertIn(f"lists {len(members)} public members among the 20 projects", page)
+        self.assertIn(f"lists {len(members)} public members.", page)
+        self.assertIn("The pinned CLAW manifest lists all 20 public projects.", page)
+        self.assertNotIn("Dashed circles mark", page)
+        self.assertNotIn('not declared in CLAW', page)
 
     def test_undeclared_duf_fixture_retains_a_seed_card_and_unknown_capabilities(self):
         self.inputs[1]["mechs"].pop("DUFMech", None)
@@ -72,7 +81,7 @@ class SuiteIntegrationTests(unittest.TestCase):
         page = self.render()
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(snapshot["mechs"]))
         self.assertNotIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("lists 19 public members among the 20 projects", page)
+        self.assertIn(f'lists {len(snapshot["mechs"])} public members.', page)
         self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
         self.assertNotIn("The support matrix has no CLAW declaration for ", page)
         rows = capability_rows(snapshot, ["DUFMech"])

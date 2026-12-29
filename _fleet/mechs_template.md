@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "X-Mech Suite"
-description: "Browse <!--FLEET_PUBLIC_PROJECT_COUNT--> public X-Mech projects, including <!--FLEET_PUBLIC_MEMBER_COUNT--> public CLAW members and <!--FLEET_COUNT--> corpus catalogues for microbial science and AI."
+description: "Browse <!--FLEET_PUBLIC_PROJECT_COUNT--> public X-Mech projects for microbial science and AI. Compare website features and explore the <!--FLEET_COUNT--> catalogues in the corpus census."
 permalink: /mechs/
 ---
 
@@ -297,7 +297,7 @@ The corpus cards and their historical census above measure scientific records, s
 [culturebotai-claw](https://github.com/CultureBotAI/culturebotai-claw) is the fleet's coordinator. It does not hold science of its own; it holds the definition of the fleet, the artifacts every Mech must share byte-for-byte, and tooling for cross-repository curation and validation.
 
 <div class="fleet-orch">
-  <div><h4>Fleet manifest</h4><p><code>fleet.yaml</code> lists <!--FLEET_PUBLIC_MEMBER_COUNT--> public members among the <!--FLEET_PUBLIC_PROJECT_COUNT--> projects in this directory. <!--FLEET_INFRASTRUCTURE_NOTE--><!--FLEET_UNDECLARED_NOTE--> Members declare each capability as enabled, disabled or not applicable.</p></div>
+  <div><h4>Fleet manifest</h4><p><code>fleet.yaml</code> lists <!--FLEET_PUBLIC_MEMBER_COUNT--> public members. <!--FLEET_INFRASTRUCTURE_NOTE--><!--FLEET_UNDECLARED_NOTE--> Members declare each capability as enabled, disabled or not applicable.</p></div>
   <div><h4>Vendored governance</h4><p>Shared LinkML modules (<code>mech_shared.yaml</code>, <code>history.yaml</code>), validators and behavioral contracts live in claw and are vendored into its declared members byte-identically, pinned to one immutable claw commit and checked in CI. The canonical registry defines <!--FLEET_ARTIFACT_COUNT--> artifacts, with each member receiving the contracts that apply to it.</p></div>
   <div><h4>Pipelines and skills</h4><p>CLAW provides pipeline discovery, repository checks, shared curation tools and validated dry runs. Agent and pipeline execution through <code>openclaw-cli</code> is not implemented; environment-curation and unified ingredient-mapping apply modes are disabled pending transactional writers. Deep-research tooling supports provider triage and dry-run result capture; provider execution is not implemented.</p></div>
 </div>
@@ -307,7 +307,7 @@ The <a href="https://github.com/CultureBotAI/culturebotai-claw#current-support-s
 ### Mech repository support matrix
 {: .fleet-section-target}
 
-The pinned CLAW manifest lists <!--FLEET_PUBLIC_MEMBER_COUNT--> of the <!--FLEET_PUBLIC_PROJECT_COUNT--> public projects. Dashed circles mark projects outside the manifest. A declaration describes which shared contracts a repository uses. It does not certify every field or guarantee that a failed check blocks a merge.
+<!--FLEET_SUPPORT_COVERAGE--> A declaration describes which shared contracts a repository uses. It does not certify every field or guarantee that a failed check blocks a merge.
 
 <div class="fleet-caps-wrap" tabindex="0" role="region" aria-label="Fleet capability adoption, one column per capability">
 <table class="fleet-caps">
@@ -318,7 +318,7 @@ The pinned CLAW manifest lists <!--FLEET_PUBLIC_MEMBER_COUNT--> of the <!--FLEET
   </tbody>
 </table>
 </div>
-<div class="fleet-caps-key"><span><i class="e"></i>enabled</span><span><i class="d"></i>disabled, with a recorded reason</span><span><i class="n"></i>not applicable to this corpus</span><span><i class="u"></i>not declared in CLAW</span></div>
+<div class="fleet-caps-key"><span><i class="e"></i>enabled</span><span><i class="d"></i>disabled, with a recorded reason</span><span><i class="n"></i>not applicable</span><!--FLEET_UNDECLARED_KEY--></div>
 
 ## What makes a Mech
 {: .fleet-section-target}

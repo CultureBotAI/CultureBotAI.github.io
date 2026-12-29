@@ -660,6 +660,8 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         raise ValueError("Registry cards cannot duplicate another project")
     names = (set(ORDER) | members) - infrastructure_names - NEW_CATALOGUES - registries
     matrix_names = names | infrastructure_names | NEW_CATALOGUES
+    project_names = matrix_names | registries
+    undeclared = project_names - members
     badges = re.findall(r"<!--FLEET_BADGE:([^>]+)-->", template)
     cards = card_names(template)
     metadata = fragment.split("var MECHS = {", 1)[1].split("\n  };", 1)[0]
@@ -724,7 +726,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             extra[name] = {"repository": additional[name]["repository"], "site": None,
                            "note": "No published infrastructure browser was declared."}
     all_sites = {**features, "mechs": {**features["mechs"], **extra}}
-    validate_site_features(all_sites, matrix_names | registries, include_projects=True)
+    validate_site_features(all_sites, project_names, include_projects=True)
     scales = card_scales(template)
     counts = fleet_records(template)
     if set(counts) != names:
@@ -750,7 +752,13 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
                    'to the suite totals.</p>')
     infra = infrastructure["members"]
     tokens = {
-        "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(matrix_names | registries)),
+        "<!--FLEET_PUBLIC_PROJECT_COUNT-->": str(len(project_names)),
+        "<!--FLEET_SUPPORT_COVERAGE-->": (
+            f"The pinned CLAW manifest lists {len(members)} of the {len(project_names)} public projects. "
+            "Dashed circles mark projects outside the manifest." if undeclared else
+            f"The pinned CLAW manifest lists all {len(project_names)} public projects."),
+        "<!--FLEET_UNDECLARED_KEY-->": (
+            '<span><i class="u"></i>not declared in CLAW</span>' if undeclared else ""),
         "<!--FLEET_PUBLIC_MEMBER_COUNT-->": str(len(members)),
         "<!--FLEET_INFRASTRUCTURE_INTRO-->": (
             " and [shared infrastructure](#shared-curation-infrastructure)" if infrastructure_names else ""),
@@ -835,15 +843,22 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             raise ValueError(f"Expected one directory link marker {marker}")
         page = page.replace(marker, directory_item(project.name, project.url, project.topic, project.color))
     projects = list(DIRECTORY_LINKS.values())
-    links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>'
-             for p in projects if p.name not in members]
-    coverage = ""
-    if links:
-        verb = "is" if len(links) == 1 else "are"
-        coverage = " and ".join(links) + f" {verb} outside the CLAW manifest."
+    coverage = []
+    for admitted in (True, False):
+        links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>'
+                 for p in projects if (p.name in members) == admitted]
+        if not links:
+            continue
+        names_text = " and ".join(links)
+        if admitted:
+            noun = "registry" if len(links) == 1 else "registries"
+            coverage.append(f"The {names_text} {noun} joined CLAW after the census.")
+        else:
+            verb = "is" if len(links) == 1 else "are"
+            coverage.append(f"{names_text} {verb} outside the CLAW manifest.")
     page = insert_public_section(
         page, "<!--PUBLIC_COVERAGE-->", r'<p id="project-coverage"[^>]*>.*?</p>',
-        coverage)
+        " ".join(coverage))
     # Screen all free text before inserting these two bounded sections. Only
     # exact, reviewed public names and evidence under their Pages roots qualify.
     for marker, region, markup in (

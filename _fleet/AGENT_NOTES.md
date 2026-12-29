@@ -7,11 +7,11 @@ or licensing on another page. Keep both files current in the same pull request.
 ## Membership and refresh history
 
 The compact directory and the cards below the graph show 20 public projects. The
-[manifest snapshot](data/manifest.json) identifies 19 public CLAW members. These include
-the 16 census catalogues below, RNATraitsMech, GapMech and EdgeMech, whose browser shows KG-Microbe release-edge
+[manifest snapshot](data/manifest.json) identifies 20 public CLAW members. These include
+the 16 census catalogues below, RNATraitsMech, GapMech, ScaleupMech and EdgeMech, whose browser shows KG-Microbe release-edge
 samples. See [the infrastructure declaration](infrastructure.json) for its scope.
 The two registry cards are listed in [the assembler](../scripts/fleet/assemble_page.py)
-under `DIRECTORY_LINKS`. GapMech participates in governed file synchronization.
+under `DIRECTORY_LINKS`. Both registries participate in governed file synchronization.
 Both comparison tables include all 20 projects.
 Keep undeclared capabilities distinct from disabled or inapplicable capabilities.
 
@@ -44,8 +44,8 @@ Verify a tree on its native site before marking its route published.
   The [new member](https://github.com/CultureBotAI/culturebotai-claw/pull/1529)
   publishes four proposed RNA traits and enables governed file synchronization.
 
-The December 28 membership check pins `culturebotai-claw` at
-`67d47940aa9e94e5dd783f8e514b6628bdfcc0cd`. The December 20 corpus acquisition bound was 08:35 UTC.
+The [membership snapshot](data/manifest.json) records the CLAW commit in `source.revision`.
+The December 20 corpus acquisition bound was 08:35 UTC.
 The [site audit](data/site_audit.json) identifies the sources used for the figures below.
 
 ## Build outputs and the heatmap
