@@ -115,11 +115,18 @@ def observe(page, url, folder, key):
                                        timeout=30000)
             except Exception:
                 pass
-        if key.endswith("-centroids"):
-            if page.locator("#seq-mode").count():
-                page.locator("#seq-mode").select_option(index=1)
-            else:
-                page.locator("[data-claw-map] select").nth(1).select_option(index=1)
+        if key.endswith(("-centroids", "-proteins")):
+            # #802. The two readers have different defaults and option orders.
+            view = key.rsplit("-", 1)[1]
+            mode = page.locator("select").filter(has=page.locator("option", has_text="centroids"))
+            target = mode.locator("option", has_text=re.compile(view, re.I))
+            value = target.evaluate("option => option.value")
+            if mode.input_value() != value:
+                page.evaluate("document.querySelectorAll('canvas').forEach(n => n.__painted = [])")
+                mode.select_option(value=value)
+                page.wait_for_function("() => [...document.querySelectorAll('canvas')].some(n=>n.__painted?.length>3)")
+            row["projection"] = mode.locator("option:checked").inner_text()
+            assert view in row["projection"].lower()
         page.wait_for_timeout(720)
         row["links"] = [a for a in page.evaluate(LINKS) if MAP.search(urlsplit(a).path)]
         row["controls"] = page.locator("select").evaluate_all(
@@ -185,7 +192,8 @@ def run(browser, name, args):
         candidates.update(urljoin(base, path) for path in EXTRA.get(name, []))
     routes = [(str(i), url) for i, url in enumerate(sorted(candidates))]
     if name == 'PathwayMech' and not args.url:
-        routes.extend([(key + "-centroids", url) for key, url in routes if url.endswith("sequence-map.html")])
+        routes = [(key + suffix, url) for key, url in routes
+                  for suffix in (("-centroids", "-proteins") if url.endswith("sequence-map.html") else ("",))]
     for key, url in routes:
         page = browser.new_page(viewport={"width": args.width, "height": 920})
         page.add_init_script(f"({PROBE})()")
