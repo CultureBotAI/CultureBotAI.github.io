@@ -105,6 +105,18 @@ def view_checks(browser, url, manifest, index, document, term_document, width, o
         assert page.locator('#gap-map-plot svg').get_attribute('viewBox') == first_box
         page.locator('#gap-map-plot svg').focus(); page.keyboard.press('ArrowRight')
         assert page.locator('#gap-map-plot svg').get_attribute('viewBox') != first_box
+        # #800. Tab/arrow navigation can still reach an SVG point outside the viewBox.
+        for _ in range(3):
+            page.keyboard.press('ArrowRight')
+        clipped_id = page.locator('#gap-map-plot svg').evaluate("""svg => {
+          const left=svg.getBoundingClientRect().left;
+          return Array.from(svg.querySelectorAll('circle')).find(c=>
+            c.getBoundingClientRect().right < left)?.dataset.gapId;
+        }""")
+        assert clipped_id
+        page.locator(f'#gap-map-plot circle[data-gap-id="{clipped_id}"]').focus()
+        assert page.locator('#gap-map-plot [role=tooltip]').is_hidden()
+        page.locator('#gap-map-plot svg').focus()
         page.keyboard.press('0')
         assert page.locator('#gap-map-plot svg').get_attribute('viewBox') == first_box
         page.locator('#gap-map-color').select_option('kind')

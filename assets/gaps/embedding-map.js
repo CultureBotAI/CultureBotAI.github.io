@@ -210,17 +210,19 @@
     }
     function positionPreview() {
       if (!previewPoint) return;
-      var bounds = previewPoint.getBoundingClientRect();
+      var bounds = previewPoint.getBoundingClientRect(), plot = svg.getBoundingClientRect();
+      var width = document.documentElement.clientWidth, height = window.innerHeight;
       // Focus can move before Chrome has scrolled the new marker into view.
-      preview.hidden = bounds.bottom < 0 || bounds.top > window.innerHeight;
+      preview.hidden = bounds.bottom <= Math.max(0, plot.top) || bounds.top >= Math.min(height, plot.bottom) ||
+        bounds.right <= Math.max(0, plot.left) || bounds.left >= Math.min(width, plot.right);
       if (preview.hidden) return;
       var left = bounds.right + 10, top = bounds.bottom + 10;
-      if (left + preview.offsetWidth > document.documentElement.clientWidth - 8) {
+      if (left + preview.offsetWidth > width - 8) {
         left = bounds.left - preview.offsetWidth - 10;
       }
-      if (top + preview.offsetHeight > window.innerHeight - 8) top = bounds.top - preview.offsetHeight - 10;
-      preview.style.left = Math.max(8, left) + 'px';
-      preview.style.top = Math.max(8, top) + 'px';
+      if (top + preview.offsetHeight > height - 8) top = bounds.top - preview.offsetHeight - 10;
+      preview.style.left = Math.max(8, Math.min(left, width - preview.offsetWidth - 8)) + 'px';
+      preview.style.top = Math.max(8, Math.min(top, height - preview.offsetHeight - 8)) + 'px';
     }
     function count(value) { return Number(value).toLocaleString('en'); }
     function readable(value, field) {
