@@ -1,6 +1,7 @@
 """Check activity windows, scope and partial results without GitHub access."""
 import contextlib
 import io
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -29,6 +30,16 @@ def commit(revision, when):
 
 
 class PagesActivityTests(unittest.TestCase):
+    def test_roster_reads_reviewed_sites_without_inventing_census_pins(self):
+        roster = activity.members("HEAD")
+        root = Path(__file__).resolve().parents[1] / "_fleet/data"
+        snapshot = json.loads((root / "manifest.json").read_text())
+        sites = json.loads((root / "site_features.json").read_text())["mechs"]
+        self.assertEqual(roster.keys(), snapshot["mechs"].keys())
+        self.assertEqual({name for name, row in roster.items() if row["pin"]}, set(sites))
+        for name in ("EdgeMech", "GapMech", "RNATraitsMech", "ScaleupMech"):
+            self.assertEqual(roster[name]["site"], f"https://culturebotai.github.io/{name}/")
+
     @patch.object(activity, "git", side_effect=["false", BASE, BASE])
     def test_unrelated_publish_and_rebuild_do_not_restart_window(self, git):
         api = Mock(return_value=[

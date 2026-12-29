@@ -17,6 +17,7 @@ import xmech_machine_activity as machines
 
 sys.path.insert(0, str(Path.cwd() / "scripts/fleet"))
 from check_updates import SITE_REPO, Unchecked, gh, site_feature_check, timestamp
+from project_sites import reviewed_site
 from refresh_manifest import validate
 
 ERRORS = (Unchecked, OSError, ValueError, TypeError, KeyError, IndexError, subprocess.CalledProcessError)
@@ -75,16 +76,20 @@ def members(revision):
     snapshot = read("data/manifest.json")
     validate(snapshot)
     sites = read("data/site_features.json")["mechs"]
-    infra = read("infrastructure.json")["members"]
+    projects = read("data/project_sites.json")
     pins = {p["repo"].lower(): sha(p["sha"]) for p in read("data/site_audit.json")["repositories"]}
     result = {}
     for name, entry in sorted(snapshot["mechs"].items()):
         repo = entry["github"]
         if repo.lower() != f"culturebotai/{name.lower()}" or not re.fullmatch(r"[A-Za-z0-9]+Mech", name):
             raise ValueError(f"Unexpected repository for {name}")
-        corpus = name not in infra
-        result[name] = {"repo": repo, "site": (sites if corpus else infra)[name]["site"],
-                        "pin": pins[name.lower()] if corpus else None}
+        if name in sites:
+            site, pin = sites[name]["site"], pins[name.lower()]
+        elif name in projects and reviewed_site(name, projects[name]):
+            site, pin = projects[name]["site"], None
+        else:
+            raise ValueError(f"{name}: missing reviewed website for public member")
+        result[name] = {"repo": repo, "site": site, "pin": pin}
     return result
 
 
