@@ -36,6 +36,26 @@ def git(path, *args, when=START):
 
 
 class MachineTests(unittest.TestCase):
+    def test_hub_release_clone_adds_recent_history_but_not_archived_snapshots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            hub = home / "Documents/newera/CultureBotAI/CultureBotAI.github.io/.temp"
+            worktree = hub / "onboarding"
+            git(home, "init", "-b", "main", str(worktree))
+            release = worktree / ".temp/claw/.temp" / NAME
+            primary = home / "Documents/VIMSS/ontology/Mechs" / NAME
+            for path in (primary, release, hub / "snapshot/mechs" / NAME):
+                git(home, "init", "-b", "main", str(path))
+                git(path, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
+                git(path, "commit", "--allow-empty", "-m", str(path.parent),
+                    when=START if path == primary else SITE)
+            request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+            with patch.object(Path, "home", return_value=home):
+                row = machines.collect(request)[NAME]
+            self.assertEqual(row["clones"], 2)
+            self.assertEqual(set(row["records"]), {git(release, "rev-parse", "HEAD")})
+            self.assertEqual(row["warnings"], [])
+
     def test_nested_submodule_does_not_hide_independent_linked_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp).resolve()

@@ -98,6 +98,12 @@ def checkouts(root, name):
     agent = Path.home() / "agent-work"
     folders = [agent / name, *agent.glob(name + "-*")]
     extra = [*root.glob(name + "-*"), *folders]
+    # Hub onboarding runs can keep independent release clones inside CLAW.
+    # Inspect that layout only, without recursing through archived snapshots.
+    hub = Path.home() / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
+    for worktree in (hub / ".temp").glob("*"):
+        if not worktree.is_symlink() and (worktree / ".git").exists():
+            extra.append(worktree / ".temp/claw/.temp" / name)
     for folder in folders:
         extra.extend(p.parent for p in folder.glob("*/.git"))
     for path in sorted(set(extra)):
