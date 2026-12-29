@@ -45,7 +45,7 @@ import urllib.request
 from pathlib import Path
 
 import check_cards
-from project_sites import OUTSIDE_CLAW, project_sites, reviewed_site
+from project_sites import REGISTRIES, project_sites, reviewed_site
 from roots import EXCLUDE_DIRS, RECORD_GLOBS, SITE_URL, is_withheld
 
 UPDATE_RECORD_GLOBS = RECORD_GLOBS
@@ -311,7 +311,7 @@ def site_feature_check(features: dict, api=gh, opener=urllib.request.urlopen) ->
     """
     rows = []
     for mech, entry in sorted(features["mechs"].items()):
-        external = mech in OUTSIDE_CLAW and reviewed_site(mech, entry)
+        external = mech in REGISTRIES and reviewed_site(mech, entry)
         if not external and is_withheld(mech):
             raise ValueError(f"{mech}: withheld Mech must not appear in website feature table")
         has_site = entry.get("site") is not None
