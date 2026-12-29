@@ -3,7 +3,8 @@
 Input: --snapshot with revisions.json and detached sparse checkouts. While a
 checkout runs, --object-stores may point to read-only repositories providing
 the same Git objects. No worktree files are used for record counts. Output:
-_fleet/reviews/refresh-20261220/claims.json. Run --plan and --only AssayMech
+_fleet/reviews/refresh-20261220/claims.json for the original edition.
+For another --base supply --output in a new directory. Run --plan and --only AssayMech
 before the complete comparison. Compare git trees, not checkout file visibility.
 """
 from __future__ import annotations
@@ -167,12 +168,17 @@ def source_check(repo, name, old, new, locators):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default=BASE, help="Hub revision before the refresh")
-    parser.add_argument("--output", type=Path, default=OUTPUT, help="New review's claims.json")
+    parser.add_argument("--output", type=Path, help="New review's claims.json")
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--object-stores", type=Path)
     parser.add_argument("--only", choices=roots.ORDER)
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
+    if args.base != BASE and (args.output is None or
+                              args.output.resolve().is_relative_to(OUTPUT.parent.resolve())):
+        parser.error("A new --base requires --output outside the December 20 review")
+    output = args.output or OUTPUT
+    dest = output if not args.only else output.with_name(f"claims-{args.only}.json")
     pins = json.loads((args.snapshot / "revisions.json").read_text())["mechs"]
     old = {r["mech"]: r["source_revision"] for r in
            json.loads(read(ROOT, args.base, "_fleet/data/mech_stats.json"))["mechs"]}
@@ -207,8 +213,7 @@ def main():
     for name in [args.only] if args.only else sorted(pins):
         evidence["projects"][name] = source_check(stores / name, name,
                                                    old[name], pins[name]["sha"], citations[name])
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    dest = args.output if not args.only else args.output.with_name(f"claims-{args.only}.json")
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
     print(dest, dest.stat().st_size, "bytes")
 

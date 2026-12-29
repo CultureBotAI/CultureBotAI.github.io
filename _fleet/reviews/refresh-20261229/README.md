@@ -58,7 +58,8 @@ where a comparison is required.
    advance during a replay.
 3. Run [claims](../../../scripts/adhoc/claims_20261220.py) and
    [refresh_hub_pins](../../../scripts/adhoc/refresh_hub_pins_20261204.py)
-   with the base above and `--snapshot "$SNAP"`. Preview the claim checks
+   with the base above and `--snapshot "$SNAP"`. For every claims command add
+   `--output _fleet/reviews/refresh-20261229/claims.json`. Preview the claim checks
    with `--plan` and `--only AssayMech` before collecting the full comparison.
    The link update used `--only culturemech.md` before the remaining pages.
    Follow the [website review](../site-features-20261229/README.md) and

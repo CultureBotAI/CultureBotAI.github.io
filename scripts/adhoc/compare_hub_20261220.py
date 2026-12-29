@@ -1,5 +1,6 @@
 """December 20, 2026 X-Mech refresh. Compare hub inputs with the prior commit.
 Print a Markdown report or write the dated review counts.md with --write.
+For later editions specify both --base and --date.
 """
 import argparse
 from datetime import datetime
@@ -149,22 +150,33 @@ def comparison(a, b, day):
     return "\n".join(out) + "\n"
 
 
+def save_report(day, report):
+    target = ROOT / f"_fleet/reviews/refresh-{day:%Y%m%d}/counts.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(report)
+    if target.read_text() != report:
+        raise ValueError("Incomplete comparison report")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default=BASE, help="Hub revision before the refresh")
-    parser.add_argument("--date", default="2026-12-20", type=datetime.fromisoformat)
+    parser.add_argument("--date", type=datetime.fromisoformat, help="Review date (YYYY-MM-DD)")
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--edges", action="store_true", help="Preview only the overlap comparison")
     parser.add_argument("--pilot", action="store_true", help="Preview the TraitMech and AssayMech overlap")
     args = parser.parse_args()
+    original_day = datetime(2026, 12, 20)
+    if args.base != BASE and (args.date is None or args.date.date() == original_day.date()):
+        parser.error("A new --base requires --date outside the December 20 review")
+    if args.base == BASE and args.date and args.date.date() != original_day.date():
+        parser.error("Specify the corresponding --base for a new review date")
+    day = args.date or original_day
     BASE = args.base
     if args.edges or args.pilot:
         print("\n".join(edge_changes("TraitMech--AssayMech" if args.pilot else None)))
         sys.exit(0)
-    report = comparison(snapshot(BASE), snapshot(), args.date)
+    report = comparison(snapshot(BASE), snapshot(), day)
     if args.write:
-        target = ROOT / f"_fleet/reviews/refresh-{args.date:%Y%m%d}/counts.md"
-        target.write_text(report)
-        if target.read_text() != report:
-            raise ValueError("Incomplete comparison report")
+        save_report(day, report)
     print(report, end="")

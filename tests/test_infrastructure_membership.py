@@ -128,11 +128,9 @@ class InfrastructureMembershipTests(unittest.TestCase):
             self.assertNotIn(name, mech_stats.MEMBERS)
 
     def test_website_evidence_does_not_authorize_a_longer_name_or_backdate_a_recheck(self):
+        self.assertIn("We checked four additional sites on December 29, 2026.", self.render())
         entries = project_sites()
         with mock.patch("assemble_page.project_sites", return_value=entries):
-            for entry in entries.values():
-                entry["checked_on"] = "2026-12-29"
-            self.assertIn("We checked four additional sites on December 29, 2026.", self.render())
             entries["GapMech"]["checked_on"] = "2026-12-30"
             self.assertIn("Each additional site's check date", self.render())
             entries["GapMech"]["features"]["search"]["note"] = "OtherGapMech"

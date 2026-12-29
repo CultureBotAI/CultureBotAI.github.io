@@ -20,11 +20,25 @@ from project_sites import project_sites
 from roots import public_members
 
 BASE = "d1abbeefd8cf959d15094068502bf90687854a7c"
+DAY = "2026-12-29"
 
 
 def baseline(name):
     return json.loads(subprocess.check_output(
         ["git", "show", f"{BASE}:_fleet/data/{name}.json"], cwd=ROOT))
+
+
+def checked_rows(doc, projects):
+    catalogues = doc["mechs"]
+    overlap = catalogues.keys() & projects.keys()
+    if overlap:
+        raise ValueError(f"Duplicate website evidence for {sorted(overlap)}")
+    if doc.get("checked_on") != DAY:
+        raise ValueError("Unexpected catalogue audit date")
+    for name, row in projects.items():
+        if row.get("checked_on") != DAY:
+            raise ValueError(f"Missing or stale project date for {name}")
+    return catalogues | projects
 
 
 def main():
@@ -35,7 +49,7 @@ def main():
     old = baseline("site_features")
     before = old["mechs"] | baseline("project_sites")
     doc = json.loads((ROOT / "_fleet/data/site_features.json").read_text())
-    rows = doc["mechs"] | project_sites()
+    rows = checked_rows(doc, project_sites())
     if doc["catalogue"] != old["catalogue"] or rows.keys() != public_members().keys():
         raise ValueError("Expected the same rubric and all public projects")
     names = [args.only] if args.only else sorted(rows)
@@ -44,7 +58,7 @@ def main():
     links = set()
     for name in names:
         row = rows[name]
-        if row.get("checked_on", doc["checked_on"]) != "2026-12-29":
+        if row.get("checked_on", doc["checked_on"]) != DAY:
             raise ValueError(f"Unexpected review date for {name}")
         if row["features"].keys() != columns.keys() or row["repository"] != before[name]["repository"]:
             raise ValueError(f"Inconsistent row for {name}")
