@@ -172,6 +172,16 @@
 #gap-browser .gap-map-legend > li::before { content: none; display: none; }
 .gap-map-swatch { width: .8rem; height: .8rem; border: 1px solid var(--ink); border-radius: 50%; flex: none; }
 .gap-map-plot { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--wash-b); }
+.gap-map-tooltip {
+  position: fixed; z-index: 100; pointer-events: none; box-sizing: border-box;
+  width: max-content; max-width: min(25rem, 100vw - 1.5rem); max-height: calc(100vh - 1.5rem);
+  padding: .65rem .8rem; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-left: 4px solid var(--gap-magenta);
+  border-radius: 8px; box-shadow: 0 4px 18px #0003; font-size: .94rem; line-height: 1.4;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.gap-map-tooltip strong, .gap-map-tooltip small { display: block; color: var(--gap-magenta); font-size: .83rem; }
+.gap-map-tooltip span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; margin: .2rem 0; }
 .gap-map-plot svg { display: block; width: 100%; aspect-ratio: 900 / 520; min-height: 280px; touch-action: none; cursor: grab; }
 .gap-map-arc { stroke: var(--gap-magenta); stroke-width: 1.15; stroke-opacity: .4; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; pointer-events: none; }
 .gap-map-point { cursor: pointer; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; fill-opacity: .9; stroke-opacity: .85; }
