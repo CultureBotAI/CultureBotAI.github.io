@@ -76,7 +76,14 @@ def members(revision):
     snapshot = read("data/manifest.json")
     validate(snapshot)
     sites = read("data/site_features.json")["mechs"]
-    projects = read("data/project_sites.json")
+    # Before #782 only EdgeMech was outside the census. Distinguish an
+    # absent file at that revision from malformed or incomplete modern data.
+    if git("ls-tree", "--name-only", revision, "--", "_fleet/data/project_sites.json"):
+        projects = read("data/project_sites.json")
+    else:
+        edge = read("infrastructure.json")["members"]["EdgeMech"]
+        projects = {"EdgeMech": {"repository": "https://github.com/" + edge["repository"],
+                                 "site": edge["site"]}}
     pins = {p["repo"].lower(): sha(p["sha"]) for p in read("data/site_audit.json")["repositories"]}
     result = {}
     for name, entry in sorted(snapshot["mechs"].items()):

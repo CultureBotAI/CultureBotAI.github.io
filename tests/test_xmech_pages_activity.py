@@ -30,6 +30,43 @@ def commit(revision, when):
 
 
 class PagesActivityTests(unittest.TestCase):
+    def test_legacy_site_metadata_only_when_project_sites_file_is_absent(self):
+        # A pre-#782 deployment may still be live after a rollback. Use a
+        # miniature fixture so this also runs on a shallow CI checkout.
+        root = Path(__file__).resolve().parents[1] / "_fleet"
+        snapshot = json.loads((root / "data/manifest.json").read_text())
+        snapshot["mechs"] = {k: snapshot["mechs"][k] for k in ("TraitMech", "EdgeMech")}
+        files = {
+            "data/manifest.json": snapshot,
+            "data/site_features.json": {"mechs": {"TraitMech": {"site": MEMBER["site"]}}},
+            "data/site_audit.json": {"repositories": [{"repo": "TraitMech", "sha": BASE}]},
+            "infrastructure.json": {"members": {"EdgeMech": {
+                "repository": "CultureBotAI/EdgeMech", "site": "https://culturebotai.github.io/EdgeMech/",
+            }}},
+        }
+
+        def read_revision(command, *args):
+            if command == "ls-tree":
+                self.assertIn(BASE, args)
+                return "_fleet/data/project_sites.json" if "data/project_sites.json" in files else ""
+            self.assertEqual(command, "show")
+            self.assertTrue(args[0].startswith(BASE + ":_fleet/"))
+            return json.dumps(files[args[0].split(":_fleet/")[1]])
+
+        with patch.object(activity, "git", side_effect=read_revision):
+            roster = activity.members(BASE)
+            self.assertEqual(roster["TraitMech"]["pin"], BASE)
+            self.assertIsNone(roster["EdgeMech"]["pin"])
+            self.assertEqual(roster["EdgeMech"]["site"], "https://culturebotai.github.io/EdgeMech/")
+            legacy = files["infrastructure.json"]["members"]["EdgeMech"]
+            legacy["repository"] = "CultureBotAI/OtherMech"
+            with self.assertRaises(ValueError):
+                activity.members(BASE)
+            legacy["repository"] = "CultureBotAI/EdgeMech"
+            files["data/project_sites.json"] = {}
+            with self.assertRaises(ValueError):
+                activity.members(BASE)
+
     def test_roster_reads_reviewed_sites_without_inventing_census_pins(self):
         roster = activity.members("HEAD")
         root = Path(__file__).resolve().parents[1] / "_fleet/data"

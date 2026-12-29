@@ -39,12 +39,16 @@ class MachineTests(unittest.TestCase):
     def test_hub_release_clone_adds_recent_history_but_not_archived_snapshots(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp).resolve()
-            hub = home / "Documents/newera/CultureBotAI/CultureBotAI.github.io/.temp"
-            worktree = hub / "onboarding"
-            git(home, "init", "-b", "main", str(worktree))
+            hub = home / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
+            worktree = hub / ".temp/onboarding"
+            git(home, "init", "-b", "main", str(hub))
+            git(hub, "commit", "--allow-empty", "-m", "hub")
+            git(hub, "worktree", "add", "--detach", str(worktree), "HEAD")
             release = worktree / ".temp/claw/.temp" / NAME
             primary = home / "Documents/VIMSS/ontology/Mechs" / NAME
-            for path in (primary, release, hub / "snapshot/mechs" / NAME):
+            archive = hub / ".temp/archive"
+            git(home, "init", "-b", "main", str(archive))
+            for path in (primary, release, archive / ".temp/claw/.temp" / NAME):
                 git(home, "init", "-b", "main", str(path))
                 git(path, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
                 git(path, "commit", "--allow-empty", "-m", str(path.parent),
@@ -55,6 +59,25 @@ class MachineTests(unittest.TestCase):
             self.assertEqual(row["clones"], 2)
             self.assertEqual(set(row["records"]), {git(release, "rev-parse", "HEAD")})
             self.assertEqual(row["warnings"], [])
+
+            # Even a registered worktree must not follow intermediate links.
+            linked = hub / ".temp/linked"
+            git(hub, "worktree", "add", "--detach", str(linked), "HEAD")
+            (linked / ".temp").mkdir()
+            (linked / ".temp/claw").symlink_to(archive / ".temp/claw", target_is_directory=True)
+            with patch.object(Path, "home", return_value=home):
+                self.assertEqual(machines.collect(request)[NAME], row)
+
+            # A dependency can have a matching origin and a different HEAD.
+            parent = hub / ".temp/dependencies"
+            git(hub, "worktree", "add", "--detach", str(parent), "HEAD")
+            claw = parent / ".temp/claw"
+            git(home, "init", "-b", "main", str(claw))
+            git(claw, "-c", "protocol.file.allow=always", "submodule", "add",
+                str(archive / ".temp/claw/.temp" / NAME), ".temp/" + NAME)
+            git(claw / ".temp" / NAME, "remote", "set-url", "origin", "https://github.com/" + REPO)
+            with patch.object(Path, "home", return_value=home):
+                self.assertEqual(machines.collect(request)[NAME], row)
 
     def test_nested_submodule_does_not_hide_independent_linked_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:

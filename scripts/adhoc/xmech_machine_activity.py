@@ -41,6 +41,13 @@ def epoch(iso):
     return int(dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
 
 
+def git_output(path, *args):
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    return subprocess.check_output(
+        ["git", "--no-replace-objects", "-C", str(path), *args],
+        env=env, stderr=subprocess.DEVNULL, timeout=30, text=True, errors="replace")
+
+
 def checkout(path, name, repo, start, end, *, covered=None):
     """Read all local branch tips plus detached HEADs, excluding tracking refs."""
     if not re.fullmatch(r"[a-zA-Z0-9]+Mech", name) or repo.lower() != "culturebotai/" + name.lower():
@@ -49,15 +56,12 @@ def checkout(path, name, repo, start, end, *, covered=None):
         raise ValueError("Missing or inaccessible checkout")
 
     def git(*args):
-        env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
-        return subprocess.check_output(
-            ["git", "--no-replace-objects", "-C", str(path), *args],
-            env=env, stderr=subprocess.DEVNULL, timeout=30, text=True, errors="replace")
+        return git_output(path, *args)
 
-    # Agent folders may themselves be checkouts. Skip only their registered
-    # submodules, keeping independent clones and linked worktrees beside them.
-    if (path.parent.parent == Path.home() / "agent-work" and (path.parent / ".git").exists()
-            and git("rev-parse", "--show-superproject-working-tree").strip()):
+    # Both agent and release checkouts can contain registered dependencies.
+    nested_agent = path.parent.parent == Path.home() / "agent-work" and (path.parent / ".git").exists()
+    if (nested_agent or path.parent.name == ".temp") and git(
+            "rev-parse", "--show-superproject-working-tree").strip():
         return None
     origin = git("config", "--get", "remote.origin.url").strip().lower().rstrip("/").removesuffix(".git")
     if origin not in {prefix + repo.lower() for prefix in
@@ -92,18 +96,36 @@ def checkout(path, name, repo, start, end, *, covered=None):
     return {"worktrees": len(heads), "records": records, "shallow": shallow}
 
 
-def checkouts(root, name):
+def hub_release_roots():
+    """Enumerate only live, registered hub worktrees in the onboarding layout."""
+    hub = Path.home() / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
+    scratch = hub / ".temp"
+    if hub.is_symlink() or scratch.is_symlink() or not scratch.is_dir() or not (hub / ".git").exists():
+        return
+    common = git_output(hub, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    for field in git_output(hub, "worktree", "list", "--porcelain", "-z").split("\0"):
+        if not field.startswith("worktree "):
+            continue
+        tree = Path(field[9:])
+        if tree.parent != scratch or tree.is_symlink() or not (tree / ".git").is_file():
+            continue
+        nested = tree / ".temp"
+        claw = nested / "claw"
+        release = claw / ".temp"
+        if nested.is_symlink() or claw.is_symlink() or release.is_symlink() or not release.is_dir():
+            continue
+        # The registered directory may have been reused by another clone.
+        if git_output(tree, "rev-parse", "--path-format=absolute", "--git-common-dir") == common:
+            yield release
+
+
+def checkouts(root, name, releases=()):
     """A .git file can be the only entry point to a repository outside these roots."""
     yield root / name
     agent = Path.home() / "agent-work"
     folders = [agent / name, *agent.glob(name + "-*")]
     extra = [*root.glob(name + "-*"), *folders]
-    # Hub onboarding runs can keep independent release clones inside CLAW.
-    # Inspect that layout only, without recursing through archived snapshots.
-    hub = Path.home() / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
-    for worktree in (hub / ".temp").glob("*"):
-        if not worktree.is_symlink() and (worktree / ".git").exists():
-            extra.append(worktree / ".temp/claw/.temp" / name)
+    extra.extend(folder / name for folder in releases)
     for folder in folders:
         extra.extend(p.parent for p in folder.glob("*/.git"))
     for path in sorted(set(extra)):
@@ -122,10 +144,16 @@ def combine(records, additions):
 def collect(request):
     root = Path.home() / "Documents/VIMSS/ontology/Mechs"
     rows = {}
+    warnings = []
+    releases = []
+    try:
+        releases.extend(hub_release_roots())
+    except (subprocess.SubprocessError, OSError):
+        warnings.append("Could not verify all hub release worktrees")
     for name, item in request["members"].items():
-        row = {"worktrees": 0, "clones": 0, "shallow": 0, "records": {}, "warnings": []}
+        row = {"worktrees": 0, "clones": 0, "shallow": 0, "records": {}, "warnings": warnings.copy()}
         covered = set()
-        for path in checkouts(root, name):
+        for path in checkouts(root, name, releases):
             try:
                 current = checkout(path, name, item["repo"], item["start"], request["end"],
                                    covered=covered)
