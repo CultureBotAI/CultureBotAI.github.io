@@ -9,12 +9,12 @@ import argparse
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright
 
 ROOT = "https://culturebotai.github.io"
-MAP = re.compile(r"/[^/]*(?:map|embedding)[^/]*(?:\.html|/)$", re.I)
+MAP = re.compile(r"/(?:[^/]*[-_])?(?:u?map|embedding)(?:[-_][^/]*)?(?:\.html|/)$", re.I)
 DATA = Path("_fleet/data")
 SITES = json.loads((DATA / "site_features.json").read_text())["mechs"]
 SITES.update(json.loads((DATA / "project_sites.json").read_text()))
@@ -26,9 +26,13 @@ SITES["X-Mech"] = {"site": ROOT + "/knowledge-gaps/"}
 EXTRA = {
     "AntibioticMech": ["map.html", "chemical-map.html", "sequence-map.html"],
     "CellStructureMech": ["sequence-map.html"],
-    "CommunityMech": ["community_umap.html", "sequence_map.html"],
-    "CultureMech": ["ingredient_umap.html", "umap.html", "umap_graph.html", "umap_graph.html#umap-direct"],
+    "CommunityMech": ["community_umap.html", "sequence_map.html", "sequence_map.html?projection=pca",
+                      "text_map.html", "text_map.html?projection=pca"],
+    "CultureMech": ["ingredient_umap.html", "umap.html#umap-derived", "umap.html#umap-direct",
+                    "umap_graph.html#umap-derived", "umap_graph.html#umap-direct",
+                    "text_map.html", "text_map.html?proj=pca"],
     "DUFMech": ["sequence-map.html"],
+    "HabitatMech": ["text-map-source/"],
     "MediaIngredientMech": ["ingredient_umap.html"],
     "NaturalProductMech": ["map.html", "chemical-map.html", "sequence-map.html"],
     "PathwayMech": ["sequence-map.html", "native-map.html", "native-sequence-map.html"],
@@ -115,6 +119,11 @@ def observe(page, url, folder, key):
                                        timeout=30000)
             except Exception:
                 pass
+        params = parse_qs(urlsplit(url).query)
+        if ["pca"] in (params.get("projection"), params.get("proj")):
+            row["projection"] = page.locator("#projection-select").input_value(timeout=5000)
+            if row["projection"] != "pca":
+                raise ValueError("The requested PCA view did not load")
         if key.endswith(("-centroids", "-proteins")):
             # #802. The two readers have different defaults and option orders.
             view = key.rsplit("-", 1)[1]
@@ -140,6 +149,11 @@ def observe(page, url, folder, key):
             page.mouse.move(hit["x"], hit["y"])
             page.wait_for_timeout(380)
             hit["shown"] = [entry for entry in page.evaluate(LABELS) if entry not in old]
+            # Triage only. Still inspect the text for a real record name or ID.
+            texts = [text for _, text in hit["shown"]]
+            hit["preview"] = ("missing" if not texts else "count only"
+                              if all(re.match(r"^\d+ nearby points?\b", text) for text in texts)
+                              else "inspect text")
             hit["boxes"] = page.evaluate("""() => Array.from(document.querySelectorAll(
                 '#tooltip,#tip,[role=tooltip],[data-map-hover]'),n=>{
                 const b=n.getBoundingClientRect();
@@ -190,6 +204,10 @@ def run(browser, name, args):
         if MAP.search(urlsplit(audited).path):
             candidates.add(audited)
         candidates.update(urljoin(base, path) for path in EXTRA.get(name, []))
+        if name == "CultureMech":
+            # Both panels are probed explicitly via their anchors.
+            for path in ("umap.html", "umap_graph.html"):
+                candidates.discard(urljoin(base, path))
     routes = [(str(i), url) for i, url in enumerate(sorted(candidates))]
     if name == 'PathwayMech' and not args.url:
         routes = [(key + suffix, url) for key, url in routes
@@ -202,7 +220,7 @@ def run(browser, name, args):
             row["capture"] = key
             pages.append(row)
             print(name, key, url, row.get("http"), row.get("plot"), row.get("painted"),
-                  [len(h["shown"]) for h in row.get("hits", []) if "shown" in h],
+                  [h["preview"] for h in row.get("hits", []) if "preview" in h],
                   row.get("exception", "")[:80], flush=True)
         finally:
             page.close()
