@@ -67,12 +67,27 @@ class MachineTests(unittest.TestCase):
 
     def test_hub_release_survives_broken_earlier_worktrees(self):
         home, hub, release, request = self.hub_release_fixture()
-        for name in ("a-broken", "b-broken"):
-            tree = hub / ".temp" / name
+        broken = [hub / ".temp" / name for name in ("broken-one", "broken-two")]
+        for tree in broken:
             git(hub, "worktree", "add", "--detach", str(tree), "HEAD")
             (tree / ".temp/claw/.temp").mkdir(parents=True)
             (tree / ".git").write_text("gitdir: missing-git-directory\n")
-        with patch.object(Path, "home", return_value=home):
+
+        # Control only the order of the hub listing. All Git lookups on the
+        # individual worktrees still exercise real broken and valid checkouts.
+        real_git = machines.git_output
+
+        def ordered_git(path, *args):
+            listing = real_git(path, *args)
+            if path == hub and args == ("worktree", "list", "--porcelain", "-z"):
+                records = {entry.split("\0", 1)[0]: entry
+                           for entry in listing.split("\0\0") if entry}
+                order = [hub, *broken, hub / ".temp/onboarding"]
+                return "".join(records[f"worktree {tree}"] + "\0\0" for tree in order)
+            return listing
+
+        with (patch.object(Path, "home", return_value=home),
+              patch.object(machines, "git_output", ordered_git)):
             row = machines.collect(request)[NAME]
         self.assertEqual(set(row["records"]), {git(release, "rev-parse", "HEAD")})
         self.assertEqual(row["warnings"], ["Could not verify all hub release worktrees"])
