@@ -198,6 +198,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn(f'{len(self.inputs[1]["mechs"])} public CLAW members', page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
         self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
+        self.assertIn("The pinned CLAW manifest lists 19 of the 20 public projects.", page)
         self.assertIn("Dashed circles mark projects outside the manifest.", page)
         self.assertIn('<i class="u"></i>not declared in CLAW', page)
         edge = page.split('<th scope="row">EdgeMech</th>', 1)[1].split("</tr>", 1)[0]
@@ -548,6 +549,7 @@ class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
                 self.assertIn("GapMech</a> registry", coverage)
                 if len(remaining) == 2:
                     self.assertIn("ScaleupMech</a> is outside the CLAW manifest.", coverage)
+                    self.assertIn("The pinned CLAW manifest lists 19 of the 20 public projects.", page)
                     self.assertIn("Dashed circles mark", page)
                     self.assertIn('<i class="u"></i>not declared in CLAW', page)
                     row = page.split('<th scope="row">ScaleupMech</th>', 1)[1].split("</tr>", 1)[0]
@@ -563,6 +565,7 @@ class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
         with mock.patch.object(roots, "public_members", return_value=self.inputs[1]["mechs"]):
             page = self.render()
         self.assertIn("18 public CLAW members", page)
+        self.assertIn("The pinned CLAW manifest lists 18 of the 20 public projects.", page)
         self.assertIn("20 public projects", page)
         gap = page.split("<h3>GapMech</h3>", 1)[1].split("</article>", 1)[0]
         self.assertIn("Outside CLAW", gap)

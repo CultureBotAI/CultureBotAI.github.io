@@ -1,9 +1,9 @@
 {
  "checked_at_utc": "2026-12-20T10:14:34+00:00",
- "membership_checked_at_utc": "2026-12-29T02:15:38+00:00",
+ "membership_checked_at_utc": "2026-12-29T02:48:01+00:00",
  "local_date": "2026-12-20",
  "pinned_at_utc": "2026-12-20T08:35:27.036700+00:00",
- "scope": "Retained public corpus figures, source pins, overlap assets and historical repository statistics keep their original corpus observation at 2026-12-20T10:14:34+00:00 and pin-time bound 2026-12-20T08:35:27.036700+00:00. Public fleet membership was checked separately at 2026-12-29T02:15:38+00:00 against CLAW 2d1863c7fd2617d4e2261947a018d46876170d37. This membership-only refresh does not recount corpora, recheck live sites or refresh historical PR totals. Website feature verdicts retain their separately recorded dates and browser-review scope. The pinned kg-microbe comparison remains outside Mech statistics.",
+ "scope": "Retained public corpus figures, source pins, overlap assets and historical repository statistics keep their original corpus observation at 2026-12-20T10:14:34+00:00 and pin-time bound 2026-12-20T08:35:27.036700+00:00. Public fleet membership was checked separately at 2026-12-29T02:48:01+00:00 against CLAW 68bf457d7eb715cfc704b0dea3c888aee79c606d. This membership-only refresh does not recount corpora, recheck live sites or refresh historical PR totals. Website feature verdicts retain their separately recorded dates and browser-review scope. The pinned kg-microbe comparison remains outside Mech statistics.",
  "repositories": [
   {
    "repo": "AIMech",
@@ -102,10 +102,10 @@
   },
   {
    "repo": "culturebotai-claw",
-   "sha": "2d1863c7fd2617d4e2261947a018d46876170d37",
-   "commit_date": "2026-12-29T01:47:51Z",
-   "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/2d1863c7fd2617d4e2261947a018d46876170d37/README.md",
-   "notes": "Membership-only refresh at 2d1863c7fd2617d4e2261947a018d46876170d37. The canonical public projection declares 20 members and 26 applicable governed artifacts. Corpus pins, numeric cards, historical repository statistics and dated website-feature reviews are retained unchanged, including the admitted CofactorMech and AssayMech corpora and browser reviews. Capability declarations report CLAW's contract state; they do not rejudge the published websites."
+   "sha": "68bf457d7eb715cfc704b0dea3c888aee79c606d",
+   "commit_date": "2026-12-29T02:25:15Z",
+   "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/68bf457d7eb715cfc704b0dea3c888aee79c606d/README.md",
+   "notes": "Membership-only refresh at 68bf457d7eb715cfc704b0dea3c888aee79c606d. The canonical public projection declares 20 members and 26 applicable governed artifacts. Corpus pins, numeric cards, historical repository statistics and dated website-feature reviews are retained unchanged, including the admitted CofactorMech and AssayMech corpora and browser reviews. Capability declarations report CLAW's contract state; they do not rejudge the published websites."
   },
   {
    "repo": "CultureMech",
