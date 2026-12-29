@@ -213,8 +213,11 @@
       var bounds = previewPoint.getBoundingClientRect(), plot = svg.getBoundingClientRect();
       var width = document.documentElement.clientWidth, height = window.innerHeight;
       // Focus can move before Chrome has scrolled the new marker into view.
-      preview.hidden = bounds.bottom <= Math.max(0, plot.top) || bounds.top >= Math.min(height, plot.bottom) ||
-        bounds.right <= Math.max(0, plot.left) || bounds.left >= Math.min(width, plot.right);
+      var topEdge = Math.max(0, plot.top), bottomEdge = Math.min(height, plot.bottom);
+      var leftEdge = Math.max(0, plot.left), rightEdge = Math.min(width, plot.right);
+      preview.hidden = topEdge >= bottomEdge || leftEdge >= rightEdge ||
+        bounds.bottom <= topEdge || bounds.top >= bottomEdge ||
+        bounds.right <= leftEdge || bounds.left >= rightEdge;
       if (preview.hidden) return;
       var left = bounds.right + 10, top = bounds.bottom + 10;
       if (left + preview.offsetWidth > width - 8) {

@@ -143,6 +143,21 @@ def view_checks(browser, url, manifest, index, document, term_document, width, o
             getComputedStyle(el).pointerEvents==='none';
         }"""), tip.bounding_box()
         page.screenshot(path=str(output / f'{width}-point-preview.png'))
+        # #801. A point can straddle the edge of an entirely clipped plot.
+        marker.evaluate("""node => {
+            const svg = node.ownerSVGElement;
+            try {
+                svg.getBoundingClientRect = () => new DOMRect(10, -402, 300, 400);
+                node.getBoundingClientRect = () => new DOMRect(60, -10, 12, 12);
+                window.dispatchEvent(new Event('scroll'));
+            } finally {
+                delete node.getBoundingClientRect;
+                delete svg.getBoundingClientRect;
+            }
+        }""")
+        assert tip.is_hidden()
+        page.evaluate("window.dispatchEvent(new Event('scroll'))")
+        assert tip.is_visible()
         page.mouse.move(1, 1)
         assert tip.is_hidden()
         marker.focus()
