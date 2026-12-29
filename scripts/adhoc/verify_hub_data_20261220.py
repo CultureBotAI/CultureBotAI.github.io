@@ -75,11 +75,13 @@ def recent(selection):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=BASE, help="Hub revision before the refresh")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--screen", action="store_true")
     mode.add_argument("--recent", choices=[*roots.ORDER, "all"])
     args = parser.parse_args()
+    BASE = args.base
     if args.screen:
         screen()
     elif args.recent:

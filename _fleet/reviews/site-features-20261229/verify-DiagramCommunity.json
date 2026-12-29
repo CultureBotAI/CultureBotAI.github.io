@@ -1,0 +1,49 @@
+{
+  "url": "https://culturebotai.github.io/CommunityMech/communities/Yogurt_TwoSpecies_Starter_Culture.html",
+  "checked": "2026-12-29T22:57:00.863Z",
+  "blocked": [],
+  "modified": "Wed, 16 Dec 2026 03:56:10 GMT",
+  "graphs": [
+    {
+      "width": 292,
+      "markers": 1,
+      "paths": 8,
+      "groups": 0,
+      "sample": [
+        [
+          "line",
+          null,
+          "url(#arrowhead)"
+        ],
+        [
+          "line",
+          null,
+          "url(#arrowhead)"
+        ]
+      ]
+    },
+    {
+      "width": 608,
+      "markers": 1,
+      "paths": 2,
+      "groups": 0,
+      "sample": [
+        [
+          "path",
+          "downstream-edge",
+          "url(#downstream-arrow)"
+        ],
+        [
+          "path",
+          "downstream-edge",
+          "url(#downstream-arrow)"
+        ]
+      ]
+    }
+  ],
+  "widths": {
+    "viewport": 390,
+    "scroll": 390,
+    "outliers": []
+  }
+}

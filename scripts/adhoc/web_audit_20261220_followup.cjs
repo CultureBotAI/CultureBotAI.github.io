@@ -98,6 +98,7 @@ module.exports=async ({page,entry,name,site,listing,record,tree})=>{
   }
   if(name==='TaxonMech'){
     await open(listing);
+    await page.locator('#taxon-dynamic-pages').waitFor({state:'visible',timeout:90000});
     const controls=['domain','rank','source'].map(id=>page.locator('#taxon-'+id+'-filter'));
     const selected=async()=>Promise.all(controls.map(s=>s.inputValue()));
     for(const control of controls){
@@ -106,7 +107,7 @@ module.exports=async ({page,entry,name,site,listing,record,tree})=>{
     }
     result.filtered={url:page.url(),selection:await selected()};
     await page.reload({waitUntil:'domcontentloaded'});
-    await page.waitForTimeout(3500);
+    await page.locator('#taxon-dynamic-pages').waitFor({state:'visible',timeout:90000});
     result.restored={url:page.url(),selection:await selected()};
     assert.ok(result.filtered.selection.every(Boolean));
   }

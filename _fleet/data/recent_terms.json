@@ -56,7 +56,7 @@
     {
       "mech": "HabitatMech",
       "repo": "HabitatMech",
-      "source_revision": "9fcb3683a8218d62d9463a99a01093183e532109",
+      "source_revision": "e7bb8a4764bf1c35512184d2ff287263283071ef",
       "records": [
         {
           "id": "habitatmech:GOLD.842c30e44d",
@@ -212,7 +212,7 @@
     {
       "mech": "PathwayMech",
       "repo": "PathwayMech",
-      "source_revision": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6",
+      "source_revision": "400368900a1dff93efa5bab97f8829e9118f2f9d",
       "records": [
         {
           "id": "GO:0051144",
@@ -264,7 +264,7 @@
     {
       "mech": "CellStructureMech",
       "repo": "CellStructureMech",
-      "source_revision": "570b7a29f6296b6eda9fdb8e1fecac864c479858",
+      "source_revision": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
       "records": [
         {
           "id": "GO:0031250",
@@ -316,7 +316,7 @@
     {
       "mech": "ProteinTraitsMech",
       "repo": "proteintraitsmech",
-      "source_revision": "d3cbb624da941fd774ee191ca3f65a02e89f22b4",
+      "source_revision": "3153e1bf719d75d3d70fdae62fb34c2adf213278",
       "records": [
         {
           "id": "proteintraitsmech:MEMBRANE_FACING_CHANNEL_FENESTRATION",
@@ -628,12 +628,12 @@
     {
       "mech": "CultureMech",
       "repo": "CultureMech",
-      "source_revision": "3d84470ad97751a3003a76ec968cbaa0ed969646",
+      "source_revision": "5430a6f98c45d75cc277b24e85f0d3632e334b97",
       "records": [
         {
           "id": "CultureMech:015918",
           "label": "AMMONIA OXIDIZING BACTERIA MEDIUM",
-          "url": "https://github.com/CultureBotAI/CultureMech/blob/3d84470ad97751a3003a76ec968cbaa0ed969646/data/merge_yaml/merged/ammonia_oxidizing_bacteria_medium.yaml",
+          "url": "https://github.com/CultureBotAI/CultureMech/blob/5430a6f98c45d75cc277b24e85f0d3632e334b97/data/merge_yaml/merged/ammonia_oxidizing_bacteria_medium.yaml",
           "path": "data/merge_yaml/merged/ammonia_oxidizing_bacteria_medium.yaml",
           "commit": "231e0ba",
           "added_at": "2026-10-22T04:22:22Z",
@@ -642,7 +642,7 @@
         {
           "id": "CultureMech:015920",
           "label": "AUTOTROPHIC NITROBACTER MEDIUM",
-          "url": "https://github.com/CultureBotAI/CultureMech/blob/3d84470ad97751a3003a76ec968cbaa0ed969646/data/merge_yaml/merged/autotrophic_nitrobacter_medium_jcm_1503.yaml",
+          "url": "https://github.com/CultureBotAI/CultureMech/blob/5430a6f98c45d75cc277b24e85f0d3632e334b97/data/merge_yaml/merged/autotrophic_nitrobacter_medium_jcm_1503.yaml",
           "path": "data/merge_yaml/merged/autotrophic_nitrobacter_medium_jcm_1503.yaml",
           "commit": "231e0ba",
           "added_at": "2026-10-22T04:22:22Z",
@@ -651,7 +651,7 @@
         {
           "id": "CultureMech:015919",
           "label": "BAP+ MEDIUM FOR FRANKIA",
-          "url": "https://github.com/CultureBotAI/CultureMech/blob/3d84470ad97751a3003a76ec968cbaa0ed969646/data/merge_yaml/merged/bap_medium_for_frankia_jcm_1492.yaml",
+          "url": "https://github.com/CultureBotAI/CultureMech/blob/5430a6f98c45d75cc277b24e85f0d3632e334b97/data/merge_yaml/merged/bap_medium_for_frankia_jcm_1492.yaml",
           "path": "data/merge_yaml/merged/bap_medium_for_frankia_jcm_1492.yaml",
           "commit": "231e0ba",
           "added_at": "2026-10-22T04:22:22Z",
@@ -660,7 +660,7 @@
         {
           "id": "CultureMech:015916",
           "label": "METHANOCORPUSCULUM AGGREGANS MEDIUM",
-          "url": "https://github.com/CultureBotAI/CultureMech/blob/3d84470ad97751a3003a76ec968cbaa0ed969646/data/merge_yaml/merged/methanocorpusculum_aggregans_medium_jcm_1422.yaml",
+          "url": "https://github.com/CultureBotAI/CultureMech/blob/5430a6f98c45d75cc277b24e85f0d3632e334b97/data/merge_yaml/merged/methanocorpusculum_aggregans_medium_jcm_1422.yaml",
           "path": "data/merge_yaml/merged/methanocorpusculum_aggregans_medium_jcm_1422.yaml",
           "commit": "231e0ba",
           "added_at": "2026-10-22T04:22:22Z",
@@ -669,7 +669,7 @@
         {
           "id": "CultureMech:015917",
           "label": "MODIFIED UREAPLASMA MEDIUM",
-          "url": "https://github.com/CultureBotAI/CultureMech/blob/3d84470ad97751a3003a76ec968cbaa0ed969646/data/merge_yaml/merged/modified_ureaplasma_medium.yaml",
+          "url": "https://github.com/CultureBotAI/CultureMech/blob/5430a6f98c45d75cc277b24e85f0d3632e334b97/data/merge_yaml/merged/modified_ureaplasma_medium.yaml",
           "path": "data/merge_yaml/merged/modified_ureaplasma_medium.yaml",
           "commit": "231e0ba",
           "added_at": "2026-10-22T04:22:22Z",

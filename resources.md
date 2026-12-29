@@ -131,13 +131,13 @@ The CultureBotAI toolkit consists of interconnected projects organized into a da
 
 ## 🤖 AI Curation Tools
 
-Browse the [20 public projects](/mechs/#projects) or start with the [tree directory](/mechs/trees/). The [website features table](/mechs/#website-features) compares all 20 sites. The [recent additions](/mechs/#recent-additions) cover the December 20 census. [RNATraitsMech](https://culturebotai.github.io/RNATraitsMech/) joined CLAW after that census and publishes proposed RNA traits with their supporting studies.
+Browse the [20 public projects](/mechs/#projects) or start with the [tree directory](/mechs/trees/). The [website features table](/mechs/#website-features) compares all 20 sites. The [recent additions](/mechs/#recent-additions) cover the 16 census catalogues. [RNATraitsMech](https://culturebotai.github.io/RNATraitsMech/) publishes RNA traits and their supporting studies in a separate catalogue.
 
 The [repository support matrix](/mechs/#mech-repository-support-matrix) shows which capabilities each of the 20 public CLAW members enables. Two registries receive shared file updates. [GapMech](https://culturebotai.github.io/GapMech/) tracks open research questions across the Mechs. [ScaleupMech](https://culturebotai.github.io/ScaleupMech/) is a registry for evidence about microbial cultivation at different scales.
 
 The **[X-Mech directory](/mechs/)** includes sixteen corpus projects. These are HabitatMech, CommunityMech, TaxonMech, TraitMech, PathwayMech, CellStructureMech, ProteinTraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech, CMMMech, AssayMech, MediaIngredientMech, CultureMech and AIMech. The [relationship graph](/mechs/#fleet-graph) shows their shared vocabularies and documented connections. The [CLAW manifest](https://github.com/CultureBotAI/culturebotai-claw) also lists EdgeMech for shared infrastructure, RNATraitsMech for RNA traits and two registries, GapMech and ScaleupMech.
 
-The figures below were refreshed on December 20, 2026 (UTC). DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.
+The figures below were refreshed on December 29, 2026 (UTC). DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.
 
 ### Pipeline Overview
 
@@ -213,12 +213,12 @@ Autonomous knowledge factory for microbial ecophysiological traits, seeded from 
 ### PathwayMech - Microbial Pathway Mechanisms
 **[GitHub Repository](https://github.com/CultureBotAI/PathwayMech)** | **[Web Interface](https://culturebotai.github.io/PathwayMech/)** | CC BY 4.0 data · BSD-3-Clause code
 
-Curates 330 pathway-level microbial mechanisms across 130 taxa, with explicit participants, reactions, 16,450 causal edges, and reference-backed evidence. Its KGX graph and SSSOM source mappings support reuse of pathway assertions and normalized identifiers. See the [repository overview](https://github.com/CultureBotAI/PathwayMech/blob/cc9ffe2e5b516fff391e45478a41bce7e259b1f6/README.md).
+Curates 330 pathway-level microbial mechanisms across 130 taxa, with explicit participants, reactions, 16,450 causal edges, and reference-backed evidence. Its KGX graph and SSSOM source mappings support reuse of pathway assertions and normalized identifiers. See the [repository overview](https://github.com/CultureBotAI/PathwayMech/blob/400368900a1dff93efa5bab97f8829e9118f2f9d/README.md).
 
 ---
 
 ### ProteinTraitsMech - Protein Sequence & Structure Traits
-**[GitHub Repository](https://github.com/CultureBotAI/proteintraitsmech)** | **[Web Interface](https://culturebotai.github.io/proteintraitsmech/)** | CC BY 4.0 project data · BSD-3-Clause code · [CC BY-SA 4.0 for TIGRFAMs-derived material](https://github.com/CultureBotAI/proteintraitsmech/blob/d3cbb624da941fd774ee191ca3f65a02e89f22b4/LICENSE#L21) · [CC0 1.0 for Pfam family data distributed through NCBI PGAP](https://github.com/CultureBotAI/proteintraitsmech/blob/d3cbb624da941fd774ee191ca3f65a02e89f22b4/LICENSE#L26-L30)
+**[GitHub Repository](https://github.com/CultureBotAI/proteintraitsmech)** | **[Web Interface](https://culturebotai.github.io/proteintraitsmech/)** | CC BY 4.0 project data · BSD-3-Clause code · [CC BY-SA 4.0 for TIGRFAMs-derived material](https://github.com/CultureBotAI/proteintraitsmech/blob/3153e1bf719d75d3d70fdae62fb34c2adf213278/LICENSE#L21) · [CC0 1.0 for Pfam family data distributed through NCBI PGAP](https://github.com/CultureBotAI/proteintraitsmech/blob/3153e1bf719d75d3d70fdae62fb34c2adf213278/LICENSE#L26-L30)
 
 Autonomous knowledge factory for protein sequence, structure, and function traits — 429,421 LinkML-validated records grouped under 34 browser source labels, one YAML per trait. These labels include imported sources and curation groupings; most records are imported and not yet reviewed. Reviewed records carry evidence-backed causal graphs.
 

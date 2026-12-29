@@ -68,16 +68,20 @@ def edge_changes(only=None):
         def ids(keys):
             return ", ".join(sorted(keys)) or "—"
         out.append(f'| {asset.stem.replace("--", " and ")} | {ids(added)} | {ids(removed)} | {revised:,} |')
-    return ["", "## Overlap files", "",
-            f"Shared identifiers or examples changed in {updated} overlap {'file' if updated == 1 else 'files'}. "
-            f"Another {repinned} {'file changed its references' if repinned == 1 else 'files changed references'} "
-            "while keeping the same term data.", "",
+    lines = ["", "## Overlap files", ""]
+    if repinned:
+        lines.append(f"{repinned} {'file changed its references' if repinned == 1 else 'files changed references'} "
+                     "while keeping the same term data.")
+    if not updated:
+        return [*lines, "All shared identifiers and their examples stayed the same."]
+    return [*lines, f"Shared identifiers or examples changed in {updated} overlap "
+            f"{'file' if updated == 1 else 'files'}.", "",
             "| Pair | Added | Removed | Existing terms with changed details |",
             "|---|---|---|---:|", *out]
 
 
-def comparison(a, b):
-    out = ["# Directory changes on December 20, 2026", "",
+def comparison(a, b, day):
+    out = [f"# Directory changes on {day:%B %d, %Y}", "",
            f"Compared with [the previous hub](https://github.com/CultureBotAI/CultureBotAI.github.io/commit/{BASE}). "
            "An arrow shows the previous and current values. A dash means the count does not apply. "
            "The cards follow each catalogue’s publication rules. The census counts the underlying logical records.", "",
@@ -96,6 +100,8 @@ def comparison(a, b):
                    f'{pair(old["reviewed"], new["reviewed"])} | {prs} | {cells} |')
     for key, label in [("cards", "Card entries"), ("prs", "Merged pull requests")]:
         out.extend(["", f'{label} total {pair(sum(a[key].values()), sum(b[key].values()))}.'])
+    totals = [sum(row["records"] for row in s["stats"].values()) for s in (a, b)]
+    out.extend(["", f'Census total {pair(*totals)}.'])
     out.extend(["", f'Vocabulary count {pair(len(a["voc"]), len(b["voc"]))}. '
                 f'Overlap count {pair(len(a["edges"]), len(b["edges"]))}.'])
     if a["voc"] == b["voc"] and a["edges"].keys() == b["edges"].keys():
@@ -109,13 +115,16 @@ def comparison(a, b):
     out.extend(["", "## Changed heatmap values", "",
                 "A record can contain more than one occurrence of the same prefix.", "",
                 "| Catalogue | Prefix | Occurrences | Matching records |", "|---|---|---:|---:|"])
-    for name in b["cards"]:
+    first_value = len(out)
+    for name in sorted(a["heat"].keys() | b["heat"].keys()):
         for voc in sorted(a["voc"] | b["voc"]):
             key = name + "--" + voc
-            occurrences = [s["heat"][name].get(voc, 0) for s in (a, b)]
+            occurrences = [s["heat"].get(name, {}).get(voc, 0) for s in (a, b)]
             records = [s["records"].get(key, 0) for s in (a, b)]
             if occurrences[0] != occurrences[1] or records[0] != records[1]:
                 out.append(f"| {name} | {voc} | {pair(*occurrences)} | {pair(*records)} |")
+    if first_value == len(out):
+        out[-2:] = ["Occurrence and matching record counts stayed the same throughout the heatmap."]
     out.extend(["", "## Changes in the number of shared identifiers", "",
                 "| Pair | Distinct shared identifiers |", "|---|---:|"])
     for edge in sorted(set(a["edges"]) | set(b["edges"])):
@@ -142,16 +151,19 @@ def comparison(a, b):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=BASE, help="Hub revision before the refresh")
+    parser.add_argument("--date", default="2026-12-20", type=datetime.fromisoformat)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--edges", action="store_true", help="Preview only the overlap comparison")
     parser.add_argument("--pilot", action="store_true", help="Preview the TraitMech and AssayMech overlap")
     args = parser.parse_args()
+    BASE = args.base
     if args.edges or args.pilot:
         print("\n".join(edge_changes("TraitMech--AssayMech" if args.pilot else None)))
         sys.exit(0)
-    report = comparison(snapshot(BASE), snapshot())
+    report = comparison(snapshot(BASE), snapshot(), args.date)
     if args.write:
-        target = ROOT / "_fleet/reviews/refresh-20261220/counts.md"
+        target = ROOT / f"_fleet/reviews/refresh-{args.date:%Y%m%d}/counts.md"
         target.write_text(report)
         if target.read_text() != report:
             raise ValueError("Incomplete comparison report")

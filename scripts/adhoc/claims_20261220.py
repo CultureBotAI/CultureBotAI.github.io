@@ -166,6 +166,8 @@ def source_check(repo, name, old, new, locators):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=BASE, help="Hub revision before the refresh")
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="New review's claims.json")
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--object-stores", type=Path)
     parser.add_argument("--only", choices=roots.ORDER)
@@ -173,11 +175,11 @@ def main():
     args = parser.parse_args()
     pins = json.loads((args.snapshot / "revisions.json").read_text())["mechs"]
     old = {r["mech"]: r["source_revision"] for r in
-           json.loads(read(ROOT, BASE, "_fleet/data/mech_stats.json"))["mechs"]}
+           json.loads(read(ROOT, args.base, "_fleet/data/mech_stats.json"))["mechs"]}
     if not set(old) == set(pins) == set(roots.ORDER):
         raise ValueError("Corpus scope changed")
     by_sha = {v: k for k, v in old.items()}
-    sources = {p: read(ROOT, BASE, p) for p in SOURCES}
+    sources = {p: read(ROOT, args.base, p) for p in SOURCES}
     fragment = sources["_fleet/fleet_fragment.html"]
     pairs = re.findall(r'<div class="pair"><b>([^<]+)</b><i>→</i><b class="to">([^<]+)</b>',
                        sources["_fleet/mechs_template.md"])
@@ -185,7 +187,7 @@ def main():
     hub = reference_rows(fragment, "HUB")
     if sorted((row["from"], row["to"]) for row in arrows) != sorted(pairs) or not pairs:
         raise ValueError("Disagreement between directed XREFS lists")
-    evidence = {"hub_base": BASE, "directed_pairs": len(pairs),
+    evidence = {"hub_base": args.base, "directed_pairs": len(pairs),
                 "hub_relationships": len(hub), "projects": {}}
     citations = collections.defaultdict(list)
     for text in sources.values():
@@ -205,10 +207,10 @@ def main():
     for name in [args.only] if args.only else sorted(pins):
         evidence["projects"][name] = source_check(stores / name, name,
                                                    old[name], pins[name]["sha"], citations[name])
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    dest = OUTPUT if not args.only else OUTPUT.with_name(f"claims-{args.only}.json")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    dest = args.output if not args.only else args.output.with_name(f"claims-{args.only}.json")
     dest.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
-    print(dest.relative_to(ROOT), dest.stat().st_size, "bytes")
+    print(dest, dest.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":

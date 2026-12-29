@@ -46,10 +46,13 @@ Verify a tree on its native site before marking its route published.
   [GapMech](https://github.com/CultureBotAI/culturebotai-claw/pull/1530) joined on
   December 28 UTC as the nineteenth public member.
 - **December 29 UTC.** [ScaleupMech](https://github.com/CultureBotAI/culturebotai-claw/pull/1536)
-  brought public membership to 20. Both registries remain outside the December 20 census.
+  brought public membership to 20. The [new census](reviews/refresh-20261229/README.md)
+  uses 16 catalogues. The [website review](reviews/site-features-20261229/README.md)
+  covers 560 verdicts across all 20 projects. GapMech's discussion explorer and its
+  curated registry have separate counts.
 
 The [membership snapshot](data/manifest.json) records the CLAW commit in `source.revision`.
-The December 20 corpus acquisition bound was 08:35 UTC.
+We captured the catalogue revisions by 22:39:27 UTC on December 29.
 The [site audit](data/site_audit.json) identifies the sources used for the figures below.
 
 ## Build outputs and the heatmap
@@ -108,7 +111,7 @@ totals and overlap indexes.
 ## Census pins, figures and cross-reference evidence
 
 All sixteen corpus projects participate in the census, overlap assets and repository statistics.
-The December 20 pins include 330 PathwayMech records, 8,296 DUFMech seed families, 122 cofactors,
+The December 29 pins include 330 PathwayMech records, 8,296 DUFMech seed families, 122 cofactors,
 713 CMMMech material records, 12 AssayMech records and 1,932 AIMech concepts. TraitMech has
 1,162 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in #87.
 Shared identifiers draw vocabulary chords. Direct-reference arrows require committed evidence

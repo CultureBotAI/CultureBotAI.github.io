@@ -5,13 +5,13 @@ const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const name=process.argv[2];
-const dir=path.resolve(__dirname,'../../_fleet/reviews/site-features-20261220/audit');
 const baseline=require('./web_audit_20261220_baseline.cjs');
+const dir=path.resolve(__dirname,'../../_fleet/reviews/site-features-'+baseline.edition+'/audit');
 const spec=baseline('_fleet/data/site_features.json');
 const row=spec.mechs[name];
 const tree=baseline('_data/mech_trees.json').find(p=>p.name===name).tree;
 const profile=require('./web_audit_20261220_profiles.cjs')[name];
-const stage=path.resolve(__dirname,'../../.temp/web-audit-20261220');
+const stage=path.resolve(__dirname,'../../.temp/web-audit-'+baseline.edition);
 const raw=path.join(stage,name+'.observations.json');
 const file=path.join(dir,name+'.json');
 const receipt=JSON.parse(fs.readFileSync(fs.existsSync(raw)?raw:file));
@@ -33,8 +33,13 @@ const put=(k,status,note,url=row.features[k]?.url)=>{
   features[k]={status,note,url};
 };
 const marks={Y:'present',p:'partial',N:'missing','-':'not_applicable','?':'unknown'};
-const choices=require('./web_audit_20261220_decisions.cjs')[name];
-assert.ok(choices,name);
+const previous=require('./web_audit_20261220_decisions.cjs')[name];
+assert.ok(previous,name);
+const choices={...previous};
+if(baseline.edition==='20261229'){
+  assert.equal(receipt.checked_on,'2026-12-29');
+  Object.assign(choices,require('./web_audit_20261229_decisions.cjs')(receipt));
+}
 const choose=(key,defaultUrl)=>{
   const parts=choices[key].split('|');
   const [status,desc]=[marks[parts[0][0]],parts[0].slice(1)];
@@ -132,6 +137,29 @@ else put('build_provenance','partial','The sampled pages provide a digest or ups
 for(const key of ['search','domain_view','full_catalogue','term_links','corpus_stats','cross_mech_links','downloads','load_failure'])choose(key);
 assert.equal(Object.keys(features).length,28);
 for(const key of Object.keys(choices))assert.ok(features[key],key);
+if(baseline.edition==='20261229'){
+  // Keep sampled URLs on each verdict, plus counts and observed UI states.
+  // Avoid copying record prose or unrelated links from the raw capture.
+  // Older captures summed marker definitions and paths. Preserve that signal
+  // under its own name. Dated diagram checks supply the actual path counts.
+  const labelSignals = obj => {
+    if (!obj || typeof obj !== 'object') return;
+    if (Object.hasOwn(obj,'arrows') && Object.hasOwn(obj,'shapes')) {
+      obj.arrowIndicators = obj.arrows;
+      delete obj.arrows;
+    }
+    Object.values(obj).forEach(labelSignals);
+  };
+  labelSignals(e);
+  for(const page of [e.landing,e.browse,...Object.values(e.pages)]){
+    for(const key of ['headings','summary','review','notices'])delete page[key];
+    for(const field of Object.values(page)){
+      if(field?.sample)delete field.sample;
+    }
+  }
+  // An error word in a record description is not a failed request.
+  e.failure=e.failure.map(([url,blocked,...messages])=>blocked?[url,blocked,...messages]:[url,0]);
+}
 if(!process.argv.includes('--plan')){
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(file,JSON.stringify(receipt,null,2)+'\n');

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 import json
 from pathlib import Path
@@ -73,8 +73,12 @@ def validate_evidence(name, audit, skeptic, keys):
 
 def build(names):
     document = json.loads(subprocess.check_output(["git", "show", BASE + ":" + TARGET], cwd=ROOT))
-    document["catalogue"] = {**NEW, **document["catalogue"]}
-    document["groups"].insert(0, {"title": "Explore", "features": list(NEW)})
+    # Add the original four columns only when replaying the 24-feature baseline.
+    if not set(NEW).intersection(document["catalogue"]):
+        document["catalogue"] = {**NEW, **document["catalogue"]}
+        document["groups"].insert(0, {"title": "Explore", "features": list(NEW)})
+    if len(document["catalogue"]) != 28 or not set(NEW) <= document["catalogue"].keys():
+        raise ValueError("Expected the complete 28-feature rubric")
     document["checked_on"] = DAY
     document["scope"] = (
         "Two independent Chrome reviews examined 28 features on each of 16 corpus sites. "
@@ -115,10 +119,19 @@ def build(names):
 
 
 def main():
+    global BASE, DAY, REVIEWS
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="Pre-refresh hub commit, together with --date")
+    parser.add_argument("--date", type=date.fromisoformat, help="UTC review date")
     parser.add_argument("--only", choices=ORDER, action="append")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
+    if bool(args.date) != bool(args.base):
+        parser.error("Specify both --date and --base for a new review")
+    if args.date:
+        BASE = args.base
+        DAY = args.date.isoformat()
+        REVIEWS = ROOT / f"_fleet/reviews/site-features-{args.date:%Y%m%d}"
     names = args.only or ORDER
     doc, changes, unresolved = build(names)
     for item in unresolved:

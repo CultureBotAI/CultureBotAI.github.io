@@ -74,10 +74,10 @@ flow from recipes to ingredients to communities.
 `build_cells.py`, `build_data.py`, `mech_stats.py`, `recent_terms.py`, `build_site_audit.py` and `assemble_page.py`.
 `_fleet/README.md` describes it, and `.claude/skills/update-xmech-page/` is the refresh procedure.
 
-Last refreshed on December 20, 2026 (UTC). The corpus acquisition bound was 08:35 UTC.
-The [membership snapshot](_fleet/data/manifest.json) records the CLAW commit in `source.revision`. The December 20
-[website audit](_fleet/reviews/site-features-20261220/README.md) covers 28 features
-per corpus site, including trees, content filters, causal diagrams and shared maps.
+Last refreshed on December 29, 2026 (UTC). The catalogue revisions were captured by 22:39:27 UTC.
+The [membership snapshot](_fleet/data/manifest.json) records the CLAW commit in `source.revision`. The December 29
+[website audit](_fleet/reviews/site-features-20261229/README.md) covers 28 features
+on each of 20 sites, including trees, content filters, causal diagrams and shared maps.
 Keep this summary and the refresh record in the notes in sync.
 
 Read [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) before you refresh, check or audit the suite
@@ -92,8 +92,8 @@ the pins, cross-reference evidence rules and the sixteen corpus descriptions and
 
 - The directory covers all 20 public CLAW members. These include the 16 census
   catalogues, EdgeMech as infrastructure, and RNATraitsMech, GapMech and ScaleupMech for governed files.
-  Both comparison tables cover all 20. The December 20 census supplies record totals and
-  graph nodes. The four December 28 website audits in `_fleet/data/project_sites.json`
+  Both comparison tables cover all 20. The December 29 census supplies record totals and
+  graph nodes. The four additional website audits in `_fleet/data/project_sites.json`
   use the same 28 criteria as the baseline and count toward the website totals.
 - Use the roster in the notes for corpus lists. Link to `/mechs/` for the full directory.
   Use consistent ontology names (ChEBI, NCBITaxon, METPO, ENVO) and verify groundings against

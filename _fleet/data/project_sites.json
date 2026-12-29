@@ -2,13 +2,13 @@
   "EdgeMech": {
     "site": "https://culturebotai.github.io/EdgeMech/",
     "repository": "https://github.com/CultureBotAI/EdgeMech",
-    "checked_on": "2026-12-28",
-    "deployed_revision": "1dbc29388063999f7e44cdedb2ef4d65430c2512",
+    "checked_on": "2026-12-29",
+    "deployed_revision": "0a3d6d72becb31c877ddc320097b98bb0570c087",
     "scope": "Chrome at 1280 and 390 pixels. The unit is a published sample occurrence. The review history covers two selected cohorts of 50. The separate release census has a different denominator.",
     "features": {
       "catalogue_tree": {
         "status": "present",
-        "note": "The disposition tree groups 8,500 retained and 1,500 omitted occurrences and provides record links.",
+        "note": "The tree groups 8,500 retained and 1,500 omitted sample occurrences. The first category led to a full record with the selected occurrence ID.",
         "url": "https://culturebotai.github.io/EdgeMech/tree.html"
       },
       "content_profile": {
@@ -122,8 +122,8 @@
         "url": "https://culturebotai.github.io/EdgeMech/"
       },
       "license": {
-        "status": "unknown",
-        "note": "The reviewed browser sections did not establish both code and data licensing.",
+        "status": "missing",
+        "note": "The footer says no repository-wide license is declared and directs readers to upstream terms.",
         "url": "https://culturebotai.github.io/EdgeMech/"
       },
       "build_provenance": {
@@ -151,157 +151,157 @@
   "GapMech": {
     "site": "https://culturebotai.github.io/GapMech/",
     "repository": "https://github.com/CultureBotAI/GapMech",
-    "checked_on": "2026-12-28",
-    "deployed_revision": "a9feb35f66ed54632888cafc9c866ff42bb442d8",
-    "scope": "Chrome at 1280 and 390 pixels on the home, registry, status tree, corpus, download and schema pages. The cross-project gap browser and documentation search are separate from the empty native registry.",
+    "checked_on": "2026-12-29",
+    "deployed_revision": "95dd8e7ce52938f5ebc9d2239e1353e890988f43",
+    "scope": "Chrome at 1280 and 390 pixels. The explorer indexes 3,830 discussions from a November 14 snapshot. The separate native registry and status tree still contain zero curated gaps. The December 28 claims report uses another harvest.",
     "features": {
       "catalogue_tree": {
         "status": "partial",
-        "note": "The published tree identifies its grouping and explicitly reports zero curated records. A record link cannot yet be tested.",
+        "note": "The native status tree reports zero curated gaps. It does not group the indexed discussions.",
         "url": "https://culturebotai.github.io/GapMech/records/tree.html"
       },
       "content_profile": {
-        "status": "not_applicable",
-        "note": "There are no record cards to mark or filter.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "missing",
+        "note": "Discussion cards show status badges and a proposed-experiments flag. They have no strip marking which sections are present or absent.",
+        "url": "https://culturebotai.github.io/GapMech/#gap-results-title"
       },
       "causal_diagrams": {
         "status": "not_applicable",
-        "note": "No native records are published from which to draw a mechanism.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "note": "This explorer presents questions and proposed experiments. Its term network shows co-occurrence without modeling causal mechanisms.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "shared_map": {
-        "status": "not_applicable",
-        "note": "An empty registry has no corpus map.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "missing",
+        "note": "The discussion map uses GapMech’s copy of the X-Mech embedding viewer. It renders points locally without the shared CLAW viewer.",
+        "url": "https://culturebotai.github.io/GapMech/#gap-map-title"
       },
       "search": {
-        "status": "not_applicable",
-        "note": "There are no record identifiers or labels to look up.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "Both the label 6A-MBL system and the identifier traitmech:000314 returned the same single discussion.",
+        "url": "https://culturebotai.github.io/GapMech/?q=traitmech%3A000314"
       },
       "facets": {
-        "status": "not_applicable",
-        "note": "No record properties are populated for filtering.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "The view, lifecycle, review, source and other filters have a Clear all filters button.",
+        "url": "https://culturebotai.github.io/GapMech/#gap-form"
       },
       "result_counts": {
-        "status": "not_applicable",
-        "note": "The zero-record message is an inventory count. There is no result set.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "Including all kinds and lifecycle states raised the result count from 1,187 to 3,830. The candidate filter found eight.",
+        "url": "https://culturebotai.github.io/GapMech/?view=all&status="
       },
       "sorting": {
-        "status": "not_applicable",
-        "note": "There are no records to order.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "Choosing Record name ordered results starting with (+)-citrinin.",
+        "url": "https://culturebotai.github.io/GapMech/?view=all&status=&sort=record"
       },
       "shareable_state": {
-        "status": "not_applicable",
-        "note": "There is no record search or filter state to restore.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "Reloading the ID search restored the query and one match.",
+        "url": "https://culturebotai.github.io/GapMech/?q=traitmech%3A000314"
       },
       "full_catalogue": {
-        "status": "not_applicable",
-        "note": "The registry contains zero records so record reachability cannot be assessed.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "All 3,830 discussions are available in pages of 50. The second page showed 51–100 and the full JSON download contained 3,830 distinct discussion IDs.",
+        "url": "https://culturebotai.github.io/GapMech/?view=all&status="
       },
       "record_pages": {
-        "status": "not_applicable",
-        "note": "There is no native record to open.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "Opening a map point and reloading its discussion URL restored the same question about sulfur exchange.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "term_links": {
-        "status": "not_applicable",
-        "note": "No record is available to test term resolution.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "partial",
+        "note": "Selecting growth displayed GO:0040007 and a pinned ProteinTraitsMech record. The GO identifier had no resolver link.",
+        "url": "https://culturebotai.github.io/GapMech/#gap-terms-title"
       },
       "evidence": {
-        "status": "not_applicable",
-        "note": "No record is available to test citation links.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "The sulfur discussion links to PubMed for PMID:26885935.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "review_status": {
-        "status": "not_applicable",
-        "note": "There is no record with a review status.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "The sample shows an open lifecycle and explicitly marks its review state as unspecified.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "curation_history": {
-        "status": "not_applicable",
-        "note": "No record has published events.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "missing",
+        "note": "The detail lists when the question was posed, its attribution and source version. It lacks an event history with named curators.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "source_link": {
-        "status": "not_applicable",
-        "note": "No record is available for checking a source link.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "The source section links to the exact CommunityMech YAML at the recorded revision.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "domain_view": {
-        "status": "not_applicable",
-        "note": "A domain view requires at least one record.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "The default map showed 1,187 active discussions. Hover revealed the question and source ID, and Enter opened the detail. The term view counted 887 entities.",
+        "url": "https://culturebotai.github.io/GapMech/#gap-map-title"
       },
       "cross_mech_links": {
-        "status": "not_applicable",
-        "note": "There is no native record from which to follow a sibling record link.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
-      },
-      "category_browse": {
-        "status": "not_applicable",
-        "note": "No populated categories can be opened.",
-        "url": "https://culturebotai.github.io/GapMech/records/tree.html"
+        "status": "present",
+        "note": "The sulfur question links to the pinned CommunityMech record for the Zymomonas and E. coli coculture.",
+        "url": "https://culturebotai.github.io/GapMech/?gap=gap-81d7afe41813c92b5e6189766d99f29cbe98c83a3cf8c70bf0ca1dbf5e4c30bf"
       },
       "corpus_stats": {
+        "status": "present",
+        "note": "The explorer counts 1,220 indexed gaps across lifecycle states within 3,830 discussion items. It labels unsupported sources separately.",
+        "url": "https://culturebotai.github.io/GapMech/"
+      },
+      "category_browse": {
         "status": "partial",
-        "note": "The registry shows zero knowledge gaps. The homepage describes the empty scaffold in prose.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "note": "Readers can narrow discussions by source and kind using filters in the explorer.",
+        "url": "https://culturebotai.github.io/GapMech/#gap-form"
       },
       "suite_nav": {
-        "status": "missing",
-        "note": "The homepage points to the cross-project gap browser without a direct directory link.",
+        "status": "present",
+        "note": "The X-Mech link in the header opens the suite directory.",
         "url": "https://culturebotai.github.io/GapMech/"
       },
       "downloads": {
-        "status": "missing",
-        "note": "The download guide lists local export commands and explicitly says no release attaches those files.",
-        "url": "https://culturebotai.github.io/GapMech/downloads/"
+        "status": "present",
+        "note": "Export all matches downloaded 3,830 unique discussions as JSON with all kinds and lifecycle states selected.",
+        "url": "https://culturebotai.github.io/GapMech/?view=all&status="
       },
       "schema_docs": {
         "status": "present",
-        "note": "The schema index documents classes, slots and enumerations.",
+        "note": "The schema reference documents the curated registry’s classes, slots and enumerations.",
         "url": "https://culturebotai.github.io/GapMech/elements/"
       },
       "license": {
         "status": "present",
-        "note": "The home page identifies CC BY 4.0 for records and BSD-3-Clause for code.",
-        "url": "https://culturebotai.github.io/GapMech/"
+        "note": "The guide states CC BY 4.0 for GapMech records and BSD-3-Clause for code. Discussion details credit their original sources separately.",
+        "url": "https://culturebotai.github.io/GapMech/guide/"
       },
       "build_provenance": {
-        "status": "missing",
-        "note": "No current site revision or build date is shown on the homepage.",
+        "status": "present",
+        "note": "The explorer dates its snapshot November 14, 2026 and links the pinned source and snapshot manifest.",
         "url": "https://culturebotai.github.io/GapMech/"
       },
       "theme_toggle": {
         "status": "partial",
-        "note": "Documentation has a palette control. The standalone registry and status tree lack that control.",
-        "url": "https://culturebotai.github.io/GapMech/"
+        "note": "The documentation offers a palette control. The discussion explorer follows the system color scheme.",
+        "url": "https://culturebotai.github.io/GapMech/guide/"
       },
       "responsive": {
         "status": "present",
-        "note": "All six checked routes fit 390 pixels.",
+        "note": "All eight checked routes and the opened discussion fit 390 pixels.",
         "url": "https://culturebotai.github.io/GapMech/"
       },
       "load_failure": {
-        "status": "not_applicable",
-        "note": "The registry and tree render their empty state directly without a record data request.",
-        "url": "https://culturebotai.github.io/GapMech/records/"
+        "status": "present",
+        "note": "Blocking the explorer manifest displayed a search error and retry button. The static source summary remained available.",
+        "url": "https://culturebotai.github.io/GapMech/"
       }
     }
   },
   "ScaleupMech": {
     "site": "https://culturebotai.github.io/ScaleupMech/",
     "repository": "https://github.com/CultureBotAI/ScaleupMech",
-    "checked_on": "2026-12-28",
-    "deployed_revision": "9152d1bca15f2f15419a2c59ff51b1cd0f6880c8",
+    "checked_on": "2026-12-29",
+    "deployed_revision": "0e3e8bd09573e7559623e5fa664cc7f0cb2dac73",
     "scope": "Chrome at 1280 and 390 pixels on the landing page and record-kind tree. The tree reports zero curated records. The linked repository directory is not a published catalogue.",
     "features": {
       "catalogue_tree": {
@@ -410,8 +410,8 @@
         "url": "https://culturebotai.github.io/ScaleupMech/"
       },
       "downloads": {
-        "status": "missing",
-        "note": "The site points to the source directory without a bulk download.",
+        "status": "partial",
+        "note": "The site links the record directory on GitHub. It offers no bulk record file.",
         "url": "https://culturebotai.github.io/ScaleupMech/"
       },
       "schema_docs": {
@@ -449,8 +449,8 @@
   "RNATraitsMech": {
     "site": "https://culturebotai.github.io/RNATraitsMech/",
     "repository": "https://github.com/CultureBotAI/RNATraitsMech",
-    "checked_on": "2026-12-28",
-    "deployed_revision": "e7de33d1aec6fb3d796f0c52a650bef56e514b46",
+    "checked_on": "2026-12-29",
+    "deployed_revision": "08fd862341830a1005b6c8b67b5348b80e0b6157",
     "scope": "Chrome at 1280 and 390 pixels on the home, catalogue, GNRA record, guide, exports, corpus and schema pages. Tested search, both content states, reload and sorting. All four traits are proposed.",
     "features": {
       "catalogue_tree": {
@@ -559,8 +559,8 @@
         "url": "https://culturebotai.github.io/RNATraitsMech/"
       },
       "downloads": {
-        "status": "missing",
-        "note": "The downloads page explains local exports and says no release provides those files.",
+        "status": "partial",
+        "note": "The downloads page links the repository and explains local exports. No release offers a bulk record file.",
         "url": "https://culturebotai.github.io/RNATraitsMech/downloads/"
       },
       "schema_docs": {

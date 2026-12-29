@@ -1,0 +1,74 @@
+{
+  "AntibioticMech": {
+    "load_failure": {
+      "use": "skeptic",
+      "reason": "The sequence map is the failing view. The chemical map retains its error message."
+    },
+    "search": {
+      "use": "skeptic",
+      "reason": "The independent query is reproducible. The repeat check in verify-AntibioticMech.json found 500 visible results out of 553 matches."
+    }
+  },
+  "CultureMech": {
+    "build_provenance": {
+      "use": "audit",
+      "reason": "The dedicated growth report states its generation time and the normalized corpus commit. Its SHA matches the Pages deployment, although the sampled recipe omits that information."
+    }
+  },
+  "HabitatMech": {
+    "search": {
+      "use": "skeptic",
+      "reason": "Show more reached all 310 water results and the final link returned 200. See verify-HabitatSearch.json."
+    },
+    "shared_map": {
+      "use": "skeptic",
+      "reason": "The second session verified the total and opened a map result with the keyboard."
+    },
+    "responsive": {
+      "use": "skeptic",
+      "reason": "The named detail page and the measurement match verify-HabitatMech.json."
+    },
+    "load_failure": {
+      "use": "skeptic",
+      "reason": "The three Habitat failure checks confirmed visible category-index errors and a retry control."
+    }
+  },
+  "NaturalProductMech": {
+    "responsive": {
+      "use": "editor",
+      "reason": "Both verify-NaturalProduct reports isolate the links extending beyond the viewport. See NaturalProductMech issue 1291.",
+      "verdict": {
+        "status": "partial",
+        "note": "At a 390-pixel viewport, linked tags widened the anisomycin page to 409 pixels and another alkaloid page to 464 pixels.",
+        "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
+      }
+    }
+  },
+  "TraitMech": {
+    "shared_map": {
+      "use": "skeptic",
+      "reason": "The second session distinguishes the four site-specific views."
+    }
+  },
+  "TaxonMech": {
+    "shareable_state": {
+      "use": "skeptic",
+      "reason": "After pagination initialized, the secondary test and verify-TaxonMech.json both restored the Bacteria selection."
+    }
+  },
+  "PathwayMech": {
+    "build_provenance": {
+      "use": "audit",
+      "reason": "The text map names the exact deployed commit. Checking the landing page alone missed this evidence."
+    },
+    "shared_map": {
+      "use": "editor",
+      "reason": "Both reviewers reached a record from each view. Protein and pathway counts have different units.",
+      "verdict": {
+        "status": "present",
+        "note": "The shared viewer shows 270 of 330 pathways on the text map. The sequence map shows 216 pathway centroids or 994 protein points. In each view, pressing Enter on a result opened its pathway.",
+        "url": "https://culturebotai.github.io/PathwayMech/pages/map.html"
+      }
+    }
+  }
+}

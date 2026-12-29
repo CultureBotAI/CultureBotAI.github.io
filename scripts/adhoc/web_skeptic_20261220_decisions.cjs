@@ -7,7 +7,9 @@ const assert=require("node:assert/strict");
 const {execFileSync}=require("node:child_process");
 const root=path.resolve(__dirname,"../..");
 const baseline=JSON.parse(execFileSync("git",["show","039e1672dd4d60f015b0307c4f216e39a7289522:_fleet/data/site_features.json"],{cwd:root}));
-const output=path.join(root,"_fleet/reviews/site-features-20261220/skeptic");
+const batch=process.env.SKEPTIC_BATCH || new Date().toISOString().slice(0,10).replaceAll("-","");
+assert.match(batch,/^\d{8}$/);
+const output=path.join(root,"_fleet/reviews/site-features-"+batch+"/skeptic");
 const trees=require(path.join(root,"_data/mech_trees.json"));
 // Secondary figures read in public statistics panels, checked with
 // web_skeptic_20261220_cards.cjs and the interactive browser.
@@ -61,7 +63,6 @@ const decisions={
     search:"NCBITaxon:2173 matched 32 records and Methanobrevibacter smithii matched 26.",
     domain_view:"The map shows the embedded subset of the catalogue. The record view describes taxonomic lineages.",
     cross_mech_links:"-The sample showed generic links to sibling searches and homepages without links to specific sibling records.",
-    shareable_state:"~The combined search, sort and synonyms URL restored 79 matches. Selecting Bacteria before waiting for the dynamic pages left the URL unchanged. This timing requires a retest after loading.",
     downloads:"~A downloadable index covers the corpus and points to the individual detail routes. The index omits full records.",
     schema_docs:"~The linked schema is annotated YAML. The sampled navigation lacked a rendered schema reference.",
     build_provenance:"~The source dates and digest do not identify the project build date or release.",
@@ -94,7 +95,7 @@ const decisions={
     search:"The indexed identifier and table salt each located one record.",
     evidence:"~Some literature references are linked. The GYPS component evidence also includes an unlinked DOI.",
     source_link:"~The ingredient page identifies the YAML file in plain text.",
-    domain_view:"A canvas displays a text projection of the ingredient catalogue.",
+    domain_view:"The ingredient map shows 2,872 entries. The record browser lists 2,956 ingredients.",
     cross_mech_links:"The GYPS page links an individual CultureMech recipe.",
     downloads:"~The JSON and CSV exports cover catalogue fields. Full evidence remains in repository records.",
     license:"~Landing and record pages distinguish data and code rights. The browser does not display the same notice.",
@@ -112,7 +113,7 @@ const decisions={
     build_provenance:"~The upstream dates and digest do not identify a dated version of the whole publication.",
     load_failure:"~Blocking the sequence map initially reports failure. Searching then shows zero of zero proteins.",
     failureURL:"sequence-map.html",
-    graph:["antibacterial/avibactam.html","-The record presents a causal graph as text or tables. The diagram viewer remains under review."]
+    graph:["antibacterial/avibactam.html","-The record presents a causal graph as text or tables without a directed diagram."]
   },
   HabitatMech:{
     total:3220,profile:"The broader habitat field has recorded and missing selectors. Searching marine with the recorded selector restored 191 visible results.",
@@ -169,7 +170,7 @@ const decisions={
     cross_mech_links:"The S-layer record links the corresponding trait.",
     schema_docs:"~The schema links lead to source YAML.",
     load_failure:"Blocking the embedding artifacts caused an explicit map load error.",
-    graph:["structures/appendage/archaeal_type_flagellum_motor.html","-The motor assembly mechanism is presented as tabular data. A proposal to render directed diagrams remains under review."]
+    graph:["structures/appendage/archaeal_type_flagellum_motor.html","-The motor assembly mechanism is presented as tabular data without a directed diagram."]
   },
   CofactorMech:{
     total:122,profile:"Linked records selected 102 records with links and 20 without.",
@@ -220,7 +221,7 @@ const decisions={
     search:"~A known community identifier returned no rows. Searching the marine methane consortium name returned one.",
     review_status:"-The sampled community did not show an overall workflow status.",
     curation_history:"-The community detail did not show a dated, attributed event history.",
-    domain_view:"Community pages draw interaction networks. The text map renders a canvas of community points.",
+    domain_view:"Community pages draw interaction networks. The text map shows 458 communities and the catalogue lists 512.",
     cross_mech_links:"~A recipe record is linked directly, but some other sibling destinations are broad or broken.",
     downloads:"~The JSON index covers 512 communities. It gives a member count without individual members or their interaction evidence.",
     license:"~The reviewed footers state BSD 3-Clause without distinguishing the separate data licence.",
@@ -274,6 +275,12 @@ function render(name) {
   assert.equal(listing.reloaded.query.toLowerCase(),listing.combined.query.toLowerCase());
   assert.equal(listing.reloaded.strips,listing.combined.strips);
   assert.deepEqual(listing.reloaded.content,listing.combined.content);
+  if(name==="TaxonMech"){
+    const domain=facts.additional.domain;
+    cfg.shareable_state=domain.value==="BACTERIA" && domain.restored===domain.value
+      ?"Both the combined search and the Bacteria domain filter restored their selections after reopening the links."
+      :"~The combined search restored, but reopening the domain filter did not restore Bacteria.";
+  }
   if(cfg.shared_map&&!cfg.shared_map.startsWith("*")&&!cfg.shared_map.startsWith("-")){
     assert.equal(facts.additional.maps.length,name==="PathwayMech"?3:1);
     for(const mode of facts.additional.maps)assert.equal(mode.status,200);
@@ -291,13 +298,13 @@ function render(name) {
   add("sorting","Changing the sort selection reordered the listing.");
   add("shareable_state","Opening the saved URL restored the search and the selected content field.",listing.combined.url);
   add("full_catalogue","The listing covers "+gallery+" entries and has working individual routes.");
-  add("record_pages","A direct record URL and the tree’s full record link both opened populated pages.");
+  add("record_pages","The sampled record page displayed its details. The tree’s full record link returned HTTP 200.");
   add("term_links","Record terms include readable labels and links to the corresponding identifier resources.");
   add("evidence","The sampled detail links the cited sources alongside its evidence.");
   add("review_status","The record view exposes its recorded curation or review status.");
   add("curation_history","The detail includes dated curation events with attribution and actions.");
   add("source_link","The record view links to the corresponding repository file.");
-  add("domain_view",cfg.domain_view,cfg.domainURL?new URL(cfg.domainURL,old.site).href:cfg.shared_map?.startsWith("*")?seek:get("domain_view"));
+  add("domain_view",cfg.domain_view,cfg.domainURL?new URL(cfg.domainURL,old.site).href:facts.maps[0]?.url||seek);
   add("cross_mech_links","The sampled record links a named sibling record directly.");
   add("corpus_stats","The site reports a catalogue of "+gallery+" entries.");
   add("category_browse","The tree opens a category subset with individual record links.",tree.subset||t);

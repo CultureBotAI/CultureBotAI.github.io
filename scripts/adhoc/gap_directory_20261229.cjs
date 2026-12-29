@@ -1,0 +1,94 @@
+// X-Mech refresh, 2026-12-29. Exercise the public GapMech discussion explorer
+// in verify_directory_sites_20261228.cjs. Store browser observations in its receipt.
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+module.exports = async function (page, base, checks) {
+  const at = selector => page.locator(selector);
+  const wait = () => page.waitForTimeout(700);
+  const counts = () => at('#gap-result-status').innerText();
+  const initial = async () => {
+    await at('.gap-open').first().waitFor();
+    await wait();
+  };
+  await page.goto(base);
+  await initial();
+  checks.initial = await counts();
+  checks.summary = await at('#gap-stats-grid').innerText();
+  const [label, id] = (await at('.gap-record').first().innerText()).split(' · ');
+  for (const [kind, query] of [['label', label], ['id', id]]) {
+    await at('#gap-query').fill(query);
+    await at('#gap-query').press('Enter');
+    await wait();
+    checks[kind] = {query, count:await counts(), url:page.url(),
+      first:await at('.gap-record').first().innerText()};
+    assert.equal(new URL(page.url()).searchParams.get('q'), query);
+  }
+  await page.reload();
+  await initial();
+  checks.restored = [await at('#gap-query').inputValue(), await counts()];
+  assert.deepEqual(checks.restored, [id, checks.id.count]);
+  await at('#gap-reset').click();
+  await wait();
+  await at('#gap-view').selectOption('all');
+  await at('#gap-status').selectOption('');
+  await wait();
+  checks.all = await counts();
+  await at('#gap-next').click();
+  await wait();
+  checks.next = await counts();
+  await at('#gap-sort').selectOption('record');
+  await wait();
+  checks.sorted = [page.url(), await at('.gap-record').first().innerText()];
+  await at('#gap-view').selectOption('candidates');
+  await wait();
+  checks.candidates = await counts();
+  await at('#gap-reset').click();
+  await wait();
+  if (await at('#gap-map-load').isVisible()) await at('#gap-map-load').click();
+  const points = at('.gap-map-point');
+  await points.first().waitFor({timeout:45000});
+  checks.map = [await points.count(), await at('#gap-map-status').innerText()];
+  checks.terms = (await at('#gap-terms-content').innerText()).slice(0,600);
+  const last = points.last();
+  await last.hover();
+  checks.hover = await at('.gap-map-tooltip:visible').innerText();
+  await last.press('Enter');
+  const discussionLink = at('#gap-detail-body').getByRole('link', {name:'Link to this discussion'});
+  await discussionLink.waitFor();
+  checks.opened = page.url();
+  checks.detail = (await at('#gap-detail').innerText()).slice(0,2500);
+  checks.links = await at('#gap-detail a').evaluateAll(nodes=>nodes.map(a=>a.href));
+  await page.setViewportSize({width:390,height:850});
+  await wait();
+  checks.narrow = await page.evaluate(()=>document.documentElement.scrollWidth);
+  await page.reload();
+  await discussionLink.waitFor();
+  checks.recordRestored = await at('#gap-detail-title').innerText();
+  assert(checks.hover.includes(checks.recordRestored));
+  await at('#gap-term-cloud button').first().click();
+  await at('#gap-term-sources a').first().waitFor();
+  checks.termSelection = await at('#gap-term-selection-label').innerText();
+  checks.termLinks = await at('#gap-term-sources a').evaluateAll(nodes=>nodes.slice(0,3).map(a=>a.href));
+  await at('#gap-reset').click();
+  await wait();
+  await at('#gap-view').selectOption('all');
+  await at('#gap-status').selectOption('');
+  await wait();
+  await at('#gap-terms-content').waitFor();
+  const download = page.waitForEvent('download', {timeout:60000});
+  await at('#gap-export-json').click();
+  const items = JSON.parse(fs.readFileSync(await (await download).path())).items;
+  checks.exported = [items.length, new Set(items.map(item=>item.id)).size];
+  assert.equal(items.length, Number(checks.all.split(' ')[0].replace(/,/g,'')));
+  const cited = items.find(item=>item.evidence && item.evidence.some(e=>/^PMID:/.test(e.reference)));
+  const detail = new URL(page.url());
+  detail.searchParams.set('gap', cited.id);
+  await page.goto(detail.href);
+  await discussionLink.waitFor();
+  checks.citations = [page.url(), await at('#gap-detail a').evaluateAll(links=>links.map(a=>a.href))];
+  await page.route('**/explorer/manifest.json*', route=>route.abort());
+  await page.reload();
+  await at('#gap-retry').waitFor();
+  checks.failure = await at('#gap-load-status').innerText();
+};

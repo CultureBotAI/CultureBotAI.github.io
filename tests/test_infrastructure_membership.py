@@ -71,7 +71,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertLess(directory_start, page.index('id="fleet-graph"'))
 
         expected = {
-            "Post-census catalogue": {"RNATraitsMech": "https://culturebotai.github.io/RNATraitsMech/"},
+            "RNA catalogue": {"RNATraitsMech": "https://culturebotai.github.io/RNATraitsMech/"},
             "Registries": REGISTRY_SITES,
             "Shared infrastructure": {
                 name: item.get("site") or "https://github.com/" + item["repository"]
@@ -95,8 +95,9 @@ class InfrastructureMembershipTests(unittest.TestCase):
     def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
         page = self.render()
         coverage = page.split('<p id="project-coverage"', 1)[1].split("</p>", 1)[0]
-        self.assertIn("GapMech and ScaleupMech registries joined CLAW after the census.",
+        self.assertIn("website comparison also includes the GapMech and ScaleupMech registries.",
                       re.sub("<[^>]*>", "", coverage))
+        self.assertNotIn("joined CLAW after", coverage)
         self.assertNotIn("Outside CLAW", page)
         self.assertNotIn("outside the CLAW manifest", page)
         names = {"".join(a.itertext()) for a in project_directory(page).iter("a")}
@@ -129,8 +130,10 @@ class InfrastructureMembershipTests(unittest.TestCase):
     def test_website_evidence_does_not_authorize_a_longer_name_or_backdate_a_recheck(self):
         entries = project_sites()
         with mock.patch("assemble_page.project_sites", return_value=entries):
-            self.assertIn("December 28, 2026", self.render())
-            entries["GapMech"]["checked_on"] = "2026-12-29"
+            for entry in entries.values():
+                entry["checked_on"] = "2026-12-29"
+            self.assertIn("We checked four additional sites on December 29, 2026.", self.render())
+            entries["GapMech"]["checked_on"] = "2026-12-30"
             self.assertIn("Each additional site's check date", self.render())
             entries["GapMech"]["features"]["search"]["note"] = "OtherGapMech"
             with self.assertRaisesRegex(ValueError, "withheld Mech"):
