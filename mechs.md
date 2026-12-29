@@ -1339,7 +1339,7 @@ Explore [16 corpus catalogues](#the-sixteen-mechs) and [shared infrastructure](#
   </article>
   <article class="mech-card project-scale-transfer">
     <header><h3>ScaleupMech</h3><span class="scale">Process scale-up</span></header>
-    <p class="tag"><span class="badge">in fleet manifest</span> Documents evidence about microbial processes as they move between scales.</p>
+    <p class="tag"><span class="badge">in fleet manifest</span> A registry for evidence about microbial cultivation at different scales.</p>
     <div class="row"><a class="primary" href="https://culturebotai.github.io/ScaleupMech/">Project website</a></div>
   </article>
   <article class="mech-card project-infrastructure">

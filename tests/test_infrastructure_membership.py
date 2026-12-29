@@ -94,9 +94,16 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
     def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
         page = self.render()
+        coverage = page.split('<p id="project-coverage"', 1)[1].split("</p>", 1)[0]
+        self.assertIn("GapMech and ScaleupMech registries joined CLAW after the census.",
+                      re.sub("<[^>]*>", "", coverage))
+        self.assertNotIn("Outside CLAW", page)
+        self.assertNotIn("outside the CLAW manifest", page)
         names = {"".join(a.itertext()) for a in project_directory(page).iter("a")}
         for table in ("fleet-site", "fleet-caps"):
             body = page.split(f'<table class="{table}">', 1)[1].split("</table>", 1)[0].split("<tfoot>", 1)[0]
+            if table == "fleet-caps":
+                self.assertNotIn('<i class="u"', body)
             rows = re.findall(r'<tr><th scope="row"[^>]*>(.*?)</th>(.*?)</tr>', body)
             rows = [(re.sub("<[^>]*>", "", name), cells) for name, cells in rows]
             self.assertCountEqual([name for name, _ in rows], names)
@@ -191,6 +198,10 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertIn(f'{len(self.inputs[1]["mechs"])} public CLAW members', page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
         self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
+        self.assertIn("Dashed circles mark projects outside the manifest.", page)
+        self.assertIn('<i class="u"></i>not declared in CLAW', page)
+        edge = page.split('<th scope="row">EdgeMech</th>', 1)[1].split("</tr>", 1)[0]
+        self.assertEqual(edge.count('<i class="u"'), len(self.inputs[1]["capability_catalogue"]))
         self.assertIn("No infrastructure member has a manifest declaration.", page)
         self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
         self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)

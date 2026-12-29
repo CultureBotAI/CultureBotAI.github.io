@@ -43,6 +43,9 @@ Verify a tree on its native site before marking its route published.
   Keep the dated corpus rows intact when adding sites. The table now has 560 verdicts.
   The [new member](https://github.com/CultureBotAI/culturebotai-claw/pull/1529)
   publishes four proposed RNA traits and enables governed file synchronization.
+- **December 29 UTC.** The [GapMech](https://github.com/CultureBotAI/culturebotai-claw/pull/1530)
+  and [ScaleupMech](https://github.com/CultureBotAI/culturebotai-claw/pull/1536) admissions
+  bring membership to 20. Both registries remain outside the December 20 census.
 
 The [membership snapshot](data/manifest.json) records the CLAW commit in `source.revision`.
 The December 20 corpus acquisition bound was 08:35 UTC.

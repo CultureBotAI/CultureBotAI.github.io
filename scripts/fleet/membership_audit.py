@@ -50,11 +50,12 @@ def refresh_membership_audit(audit, notes, snapshot, commit_date, observed_at):
     if [name for name in public_notes["notes"] if name.lower() == CLAW] != [CLAW]:
         raise ValueError("Audit must contain exactly one canonical CLAW note")
     revision = snapshot["source"]["revision"]
+    committed = timestamp(commit_date).astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     observed = timestamp(observed_at).astimezone(timezone.utc).isoformat(timespec="seconds")
     result["membership_checked_at_utc"] = observed
     for row in result["repositories"]:
         if row["repo"] == CLAW:
-            row.update(sha=revision, commit_date=commit_date,
+            row.update(sha=revision, commit_date=committed,
                        readme_url=f"https://github.com/CultureBotAI/{CLAW}/blob/{revision}/README.md",
                        notes=public_notes["notes"][CLAW])
     scope = (

@@ -38,6 +38,12 @@ class MembershipAuditTests(unittest.TestCase):
         return refresh_membership_audit(self.audit, self.notes, self.snapshot,
                                         self.commit_date, observed or self.observed_at)
 
+    def test_membership_commit_uses_utc_across_midnight(self):
+        self.commit_date = "2026-11-09T21:02:46-08:00"
+        audit, _ = self.refresh()
+        self.assertEqual(audit["repositories"][-1]["commit_date"], "2026-11-10T05:02:46Z")
+        self.assertEqual(audit["repositories"][0], self.audit["repositories"][0])
+
     def test_public_projection_precedes_retained_audit_and_note_serialization(self):
         original = deepcopy((self.audit, self.notes))
         audit, notes = self.refresh()

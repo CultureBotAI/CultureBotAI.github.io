@@ -36,7 +36,7 @@ DIRECTORY_LINKS = {
         "Browse the registry", "questions", "Open questions"),
     "<!--SCALE_TRANSFER_PROJECT-->": DirectoryProject(
         "ScaleupMech", "https://culturebotai.github.io/ScaleupMech/",
-        "Documents evidence about microbial processes as they move between scales.",
+        "A registry for evidence about microbial cultivation at different scales.",
         "Project website", "scale-transfer", "Process scale-up"),
 }
 # Words the capability keys abbreviate, spelled as the fleet writes them.

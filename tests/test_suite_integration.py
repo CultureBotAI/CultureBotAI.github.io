@@ -1,6 +1,7 @@
 """All suite projects are measured without inventing governance declarations."""
 import datetime
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -37,6 +38,11 @@ class SuiteIntegrationTests(unittest.TestCase):
 
     def render(self):
         return assemble(self.template, self.fragment, *self.inputs)
+
+    def test_resources_roster_names_each_public_member_once(self):
+        resources = (ROOT / "resources.md").read_text()
+        roster = next(p for p in resources.split("\n\n") if p.startswith("The **[X-Mech directory]"))
+        self.assertCountEqual(re.findall(r"\b[A-Z][A-Za-z0-9]*Mech\b", roster), self.inputs[1]["mechs"])
 
     def test_seed_families_are_measured_without_inventing_claw_admission(self):
         page = self.render()
