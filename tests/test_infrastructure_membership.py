@@ -27,7 +27,8 @@ from card_markup import card_figures, card_names
 from refresh_manifest import project, semantic, validate
 
 
-OUTSIDE_PROJECTS = {
+REGISTRY_SITES = {
+    "GapMech": "https://culturebotai.github.io/GapMech/",
     "ScaleupMech": "https://culturebotai.github.io/ScaleupMech/",
 }
 
@@ -61,6 +62,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
     def test_near_top_directory_names_and_links_every_public_project_once(self):
         page = self.render()
+        self.assertEqual(page, (ROOT / "mechs.md").read_text())
         nav = project_directory(page)
         self.assertEqual(nav.get("aria-label"), "Public Mech projects")
         directory_start = page.index('id="projects"')
@@ -70,8 +72,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
 
         expected = {
             "Post-census catalogue": {"RNATraitsMech": "https://culturebotai.github.io/RNATraitsMech/"},
-            "Outside CLAW": OUTSIDE_PROJECTS,
-            "Governed registry": {"GapMech": "https://culturebotai.github.io/GapMech/"},
+            "Registries": REGISTRY_SITES,
             "Shared infrastructure": {
                 name: item.get("site") or "https://github.com/" + item["repository"]
                 for name, item in self.infrastructure["members"].items()
@@ -88,14 +89,21 @@ class InfrastructureMembershipTests(unittest.TestCase):
         for row in nav.findall("./ul/li"):
             self.assertTrue(row.findtext("span", "").strip())
             self.assertTrue(row.get("style") or row.get("class"))
-        self.assertIn("<b>19</b><span>public CLAW members</span>", page)
+        self.assertIn(f'<b>{len(self.inputs[1]["mechs"])}</b><span>public CLAW members</span>', page)
         self.assertIn("<b>16</b><span>corpus catalogues</span>", page)
 
     def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
         page = self.render()
+        coverage = page.split('<p id="project-coverage"', 1)[1].split("</p>", 1)[0]
+        self.assertIn("GapMech and ScaleupMech registries joined CLAW after the census.",
+                      re.sub("<[^>]*>", "", coverage))
+        self.assertNotIn("Outside CLAW", page)
+        self.assertNotIn("outside the CLAW manifest", page)
         names = {"".join(a.itertext()) for a in project_directory(page).iter("a")}
         for table in ("fleet-site", "fleet-caps"):
             body = page.split(f'<table class="{table}">', 1)[1].split("</table>", 1)[0].split("<tfoot>", 1)[0]
+            if table == "fleet-caps":
+                self.assertNotIn('<i class="u"', body)
             rows = re.findall(r'<tr><th scope="row"[^>]*>(.*?)</th>(.*?)</tr>', body)
             rows = [(re.sub("<[^>]*>", "", name), cells) for name, cells in rows]
             self.assertCountEqual([name for name, _ in rows], names)
@@ -103,16 +111,20 @@ class InfrastructureMembershipTests(unittest.TestCase):
                 if table == "fleet-site":
                     self.assertEqual(cells.count('role="img"'), len(self.inputs[4]["catalogue"]))
                     self.assertNotIn('colspan=', cells)
-                if table == "fleet-caps" and name in OUTSIDE_PROJECTS:
+                if table == "fleet-caps" and name not in self.inputs[1]["mechs"]:
                     self.assertEqual(re.findall(r'<i class="(.*?)"', cells),
                                      ["u"] * len(self.inputs[1]["capability_catalogue"]))
-                if table == "fleet-caps" and name == "GapMech":
+                elif table == "fleet-caps" and name in REGISTRY_SITES:
                     self.assertEqual(cells.count('<i class="e"'), 1)
                     self.assertNotIn('<i class="u"', cells)
                     self.assertIn("vendored sync: enabled", cells.lower())
-        for name in {*OUTSIDE_PROJECTS, "EdgeMech", "GapMech"}:
+        for name in {*REGISTRY_SITES, "EdgeMech", "RNATraitsMech"}:
             self.assertNotIn(f'data-recent-mech="{name}"', page)
             self.assertNotIn(f'data-mech="{name}"', page)
+            self.assertNotIn(name, roots.ORDER)
+            self.assertNotIn(name, roots.RECORD_GLOBS)
+            self.assertNotIn(name, check_cards.SOURCES)
+            self.assertNotIn(name, mech_stats.MEMBERS)
 
     def test_website_evidence_does_not_authorize_a_longer_name_or_backdate_a_recheck(self):
         entries = project_sites()
@@ -138,12 +150,13 @@ class InfrastructureMembershipTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn("mech-card", card.get("class", "").split())
                 if name in other_projects:
-                    role = "Outside CLAW" if name in OUTSIDE_PROJECTS else "Shared infrastructure"
-                    if name == "RNATraitsMech":
-                        role = "RNA traits"
-                    if name == "GapMech":
-                        role = "Open questions"
-                        self.assertIn("in fleet manifest", " ".join(card.itertext()))
+                    role = {"EdgeMech": "Shared infrastructure", "RNATraitsMech": "RNA traits",
+                            "GapMech": "Open questions", "ScaleupMech": "Process scale-up"}[name]
+                    if name in REGISTRY_SITES:
+                        if name in self.inputs[1]["mechs"]:
+                            self.assertIn("in fleet manifest", " ".join(card.itertext()))
+                        else:
+                            role = "Outside CLAW"
                     self.assertIn(role, " ".join(card.itertext()))
                     self.assertIn(other_projects[name], [link.get("href") for link in card.iter("a")])
                     self.assertNotIn("data-mech", card.attrib)
@@ -182,9 +195,14 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.inputs[1]["mechs"].pop("EdgeMech")
         page = self.render()
         self.assertIn("# X-Mech directory of 20 public projects", page)
-        self.assertIn("18 public CLAW members", page)
+        self.assertIn(f'{len(self.inputs[1]["mechs"])} public CLAW members', page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
         self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
+        self.assertIn("The pinned CLAW manifest lists 19 of the 20 public projects.", page)
+        self.assertIn("Dashed circles mark projects outside the manifest.", page)
+        self.assertIn('<i class="u"></i>not declared in CLAW', page)
+        edge = page.split('<th scope="row">EdgeMech</th>', 1)[1].split("</tr>", 1)[0]
+        self.assertEqual(edge.count('<i class="u"'), len(self.inputs[1]["capability_catalogue"]))
         self.assertIn("No infrastructure member has a manifest declaration.", page)
         self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
         self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
@@ -195,9 +213,11 @@ class InfrastructureMembershipTests(unittest.TestCase):
         page = self.render()
         self.assertIn("# X-Mech directory of 19 public projects", page)
         self.assertIn("<b>19</b><span>public Mech projects</span>", page)
-        self.assertIn("18 public CLAW members", page)
+        size = len(self.inputs[1]["mechs"])
+        self.assertIn(f"{size} public CLAW members", page)
         self.assertEqual(len(card_names(page)), 16)
-        self.assertIn("lists 18 public members among the 19 projects", page)
+        self.assertIn(f"lists {size} public members.", page)
+        self.assertIn("The pinned CLAW manifest lists all 19 public projects.", page)
         self.assertNotIn("EdgeMech", ["".join(a.itertext()) for a in project_directory(page).iter("a")])
         cards = detailed_project_grid(page).findall("article")
         self.assertEqual(len(cards), 19)
@@ -275,8 +295,37 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertNotIn(self.inputs[1]["source"]["url"], markup)
 
 
-class WithheldMechExclusionTests(unittest.TestCase):
-    """Directory-only projects have public links and no canonical fleet statistics."""
+class RegistryLinkChecks:
+    def check_registry_links(self, page, outside):
+        """Remove only the reviewed regions before checking for leaked names."""
+        proof = re.search(r'<details class="fleet-site-notes">.*?</details>', page, re.S).group()
+        text = page.replace(proof, "", 1)
+        for name, url in REGISTRY_SITES.items():
+            self.assertEqual(proof.count(f'>{name}</a>'), 1)
+            proof = proof.replace(name, "")
+            link = f'<a href="{url}">{name}</a>'
+            for pattern in (r'<nav id="projects".*?</nav>', r'<p id="project-coverage".*?</p>',
+                            r'<tbody class="project-sites">.*?</tbody>'):
+                self.assertEqual(re.search(pattern, text, re.S).group().count(link), 1)
+            if name not in outside:
+                continue
+            self.assertEqual(text.count(link), 3)
+            text = text.replace(link, "")
+            heading = f"<h3>{name}</h3>"
+            self.assertEqual(text.count(heading), 1)
+            self.assertEqual(text.count(url), 1)
+            text = text.replace(heading, "", 1).replace(f'href="{url}"', "", 1)
+            header = f'<th scope="row">{name}</th>'
+            self.assertIn(header, text.split('<table class="fleet-caps">')[1].split("</table>")[0])
+            text = text.replace(header, "", 1)
+            self.assertNotIn(name.casefold(), text.casefold())
+        self.assertFalse(roots.contains_unlisted_mech(proof))
+        self.assertFalse(roots.contains_unlisted_mech(text))
+        return text
+
+
+class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
+    """Exercise a controlled pre-admission state even after the registry joins."""
 
     def setUp(self):
         self.template = (ROOT / "_fleet/mechs_template.md").read_text()
@@ -285,6 +334,8 @@ class WithheldMechExclusionTests(unittest.TestCase):
                        ("fleet_data.json", "manifest.json", "mech_stats.json", "prefix_census.json",
                         "site_features.json", "recent_terms.json")]
         self.infrastructure = json.loads((ROOT / "_fleet/infrastructure.json").read_text())
+        self.inputs[1]["mechs"].pop("ScaleupMech", None)
+        self.enterContext(mock.patch.object(roots, "public_members", return_value=deepcopy(self.inputs[1]["mechs"])))
 
     def render(self):
         return assemble(self.template, self.fragment, *self.inputs, infrastructure=self.infrastructure)
@@ -442,7 +493,9 @@ class WithheldMechExclusionTests(unittest.TestCase):
 
     def test_directory_links_do_not_widen_the_canonical_allowlist(self):
         template = self.template
-        for name, url in OUTSIDE_PROJECTS.items():
+        for name, url in REGISTRY_SITES.items():
+            if name in self.inputs[1]["mechs"]:
+                continue
             link = f'<a href="{url}">{name}</a>'
             with self.subTest(project=name):
                 self.assertTrue(roots.is_withheld(name))
@@ -484,7 +537,7 @@ class WithheldMechExclusionTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         self.render()
 
-        self.assertEqual(self.render(), (ROOT / "mechs.md").read_text())
+        self.assertIn("19 public CLAW members", self.render())
 
     def test_coverage_with_one_or_no_directory_only_projects(self):
         marker = "<!--KNOWLEDGE_GAP_PROJECT-->"
@@ -493,10 +546,18 @@ class WithheldMechExclusionTests(unittest.TestCase):
                 page = self.render()
                 coverage = page.split('<p id="project-coverage"', 1)[1].split("</p>", 1)[0]
                 self.assertNotIn("GapMech</a> is outside", coverage)
+                self.assertIn("GapMech</a> registry", coverage)
                 if len(remaining) == 2:
                     self.assertIn("ScaleupMech</a> is outside the CLAW manifest.", coverage)
+                    self.assertIn("The pinned CLAW manifest lists 19 of the 20 public projects.", page)
+                    self.assertIn("Dashed circles mark", page)
+                    self.assertIn('<i class="u"></i>not declared in CLAW', page)
+                    row = page.split('<th scope="row">ScaleupMech</th>', 1)[1].split("</tr>", 1)[0]
+                    self.assertEqual(row.count('<i class="u"'), len(self.inputs[1]["capability_catalogue"]))
                 else:
                     self.assertNotIn("outside the CLAW manifest", coverage)
+                    self.assertNotIn("Dashed circles mark", page)
+                    self.assertNotIn('not declared in CLAW', page)
                 self.assertEqual(len(project_directory(page).findall(".//a")), 18 + len(remaining))
 
     def test_registry_without_admission_keeps_its_site_and_loses_the_badge(self):
@@ -504,6 +565,7 @@ class WithheldMechExclusionTests(unittest.TestCase):
         with mock.patch.object(roots, "public_members", return_value=self.inputs[1]["mechs"]):
             page = self.render()
         self.assertIn("18 public CLAW members", page)
+        self.assertIn("The pinned CLAW manifest lists 18 of the 20 public projects.", page)
         self.assertIn("20 public projects", page)
         gap = page.split("<h3>GapMech</h3>", 1)[1].split("</article>", 1)[0]
         self.assertIn("Outside CLAW", gap)
@@ -521,7 +583,13 @@ class WithheldMechExclusionTests(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, "public section marker"):
                             self.render()
 
+    def test_pre_admission_links_stay_in_reviewed_sections(self):
+        self.check_registry_links(self.render(), {"ScaleupMech"})
+
+
+class PublishedMembershipTests(RegistryLinkChecks, unittest.TestCase):
     def test_public_files_limit_outside_names_to_reviewed_directory_regions(self):
+        outside = REGISTRY_SITES.keys() - roots.public_members().keys()
         checked_paths = (
             list(ROOT.glob("*.md"))
             + list(ROOT.glob("*.html"))
@@ -540,7 +608,7 @@ class WithheldMechExclusionTests(unittest.TestCase):
                 if path == ROOT / "_fleet/data/project_sites.json":
                     audited = project_sites()
                     self.assertEqual(json.loads(text), audited)
-                    for name in OUTSIDE_PROJECTS:
+                    for name in REGISTRY_SITES:
                         self.assertTrue(reviewed_site(name, audited[name]))
                         for field in ("site", "repository"):
                             with self.assertRaises(ValueError):
@@ -548,30 +616,13 @@ class WithheldMechExclusionTests(unittest.TestCase):
                         text = text.replace(name, "")
                     self.assertFalse(roots.contains_unlisted_mech(text))
                 if path == ROOT / "mechs.md":
-                    # Only the bounded site-evidence block can repeat external
-                    # project names and link their native pages and revision.
-                    proof = re.search(r'<details class="fleet-site-notes">.*?</details>', text, re.S).group()
-                    for project in OUTSIDE_PROJECTS:
-                        self.assertEqual(proof.count(f'>{project}</a>'), 1)
-                        proof = proof.replace(project, "")
-                    self.assertFalse(roots.contains_unlisted_mech(proof))
-                    text = re.sub(r'<details class="fleet-site-notes">.*?</details>', "", text, flags=re.S)
-                    for name, url in OUTSIDE_PROJECTS.items():
-                        link = f'<a href="{url}">{name}</a>'
-                        for pattern in (r'<nav id="projects".*?</nav>', r'<p id="project-coverage".*?</p>',
-                                        r'<tbody class="project-sites">.*?</tbody>'):
-                            self.assertEqual(re.search(pattern, text, re.S).group().count(link), 1)
-                        self.assertEqual(text.count(link), 3)
-                        text = text.replace(link, "")
-                        heading = f"<h3>{name}</h3>"
-                        self.assertEqual(text.count(heading), 1)
-                        self.assertEqual(text.count(url), 1)
-                        text = text.replace(heading, "", 1).replace(f'href="{url}"', "", 1)
-                        header = f'<th scope="row">{name}</th>'
-                        self.assertIn(header, text.split('<table class="fleet-caps">')[1].split("</table>")[0])
-                        text = text.replace(header, "", 1)
-                    self.assertFalse(roots.contains_unlisted_mech(text))
-                self.assertNotRegex(text, r"(?i)scaleupmech")
+                    text = self.check_registry_links(text, outside)
+                if path in (ROOT / "CLAUDE.md", ROOT / "_fleet/README.md"):
+                    # These are skill names, not repository identifiers.
+                    text = re.sub(r"update-xmech-page|check-xmech-(?:activity|updates)", "", text)
+                self.assertFalse(roots.contains_unlisted_mech(text))
+                for name in outside:
+                    self.assertNotIn(name.casefold(), text.casefold())
 
 
 if __name__ == "__main__":

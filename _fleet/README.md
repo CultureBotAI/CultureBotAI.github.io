@@ -77,11 +77,11 @@ Infrastructure links come from `infrastructure.json`. Registry links are maintai
 their badges and capability rows. A registry joins the numeric cards only
 after the census measures its records.
 The [pinned CLAW snapshot](data/manifest.json) declares
-19 public members (sixteen census Mechs, RNATraitsMech, GapMech and EdgeMech), 26 governed
+20 public members (sixteen census Mechs, RNATraitsMech, GapMech, ScaleupMech and EdgeMech), 26 governed
 artifacts and 29 capabilities, including record-review declarations and the
 `evidence_reference_validation` contract (enabled for MediaIngredientMech,
 CellStructureMech and HabitatMech, and disabled with explicit reasons for the
-other sixteen members).
+other seventeen members).
 Membership counts, badges and prose about
 undeclared projects come from `data/manifest.json`; suite coverage does not
 imply CLAW admission. A project's capability row remains undeclared until the
@@ -462,7 +462,7 @@ counts queried during the refresh, rather than counts cut off at the pin time.
 The headline PR total includes all sixteen Mechs, `culturebotai-claw` and
 `CultureBotAI.github.io`. The two supporting repositories are stored in
 `mech_stats.json` under `additional_repositories`; each Mech card retains its
-own PR count. The directory lists 20 public projects, including the 19 public CLAW members.
+own PR count. The directory lists all 20 public CLAW members.
 `.claude/skills/update-xmech-page/` documents the refresh procedure.
 
 `data/site_audit.json` records each pinned revision, card source URL, count at the
@@ -513,10 +513,10 @@ REVIEWED-bearing status still receives its merged-PR count and pinned
 provenance, rather than an invented zero reviewed count. All sixteen repositories
 participate in statistics collection.
 
-The [CLAW governance snapshot](data/manifest.json) declares 19 public members (sixteen census
-Mechs, RNATraitsMech, GapMech and EdgeMech), 26 governed artifacts and 29 capabilities,
+The [CLAW governance snapshot](data/manifest.json) declares 20 public members (sixteen census
+Mechs, RNATraitsMech, GapMech, ScaleupMech and EdgeMech), 26 governed artifacts and 29 capabilities,
 including record-review declarations. The added evidence-reference validation contract is
-enabled for MediaIngredientMech, CellStructureMech and HabitatMech. The other sixteen
+enabled for MediaIngredientMech, CellStructureMech and HabitatMech. The other seventeen
 members record explicit reasons for leaving it disabled.
 The capability table preserves CLAW's full
 catalogue and recorded reasons. Capability adoption does not establish that all

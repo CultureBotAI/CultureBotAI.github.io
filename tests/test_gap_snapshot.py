@@ -241,8 +241,8 @@ class GapSnapshotTests(unittest.TestCase):
         self.assertEqual(output.read_bytes(), previous)
 
     def test_withheld_source_rejected_before_any_records_can_publish(self):
-        config = {"sources": [{"name": "ScaleupMech", "repository": "CultureBotAI/ScaleupMech"}]}
-        with mock.patch.object(snapshot, "ORDER", ["ScaleupMech"]):
+        config = {"sources": [{"name": "UnlistedFixtureMech", "repository": "CultureBotAI/UnlistedFixtureMech"}]}
+        with mock.patch.object(snapshot, "ORDER", ["UnlistedFixtureMech"]):
             with self.assertRaisesRegex(ValueError, "Non-public"):
                 snapshot.acquire(config, self.root, self.root / "cache", self.exporter, {})
         self.assertEqual(self.exporter.documents, [])
@@ -251,7 +251,7 @@ class GapSnapshotTests(unittest.TestCase):
         self.write("README.md", "Unsupported schema")
         revision = self.commit()
         config = self.config(revision, [self.root_config(supported=False,
-            unsupported_reason="Requires ScaleupMech source access")])
+            unsupported_reason="Requires UnlistedFixtureMech source access")])
         with self.assertRaises(ValueError):
             self.acquire(config)
 

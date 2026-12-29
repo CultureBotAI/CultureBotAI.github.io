@@ -75,7 +75,7 @@ flow from recipes to ingredients to communities.
 `_fleet/README.md` describes it, and `.claude/skills/update-xmech-page/` is the refresh procedure.
 
 Last refreshed on December 20, 2026 (UTC). The corpus acquisition bound was 08:35 UTC.
-The December 28 membership check pins CLAW at `67d47940aa9e94e5dd783f8e514b6628bdfcc0cd`. The December 20
+The [membership snapshot](_fleet/data/manifest.json) records the CLAW commit in `source.revision`. The December 20
 [website audit](_fleet/reviews/site-features-20261220/README.md) covers 28 features
 per corpus site, including trees, content filters, causal diagrams and shared maps.
 Keep this summary and the refresh record in the notes in sync.
@@ -90,8 +90,8 @@ the pins, cross-reference evidence rules and the sixteen corpus descriptions and
 
 ### Project scope and evidence
 
-- The directory covers 20 public projects. The 19 public CLAW members include the 16
-  census catalogues, EdgeMech as infrastructure, and RNATraitsMech and GapMech for governed files.
+- The directory covers all 20 public CLAW members. These include the 16 census
+  catalogues, EdgeMech as infrastructure, and RNATraitsMech, GapMech and ScaleupMech for governed files.
   Both comparison tables cover all 20. The December 20 census supplies record totals and
   graph nodes. The four December 28 website audits in `_fleet/data/project_sites.json`
   use the same 28 criteria as the baseline and count toward the website totals.
