@@ -36,26 +36,57 @@ def git(path, *args, when=START):
 
 
 class MachineTests(unittest.TestCase):
+    def hub_release_fixture(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = Path(tmp.name).resolve()
+        hub = home / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
+        worktree = hub / ".temp/onboarding"
+        git(home, "init", "-b", "main", str(hub))
+        git(hub, "commit", "--allow-empty", "-m", "hub")
+        git(hub, "worktree", "add", "--detach", str(worktree), "HEAD")
+        release = worktree / ".temp/claw/.temp" / NAME
+        primary = home / "Documents/VIMSS/ontology/Mechs" / NAME
+        for path in (primary, release):
+            git(home, "init", "-b", "main", str(path))
+            git(path, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
+            git(path, "commit", "--allow-empty", "-m", str(path.parent),
+                when=START if path == primary else SITE)
+        request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+        return home, hub, release, request
+
+    def test_hub_release_under_aliased_ancestor(self):
+        home, _, release, request = self.hub_release_fixture()
+        alias = home / "alias"
+        alias.mkdir()
+        (alias / "Documents").symlink_to(home / "Documents", target_is_directory=True)
+        with patch.object(Path, "home", return_value=alias):
+            row = machines.collect(request)[NAME]
+        self.assertEqual(set(row["records"]), {git(release, "rev-parse", "HEAD")})
+        self.assertEqual(row["warnings"], [])
+
+    def test_hub_release_survives_broken_earlier_worktrees(self):
+        home, hub, release, request = self.hub_release_fixture()
+        for name in ("a-broken", "b-broken"):
+            tree = hub / ".temp" / name
+            git(hub, "worktree", "add", "--detach", str(tree), "HEAD")
+            (tree / ".temp/claw/.temp").mkdir(parents=True)
+            (tree / ".git").write_text("gitdir: missing-git-directory\n")
+        with patch.object(Path, "home", return_value=home):
+            row = machines.collect(request)[NAME]
+        self.assertEqual(set(row["records"]), {git(release, "rev-parse", "HEAD")})
+        self.assertEqual(row["warnings"], ["Could not verify all hub release worktrees"])
+
     def test_hub_release_clone_adds_recent_history_but_not_archived_snapshots(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            home = Path(tmp).resolve()
-            hub = home / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
-            worktree = hub / ".temp/onboarding"
-            git(home, "init", "-b", "main", str(hub))
-            git(hub, "commit", "--allow-empty", "-m", "hub")
-            git(hub, "worktree", "add", "--detach", str(worktree), "HEAD")
-            release = worktree / ".temp/claw/.temp" / NAME
-            primary = home / "Documents/VIMSS/ontology/Mechs" / NAME
-            archive = hub / ".temp/archive"
-            git(home, "init", "-b", "main", str(archive))
-            for path in (primary, release, archive / ".temp/claw/.temp" / NAME):
-                git(home, "init", "-b", "main", str(path))
-                git(path, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
-                git(path, "commit", "--allow-empty", "-m", str(path.parent),
-                    when=START if path == primary else SITE)
-            request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
-            with patch.object(Path, "home", return_value=home):
-                row = machines.collect(request)[NAME]
+        home, hub, release, request = self.hub_release_fixture()
+        archive = hub / ".temp/archive"
+        git(home, "init", "-b", "main", str(archive))
+        saved = archive / ".temp/claw/.temp" / NAME
+        git(home, "init", "-b", "main", str(saved))
+        git(saved, "remote", "add", "origin", "https://github.com/" + REPO + ".git")
+        git(saved, "commit", "--allow-empty", "-m", "archive", when=SITE)
+        with patch.object(Path, "home", return_value=home):
+            row = machines.collect(request)[NAME]
             self.assertEqual(row["clones"], 2)
             self.assertEqual(set(row["records"]), {git(release, "rev-parse", "HEAD")})
             self.assertEqual(row["warnings"], [])
@@ -65,8 +96,7 @@ class MachineTests(unittest.TestCase):
             git(hub, "worktree", "add", "--detach", str(linked), "HEAD")
             (linked / ".temp").mkdir()
             (linked / ".temp/claw").symlink_to(archive / ".temp/claw", target_is_directory=True)
-            with patch.object(Path, "home", return_value=home):
-                self.assertEqual(machines.collect(request)[NAME], row)
+            self.assertEqual(machines.collect(request)[NAME], row)
 
             # A dependency can have a matching origin and a different HEAD.
             parent = hub / ".temp/dependencies"
@@ -76,8 +106,7 @@ class MachineTests(unittest.TestCase):
             git(claw, "-c", "protocol.file.allow=always", "submodule", "add",
                 str(archive / ".temp/claw/.temp" / NAME), ".temp/" + NAME)
             git(claw / ".temp" / NAME, "remote", "set-url", "origin", "https://github.com/" + REPO)
-            with patch.object(Path, "home", return_value=home):
-                self.assertEqual(machines.collect(request)[NAME], row)
+            self.assertEqual(machines.collect(request)[NAME], row)
 
     def test_nested_submodule_does_not_hide_independent_linked_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -97,26 +97,42 @@ def checkout(path, name, repo, start, end, *, covered=None):
 
 
 def hub_release_roots():
-    """Enumerate only live, registered hub worktrees in the onboarding layout."""
+    """Return live onboarding roots and whether discovery was incomplete."""
     hub = Path.home() / "Documents/newera/CultureBotAI/CultureBotAI.github.io"
     scratch = hub / ".temp"
     if hub.is_symlink() or scratch.is_symlink() or not scratch.is_dir() or not (hub / ".git").exists():
-        return
-    common = git_output(hub, "rev-parse", "--path-format=absolute", "--git-common-dir")
+        return [], False
+
+    def common_dir(path):
+        return Path(git_output(path, "rev-parse", "--path-format=absolute",
+                               "--git-common-dir").rstrip("\n"))
+
+    common = common_dir(hub)
+    releases = []
+    partial = False
     for field in git_output(hub, "worktree", "list", "--porcelain", "-z").split("\0"):
         if not field.startswith("worktree "):
             continue
         tree = Path(field[9:])
-        if tree.parent != scratch or tree.is_symlink() or not (tree / ".git").is_file():
-            continue
-        nested = tree / ".temp"
-        claw = nested / "claw"
-        release = claw / ".temp"
-        if nested.is_symlink() or claw.is_symlink() or release.is_symlink() or not release.is_dir():
-            continue
-        # The registered directory may have been reused by another clone.
-        if git_output(tree, "rev-parse", "--path-format=absolute", "--git-common-dir") == common:
-            yield release
+        try:
+            marker = tree / ".git"
+            if tree.is_symlink() or marker.is_symlink() or not marker.is_file():
+                continue
+            # Git can spell ancestors of the hub differently from Path.home().
+            if tree.parent.is_symlink() or not tree.parent.samefile(scratch):
+                continue
+            nested = tree / ".temp"
+            claw = nested / "claw"
+            release = claw / ".temp"
+            if nested.is_symlink() or claw.is_symlink() or release.is_symlink() or not release.is_dir():
+                continue
+            # The registered directory may have been reused by another clone.
+            if common_dir(tree).samefile(common):
+                releases.append(release)
+        except (subprocess.SubprocessError, OSError):
+            # Retain independent histories even if another worktree is broken.
+            partial = True
+    return releases, partial
 
 
 def checkouts(root, name, releases=()):
@@ -144,12 +160,11 @@ def combine(records, additions):
 def collect(request):
     root = Path.home() / "Documents/VIMSS/ontology/Mechs"
     rows = {}
-    warnings = []
-    releases = []
     try:
-        releases.extend(hub_release_roots())
+        releases, partial = hub_release_roots()
     except (subprocess.SubprocessError, OSError):
-        warnings.append("Could not verify all hub release worktrees")
+        releases, partial = [], True
+    warnings = ["Could not verify all hub release worktrees"] if partial else []
     for name, item in request["members"].items():
         row = {"worktrees": 0, "clones": 0, "shallow": 0, "records": {}, "warnings": warnings.copy()}
         covered = set()
