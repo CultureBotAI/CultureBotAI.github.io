@@ -187,6 +187,41 @@
     }
     function svgNode(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
     function label(item) { return (item.prompt || 'Untitled discussion') + ' — ' + item.mech + ' / ' + item.record_id; }
+    // A browser's delayed SVG title is unreliable, especially on a dense plot.
+    // Use the same text on hover and keyboard focus, without intercepting clicks.
+    var preview = node('div', null, 'gap-map-tooltip');
+    preview.setAttribute('role', 'tooltip');
+    preview.hidden = true;
+    var previewPoint = null, previewFromFocus = false;
+    function hidePreview() { preview.hidden = true; previewPoint = null; }
+    function showPreview(event) {
+      var point = event.target;
+      if (drag || event.pointerType === 'touch' || !point.classList.contains('gap-map-point')) return;
+      var item = data.index.get(point.dataset.gapId);
+      var field = $('color').value;
+      var category = readable(pointCategory(data, data.points.get(item.id), field), field);
+      preview.replaceChildren(node('strong', item.mech + ' · ' + item.record_id),
+        node('span', item.prompt || 'Untitled discussion'));
+      if (category !== item.mech) preview.append(node('small', category));
+      previewPoint = point;
+      previewFromFocus = event.type === 'focusin';
+      preview.hidden = false;
+      positionPreview();
+    }
+    function positionPreview() {
+      if (!previewPoint) return;
+      var bounds = previewPoint.getBoundingClientRect();
+      // Focus can move before Chrome has scrolled the new marker into view.
+      preview.hidden = bounds.bottom < 0 || bounds.top > window.innerHeight;
+      if (preview.hidden) return;
+      var left = bounds.right + 10, top = bounds.bottom + 10;
+      if (left + preview.offsetWidth > document.documentElement.clientWidth - 8) {
+        left = bounds.left - preview.offsetWidth - 10;
+      }
+      if (top + preview.offsetHeight > window.innerHeight - 8) top = bounds.top - preview.offsetHeight - 10;
+      preview.style.left = Math.max(8, left) + 'px';
+      preview.style.top = Math.max(8, top) + 'px';
+    }
     function count(value) { return Number(value).toLocaleString('en'); }
     function readable(value, field) {
       if (field === 'mech' || field === 'experiments' || field === 'bridge') return value || 'Unspecified';
@@ -263,6 +298,7 @@
       var transform = svg.getScreenCTM(), scale = transform && Math.hypot(transform.a, transform.b);
       if (!Number.isFinite(scale) || scale <= 0) return;
       circles.forEach(function (circle, id) { circle.setAttribute('r', (id === selected ? 7 : 4) / scale); });
+      positionPreview();
     }
     function pan(dx, dy) { view.x += dx * view.width; view.y += dy * view.height; updateView(); }
     function zoom(factor) {
@@ -272,6 +308,7 @@
     }
     function resetView() { view = {x: 0, y: 0, width: 900, height: 520}; updateView(); }
     function draw() {
+      hidePreview();
       controls(); $('plot').replaceChildren(); $('legend').replaceChildren(); circles.clear(); svg = null;
       var unshown = $('unshown');
       if (unshown) { unshown.hidden = true; unshown.textContent = ''; }
@@ -327,9 +364,9 @@
         circle.setAttribute('cy', py(point.y));
         circle.setAttribute('fill', PALETTE[categories.indexOf(cat) % PALETTE.length]);
         circle.setAttribute('class', 'gap-map-point' + (point.id === selected ? ' is-selected' : ''));
-        circle.setAttribute('role', 'button'); circle.setAttribute('aria-label', label(item));
+        circle.setAttribute('role', 'button');
         circle.setAttribute('tabindex', point.id === selected || (!ids.includes(selected) && index === 0) ? '0' : '-1');
-        var title = svgNode('title'); title.textContent = label(item) + ' [' + readable(cat, colorField) + ']'; circle.append(title);
+        circle.setAttribute('aria-label', label(item) + ' [' + readable(cat, colorField) + ']');
         circle.addEventListener('click', function () { options.openDiscussion(point.id, $('point')); });
         circle.addEventListener('keydown', function (event) {
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); options.openDiscussion(point.id, $('point')); }
@@ -361,7 +398,17 @@
         drag.x = event.clientX; drag.y = event.clientY; updateView();
       });
       ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (name) { svg.addEventListener(name, function () { drag = null; }); });
-      $('plot').append(svg); updateView(); selection();
+      svg.addEventListener('pointerover', showPreview);
+      svg.addEventListener('focusin', showPreview);
+      svg.addEventListener('pointerout', function (event) {
+        if (!previewFromFocus && event.target === previewPoint) hidePreview();
+      });
+      svg.addEventListener('focusout', function (event) {
+        if (previewFromFocus && event.target === previewPoint) hidePreview();
+      });
+      svg.addEventListener('pointerdown', hidePreview);
+      svg.addEventListener('pointercancel', hidePreview);
+      $('plot').append(svg, preview); updateView(); selection();
     }
     function reset(nextManifest, nextItems) {
       generation++; manifest = nextManifest; items = nextItems || []; data = null; loading = false; attempted = false; ids = []; scopeReady = false; selected = ''; drag = null; svg = null; circles.clear();
@@ -407,6 +454,7 @@
       if (data) { $('status').className = ''; $('status').textContent = 'Embedding map loaded.'; safeDraw(); }
     }
     function invalidateScope(message) {
+      hidePreview();
       scopeReady = false; ids = []; scopeMessage = message; $('content').hidden = true; $('selection').hidden = true;
       $('export-status').textContent = ''; if (data) $('status').textContent = message; controls();
     }
@@ -429,6 +477,10 @@
     $('reset').addEventListener('click', resetView);
     [['left', -.1, 0], ['right', .1, 0], ['up', 0, -.1], ['down', 0, .1]].forEach(function (entry) { $(entry[0]).addEventListener('click', function () { pan(entry[1], entry[2]); }); });
     $('export-json').addEventListener('click', function () { download('json'); }); $('export-csv').addEventListener('click', function () { download('csv'); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') hidePreview(); });
+    window.addEventListener('scroll', positionPreview, {passive: true, capture: true});
+    window.addEventListener('resize', positionPreview);
+    window.addEventListener('pagehide', hidePreview);
     if (window.ResizeObserver) {
       var resizeObserver = new window.ResizeObserver(updateView); resizeObserver.observe($('plot'));
     } else window.addEventListener('resize', updateView);

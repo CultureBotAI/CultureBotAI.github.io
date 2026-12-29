@@ -118,7 +118,37 @@ def view_checks(browser, url, manifest, index, document, term_document, width, o
           return p ? p.id : null;
         }""")
         assert pointer_id, 'Real corpus must supply an isolated pointer target for the canary'
-        page.locator('#gap-map-plot circle[data-gap-id="' + pointer_id + '"]').click()
+        # Hub #798, 2026-12-28. A native SVG title alone cannot satisfy this check.
+        marker = page.locator('#gap-map-plot circle[data-gap-id="' + pointer_id + '"]')
+        tip = page.locator('#gap-map-plot [role=tooltip]')
+        marker.hover()
+        tip.wait_for()
+        for field in ('prompt', 'mech', 'record_id'):
+            assert by_id[pointer_id][field] in tip.text_content()
+        assert tip.evaluate("""el => {
+          const r = el.getBoundingClientRect();
+          return r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight &&
+            getComputedStyle(el).pointerEvents==='none';
+        }"""), tip.bounding_box()
+        page.screenshot(path=str(output / f'{width}-point-preview.png'))
+        page.mouse.move(1, 1)
+        assert tip.is_hidden()
+        marker.focus()
+        tip.wait_for()
+        assert by_id[pointer_id]['prompt'] in tip.text_content()
+        page.keyboard.press('Escape')
+        assert tip.is_hidden()
+        marker.press('ArrowRight')
+        page.wait_for_timeout(250)
+        assert tip.is_visible(), page.evaluate("""() => {
+            const n=document.activeElement,t=document.querySelector('.gap-map-tooltip');
+            return [n.outerHTML.slice(0,200),n.getBoundingClientRect().toJSON(),
+                t.hidden,t.textContent.slice(0,70),window.scrollY,document.hasFocus()];
+        }""")
+        focused = page.locator('#gap-map-plot circle:focus').get_attribute('data-gap-id')
+        assert focused != pointer_id and by_id[focused]['prompt'] in tip.text_content()
+        marker.click()
+        report['hover_focus_dismissal'] = True
         page.wait_for_function('prompt => document.querySelector("#gap-detail-title").textContent === prompt', arg=by_id[pointer_id]['prompt'])
         page.locator('#gap-close-detail').click()
         report['pointer_point_opens_discussion'] = True
