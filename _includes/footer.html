@@ -23,23 +23,17 @@
     </div>
 
     <p class="footer-family">
-      <span>X-Mech corpus projects</span>
-      <a href="https://culturebotai.github.io/HabitatMech/">HabitatMech</a>
-      <a href="{{ "/communitymech/" | relative_url }}">CommunityMech</a>
-      <a href="https://culturebotai.github.io/TaxonMech/">TaxonMech</a>
-      <a href="https://culturebotai.github.io/TraitMech/">TraitMech</a>
-      <a href="https://culturebotai.github.io/PathwayMech/">PathwayMech</a>
-      <a href="https://culturebotai.github.io/CellStructureMech/">CellStructureMech</a>
-      <a href="https://culturebotai.github.io/proteintraitsmech/">ProteinTraitsMech</a>
-      <a href="https://culturebotai.github.io/DUFMech/">DUFMech</a>
-      <a href="https://culturebotai.github.io/CofactorMech/">CofactorMech</a>
-      <a href="https://culturebotai.github.io/NaturalProductMech/">NaturalProductMech</a>
-      <a href="https://culturebotai.github.io/AntibioticMech/">AntibioticMech</a>
-      <a href="https://culturebotai.github.io/CMMMech/">CMMMech</a>
-      <a href="https://culturebotai.github.io/AssayMech/">AssayMech</a>
-      <a href="{{ "/mediaingredientmech/" | relative_url }}">MediaIngredientMech</a>
-      <a href="{{ "/culturemech/" | relative_url }}">CultureMech</a>
-      <a href="https://culturebotai.github.io/AIMech/">AIMech</a>
+      <span>X-Mech projects</span>
+      {% for project in site.data.mech_trees %}
+        {% case project.name %}
+          {% when "CommunityMech", "CultureMech", "MediaIngredientMech" %}
+            {% assign path = project.name | downcase | prepend: "/" | append: "/" | relative_url %}
+          {% else %}
+            {% assign repo = project.tree | default: project.catalogue | split: "/" %}
+            {% assign path = repo[3] | prepend: "https://culturebotai.github.io/" | append: "/" %}
+        {% endcase %}
+        <a href="{{ path | escape }}">{{ project.name | escape }}</a>
+      {% endfor %}
       <a href="{{ "/mechs/" | relative_url }}">X-Mech directory &rarr;</a>
       <span class="sep">·</span>
       <a href="{{ "/microgrowagents/" | relative_url }}">MicroGrowAgents</a>

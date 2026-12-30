@@ -49,6 +49,20 @@ class TreeDirectoryTests(unittest.TestCase):
         self.assertIn("permalink: /mechs/trees/", (ROOT / "mech-trees.md").read_text(encoding="utf-8"))
 
     @unittest.skipUnless(os.environ.get("BUILT_SITE"), "requires the Jekyll build")
+    def test_footer_links_every_project_on_hub_and_map(self):
+        names = json.loads((ROOT / "_fleet/data/manifest.json").read_text())["mechs"]
+        local = {"CultureMech", "CommunityMech", "MediaIngredientMech"}
+        expected = []
+        for name in sorted(names, key=str.casefold):
+            repo = name.lower() if name == "ProteinTraitsMech" else name
+            url = f"/{name.lower()}/" if name in local else f"https://culturebotai.github.io/{repo}/"
+            expected.append((url, name))
+        for path in ("mechs/index.html", "mechs/map/index.html"):
+            html = (Path(os.environ["BUILT_SITE"]) / path).read_text()
+            footer = html.split('<p class="footer-family">', 1)[1].split('</p>', 1)[0]
+            self.assertEqual(re.findall(r'<a href="([^"]+)">(\w+Mech)</a>', footer), expected, path)
+
+    @unittest.skipUnless(os.environ.get("BUILT_SITE"), "requires the Jekyll build")
     def test_published_actions_in_rendered_html(self):
         site = Path(os.environ["BUILT_SITE"])
         hub = (site / "mechs/index.html").read_text(encoding="utf-8")

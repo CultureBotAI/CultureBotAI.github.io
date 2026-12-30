@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
-      - run: python -m pip install -r scripts/fleet/requirements.txt
+      # Only the tiny synthetic projection test needs NumPy. No model downloads.
+      - run: python -m pip install -r scripts/fleet/requirements.txt numpy==2.2.6
       - run: python -m unittest discover -s tests -v
       - run: python scripts/fleet/assemble_page.py --check
       - id: fleet-contract
@@ -68,6 +69,10 @@ jobs:
           path: |
             .temp/ci-site/knowledge-gaps/
             .temp/ci-site/mechs/index.html
+            .temp/ci-site/mechs/map/
+            .temp/ci-site/assets/mech-map/
+            .temp/ci-site/assets/mech-map.js
+            .temp/ci-site/assets/mech-map.css
             .temp/ci-site/mechs/trees/
             .temp/ci-site/assets/gaps/
             .temp/ci-site/assets/main.css

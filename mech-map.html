@@ -1,0 +1,71 @@
+---
+layout: default
+title: X-Mech text map
+description: Explore text similarity across Mech records and compare the scopes of all public projects.
+permalink: /mechs/map/
+---
+<link rel="stylesheet" href="{{ '/assets/mech-map.css' | relative_url }}">
+<article id="xmap" data-base="{{ '/assets/mech-map/' | relative_url }}">
+  <div class="map-intro">
+    <div>
+      <a class="map-back" href="{{ '/mechs/' | relative_url }}">← X-Mech</a>
+      <h1>Text map</h1>
+    </div>
+    <div class="map-modes" role="group" aria-label="Map view">
+      <button id="records" type="button" aria-pressed="true">Records</button>
+      <button id="projects" type="button" aria-pressed="false">Project profiles</button>
+    </div>
+  </div>
+  <p id="map-lede">Explore records that use similar language across the Mechs.</p>
+  <noscript><p>The interactive map requires JavaScript. <a href="/mechs/#project-cards">Browse the project catalogues</a>.</p></noscript>
+  <p id="map-message" role="status">Loading the map…</p>
+  <div id="map-app" hidden>
+    <form id="map-filters" role="search">
+      <select id="catalogue" aria-label="Filter by catalogue"><option value="">All catalogues</option></select>
+      <input id="map-query" type="search" placeholder="Record name or identifier" aria-label="Record name or identifier" maxlength="150">
+      <button type="submit" class="primary">Search</button>
+      <button type="reset">Clear</button>
+    </form>
+    <div class="map-layout">
+      <div class="map-primary">
+        <div id="plot">
+          <canvas id="points" tabindex="0" aria-label="Text similarity map" aria-describedby="map-help">Use the results list to explore the same records.</canvas>
+          <div id="pin" hidden></div>
+          <div id="hover" role="tooltip" hidden></div>
+          <div id="tools" role="group" aria-label="Map controls">
+            <button id="closer" type="button" aria-label="Zoom in">+</button>
+            <button id="farther" type="button" aria-label="Zoom out">−</button>
+            <button id="fit" type="button">Fit</button>
+          </div>
+          <span id="magnification"></span>
+        </div>
+        <div class="map-caption"><strong id="point-count" role="status"></strong><span id="map-help">Hover for names. Select a dot or use the arrow keys to read details. Drag to pan.</span></div>
+      </div>
+      <div class="map-side">
+        <div id="details" aria-live="polite"></div>
+        <div id="results-head"><strong id="list-title">Records</strong><span id="range"></span></div>
+        <div id="rows" role="group" aria-label="Map results"></div>
+        <div class="map-pager">
+          <button id="previous" type="button">Previous</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+    <div id="key" role="group" aria-label="Mech colours"></div>
+  </div>
+  <aside class="map-notes">
+    <strong>Reading the map</strong>
+    <p>Nearby dots often share terminology. Similar wording can suggest a connection even when the schema has no relation for it. Check the original records before drawing a biological conclusion.</p>
+    <details>
+      <summary>Coverage, sources and projection methods</summary>
+      <p id="scope"></p>
+      <p>Each record uses its name and the beginning of its description when available. Taxa use the name and up to three lineage labels. The local <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/c9745ed1d9f207416be6d2e6f8de32d1f16199bf">MiniLM text encoder</a> reads up to 64 tokens per entry. All catalogues share this embedding space.</p>
+      <p id="projection"></p>
+      <p>The two suggestions for a record come from different other catalogues. They rank the closest reference records by cosine similarity in the original 384 dimensions. Higher values indicate more similar text. Even the closest examples can be weak matches.</p>
+      <p>The project view uses the same encoder on scope summaries and tree descriptions. Its dots use the first two principal components of those profiles. Positions in the two views cannot be compared directly.</p>
+      <p>Point labels load on demand. Searching all catalogues can download the entire label index. Choose one catalogue to limit the transfer.</p>
+      <a href="{{ '/assets/mech-map/index.json' | relative_url }}">Source revisions and data files</a> · <a href="/mechs/#shared-vocabulary">Compare vocabulary usage</a>
+    </details>
+  </aside>
+</article>
+<script type="module" src="{{ '/assets/mech-map.js' | relative_url }}"></script>
