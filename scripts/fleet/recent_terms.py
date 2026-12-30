@@ -155,6 +155,7 @@ def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int
             *(":(glob)" + g for g in RECORD_GLOBS[mech]),
         )
         pending = {rel: rel for rel in active_rel}
+        rebound = {}
         chosen = []
         fields = iter(history.split("\0"))
         for field in fields:
@@ -162,6 +163,10 @@ def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int
             if not status:
                 continue
             if status.startswith("COMMIT "):
+                # A source path can also be a destination in the same diff.
+                # Expose the older names only when crossing a commit boundary.
+                pending.update(rebound)
+                rebound.clear()
                 _, sha, date = status.split()
                 continue
             previous = next(fields)
@@ -171,7 +176,7 @@ def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int
             if not current:
                 continue
             if renamed and (not edits or status == "R100"):
-                pending[previous] = current
+                rebound[previous] = current
                 continue
             if edits and status == "A":
                 continue
@@ -182,6 +187,7 @@ def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int
             chosen.append((current, sha, date))
             if len(chosen) >= count:
                 break
+        pending.update(rebound)
         if len(chosen) >= count or not pending:
             break
 

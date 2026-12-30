@@ -162,6 +162,23 @@ class PublicCoverageTests(unittest.TestCase):
                 api = mock.Mock(side_effect=check_updates.Unchecked("offline"))
                 self.assertEqual(check_updates.empty_registry_checks(api)[0][0], "UNCHECKED")
 
+    def test_rename_and_reused_source_path_are_independent_of_diff_order(self):
+        # Feed both status orders directly. The rename detector can classify
+        # the same edit differently across versions of Git.
+        a, b = "data/traits/a.yaml", "data/traits/b.yaml"
+        date = "2026-12-25T00:00:00+00:00"
+        moved, added = "R100\0" + b + "\0" + a + "\0", "A\0" + b + "\0"
+        for changes in (moved + added, added + moved):
+            log = (f"COMMIT {'a' * 40} {date}\0\n" + changes
+                   + f"COMMIT {'b' * 40} {date}\0\nA\0{b}\0")
+            with (self.subTest(changes=changes), mock.patch.object(recent_terms, "_git", return_value=log),
+                  mock.patch.dict(build_subsets.MECHS, {"RNATraitsMech": {"root": "/fixture"}}),
+                  mock.patch.object(Path, "read_text", return_value="name: Example\n")):
+                rows = recent_terms._history_recent("RNATraitsMech", "/fixture", "c" * 40,
+                                                    ["/fixture/" + a, "/fixture/" + b], 2)
+                self.assertEqual({row["path"]: row["commit"] for row in rows},
+                                 {a: "b" * 7, b: "a" * 7})
+
     def test_admission_tracks_a_real_merge_on_the_first_parent(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
