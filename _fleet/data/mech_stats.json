@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-29",
- "merged_prs_total": 8680,
+ "as_of": "2026-12-30",
+ "merged_prs_total": 8762,
  "mechs": [
   {
    "mech": "HabitatMech",
@@ -53,8 +53,8 @@
    "records": 429421,
    "reviewed": 39591,
    "status_field": "mapping_status",
-   "merged_prs": 596,
-   "source_revision": "3153e1bf719d75d3d70fdae62fb34c2adf213278"
+   "merged_prs": 599,
+   "source_revision": "7eec25f85148dcba5677b49abafebce2bffa4f61"
   },
   {
    "mech": "DUFMech",
@@ -145,6 +145,15 @@
    "status_field": null,
    "merged_prs": 11,
    "source_revision": "e0feaa4845d1a0b5735992054098ebb3230ff80f"
+  },
+  {
+   "mech": "RNATraitsMech",
+   "repo": "RNATraitsMech",
+   "records": 4,
+   "reviewed": 0,
+   "status_field": "status",
+   "merged_prs": 35,
+   "source_revision": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d"
   }
  ],
  "additional_repositories": [
@@ -154,7 +163,19 @@
   },
   {
    "repo": "CultureBotAI.github.io",
-   "merged_prs": 110
+   "merged_prs": 111
+  },
+  {
+   "repo": "GapMech",
+   "merged_prs": 10
+  },
+  {
+   "repo": "ScaleupMech",
+   "merged_prs": 5
+  },
+  {
+   "repo": "EdgeMech",
+   "merged_prs": 28
   }
  ]
 }

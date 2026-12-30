@@ -2,6 +2,16 @@
   "count_per_mech": 5,
   "latest_across_suite": [
     {
+      "id": "rnatraitsmech:8e8add65-311f-4ad5-9a32-8e19150bcdd0",
+      "label": "UNCG tetraloop",
+      "url": "https://culturebotai.github.io/RNATraitsMech/records/records/uncg_tetraloop.html",
+      "path": "data/traits/uncg_tetraloop.yaml",
+      "commit": "9538285",
+      "added_at": "2026-12-26T01:36:28-08:00",
+      "added_date": "2026-12-26",
+      "mech": "RNATraitsMech"
+    },
+    {
       "id": "AssayMech:anammox-15n-isotope-pairing-gc-irms-assay",
       "label": "15N isotope-pairing Exetainer GC/IRMS anaerobic ammonium oxidation (anammox) assay",
       "url": "https://github.com/CultureBotAI/AssayMech/blob/e0feaa4845d1a0b5735992054098ebb3230ff80f/data/assays/anammox-15n-isotope-pairing-gc-irms-assay.yaml",
@@ -40,16 +50,58 @@
       "added_at": "2026-12-11T03:06:10Z",
       "added_date": "2026-12-11",
       "mech": "TraitMech"
+    }
+  ],
+  "latest_updates": [
+    {
+      "id": "InterPro:IPR047090",
+      "label": "Aspartate-tRNA ligase, type 1, core domain",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=InterPro%3AIPR047090",
+      "path": "data/traits/sequence/domain/interpro/aspartate-trna-ligase-type-1-core-domain-ipr047090.yaml",
+      "commit": "b6c9489",
+      "updated_at": "2026-12-29T20:00:02Z",
+      "updated_date": "2026-12-29",
+      "mech": "ProteinTraitsMech"
     },
     {
-      "id": "GO:0051144",
-      "label": "1,2-propanediol catabolic process",
-      "url": "https://culturebotai.github.io/PathwayMech/pages/records/GO_0051144.html",
-      "path": "data/pathways/1-2-propanediol-catabolic-process.yaml",
-      "commit": "93e0c3e",
-      "added_at": "2026-12-11T02:11:39Z",
-      "added_date": "2026-12-11",
-      "mech": "PathwayMech"
+      "id": "rnatraitsmech:c1efd214-e0c4-4b3b-9fef-cae1a669e76f",
+      "label": "GNRA tetraloop",
+      "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html",
+      "path": "data/traits/gnra_tetraloop.yaml",
+      "commit": "23e2bd4",
+      "updated_at": "2026-12-25T11:41:35-08:00",
+      "updated_date": "2026-12-25",
+      "mech": "RNATraitsMech"
+    },
+    {
+      "id": "CofactorMech:3-hydroxyechinenone",
+      "label": "3'-hydroxyechinenone",
+      "url": "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/3-hydroxyechinenone.yaml",
+      "path": "data/cofactors/3-hydroxyechinenone.yaml",
+      "commit": "7c3699e",
+      "updated_at": "2026-12-11T20:22:57-08:00",
+      "updated_date": "2026-12-12",
+      "mech": "CofactorMech"
+    },
+    {
+      "id": "habitatmech:GOLD.245555f695",
+      "label": "thermal spring runoff channel adjacent soil",
+      "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/thermal-spring-runoff-channel-adjacent-soil-habitatmech-gold-245555f695.html",
+      "path": "data/habitats/aquatic/adjacent_soil.yaml",
+      "commit": "b90814a",
+      "updated_at": "2026-12-11T06:47:58Z",
+      "updated_date": "2026-12-11",
+      "mech": "HabitatMech"
+    },
+    {
+      "id": "AssayMech:ax17-extracted-feii-ferrozine",
+      "label": "Oxalate-extracted Fe(II) ferrozine assay in Ax17 ferrihydrite cultures",
+      "url": "https://github.com/CultureBotAI/AssayMech/blob/e0feaa4845d1a0b5735992054098ebb3230ff80f/data/assays/ax17-extracted-feii-ferrozine.yaml",
+      "path": "data/assays/ax17-extracted-feii-ferrozine.yaml",
+      "commit": "e4894a6",
+      "updated_at": "2026-12-10T21:15:53-08:00",
+      "updated_date": "2026-12-11",
+      "mech": "AssayMech"
     }
   ],
   "mechs": [
@@ -103,6 +155,17 @@
           "added_at": "2026-12-11T06:47:58Z",
           "added_date": "2026-12-11"
         }
+      ],
+      "updates": [
+        {
+          "id": "habitatmech:GOLD.245555f695",
+          "label": "thermal spring runoff channel adjacent soil",
+          "url": "https://culturebotai.github.io/HabitatMech/pages/habitats/thermal-spring-runoff-channel-adjacent-soil-habitatmech-gold-245555f695.html",
+          "path": "data/habitats/aquatic/adjacent_soil.yaml",
+          "commit": "b90814a",
+          "updated_at": "2026-12-11T06:47:58Z",
+          "updated_date": "2026-12-11"
+        }
       ]
     },
     {
@@ -154,6 +217,17 @@
           "commit": "ed7f2fc",
           "added_at": "2026-11-11T06:52:13Z",
           "added_date": "2026-11-11"
+        }
+      ],
+      "updates": [
+        {
+          "id": "CommunityMech:000516",
+          "label": "Brachypodium Natural-Variation Hydroponic Dopamine SynCom16",
+          "url": "https://culturebotai.github.io/CommunityMech/communities/Brachypodium_Natural_Variation_Dopamine_SynCom16.html",
+          "path": "kb/communities/Brachypodium_Natural_Variation_Dopamine_SynCom16.yaml",
+          "commit": "6097f1a",
+          "updated_at": "2026-11-15T02:37:41Z",
+          "updated_date": "2026-11-15"
         }
       ]
     },
@@ -207,6 +281,17 @@
           "added_at": "2026-12-11T03:06:10Z",
           "added_date": "2026-12-11"
         }
+      ],
+      "updates": [
+        {
+          "id": "traitmech:000180",
+          "label": "acetone-butanol-ethanol fermentation",
+          "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/acetone_butanol_ethanol_fermentation.html",
+          "path": "data/traits/metabolism/acetone_butanol_ethanol_fermentation.yaml",
+          "commit": "d948161",
+          "updated_at": "2026-11-05T09:35:18Z",
+          "updated_date": "2026-11-05"
+        }
       ]
     },
     {
@@ -258,6 +343,17 @@
           "commit": "93e0c3e",
           "added_at": "2026-12-11T02:11:39Z",
           "added_date": "2026-12-11"
+        }
+      ],
+      "updates": [
+        {
+          "id": "WikiPathways:WP5587",
+          "label": "2-phenylethanol biosynthesis",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/records/WikiPathways_WP5587.html",
+          "path": "data/pathways/2-phenylethanol-biosynthesis.yaml",
+          "commit": "a6538f8",
+          "updated_at": "2026-11-05T17:03:10Z",
+          "updated_date": "2026-11-05"
         }
       ]
     },
@@ -311,12 +407,23 @@
           "added_at": "2026-10-31T23:31:07Z",
           "added_date": "2026-10-31"
         }
+      ],
+      "updates": [
+        {
+          "id": "GO:0043593",
+          "label": "endospore coat",
+          "url": "https://culturebotai.github.io/CellStructureMech/pages/structures/spore/endospore_coat.html",
+          "path": "data/structures/spore/endospore_coat.yaml",
+          "commit": "e3dfd68",
+          "updated_at": "2026-12-03T02:06:17Z",
+          "updated_date": "2026-12-03"
+        }
       ]
     },
     {
       "mech": "ProteinTraitsMech",
       "repo": "proteintraitsmech",
-      "source_revision": "3153e1bf719d75d3d70fdae62fb34c2adf213278",
+      "source_revision": "7eec25f85148dcba5677b49abafebce2bffa4f61",
       "records": [
         {
           "id": "proteintraitsmech:MEMBRANE_FACING_CHANNEL_FENESTRATION",
@@ -362,6 +469,17 @@
           "commit": "c0d87f8",
           "added_at": "2026-10-31T14:21:15Z",
           "added_date": "2026-10-31"
+        }
+      ],
+      "updates": [
+        {
+          "id": "InterPro:IPR047090",
+          "label": "Aspartate-tRNA ligase, type 1, core domain",
+          "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=InterPro%3AIPR047090",
+          "path": "data/traits/sequence/domain/interpro/aspartate-trna-ligase-type-1-core-domain-ipr047090.yaml",
+          "commit": "b6c9489",
+          "updated_at": "2026-12-29T20:00:02Z",
+          "updated_date": "2026-12-29"
         }
       ]
     },
@@ -415,7 +533,8 @@
           "added_at": "2026-10-08T04:38:13Z",
           "added_date": "2026-10-08"
         }
-      ]
+      ],
+      "updates": []
     },
     {
       "mech": "NaturalProductMech",
@@ -466,6 +585,17 @@
           "commit": "b0fb4c2",
           "added_at": "2026-10-31T10:38:42Z",
           "added_date": "2026-10-31"
+        }
+      ],
+      "updates": [
+        {
+          "id": "CHEBI:79296",
+          "label": "indigoidine",
+          "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/indigoidine.html",
+          "path": "data/natural_products/alkaloids/indigoidine.yaml",
+          "commit": "4b9de89",
+          "updated_at": "2026-11-16T21:40:51Z",
+          "updated_date": "2026-11-16"
         }
       ]
     },
@@ -519,6 +649,17 @@
           "added_at": "2026-11-09T05:41:29Z",
           "added_date": "2026-11-09"
         }
+      ],
+      "updates": [
+        {
+          "id": "CHEBI:81029",
+          "label": "alanylclavam",
+          "url": "https://culturebotai.github.io/AntibioticMech/pages/antibacterial/alanylclavam.html",
+          "path": "data/antibiotics/antibacterial/alanylclavam.yaml",
+          "commit": "5c426b7",
+          "updated_at": "2026-11-09T17:21:12Z",
+          "updated_date": "2026-11-09"
+        }
       ]
     },
     {
@@ -570,6 +711,17 @@
           "commit": "3508503",
           "added_at": "2026-11-10T21:54:34Z",
           "added_date": "2026-11-10"
+        }
+      ],
+      "updates": [
+        {
+          "id": "cmmmech:bastnaesite",
+          "label": "Bastnaesite fluorocarbonate family",
+          "url": "https://github.com/CultureBotAI/CMMMech/blob/7f6bff1be7291381b3a5c770df2f3de029c061ac/data/records/bastnaesite.yaml",
+          "path": "data/records/bastnaesite.yaml",
+          "commit": "000fd9c",
+          "updated_at": "2026-11-11T13:18:37Z",
+          "updated_date": "2026-11-11"
         }
       ]
     },
@@ -623,6 +775,17 @@
           "added_at": "2026-09-22T02:58:47Z",
           "added_date": "2026-09-22"
         }
+      ],
+      "updates": [
+        {
+          "id": "MIM:0000001",
+          "label": "(-)-anisomycin",
+          "url": "https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/data/ingredients/mapped/%28-%29-anisomycin.yaml",
+          "path": "data/ingredients/mapped/(-)-anisomycin.yaml",
+          "commit": "865c13d",
+          "updated_at": "2026-12-05T02:26:06Z",
+          "updated_date": "2026-12-05"
+        }
       ]
     },
     {
@@ -674,6 +837,17 @@
           "commit": "231e0ba",
           "added_at": "2026-10-22T04:22:22Z",
           "added_date": "2026-10-22"
+        }
+      ],
+      "updates": [
+        {
+          "id": "CultureMech:002142",
+          "label": "THERMINCOLA FERRIACETICA MEDIUM",
+          "url": "https://github.com/CultureBotAI/CultureMech/blob/5430a6f98c45d75cc277b24e85f0d3632e334b97/data/merge_yaml/merged/THERMINCOLA_FERRIACETICA_MEDIUM.yaml",
+          "path": "data/merge_yaml/merged/THERMINCOLA_FERRIACETICA_MEDIUM.yaml",
+          "commit": "033ef56",
+          "updated_at": "2026-10-21T11:45:20Z",
+          "updated_date": "2026-10-21"
         }
       ]
     },
@@ -727,6 +901,17 @@
           "added_at": "2026-10-21T02:54:55Z",
           "added_date": "2026-10-21"
         }
+      ],
+      "updates": [
+        {
+          "id": "NCBITaxon:2190",
+          "label": "Methanocaldococcus jannaschii",
+          "url": "https://culturebotai.github.io/TaxonMech/pages/taxon.html?id=NCBITaxon%3A2190",
+          "path": "data/taxa/archaea/methanocaldococcus_jannaschii.yaml",
+          "commit": "e287c77",
+          "updated_at": "2026-11-11T13:44:43Z",
+          "updated_date": "2026-11-11"
+        }
       ]
     },
     {
@@ -778,6 +963,17 @@
           "commit": "621a86e",
           "added_at": "2026-10-24T11:27:45Z",
           "added_date": "2026-10-24"
+        }
+      ],
+      "updates": [
+        {
+          "id": "AIMech:Apriori",
+          "label": "Apriori",
+          "url": "https://github.com/CultureBotAI/AIMech/blob/c9d7a4c00c9fe7fd52119605312109e12686e701/data/curated/Apriori.yaml",
+          "path": "data/curated/Apriori.yaml",
+          "commit": "0d2eea9",
+          "updated_at": "2026-11-08T05:08:16Z",
+          "updated_date": "2026-11-08"
         }
       ]
     },
@@ -831,6 +1027,17 @@
           "added_at": "2026-12-10T14:55:10-08:00",
           "added_date": "2026-12-10"
         }
+      ],
+      "updates": [
+        {
+          "id": "CofactorMech:3-hydroxyechinenone",
+          "label": "3'-hydroxyechinenone",
+          "url": "https://github.com/CultureBotAI/CofactorMech/blob/1919112e8b8a824d370def41ea549f67349aca0f/data/cofactors/3-hydroxyechinenone.yaml",
+          "path": "data/cofactors/3-hydroxyechinenone.yaml",
+          "commit": "7c3699e",
+          "updated_at": "2026-12-11T20:22:57-08:00",
+          "updated_date": "2026-12-12"
+        }
       ]
     },
     {
@@ -882,6 +1089,71 @@
           "commit": "f4a7ffb",
           "added_at": "2026-11-08T18:39:24-08:00",
           "added_date": "2026-11-09"
+        }
+      ],
+      "updates": [
+        {
+          "id": "AssayMech:ax17-extracted-feii-ferrozine",
+          "label": "Oxalate-extracted Fe(II) ferrozine assay in Ax17 ferrihydrite cultures",
+          "url": "https://github.com/CultureBotAI/AssayMech/blob/e0feaa4845d1a0b5735992054098ebb3230ff80f/data/assays/ax17-extracted-feii-ferrozine.yaml",
+          "path": "data/assays/ax17-extracted-feii-ferrozine.yaml",
+          "commit": "e4894a6",
+          "updated_at": "2026-12-10T21:15:53-08:00",
+          "updated_date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "mech": "RNATraitsMech",
+      "repo": "RNATraitsMech",
+      "source_revision": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d",
+      "records": [
+        {
+          "id": "rnatraitsmech:8e8add65-311f-4ad5-9a32-8e19150bcdd0",
+          "label": "UNCG tetraloop",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/uncg_tetraloop.html",
+          "path": "data/traits/uncg_tetraloop.yaml",
+          "commit": "9538285",
+          "added_at": "2026-12-26T01:36:28-08:00",
+          "added_date": "2026-12-26"
+        },
+        {
+          "id": "rnatraitsmech:c1efd214-e0c4-4b3b-9fef-cae1a669e76f",
+          "label": "GNRA tetraloop",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html",
+          "path": "data/traits/gnra_tetraloop.yaml",
+          "commit": "01b0658",
+          "added_at": "2026-12-25T00:49:45-08:00",
+          "added_date": "2026-12-25"
+        },
+        {
+          "id": "rnatraitsmech:813ee474-efa0-445d-b5ce-d17e001d18c4",
+          "label": "RNA tetraloop",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/rna_tetraloop.html",
+          "path": "data/traits/rna_tetraloop.yaml",
+          "commit": "01b0658",
+          "added_at": "2026-12-25T00:49:45-08:00",
+          "added_date": "2026-12-25"
+        },
+        {
+          "id": "rnatraitsmech:fe4dca23-a01a-4fe9-a1db-b52106481617",
+          "label": "RNA Z-turn",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/rna_z_turn.html",
+          "path": "data/traits/rna_z_turn.yaml",
+          "commit": "01b0658",
+          "added_at": "2026-12-25T00:49:45-08:00",
+          "added_date": "2026-12-25"
+        }
+      ],
+      "updates": [
+        {
+          "id": "rnatraitsmech:c1efd214-e0c4-4b3b-9fef-cae1a669e76f",
+          "label": "GNRA tetraloop",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html",
+          "path": "data/traits/gnra_tetraloop.yaml",
+          "commit": "23e2bd4",
+          "updated_at": "2026-12-25T11:41:35-08:00",
+          "updated_date": "2026-12-25"
         }
       ]
     }

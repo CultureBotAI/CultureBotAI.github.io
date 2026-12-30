@@ -135,9 +135,9 @@ Browse the [20 public projects](/mechs/#projects) or start with the [tree direct
 
 The [repository support matrix](/mechs/#mech-repository-support-matrix) shows which capabilities each of the 20 public CLAW members enables. Two registries receive shared file updates. [GapMech](https://culturebotai.github.io/GapMech/) tracks open research questions across the Mechs. [ScaleupMech](https://culturebotai.github.io/ScaleupMech/) is a registry for evidence about microbial cultivation at different scales.
 
-The **[X-Mech directory](/mechs/)** includes sixteen corpus projects. These are HabitatMech, CommunityMech, TaxonMech, TraitMech, PathwayMech, CellStructureMech, ProteinTraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech, CMMMech, AssayMech, MediaIngredientMech, CultureMech and AIMech. The [relationship graph](/mechs/#fleet-graph) shows their shared vocabularies and documented connections. The [CLAW manifest](https://github.com/CultureBotAI/culturebotai-claw) also lists EdgeMech for shared infrastructure, RNATraitsMech for RNA traits and two registries, GapMech and ScaleupMech.
+The **[X-Mech directory](/mechs/)** includes seventeen corpus projects. These are HabitatMech, CommunityMech, TaxonMech, TraitMech, PathwayMech, CellStructureMech, ProteinTraitsMech, RNATraitsMech, DUFMech, CofactorMech, NaturalProductMech, AntibioticMech, CMMMech, AssayMech, MediaIngredientMech, CultureMech and AIMech. The [relationship graph](/mechs/#fleet-graph) shows their shared vocabularies and documented connections. The [CLAW manifest](https://github.com/CultureBotAI/culturebotai-claw) also lists [EdgeMech for shared infrastructure](/mechs/#edge-relationships) and two registries, GapMech and ScaleupMech.
 
-The figures below were refreshed on December 29, 2026 (UTC). DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.
+The figures below were refreshed on December 30, 2026 (UTC). DUFMech seed families, AIMech imported concepts and maintained records retain their distinct meanings.
 
 ### Pipeline Overview
 
@@ -217,8 +217,14 @@ Curates 330 pathway-level microbial mechanisms across 130 taxa, with explicit pa
 
 ---
 
+### RNATraitsMech
+
+**[Browse RNA traits](https://culturebotai.github.io/RNATraitsMech/)** | **[GitHub repository](https://github.com/CultureBotAI/RNATraitsMech)** | CC BY 4.0 original curation · BSD-3-Clause code
+
+The four proposed traits describe RNA motifs including the GNRA and UNCG tetraloops. Each record links its defining features to supporting literature. The [X-Mech heatmap](/mechs/#shared-vocabulary) shows Sequence Ontology identifiers and publication references.
+
 ### ProteinTraitsMech - Protein Sequence & Structure Traits
-**[GitHub Repository](https://github.com/CultureBotAI/proteintraitsmech)** | **[Web Interface](https://culturebotai.github.io/proteintraitsmech/)** | CC BY 4.0 project data · BSD-3-Clause code · [CC BY-SA 4.0 for TIGRFAMs-derived material](https://github.com/CultureBotAI/proteintraitsmech/blob/3153e1bf719d75d3d70fdae62fb34c2adf213278/LICENSE#L21) · [CC0 1.0 for Pfam family data distributed through NCBI PGAP](https://github.com/CultureBotAI/proteintraitsmech/blob/3153e1bf719d75d3d70fdae62fb34c2adf213278/LICENSE#L26-L30)
+**[GitHub Repository](https://github.com/CultureBotAI/proteintraitsmech)** | **[Web Interface](https://culturebotai.github.io/proteintraitsmech/)** | CC BY 4.0 project data · BSD-3-Clause code · [CC BY-SA 4.0 for TIGRFAMs-derived material](https://github.com/CultureBotAI/proteintraitsmech/blob/7eec25f85148dcba5677b49abafebce2bffa4f61/LICENSE#L21) · [CC0 1.0 for Pfam family data distributed through NCBI PGAP](https://github.com/CultureBotAI/proteintraitsmech/blob/7eec25f85148dcba5677b49abafebce2bffa4f61/LICENSE#L26-L30)
 
 Autonomous knowledge factory for protein sequence, structure, and function traits — 429,421 LinkML-validated records grouped under 34 browser source labels, one YAML per trait. These labels include imported sources and curation groupings; most records are imported and not yet reviewed. Reviewed records carry evidence-backed causal graphs.
 

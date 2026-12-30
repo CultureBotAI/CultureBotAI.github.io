@@ -45,7 +45,9 @@ import urllib.request
 from pathlib import Path
 
 import check_cards
-from project_sites import REGISTRIES, project_sites, reviewed_site
+from participation import REGISTRIES, registry_state
+from registry_inventory import count_files
+from project_sites import project_sites, reviewed_site
 from roots import EXCLUDE_DIRS, RECORD_GLOBS, SITE_URL, is_withheld
 
 UPDATE_RECORD_GLOBS = RECORD_GLOBS
@@ -552,6 +554,28 @@ def summary(rows: list[dict], cards: list[tuple[str, str, str]], manifest: str,
     return line
 
 
+def empty_registry_checks(api=gh):
+    """Detect first records even when there is no numbered card to audit yet."""
+    rows = []
+    inventory = registry_state()
+    if set(inventory) != REGISTRIES:
+        raise ValueError("Registry inventory must cover every registered source")
+    for name, row in sorted(inventory.items()):
+        if row["records"]:
+            continue
+        try:
+            repo = "repos/CultureBotAI/" + name
+            sha = api(repo + "/commits/main")["sha"]
+            tree = api(repo + "/git/trees/" + sha + "?recursive=1")
+            count = count_files(name, tree, sha)
+            rows.append(("grew" if count else "ok", name,
+                         f"{count} native records at {sha[:7]}" +
+                         (". Refresh the census to include this registry." if count else "")))
+        except (Unchecked, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+            rows.append(("UNCHECKED", name, str(exc)))
+    return rows
+
+
 def main() -> int:
     audit = json.loads(AUDIT.read_text())
     fragment = FRAGMENT.read_text()
@@ -569,7 +593,7 @@ def main() -> int:
         moved.append(row)
         print(f"| {row['repo']} | {row['pin']} | {row['main']} | {row['ahead']} | {verdict(row)} |")
     print("\n## Card figures (check_cards)\n")
-    cards = check_cards.check(TEMPLATE.read_text(), audit=audit)
+    cards = check_cards.check(TEMPLATE.read_text(), audit=audit) + empty_registry_checks()
     for status, mech, detail in cards:
         print(f"- {status} {mech} {detail}")
     print("\n## Fleet membership and capabilities (CLAW main)\n")

@@ -105,6 +105,7 @@ class SuiteUpdateTests(unittest.TestCase):
             return drift(entry, mech, watched, api=lambda _: response)
         output = io.StringIO()
         with (mock.patch.object(check_updates, "drift", side_effect=compare_repo),
+              mock.patch.object(check_updates, "empty_registry_checks", return_value=[]),
               mock.patch.object(check_updates, "pages_check", return_value=("current", "current")),
               mock.patch.object(check_updates, "manifest_check", return_value="matches"),
               mock.patch.object(check_updates, "dead_links", return_value=([], [])),
@@ -849,6 +850,7 @@ class SuiteUpdateTests(unittest.TestCase):
         site_check = check_updates.site_feature_check
         output = io.StringIO()
         with (mock.patch.object(check_updates, "FEATURES") as source,
+              mock.patch.object(check_updates, "empty_registry_checks", return_value=[]),
               mock.patch.object(check_updates, "project_sites", return_value={}),
               mock.patch.object(check_updates, "drift", side_effect=lambda entry, mech, watched:
                                 drift(entry, mech, watched, api=lambda _: {"ahead_by": 0, "files": []})),

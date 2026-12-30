@@ -27,34 +27,11 @@ MECHS_ROOT = os.environ.get(
     "MECHS_ROOT", "/Users/marcin/Documents/VIMSS/ontology/Mechs"
 )
 
-# Record globs are relative to each Mech's checkout: the canonical corpus the
-# page counts, not everything the repository stores.
-RECORD_GLOBS: dict[str, list[str]] = {
-    "HabitatMech": ["data/habitats/**/*.yaml"],
-    "CommunityMech": ["kb/communities/*.yaml", "data/isolates/*.yaml"],
-    "TraitMech": ["data/traits/**/*.yaml"],
-    "PathwayMech": ["data/pathways/**/*.yaml"],
-    "CellStructureMech": ["data/structures/**/*.yaml"],
-    "ProteinTraitsMech": ["data/traits/**/*.yaml"],
-    # Keep all physical snapshots in revision checks; the logical-record
-    # adapter selects only the newest manifest and its verified JSON payload.
-    "DUFMech": ["data/worklists/interpro-pfam-duf-*.json"],
-    "NaturalProductMech": ["data/natural_products/**/*.yaml"],
-    "AntibioticMech": ["data/antibiotics/**/*.yaml"],
-    "CMMMech": ["data/records/**/*.yaml", "data/records/**/*.yml"],
-    "MediaIngredientMech": ["data/ingredients/**/*.yaml"],
-    "CultureMech": ["data/merge_yaml/merged/*.yaml"],
-    # Species-level and infraspecific taxon records, keyed by NCBI Taxonomy id;
-    # each carries its lineage, so higher taxa are counted once per record under
-    # them. Measured since #87; before that only mech_stats.py read it.
-    "TaxonMech": ["data/taxa/**/*.yaml"],
-    # Imported AIO classes and separately maintained AIMech-native concepts.
-    # Source ontology exports, review/history sidecars and reference downloads
-    # are not additional concept records.
-    "AIMech": ["data/aio/*.yaml", "data/curated/*.yaml"],
-    "CofactorMech": ["data/cofactors/*.yaml"],
-    "AssayMech": ["data/assays/*.yaml"],
-}
+from participation import MEMBERS, eligible
+
+# A positive, pinned registry inventory activates the same readers as a
+# catalogue. A missing directory in an active checkout still fails below.
+RECORD_GLOBS = {name: list(MEMBERS[name].paths) for name in eligible("census")}
 
 # Paths a record glob sweeps up that are not records. A `**` glob cannot say
 # "but not this subtree", and MediaIngredientMech keeps timestamped copies of

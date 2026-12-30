@@ -17,6 +17,7 @@ import json
 import re
 import urllib.parse
 
+from participation import REGISTRIES
 from roots import CITATION, ORDER, mech_root, record_documents, record_paths, revision, unchanged
 
 OUT=os.path.join(REPO,"assets","fleet")
@@ -47,6 +48,8 @@ SITE_BASE={
  "AIMech": GH+"AIMech/blob/{revision}/data/",
  "CofactorMech": GH+"CofactorMech/blob/{revision}/data/cofactors/",
  "AssayMech": GH+"AssayMech/blob/{revision}/data/assays/",
+ "RNATraitsMech": SITE+"RNATraitsMech/records/records/",
+ **{m: GH+m+"/blob/{revision}/" for m in ORDER if m in REGISTRIES},
 }
 BLOB_MECHS = frozenset(name for name, base in SITE_BASE.items() if base.startswith(GH))
 
@@ -63,7 +66,7 @@ def record_base(name, pin):
 # missing checkout, so resolving these at import made the module unimportable
 # and its prefix list unreadable without a scan (#97).
 MECHS={}
-PREF=["CHEBI","NCBITaxon","GO","ENVO","METPO","ARO","UniProt","InterPro","Pfam","PATO","UBERON","FOODON","KEGG","CAS","RHEA","PDB","BTO","GTDB","MIBiG","NPAtlas","DOI"]
+PREF=["CHEBI","NCBITaxon","GO","ENVO","METPO","ARO","UniProt","InterPro","Pfam","PATO","UBERON","FOODON","KEGG","CAS","RHEA","PDB","BTO","GTDB","MIBiG","NPAtlas","SO","DOI"]
 # Spellings of a column's registry, folded as prefix_census.norm folds them, so a
 # kegg.compound: record shares KEGG terms with a KEGG: one (#84).
 NORM={"mibig":"MIBiG","MIBIG":"MIBiG","GENERIC":"RHEA","POLYMER":"RHEA","npatlas":"NPAtlas","UniProtKB":"UniProt","PFAM":"Pfam","IPR":"InterPro","cas":"CAS","doi":"DOI","MeSH":"MESH","KEGG_REACTION":"KEGG","kegg.compound":"KEGG","kegg.drug":"KEGG","RCSB_PDB":"PDB","ChEBI":"CHEBI","SwissProt":"UniProt","swissprot":"UniProt","Swissprot":"UniProt","UNIPROT":"UniProt","TAXON":"NCBITaxon","PDBe":"PDB","pdbe":"PDB","interpro":"InterPro","KEGG_PATHWAY":"KEGG","kegg.module":"KEGG","kegg.glycan":"KEGG","gtdb.genome":"GTDB","pdb.ligand":"PDB","pdb-ccd":"PDB","RHEA-COMP":"RHEA","CAS-RN":"CAS","uniprot.location":"UniProt","uniprot.ptm":"UniProt","UniProtKB-KW":"UniProt","Swiss":"UniProt"}
@@ -78,12 +81,12 @@ TERM_SPACE={"RHEA-COMP":"RHEA-COMP","GENERIC":"RHEA-COMP","POLYMER":"RHEA-COMP",
 # _fleet/fleet_fragment.html repeats this map as TERM_COLUMN for its term filter (#284).
 COLUMN_OF={"RHEA-COMP":"RHEA","PDB-CCD":"PDB"}
 def column(term): p=term.split(":")[0]; return COLUMN_OF.get(p,p)
-rx=re.compile(r"\b(CHEBI|ChEBI|KEGG_REACTION|kegg\.compound|kegg\.drug|RCSB_PDB|gtdb\.genome|pdb\.ligand|pdb\-ccd|RHEA\-COMP|CAS\-RN|uniprot\.location|uniprot\.ptm|UniProtKB\-KW|Swiss|SwissProt|swissprot|Swissprot|UNIPROT|TAXON|PDBe|pdbe|interpro|KEGG_PATHWAY|kegg\.module|kegg\.glycan|NCBITaxon|GO|ENVO|METPO|ARO|UniProtKB|UniProt|InterPro|IPR|Pfam|PFAM|PATO|UBERON|FOODON|KEGG|CAS|cas|RHEA|GENERIC|POLYMER|PDB|BTO|GTDB|mibig|MIBiG|MIBIG|npatlas|NPAtlas|DOI|doi):([A-Za-z0-9_.\-/()]+)")
+rx=re.compile(r"\b(CHEBI|ChEBI|KEGG_REACTION|kegg\.compound|kegg\.drug|RCSB_PDB|gtdb\.genome|pdb\.ligand|pdb\-ccd|RHEA\-COMP|CAS\-RN|uniprot\.location|uniprot\.ptm|UniProtKB\-KW|Swiss|SwissProt|swissprot|Swissprot|UNIPROT|TAXON|PDBe|pdbe|interpro|KEGG_PATHWAY|kegg\.module|kegg\.glycan|NCBITaxon|SO|GO|ENVO|METPO|ARO|UniProtKB|UniProt|InterPro|IPR|Pfam|PFAM|PATO|UBERON|FOODON|KEGG|CAS|cas|RHEA|GENERIC|POLYMER|PDB|BTO|GTDB|mibig|MIBiG|MIBIG|npatlas|NPAtlas|DOI|doi):([A-Za-z0-9_.\-/()]+)")
 NORM.update({"pfam":"Pfam", "Interpro":"InterPro", "pdb":"PDB", "swiss":"UniProt", "SWISS":"UniProt", "UnioProtKB":"UniProt"})
 NORM.update({"PDBeChem":"PDB", "envo":"ENVO", "pato":"PATO", "foodon":"FOODON"})
 TERM_SPACE["PDBeChem"] = "PDB-CCD"
 rx=re.compile(rx.pattern.replace("CHEBI|", "pfam|Interpro|pdb|swiss|SWISS|UnioProtKB|PDBeChem|envo|pato|foodon|CHEBI|", 1))
-STRICT=re.compile(r"^\s*(?:-\s*)?(?:id|identifier|term|term_id|ontology_id|curie|taxon_id|taxon|organism)\s*:\s*['\"]?(CHEBI|ChEBI|KEGG_REACTION|kegg\.compound|kegg\.drug|RCSB_PDB|gtdb\.genome|pdb\.ligand|pdb\-ccd|RHEA\-COMP|CAS\-RN|uniprot\.location|uniprot\.ptm|UniProtKB\-KW|Swiss|SwissProt|swissprot|Swissprot|UNIPROT|TAXON|PDBe|pdbe|interpro|KEGG_PATHWAY|kegg\.module|kegg\.glycan|NCBITaxon|GO|ENVO|METPO|ARO|UniProtKB|UniProt|InterPro|IPR|Pfam|PFAM|PATO|UBERON|FOODON|KEGG|CAS|cas):([A-Za-z0-9_.\-]+)['\"]?\s*$")
+STRICT=re.compile(r"^\s*(?:-\s*)?(?:id|identifier|term|term_id|ontology_id|curie|taxon_id|taxon|organism)\s*:\s*['\"]?(CHEBI|ChEBI|KEGG_REACTION|kegg\.compound|kegg\.drug|RCSB_PDB|gtdb\.genome|pdb\.ligand|pdb\-ccd|RHEA\-COMP|CAS\-RN|uniprot\.location|uniprot\.ptm|UniProtKB\-KW|Swiss|SwissProt|swissprot|Swissprot|UNIPROT|TAXON|PDBe|pdbe|interpro|KEGG_PATHWAY|kegg\.module|kegg\.glycan|NCBITaxon|SO|GO|ENVO|METPO|ARO|UniProtKB|UniProt|InterPro|IPR|Pfam|PFAM|PATO|UBERON|FOODON|KEGG|CAS|cas):([A-Za-z0-9_.\-]+)['\"]?\s*$")
 strict=collections.defaultdict(collections.Counter)
 LAB=re.compile(r"^\s*(?:-\s*)?(?:label|name|term_label|preferred_label|preferred_term|taxon_label|organism_label|ontology_label)\s*:\s*(.+?)\s*$")
 AUTH={"MIBiG":["NaturalProductMech"],"NPAtlas":["NaturalProductMech"],"CHEBI":["MediaIngredientMech","AntibioticMech","CultureMech","CofactorMech"],"NCBITaxon":["TaxonMech","HabitatMech","CommunityMech","TraitMech"],"GO":["CellStructureMech","CommunityMech","TraitMech"],"METPO":["TraitMech","AssayMech"],"ARO":["AntibioticMech"],"ENVO":["HabitatMech","CommunityMech","MediaIngredientMech"],"UBERON":["HabitatMech","MediaIngredientMech","CultureMech"],"FOODON":["HabitatMech","MediaIngredientMech","CultureMech"],"UniProt":["CellStructureMech","TraitMech"],"InterPro":["TraitMech"],"Pfam":["DUFMech","CellStructureMech"],"KEGG":["CultureMech"],"PATO":["TraitMech"],"CAS":["MediaIngredientMech"],"DOI":[]}
@@ -159,9 +162,11 @@ def terms_in(txt):
     found=set()
     for raw,i in rx.findall(txt):
         p=NORM.get(raw,raw)
+        # Ignore material IDs such as UM1987-12-SO:AlH.
+        if p=="SO" and not re.fullmatch(r"[0-9]{7}", i): continue
         if p in PREF: found.add(TERM_SPACE.get(raw,p)+":"+i)
     return found
-STRICT_PREFIX_RX=re.compile(r"^(CHEBI|ChEBI|KEGG_REACTION|kegg\.compound|kegg\.drug|RCSB_PDB|gtdb\.genome|pdb\.ligand|pdb\-ccd|RHEA\-COMP|CAS\-RN|uniprot\.location|uniprot\.ptm|UniProtKB\-KW|Swiss|SwissProt|swissprot|Swissprot|UNIPROT|TAXON|PDBe|pdbe|interpro|KEGG_PATHWAY|kegg\.module|kegg\.glycan|NCBITaxon|GO|ENVO|METPO|ARO|UniProtKB|UniProt|InterPro|IPR|Pfam|PFAM|PATO|UBERON|FOODON|KEGG|CAS|cas):([A-Za-z0-9_.\-]+)$")
+STRICT_PREFIX_RX=re.compile(r"^(CHEBI|ChEBI|KEGG_REACTION|kegg\.compound|kegg\.drug|RCSB_PDB|gtdb\.genome|pdb\.ligand|pdb\-ccd|RHEA\-COMP|CAS\-RN|uniprot\.location|uniprot\.ptm|UniProtKB\-KW|Swiss|SwissProt|swissprot|Swissprot|UNIPROT|TAXON|PDBe|pdbe|interpro|KEGG_PATHWAY|kegg\.module|kegg\.glycan|NCBITaxon|SO|GO|ENVO|METPO|ARO|UniProtKB|UniProt|InterPro|IPR|Pfam|PFAM|PATO|UBERON|FOODON|KEGG|CAS|cas):([A-Za-z0-9_.\-]+)$")
 JSON_ID_KEYS=("id","identifier","term","term_id","ontology_id","curie","taxon_id","taxon","organism","chemical_id")
 JSON_LAB_KEYS=("label","name","term_label","term_name","preferred_label","preferred_term","taxon_label","organism_label","ontology_label")
 def _json_strict_votes(obj, m=None, votes=None):
@@ -233,6 +238,8 @@ def slug_for(m, f, doc_id, doc_label=""):
         # rather than one that returns 404 (#139).
         if not rel.startswith("kb/communities/"): return None
         return urllib.parse.quote(os.path.basename(rel)[:-5]+".html")
+    if m=="RNATraitsMech": return urllib.parse.quote(os.path.basename(rel)[:-5]+".html")
+    if m in REGISTRIES: return urllib.parse.quote(rel)
     if m=="TraitMech": return urllib.parse.quote(rel[len("data/traits/"):-5]+".html")
     if m=="CellStructureMech": return urllib.parse.quote(rel[len("data/structures/"):-5]+".html")
     if m=="AntibioticMech": return urllib.parse.quote(rel[len("data/antibiotics/"):-5]+".html")

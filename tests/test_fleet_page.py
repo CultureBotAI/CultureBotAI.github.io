@@ -107,25 +107,23 @@ class FleetPageTests(unittest.TestCase):
         self.stats["additional_repositories"] = [
             {"repo": "culturebotai-claw", "merged_prs": 101},
             {"repo": "CultureBotAI.github.io", "merged_prs": 202},
+            *[row for row in self.stats["additional_repositories"] if row["repo"].endswith("Mech")],
         ]
         mech_total = sum(m["merged_prs"] for m in self.stats["mechs"])
+        mech_total += sum(r["merged_prs"] for r in self.stats["additional_repositories"][2:])
         self.stats["merged_prs_total"] = mech_total + 303
         page = self.render()
         self.assertIn(f'<b>{mech_total + 303:,}</b><span>Merged PRs</span>', page)
-        self.assertIn('Across 18 repositories: the sixteen corpus projects, CLAW and this website', page)
+        self.assertIn('Across 22 repositories including all 20 Mechs, CLAW and this website', page)
         self.assertIn(f'<b>{len(self.snapshot["mechs"])}</b><span>public CLAW members</span>', page)
-        self.assertIn('<b>16</b><span>corpus catalogues</span>', page)
-        self.assertEqual(len(card_names(page)), 16)
+        self.assertIn(f'<b>{len(roots.ORDER)}</b><span>corpus catalogues</span>', page)
+        self.assertEqual(len(card_names(page)), len(roots.ORDER))
         self.assertNotIn('data-mech="culturebotai-claw"', page)
         self.assertNotIn('data-mech="CultureBotAI.github.io"', page)
 
     def test_pr_activity_rejects_missing_duplicate_and_inconsistent_counts(self):
-        valid = {"mechs": [{"mech": "TraitMech", "repo": "TraitMech", "merged_prs": 10}],
-                 "additional_repositories": [
-                     {"repo": "culturebotai-claw", "merged_prs": 20},
-                     {"repo": "CultureBotAI.github.io", "merged_prs": 30}],
-                 "merged_prs_total": 60}
-        self.assertEqual(pr_activity(valid), (60, 3))
+        valid = self.stats
+        self.assertEqual(pr_activity(valid), (valid["merged_prs_total"], 22))
         for mutation in ("missing", "duplicate", "wrong_repo", "wrong_total", "negative", "boolean"):
             with self.subTest(mutation=mutation):
                 stats = deepcopy(valid)
@@ -139,11 +137,8 @@ class FleetPageTests(unittest.TestCase):
                     pr_activity(stats)
 
         swapped = deepcopy(valid)
-        swapped["mechs"] = [
-            {"mech": "TraitMech", "repo": "AntibioticMech", "merged_prs": 10},
-            {"mech": "AntibioticMech", "repo": "TraitMech", "merged_prs": 40},
-        ]
-        swapped["merged_prs_total"] = 100
+        first, second = swapped["mechs"][:2]
+        first["repo"], second["repo"] = second["repo"], first["repo"]
         with self.assertRaisesRegex(ValueError, "repository must match"):
             pr_activity(swapped)
 
@@ -152,7 +147,7 @@ class FleetPageTests(unittest.TestCase):
         self.assertEqual(page, (ROOT / "mechs.md").read_text())
         members = set(self.snapshot["mechs"])
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
-        self.assertIn('Relationship graph of the sixteen autonomous knowledge factories', page)
+        self.assertIn(f'Relationship graph of the {number_word(len(roots.ORDER))} autonomous knowledge factories', page)
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
                          len(set(card_figures(self.template)) - members))
         self.assertNotIn('one revision behind', page)
@@ -170,9 +165,9 @@ class FleetPageTests(unittest.TestCase):
         self.assertIn('<b>20</b><span>public Mech projects</span>', page)
         self.assertIn(f'{len(self.snapshot["mechs"])} public CLAW members', page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
-        self.assertIn('[16 corpus catalogues](#the-sixteen-mechs)', page)
+        self.assertIn(f'[{len(roots.ORDER)} corpus catalogues](#the-{number_word(len(roots.ORDER))}-mechs)', page)
         self.assertRegex(page, r'(?:id="the-sixteen-mechs"|\{:[^}\n]*#the-sixteen-mechs\b)')
-        self.assertIn('census covers all sixteen corpus catalogues', page)
+        self.assertIn(f'census covers all {number_word(len(roots.ORDER))} corpus catalogues', page)
 
     def test_the_meta_description_opens_like_a_sentence(self):
         # It is the snippet search engines show, and every other page's
@@ -184,18 +179,14 @@ class FleetPageTests(unittest.TestCase):
         self.assertTrue(description.group(1).isupper(),
                         f"description opens with {description.group(1)!r}, not a capital")
 
-    def test_census_coverage_reads_as_a_fraction_while_a_member_is_unmeasured(self):
-        # The page said "nine of the ten Mechs" until TaxonMech was measured (#87);
-        # the same wording has to come back if a member ever drops out (#171).
+    def test_an_eligible_member_cannot_disappear_from_all_census_assets(self):
         self.census.pop("TaxonMech")
         self.data["order"].remove("TaxonMech")
         self.data["heat"].pop("TaxonMech")
         self.data["vocab_edges"] = [e for e in self.data["vocab_edges"] if "TaxonMech" not in (e["a"], e["b"])]
         self.data["cells"] = {k: v for k, v in self.data["cells"].items() if not k.startswith("TaxonMech--")}
-        page = self.render()
-        self.assertIn("census covers fifteen of the sixteen corpus catalogues", page)
-        self.assertNotIn("All sixteen corpus catalogues participate in the vocabulary census", page)
-        self.assertNotIn("census covers all sixteen corpus catalogues", page)
+        with self.assertRaisesRegex(ValueError, "eligible catalogues"):
+            self.render()
 
     def test_number_word_falls_back_to_a_numeral_past_the_short_words(self):
         self.assertEqual(number_word(9), 'nine')
@@ -384,7 +375,8 @@ def census_sandbox():
         shutil.copytree(ROOT / "scripts/fleet", root / "scripts/fleet")
         data = root / "_fleet/data"
         data.mkdir(parents=True)
-        shutil.copyfile(ROOT / '_fleet/data/manifest.json', data / 'manifest.json')
+        for file in ('manifest.json', 'registry_state.json'):
+            shutil.copyfile(ROOT / '_fleet/data' / file, data / file)
         (root / "empty").mkdir()
         yield root, data, dict(os.environ,
                                PYTHONPATH=str(root / "scripts/fleet"),
@@ -543,7 +535,7 @@ class CensusImportGuardTests(unittest.TestCase):
                                   capture_output=True, text=True)
             # Positive evidence, and independent of the exit code: a scan that
             # ran would have left its census here.
-            written = sorted(path.name for path in data.iterdir() if path.name != "manifest.json")
+            written = sorted(path.name for path in data.iterdir() if path.name not in {"manifest.json", "registry_state.json"})
             self.assertEqual((data / "manifest.json").read_bytes(), membership_before)
         self.assertEqual(done.returncode, 0,
                          f"importing prefix_census did work:\n{done.stderr}")
@@ -1152,10 +1144,13 @@ class SiteAuditBuilderTests(unittest.TestCase):
         audit = json.loads((ROOT / "_fleet/data/site_audit.json").read_text())
         self.assertEqual(audit["scope"], notes["scope"])
         by_repo = {r["repo"].lower(): r for r in audit["repositories"]}
-        self.assertEqual(set(by_repo), {k.lower() for k in notes["notes"]})
-        for name, text in notes["notes"].items():
+        from participation import registry_state
+        empty = {name for name, state in registry_state().items() if not state["records"]}
+        expected = {k.lower(): text for k, text in notes["notes"].items() if k not in empty}
+        self.assertEqual(set(by_repo), set(expected))
+        for name, text in expected.items():
             with self.subTest(name=name):
-                self.assertTrue(by_repo[name.lower()]["notes"].startswith(text))
+                self.assertTrue(by_repo[name]["notes"].startswith(text))
 
 
 class UpdateCheckTests(unittest.TestCase):
@@ -1424,9 +1419,9 @@ class RefreshProvenanceTests(unittest.TestCase):
     def test_every_graph_panel_states_its_card_figure(self):
         # #248: the MECHS block repeats each card's figure as records:, and a
         # correction to one used to leave the other behind unnoticed.
-        fragment = (ROOT / "_fleet/fleet_fragment.html").read_text()
+        fragment = (ROOT / "mechs.md").read_text()
         metadata = fragment.split("var MECHS = {", 1)[1].split("\n  };", 1)[0]
-        panels = {m: int(n) for m, n in re.findall(r"^\s+([A-Za-z]+Mech):\s*\{.*?\brecords:\s*(\d+)", metadata, re.M)}
+        panels = {m: int(n) for m, n in re.findall(r'^\s+([A-Za-z]+Mech):\s*\{.*?\brecords"?:\s*(\d+)', metadata, re.M)}
         self.assertEqual(panels, card_figures((ROOT / "_fleet/mechs_template.md").read_text()))
 
     def test_every_card_equals_the_figure_its_source_stated_at_the_pin(self):
@@ -1901,7 +1896,8 @@ class RecentTermsAndCardLinksTests(unittest.TestCase):
             )
             self.assertIsNotNone(card_match, f"Missing recent-additions card for {mech}")
             items = re.findall(r"<li><a href=\"https://[^\"]+\">", card_match.group(1))
-            self.assertEqual(len(items), 5, f"{mech} recent card should list 5 terms")
+            count = next(m["records"] for m in stats["mechs"] if m["mech"] == mech)
+            self.assertEqual(len(items), min(5, count), f"Incomplete additions for {mech}")
 
     def test_individual_mech_pages_include_recent_additions(self):
         for page in ("culturemech.md", "communitymech.md", "mediaingredientmech.md"):

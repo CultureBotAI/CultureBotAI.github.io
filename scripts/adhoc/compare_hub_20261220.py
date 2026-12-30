@@ -52,9 +52,14 @@ def edge_changes(only=None):
 
     out = []
     updated = repinned = 0
+    existed = set(subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", BASE, "--", "assets/fleet/edges"],
+        cwd=ROOT, text=True).splitlines())
     for asset in sorted((ROOT / "assets/fleet/edges").glob("*.json")):
         if only and asset.stem != only:
             continue
+        if str(asset.relative_to(ROOT)) not in existed:
+            continue  # New pairs have no historical examples to compare.
         raw = subprocess.check_output(["git", "show", f"{BASE}:{asset.relative_to(ROOT)}"], cwd=ROOT)
         current = asset.read_bytes()
         if raw == current:
@@ -84,21 +89,21 @@ def edge_changes(only=None):
 def comparison(a, b, day):
     out = [f"# Directory changes on {day:%B %d, %Y}", "",
            f"Compared with [the previous hub](https://github.com/CultureBotAI/CultureBotAI.github.io/commit/{BASE}). "
-           "An arrow shows the previous and current values. A dash means the count does not apply. "
+           "An arrow shows the previous and current values. A dash marks a count that was not collected or does not apply. "
            "The cards follow each catalogue’s publication rules. The census counts the underlying logical records.", "",
            "| Project | Card | Census | Reviewed | Merged PRs | Changed prefix counts |",
            "|---|---:|---:|---:|---:|---:|"]
     for name in b["prs"]:
-        prs = pair(a["prs"][name], b["prs"][name])
+        prs = pair(a["prs"].get(name), b["prs"][name])
         if name not in b["cards"]:
             out.append(f"| {name} | — | — | — | {prs} | — |")
             continue
-        old, new = a["stats"][name], b["stats"][name]
-        card = pair(a["cards"][name], b["cards"][name])
-        cells = sum(a["heat"][name].get(v, 0) != b["heat"][name].get(v, 0)
+        old, new = a["stats"].get(name, {}), b["stats"][name]
+        card = pair(a["cards"].get(name), b["cards"][name])
+        cells = sum(a["heat"].get(name, {}).get(v, 0) != b["heat"][name].get(v, 0)
                     for v in a["voc"] | b["voc"])
-        out.append(f'| {name} | {card} | {pair(old["records"], new["records"])} | '
-                   f'{pair(old["reviewed"], new["reviewed"])} | {prs} | {cells} |')
+        out.append(f'| {name} | {card} | {pair(old.get("records"), new["records"])} | '
+                   f'{pair(old.get("reviewed"), new["reviewed"])} | {prs} | {cells} |')
     for key, label in [("cards", "Card entries"), ("prs", "Merged pull requests")]:
         out.extend(["", f'{label} total {pair(sum(a[key].values()), sum(b[key].values()))}.'])
     totals = [sum(row["records"] for row in s["stats"].values()) for s in (a, b)]
@@ -123,6 +128,8 @@ def comparison(a, b, day):
             occurrences = [s["heat"].get(name, {}).get(voc, 0) for s in (a, b)]
             records = [s["records"].get(key, 0) for s in (a, b)]
             if occurrences[0] != occurrences[1] or records[0] != records[1]:
+                if name not in a["heat"]:
+                    occurrences[0] = records[0] = None
                 out.append(f"| {name} | {voc} | {pair(*occurrences)} | {pair(*records)} |")
     if first_value == len(out):
         out[-2:] = ["Occurrence and matching record counts stayed the same throughout the heatmap."]
@@ -147,6 +154,10 @@ def comparison(a, b, day):
                 'The highlights show one entry from each of the five catalogues with the most recent additions.', ""])
     for item in highlights:
         out.append(f'- {item["added_date"]} · {item["mech"]} · [{item["label"]}]({item["url"]})')
+    if "latest_updates" in b["terms"]:
+        out.extend(["", "## Latest record edits", ""])
+        for item in b["terms"]["latest_updates"]:
+            out.append(f'- {item["updated_date"]} · {item["mech"]} · [{item["label"]}]({item["url"]})')
     return "\n".join(out) + "\n"
 
 

@@ -1,0 +1,82 @@
+{
+  "AIMech": {
+    "date": "2026-10-10",
+    "revision": "a5d562962c75a2ad9efd8160b548df5944315422"
+  },
+  "AntibioticMech": {
+    "date": "2026-09-02",
+    "revision": "0a3252d4cff49e5d762dddd4f99ff420199700f4"
+  },
+  "AssayMech": {
+    "date": "2026-11-10",
+    "revision": "6128df72389f5bd3d67ce231bcbb26e748506377"
+  },
+  "CMMMech": {
+    "date": "2026-10-08",
+    "revision": "849f336e025510316a5f235eb0af8547b8bd50cc"
+  },
+  "CellStructureMech": {
+    "date": "2026-08-30",
+    "revision": "b37f7a0904064b7d9b06a1c33ec55596abb4726a"
+  },
+  "CofactorMech": {
+    "date": "2026-11-10",
+    "revision": "0fb474acba093b573bc490c7ebfeb911ee72452f"
+  },
+  "CommunityMech": {
+    "date": "2026-08-25",
+    "revision": "02b09da0a8d631134cae0e59389effe125eaebae"
+  },
+  "CultureMech": {
+    "date": "2026-08-25",
+    "revision": "02b09da0a8d631134cae0e59389effe125eaebae"
+  },
+  "DUFMech": {
+    "date": "2026-10-07",
+    "revision": "59aead1ba791d1b1840a263a41260a0717115870"
+  },
+  "EdgeMech": {
+    "date": "2026-11-09",
+    "revision": "0ca25b8ee68d1fbccb4d05dcc2002fa8a64c0c34"
+  },
+  "GapMech": {
+    "date": "2026-12-28",
+    "revision": "30da1568c7e93b65ed2fd941521c697146ba6bea"
+  },
+  "HabitatMech": {
+    "date": "2026-09-07",
+    "revision": "69c3abb70c4bc2671df0ccb496dc1fa374cd6dc4"
+  },
+  "MediaIngredientMech": {
+    "date": "2026-08-25",
+    "revision": "02b09da0a8d631134cae0e59389effe125eaebae"
+  },
+  "NaturalProductMech": {
+    "date": "2026-09-11",
+    "revision": "da47953eb9563661241dc6de7e1030bd0e44a18c"
+  },
+  "PathwayMech": {
+    "date": "2026-09-28",
+    "revision": "cb83def3a6b5af2aff24a0e50cc411f26c820f7c"
+  },
+  "ProteinTraitsMech": {
+    "date": "2026-08-25",
+    "revision": "02b09da0a8d631134cae0e59389effe125eaebae"
+  },
+  "RNATraitsMech": {
+    "date": "2026-12-27",
+    "revision": "67d47940aa9e94e5dd783f8e514b6628bdfcc0cd"
+  },
+  "ScaleupMech": {
+    "date": "2026-12-29",
+    "revision": "68bf457d7eb715cfc704b0dea3c888aee79c606d"
+  },
+  "TaxonMech": {
+    "date": "2026-09-11",
+    "revision": "83cfacc0d67d775dcb94c8e2261800f8e9d4b2f9"
+  },
+  "TraitMech": {
+    "date": "2026-08-25",
+    "revision": "02b09da0a8d631134cae0e59389effe125eaebae"
+  }
+}

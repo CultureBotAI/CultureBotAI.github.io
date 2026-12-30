@@ -69,11 +69,12 @@ class PagesActivityTests(unittest.TestCase):
 
     def test_roster_reads_reviewed_sites_without_inventing_census_pins(self):
         roster = activity.members("HEAD")
-        root = Path(__file__).resolve().parents[1] / "_fleet/data"
-        snapshot = json.loads((root / "manifest.json").read_text())
-        sites = json.loads((root / "site_features.json").read_text())["mechs"]
+        snapshot = json.loads(activity.git("show", "HEAD:_fleet/data/manifest.json"))
+        audit = json.loads(activity.git("show", "HEAD:_fleet/data/site_audit.json"))
         self.assertEqual(roster.keys(), snapshot["mechs"].keys())
-        self.assertEqual({name for name, row in roster.items() if row["pin"]}, set(sites))
+        pins = {r["repo"].lower(): r["sha"] for r in audit["repositories"]}
+        for name, row in roster.items():
+            self.assertEqual(row["pin"], pins.get(name.lower()), name)
         for name in ("EdgeMech", "GapMech", "RNATraitsMech", "ScaleupMech"):
             self.assertEqual(roster[name]["site"], f"https://culturebotai.github.io/{name}/")
 

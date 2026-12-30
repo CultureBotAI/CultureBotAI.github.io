@@ -136,6 +136,17 @@ pins and CLAW's to `$SNAP/revisions.json` with the pin time, in the layout
 from the audit and fails on one it cannot read. Corpora move within minutes, so
 pin once and do not re-pin mid-run.
 
+Check `scripts/fleet/participation.py` against every public manifest member.
+After a new admission regenerate `_fleet/data/admissions.json` using
+`python3 scripts/fleet/admissions.py --claw-root CLAW --write` with full
+first-parent history. Verify the newest commit against the manifest diff.
+Capture both native registry inventories at the same time as the catalogue pins
+(`scripts/adhoc/freeze_hub_20261220.py --pin` does this). Start new processes
+for subsequent steps so they see any first record. Validate that every public
+member contributes PR activity exactly once alongside CLAW and the hub and
+that both the latest new entries and latest record edits have valid sources.
+Keep the gap browser's dated harvest independent of the current corpus census.
+
 ### 2. Snapshot at the pins
 
 A sparse, shared clone per Mech, checked out detached at its pin:

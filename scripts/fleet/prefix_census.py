@@ -181,7 +181,7 @@ def census():
     # The run date travels in the file, not on it: git does not preserve mtimes,
     # so a fresh clone would otherwise make the page claim the corpora were
     # counted on the day someone cloned it (CultureBotAI.github.io#74).
-    out["_as_of"]=datetime.date.today().isoformat()
+    out["_as_of"]=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     # And the revision each corpus was read at, so the census can be checked
     # against mech_stats.json, which counts the same files (#85).
     out["_revisions"]=revisions

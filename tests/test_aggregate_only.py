@@ -101,13 +101,16 @@ class AggregateOnlyTests(unittest.TestCase):
 
     def test_recent_backfills_through_another_git_log_batch(self):
         rels = [str(Path(path).relative_to(self.root)) for path, text in self.docs]
-        intro = "COMMIT " + self.pin + " 2020-01-01T00:00:00+00:00\n"
+        def additions(paths):
+            return ("COMMIT " + self.pin + " 2020-01-01T00:00:00+00:00\0\n"
+                    + "".join("A\0" + path + "\0" for path in paths))
+
         text_by_path = {Path(p): t for p,t in self.docs}
         with (mock.patch.object(recent_terms, "mech_root", return_value=self.root),
               mock.patch.object(recent_terms, "record_paths", return_value=[d[0] for d in self.docs]),
               mock.patch.object(recent_terms, "_clean_revision", return_value=self.pin),
               mock.patch.object(recent_terms, "unchanged"),
-              mock.patch.object(recent_terms, "_git", side_effect=[intro+"\n".join(rels[:2]), intro+"\n".join(rels)]),
+              mock.patch.object(recent_terms, "_git", side_effect=[additions(rels[:2]), additions(rels), "", ""]),
               mock.patch.object(Path, "read_text", autospec=True, side_effect=lambda p, **kw:text_by_path[p])):
             records = recent_terms.recent_for_mech("TraitMech", count=1)["records"]
         self.assertEqual([record["label"] for record in records], ["ordinary"])

@@ -7,10 +7,12 @@ import json
 from pathlib import Path
 import re
 
-from card_markup import card_figures, card_names, card_scales, markup_problems
+from card_markup import REGISTRY_INFO, card_figures, card_names, card_scales, markup_problems, registry_cards
 from infrastructure import validate_infrastructure_site
 from mech_stats import ADDITIONAL_REPOS, GH_REPO
-from project_sites import NEW_CATALOGUES, REGISTRIES, project_sites, reviewed_site
+from participation import REGISTRIES, eligible, registry_state
+from project_sites import project_sites, reviewed_site
+from recent_terms import highlights
 from refresh_manifest import validate
 from roots import ORDER, SITE_URL, contains_unlisted_mech, is_withheld, validate_public_sources
 
@@ -28,7 +30,7 @@ class DirectoryProject:
     topic: str
 
 
-# These registries have no numeric census cards. Membership comes from CLAW.
+# Empty registries have a public card without a numeric census tile.
 DIRECTORY_LINKS = {
     "<!--KNOWLEDGE_GAP_PROJECT-->": DirectoryProject(
         "GapMech", "https://culturebotai.github.io/GapMech/",
@@ -408,10 +410,12 @@ def pr_activity(stats):
     extra = stats.get("additional_repositories", [])
     if (len(extra) != len(ADDITIONAL_REPOS)
             or {row["repo"] for row in extra} != set(ADDITIONAL_REPOS)):
-        raise ValueError("PR activity must include CLAW and the project website exactly once")
+        raise ValueError("PR activity must include CLAW and the project website exactly once, plus every remaining public Mech")
     rows = stats["mechs"] + extra
     if any(is_withheld(row.get("mech")) or is_withheld(row.get("repo")) for row in rows):
         raise ValueError("PR activity must not include a withheld Mech")
+    if {row["mech"] for row in stats["mechs"]} != set(ORDER):
+        raise ValueError("Activity requires all participating catalogues")
     if any(row["repo"] != GH_REPO.get(row["mech"], row["mech"]) for row in stats["mechs"]):
         raise ValueError("PR activity repository must match its Mech")
     repos = [row["repo"] for row in rows]
@@ -427,7 +431,7 @@ def pr_activity(stats):
 
 
 def validate_recent_terms(recent, names, stats=None):
-    """Verify that recent_terms.json covers every suite Mech with 5 valid records."""
+    """Require up to five additions and a distinct history of edits per catalogue."""
     count = recent.get("count_per_mech")
     if type(count) is not int or count != 5:
         raise ValueError("Recent terms count_per_mech must be 5")
@@ -444,6 +448,7 @@ def validate_recent_terms(recent, names, stats=None):
     if stats and isinstance(stats.get("mechs"), list):
         stats_rev = {m["mech"]: m["source_revision"] for m in stats["mechs"]
                      if isinstance(m, dict) and "mech" in m and "source_revision" in m}
+    edits_allowed = set(eligible("updates"))
     for name, entry in by_name.items():
         if entry.get("repo") != GH_REPO.get(name, name):
             raise ValueError(f"{name}: recent terms repo must match its Mech")
@@ -453,14 +458,26 @@ def validate_recent_terms(recent, names, stats=None):
         if name in stats_rev and stats_rev[name] != rev:
             raise ValueError(f"{name}: recent terms source_revision must match mech_stats.json")
         records = entry.get("records")
-        if not isinstance(records, list) or len(records) != count:
+        available = next((m["records"] for m in (stats or {}).get("mechs", [])
+                          if m["mech"] == name and "records" in m), None)
+        if (not isinstance(records, list) or not 0 < len(records) <= count
+                or (available is not None and len(records) != min(count, available))):
             raise ValueError(f"{name}: recent terms must list {count} records")
-        for rec in records:
+        updates = entry.get("updates")
+        if not isinstance(updates, list) or len(updates) > 1 or (name not in edits_allowed and updates):
+            raise ValueError(f"{name}: invalid updated records")
+        for rec in records + updates:
             if not (_text(rec.get("id")) and _text(rec.get("label")) and _text(rec.get("path"))):
                 raise ValueError(f"{name}: every recent record needs id, label and path")
             if not (isinstance(rec.get("url"), str) and SITE_URL.fullmatch(rec["url"])):
                 raise ValueError(f"{name}: recent record URL must be a valid https URL")
-            _audit_date(rec.get("added_date"), f"{name} recent record")
+            event = "updated" if rec in updates else "added"
+            date = _audit_date(rec.get(event + "_date"), f"{name} recent record")
+            moment = datetime.datetime.fromisoformat(rec[event + "_at"])
+            if (not moment.tzinfo or (name != "DUFMech"
+                                     and moment.astimezone(datetime.timezone.utc).date() != date)
+                    or not re.fullmatch("[0-9a-f]{7,40}", rec.get("commit", ""))):
+                raise ValueError(f"{name}: invalid history date or commit")
     latest = recent.get("latest_across_suite")
     if not isinstance(latest, list) or len(latest) != count:
         raise ValueError(f"Recent terms latest_across_suite must list {count} records")
@@ -472,11 +489,13 @@ def validate_recent_terms(recent, names, stats=None):
         if not (isinstance(rec.get("url"), str) and SITE_URL.fullmatch(rec["url"])):
             raise ValueError("Recent terms latest_across_suite entry needs an https URL")
         _audit_date(rec.get("added_date"), "latest_across_suite")
+    if latest != highlights(mechs) or recent.get("latest_updates") != highlights(mechs, "updates"):
+        raise ValueError("Highlights must be the newest eligible additions and edits from distinct Mechs")
     return by_name
 
 
 def recent_terms_markup(recent, suite_order, stats=None):
-    """Render the suite-wide latest 5 highlight and the 16 per-Mech recent-addition cards."""
+    """Keep the two timelines distinct, even for a recently edited new record."""
     by_name = validate_recent_terms(recent, suite_order, stats=stats)
     suite_items = []
     for rec in recent["latest_across_suite"]:
@@ -517,6 +536,22 @@ def recent_terms_markup(recent, suite_order, stats=None):
             f'  <ol class="fleet-recent-list">\n    ' + "\n    ".join(items) + '\n  </ol>\n'
             f'</article>'
         )
+    edits = []
+    for row in recent["latest_updates"]:
+        name = row["mech"]
+        repo = by_name[name]["repo"]
+        slug = name.lower()
+        edits.append(
+            f'<li data-update-mech="{name}"><span class="fleet-recent-pill" '
+            f'style="--c: var(--mech-{slug}); --ci: var(--mech-{slug}-ink)">{name}</span> '
+            f'<a href="{escape(row["url"], quote=True)}">{escape(row["label"])}</a> '
+            f'<a href="https://github.com/CultureBotAI/{repo}/commit/{row["commit"]}">'
+            f'<time datetime="{row["updated_date"]}">{row["updated_date"]}</time></a></li>')
+    suite_box += ('<section id="updated-records" class="fleet-edits fleet-section-target">'
+                  '<h3>Updated records</h3><p>Latest modifications to existing record files, one per '
+                  'catalogue for up to five catalogues. Dates link to the edits. DUFMech publishes '
+                  'whole worklists, so individual family edits are excluded.</p><ol>'
+                  + "".join(edits) + '</ol></section><h3>Additions by catalogue</h3>')
     return suite_box + '\n<div class="fleet-recent-grid">\n' + "\n".join(cards) + '\n</div>'
 
 
@@ -585,8 +620,6 @@ def directory_items(features, scales, infrastructure):
         url = item["site"] or "https://github.com/" + item["repository"]
         items[name] = directory_item(name, url, "Shared infrastructure", "infrastructure")
     items.update({project.name: marker for marker, project in DIRECTORY_LINKS.items()})
-    for name in NEW_CATALOGUES:
-        items[name] = directory_item(name, features["mechs"][name]["site"], "RNA traits", "rna")
     return "\n".join(items[name] for name in sorted(items, key=str.casefold))
 
 
@@ -620,7 +653,7 @@ def registry_card(project, *, member):
         raise ValueError("Invalid directory card text or color class")
     validate_public_output(copy)
     card = project_card(project.name, project.topic if member else "Outside CLAW",
-                        project.description, project.url, project.action, project.color, member=member)
+                        "0 curated records. " + project.description, project.url, project.action, project.color, member=member)
     # Only the exact project heading and link destination are approved here.
     # The renderer's remaining markup must pass the same check as the full page.
     screened = card.replace(f"<h3>{escape(project.name)}</h3>", "<h3></h3>", 1)
@@ -637,6 +670,69 @@ def insert_public_section(page, marker, region, markup):
     return page.replace(marker, markup)
 
 
+def add_registry_nodes(fragment, active, inventory, data):
+    nodes = []
+    for name in sorted(active):
+        topic, unit, root = REGISTRY_INFO[name]
+        node = {
+            "key": name.lower(), "scale": topic, "tag": f"Curated {unit}.",
+            "records": inventory[name]["records"], "unit": "records", "root": root,
+            "vocab": [v for v, n in data["heat"][name].items() if n],
+            "github": "https://github.com/CultureBotAI/" + name,
+            "site": f"https://culturebotai.github.io/{name}/", "page": "",
+            "license": "See the native repository", "sources": "Native registry", "extra": "",
+        }
+        nodes.append(f"    {name}: {script_json(node)},")
+        project = next(p for p in DIRECTORY_LINKS.values() if p.name == name)
+        slug = name.lower()
+        fragment = fragment.replace("    --mech-edgemech-ink:",
+                                    f"    --mech-{slug}: var(--project-{project.color}); "
+                                    f"--mech-{slug}-ink: var(--mech-{slug});\n    --mech-edgemech-ink:", 1)
+        fragment = fragment.replace("var MECH_FOCUS = {",
+                                    f'var MECH_FOCUS = {{\n    {name}: "{unit}",', 1)
+    return fragment.replace("var MECHS = {", "var MECHS = {\n" + "\n".join(nodes), 1)
+
+
+def activity_markup(stats):
+    rows = []
+    for item in sorted(stats["mechs"] + stats["additional_repositories"], key=lambda r: r["repo"].lower()):
+        name = item.get("mech") or item["repo"]
+        repo = item["repo"]
+        rows.append(f'<li data-repo="{repo}"><a href="https://github.com/CultureBotAI/{repo}'
+                    f'/pulls?q=is%3Apr+is%3Amerged">{escape(name)}</a>'
+                    f'<b>{item["merged_prs"]:,}</b></li>')
+    return ('<details id="repository-activity" class="fleet-section-target">'
+            f'<summary>Merged pull requests by repository ({len(rows)})</summary>'
+            f'<p>All merged pull requests counted on {_audit_date(stats["as_of"], "PR activity"):%B %-d, %Y} '
+            'UTC, including software and curation.</p>'
+            '<ul class="fleet-activity">' + "".join(rows) + '</ul></details>')
+
+
+def admission_rows():
+    return json.loads((FLEET / "data/admissions.json").read_text())
+
+
+def onboarding_markup(members):
+    admissions = admission_rows()
+    if set(admissions) != members:
+        raise ValueError("Every public member must have admission evidence")
+    items = []
+    for name, row in sorted(admissions.items(), key=lambda item: item[1]["date"], reverse=True):
+        date = _audit_date(row["date"], name)
+        sha = row["revision"]
+        if not SHA.fullmatch(sha):
+            raise ValueError(f"{name}: invalid admission revision")
+        slug = name.lower()
+        color = next(("--project-" + p.color for p in DIRECTORY_LINKS.values() if p.name == name),
+                     f"--mech-{slug}-ink")
+        items.append(f'<li data-admission="{name}" style="--ci: var({color})">'
+                     f'<a href="https://github.com/CultureBotAI/culturebotai-claw/commit/{sha}">'
+                     f'<strong>{name}</strong> <time datetime="{date}">{date:%b %-d, %Y}</time></a></li>')
+    return ('<ul class="fleet-joined">' + "".join(items[:3]) + '</ul>'
+            '<details><summary>Earlier admissions</summary><ul class="fleet-joined">'
+            + "".join(items[3:]) + '</ul></details>')
+
+
 def assemble(template, fragment, data, snapshot, stats, census, features, recent=None, infrastructure=None):
     if recent is None:
         recent = json.loads((FLEET / "data/recent_terms.json").read_text())
@@ -646,21 +742,18 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         infrastructure = json.loads((FLEET / "infrastructure.json").read_text())
     infrastructure_html = infrastructure_markup(infrastructure, snapshot)
     infrastructure_names = set(infrastructure["members"])
-    # A declared infrastructure project has no fabricated numeric corpus card,
-    # biological graph node or historical audit row. Undeclared additions still
-    # fail unless explicitly represented as infrastructure or a corpus.
-    # A newly registered catalogue can have a live website before the next
-    # scientific census. Keep the original observation and its scope intact.
-    if not NEW_CATALOGUES <= members or NEW_CATALOGUES & (set(ORDER) | infrastructure_names):
-        raise ValueError("Check the membership and census scope of new catalogues")
     registries = {project.name for project in DIRECTORY_LINKS.values()}
     if not registries <= REGISTRIES or not (members & REGISTRIES) <= registries:
         raise ValueError("Check the reviewed registry links against CLAW membership")
-    if registries & (set(ORDER) | infrastructure_names | NEW_CATALOGUES):
-        raise ValueError("Registry cards cannot duplicate another project")
-    names = (set(ORDER) | members) - infrastructure_names - NEW_CATALOGUES - registries
-    matrix_names = names | infrastructure_names | NEW_CATALOGUES
+    active = registries & set(ORDER)
+    empty = registries - active
+    names = (set(ORDER) | members) - infrastructure_names - empty
+    matrix_names = names | infrastructure_names
     project_names = matrix_names | registries
+    inventory = registry_state()
+    template = registry_cards(template, inventory)
+    if active:
+        fragment = add_registry_nodes(fragment, active, inventory, data)
     undeclared = project_names - members
     badges = re.findall(r"<!--FLEET_BADGE:([^>]+)-->", template)
     cards = card_names(template)
@@ -683,8 +776,12 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             if any(identity not in names for identity in identities):
                 raise ValueError("Graph references must use public corpus members")
     measured = set(data["order"])
-    if not measured or len(data["order"]) != len(measured) or not measured <= names:
-        raise ValueError("Census order must be a unique subset of fleet members")
+    if set(eligible("activity")) != members:
+        raise ValueError("Activity must cover every public member")
+    if set(eligible("census")) != names:
+        raise ValueError("Census must reflect the participation decisions")
+    if not measured or len(data["order"]) != len(measured) or measured != names:
+        raise ValueError("Census order must cover the eligible catalogues exactly once")
     comparisons = data.get("comparisons", {})
     if set(comparisons) - {"kg-microbe"} or set(comparisons) & names:
         raise ValueError("Heatmap comparisons must be separate from Mech membership")
@@ -717,9 +814,18 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     if counted != names or len(stats["mechs"]) != len(names):
         raise ValueError("Mech stats must cover every suite member exactly once")
     prs_total, pr_repo_count = pr_activity(stats)
-    validate_site_features(features, names)
     additional = project_sites()
-    project_order = sorted(infrastructure_names | NEW_CATALOGUES | registries)
+    if active:
+        for row in stats["mechs"]:
+            name = row["mech"]
+            if name in active and (row["records"] != inventory[name]["records"]
+                                   or row["source_revision"] != inventory[name]["source_revision"]):
+                raise ValueError(f"{name}: registry and census inventories disagree")
+    # Keep the independently dated site audits in their original groups even
+    # when a registry joins (or leaves) the measured record catalogue.
+    site_cards = [name for name in cards if name not in registries]
+    validate_site_features(features, site_cards)
+    project_order = sorted(infrastructure_names | registries)
     extra = {name: additional[name] for name in project_order}
     for name, item in infrastructure["members"].items():
         if not item["site"]:
@@ -766,10 +872,8 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_INFRASTRUCTURE_SCOPE-->": "".join(
             f'<a href="#shared-curation-infrastructure">{escape(name)}</a> provides shared infrastructure. '
             for name in sorted(infra)),
-        "<!--FLEET_NEW_CATALOGUES-->": project_card(
-            "RNATraitsMech", "RNA traits",
-            "Browse four proposed RNA traits, their sequence and structure features and the studies supporting each definition.",
-            extra["RNATraitsMech"]["site"], "Browse RNA traits", "rna", member=True),
+        "<!--FLEET_PR_BREAKDOWN-->": activity_markup(stats),
+        "<!--FLEET_ONBOARDING-->": onboarding_markup(members),
         "<!--FLEET_INFRASTRUCTURE_CARDS-->": "\n".join(
             project_card(name, "Shared infrastructure", item["description"],
                          item["site"] or "https://github.com/" + item["repository"],
@@ -791,6 +895,9 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_PR_REPO_COUNT-->": str(pr_repo_count),
         "<!--FLEET_ARTIFACT_COUNT-->": str(snapshot["artifact_count"]),
         "<!--FLEET_INFRASTRUCTURE-->": infrastructure_html,
+        "<!--FLEET_EDGE_SAMPLE-->": (
+            f'<a href="{escape(infra["EdgeMech"]["site"], quote=True)}#browse">November 12 sample</a>'
+            if infra.get("EdgeMech", {}).get("site") else "November 12 sample"),
         "<!--FLEET_INFRASTRUCTURE_NOTE-->": (
             f'The manifest also declares {number_word(len(members & infrastructure_names))} '
             'infrastructure member' + ('s' if len(members & infrastructure_names) != 1 else '') +
@@ -801,16 +908,16 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             + ", ".join(escape(name) for name in cards + sorted(infrastructure_names) if name not in members) + "."
             if matrix_names - members else ""),
         "<!--FLEET_MANIFEST_SOURCE-->": f'<a href="{escape(source["url"], quote=True)}">CLAW fleet manifest at {escape(source["revision"][:7])}</a>',
-        "<!--FLEET_CAPABILITIES-->": capability_rows(snapshot, cards + sorted(infrastructure_names | NEW_CATALOGUES)),
+        "<!--FLEET_CAPABILITIES-->": capability_rows(snapshot, cards + sorted(infrastructure_names)),
         "<!--FLEET_CAPABILITY_HEAD-->": capability_head(snapshot),
         "<!--FLEET_SITE_COLGROUPS-->": site_feature_colgroups(features),
         "<!--FLEET_SITE_HEAD-->": site_feature_head(features),
-        "<!--FLEET_SITE_ROWS-->": site_feature_rows(features, cards),
+        "<!--FLEET_SITE_ROWS-->": site_feature_rows(features, site_cards),
         "<!--FLEET_SITE_TOTALS-->": site_feature_totals(all_sites),
         "<!--FLEET_SITE_KEY-->": site_feature_key(all_sites),
-        "<!--FLEET_SITE_EVIDENCE-->": site_feature_evidence(features, cards),
+        "<!--FLEET_SITE_EVIDENCE-->": site_feature_evidence(features, site_cards),
         "<!--FLEET_SITE_DATE-->": datetime.date.fromisoformat(features["checked_on"]).strftime("%B %-d, %Y"),
-        "<!--FLEET_SITE_RECHECKS-->": site_feature_rechecks(features, cards),
+        "<!--FLEET_SITE_RECHECKS-->": site_feature_rechecks(features, site_cards),
         "<!--FLEET_PROJECT_DATES-->": project_check_dates(extra),
         "<!--FLEET_DUF_SCHEMA_NOTE-->": site_schema_note(features, "DUFMech"),
         "<!--FLEET_SITE_COUNT_WORD-->": number_word(sum(m.get("site") is not None for m in all_sites["mechs"].values())),
@@ -842,11 +949,11 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         if page.count(marker) != 1 or marker not in directories[0]:
             raise ValueError(f"Expected one directory link marker {marker}")
         page = page.replace(marker, directory_item(project.name, project.url, project.topic, project.color))
-    projects = list(DIRECTORY_LINKS.values())
+    projects = [p for p in DIRECTORY_LINKS.values() if p.name in empty]
     coverage = []
     for admitted in (True, False):
         links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>'
-                 for p in projects if (p.name in members) == admitted]
+                 for p in DIRECTORY_LINKS.values() if (p.name in members) == admitted]
         if not links:
             continue
         names_text = " and ".join(links)

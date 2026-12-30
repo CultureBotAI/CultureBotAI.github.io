@@ -49,7 +49,10 @@ def main():
     old_by_repo = {row["repo"].lower(): row["sha"] for row in old_rows}
     planned = {}
     for name, row in pins.items():
-        old = old_by_repo[row["repo"].lower()]
+        # A newly participating catalogue has no earlier census links.
+        old = old_by_repo.get(row["repo"].lower())
+        if old is None:
+            continue
         planned[old] = (row["repo"].lower(), row["sha"], args.snapshot / "mechs" / name)
     changes = {}
     for rel in [args.only] if args.only else FILES:

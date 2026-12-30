@@ -62,6 +62,7 @@ from pathlib import Path
 
 from card_markup import card_figures, card_names, markup_problems
 from roots import is_withheld, is_withheld_source_path
+from participation import REGISTRIES, eligible, MEMBERS
 
 REPO = Path(__file__).resolve().parents[2]
 TEMPLATE = REPO / "_fleet/mechs_template.md"
@@ -103,9 +104,6 @@ SOURCES: dict[str, tuple[str, str, str]] = {
     "AssayMech":           ("git-tree", "https://api.github.com/repos/CultureBotAI/AssayMech/git/trees/main?recursive=1", r"data/assays/(?!\.)[^/]+\.yaml"),
 }
 
-if any(is_withheld(name) or is_withheld_source_path(spec[1]) for name, spec in SOURCES.items()):
-    raise RuntimeError("SOURCES must not include a withheld Mech")
-
 # Repository directories shown as count-source links for corpora whose card
 # counts the pinned repository inventory rather than a figure on a website. The
 # regex selectors above define the exact inventory.
@@ -117,6 +115,19 @@ INVENTORY_DIRS = {
 }
 
 DUF_WORKLISTS = "https://api.github.com/repos/CultureBotAI/DUFMech/contents/data/worklists?ref=main"
+
+# Native RNA and registry pages are assembled at publish time. Compare tracked
+# inventories using the same directory depth as the corresponding native loader.
+for _name in ("RNATraitsMech", *sorted(REGISTRIES.intersection(eligible("census")))):
+    _pattern, = MEMBERS[_name].paths
+    _directory = _pattern.split("/*")[0]
+    _children = r"(?:(?!\.)[^/]+/)*" if "**" in _pattern else ""
+    INVENTORY_DIRS[_name] = _directory
+    SOURCES[_name] = ("git-tree", f"https://api.github.com/repos/CultureBotAI/{_name}/git/trees/main?recursive=1",
+                      re.escape(_directory) + "/" + _children + r"(?!\.)[^/]+\.yaml")
+if any(is_withheld(name) or is_withheld_source_path(spec[1]) for name, spec in SOURCES.items()):
+    raise RuntimeError("SOURCES must not include a withheld Mech")
+
 DUF_RAW = "https://raw.githubusercontent.com/CultureBotAI/DUFMech/main/data/worklists/"
 
 

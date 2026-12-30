@@ -43,12 +43,17 @@ def screen():
 def recent(selection):
     terms = json.loads((ROOT / "_fleet/data/recent_terms.json").read_text())
     pins = json.loads((snap / "revisions.json").read_text())["mechs"]
-    files = routes = 0
+    counts = {m["mech"]: m["records"] for m in json.loads(
+        (ROOT / "_fleet/data/mech_stats.json").read_text())["mechs"]}
+    if {m["mech"] for m in terms["mechs"]} != set(counts) or set(counts) != set(pins):
+        raise ValueError("Recent roster or inventory is incomplete")
+    files = routes = expected = 0
     for group in terms["mechs"]:
         name = group["mech"]
         if selection not in ("all", name):
             continue
-        for row in group["records"]:
+        expected += min(terms["count_per_mech"], counts[name]) + len(group["updates"])
+        for row in group["records"] + group["updates"]:
             parsed = urlsplit(row["url"])
             if parsed.scheme != "https" or group["source_revision"] != pins[name]["sha"]:
                 raise ValueError(name)
@@ -67,8 +72,8 @@ def recent(selection):
                 routes += 1
             else:
                 raise ValueError(f"Unexpected route for {name}")
-        print(name, len(group["records"]), "verified")
-    if files + routes != (80 if selection == "all" else 5):
+        print(name, len(group["records"]), "additions and", len(group["updates"]), "edits verified")
+    if not expected or files + routes != expected:
         raise ValueError("Missing recent additions")
     print(files, "Git paths and", routes, "Pages links including dynamic route shells")
 

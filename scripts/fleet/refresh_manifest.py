@@ -157,6 +157,8 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     snapshot = read_canonical(args.claw_root)
+    from participation import eligibility, registry_state
+    eligibility(snapshot["mechs"], registry_state())
     if args.check:
         current = json.loads(SNAPSHOT.read_text())
         validate(current)

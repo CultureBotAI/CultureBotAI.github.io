@@ -25,7 +25,7 @@ permalink: /knowledge-gaps/
       <h2 id="gap-stats-title" class="gap-sr-only">Knowledge gap statistics</h2>
       <p id="gap-stats-status" class="gap-note" role="status">Gap counts will appear when the search index loads.</p>
       <div id="gap-stats-grid" class="gap-stats-grid" hidden></div>
-      <p class="gap-note">Snapshot-wide recorded gaps across all 16 public corpus Mechs (all lifecycle states; candidates and other discussion kinds excluded), plus non-corpus fleet infrastructure. Select a corpus count to browse those gaps with other filters cleared; unindexed, partial and infrastructure members link to source scope details.</p>
+      <p class="gap-note">This snapshot covers 16 source catalogues and lists EdgeMech separately. The <a href="/mechs/#project-coverage">current X-Mech census</a> also includes RNATraitsMech, which was outside this harvest. Counts include recorded gaps in all lifecycle states and exclude candidates and other discussion kinds. Select a catalogue count to clear other filters and browse those gaps. Links for unindexed, partial and infrastructure sources explain their scope.</p>
     </section>
     <p>Find questions recorded across the Mechs, see the evidence behind them, and explore what could resolve them.</p>
     <p class="gap-note">A recorded question is not necessarily reviewed. Scanner proposals awaiting review have a separate candidate view. Coverage describes the inspected records, not everything that remains unknown in biology.</p>
@@ -61,7 +61,7 @@ permalink: /knowledge-gaps/
           <h3>Fleet-wide discussion breakdown across all Mechs</h3>
           <label class="gap-inline-control" for="gap-breakdown-lens">Group segments by<select id="gap-breakdown-lens"><option value="kind">Discussion kind</option><option value="status">Lifecycle state</option><option value="stance">Evidence stance</option><option value="layer">Attached schema layer</option></select></label>
         </div>
-        <p id="gap-breakdown-note" class="gap-note">All 16 corpus Mechs and non-corpus fleet infrastructure remain listed even when zero discussions match, distinguishing empty extractions from unsupported or held roots.</p>
+        <p id="gap-breakdown-note" class="gap-note">The 16 sources in this harvest and EdgeMech remain visible when no discussions match. The source notes distinguish empty results from unsupported or withheld sources.</p>
         <ul id="gap-breakdown-legend" class="gap-map-legend" aria-label="Breakdown segment legend"></ul>
         <div id="gap-breakdown-rows" class="gap-breakdown-rows" role="region" aria-label="Per-Mech discussion breakdown"></div>
       </div>
