@@ -1,0 +1,83 @@
+/* Keep all controls readable in the hub's light and dark themes. */
+#xmap { margin-top: 1rem; font-size: 15px; line-height: 1.48; }
+#xmap * { box-sizing: border-box; }
+#xmap [hidden] { display: none !important; }
+#xmap :is(button, select, input) {
+  background: var(--card); color: var(--ink); font: inherit; font-size: .88rem;
+  border: 1px solid color-mix(in srgb, var(--muted) 48%, transparent);
+  border-radius: 9px; padding: .5rem .75rem; min-height: 40px; min-width: 0;
+}
+#xmap button, #xmap select, #xmap summary { cursor: pointer; }
+#xmap button { font-weight: 600; }
+#xmap button:hover { background: var(--wash-b); }
+#xmap button:disabled { cursor: default; opacity: .5; }
+#xmap :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+#xmap .primary, #xmap .map-modes [aria-pressed=true] { background: var(--ink); color: var(--bg); }
+#xmap h1 { font-size: clamp(1.8rem,4vw,2.6rem); line-height: 1.1; margin: .25rem 0; font-weight: 800; letter-spacing: -.04em; }
+#xmap .map-back { font-weight: 700; font-size: .86rem; }
+.map-intro, .map-caption, #results-head, .map-pager { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.map-modes { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--wash-b); border: 1px solid var(--line); }
+#xmap .map-modes button { border: 0; background: transparent; }
+#xmap #map-lede { color: var(--muted); margin: .4rem 0 1rem; }
+#map-message { background: var(--wash-a); border-radius: 8px; padding: .6rem; }
+#map-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+#map-query { flex: 1; }
+#catalogue { max-width: 100%; text-overflow: ellipsis; }
+#xmap .map-layout { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(285px, 31%); }
+.map-primary, .map-side { min-width: 0; }
+#plot, .map-side { background: var(--card); border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+#plot { position: relative; height: clamp(445px, 60vh, 670px); overflow: clip; }
+#points { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; border-radius: 16px; }
+#xmap #points:focus-visible { outline-offset: -4px; }
+#pin { width: 19px; height: 19px; border: 3px solid var(--ink); border-radius: 50%; position: absolute; transform: translate(-50%,-50%); pointer-events: none; box-shadow: 0 0 0 2px var(--card), inset 0 0 0 2px var(--card); }
+#hover { position: absolute; pointer-events: none; z-index: 3; max-width: min(16rem, 85%); background: var(--ink); color: var(--card); font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; border-radius: 9px; box-shadow: var(--shadow-lg); padding: .6rem .8rem; }
+#hover b { display: block; }
+#tools { position: absolute; top: 10px; left: 10px; display: flex; gap: 4px; }
+#xmap #tools button { min-width: 40px; font-size: 1rem; padding: .3rem .5rem; box-shadow: var(--shadow); }
+#magnification { position: absolute; right: 9px; bottom: 9px; padding: .1rem .45rem; background: var(--card); font: .76rem monospace; border-radius: 7px; pointer-events: none; }
+.map-caption { font-size: .8rem; margin-top: .55rem; gap: .18rem; color: var(--muted); }
+#point-count { color: var(--ink); font-variant-numeric: tabular-nums; }
+.map-side { align-self: start; padding: .9rem; overflow-wrap: anywhere; }
+#details { border-bottom: 1px solid var(--line); padding-bottom: .75rem; margin-bottom: .7rem; }
+#details:empty { display: none; }
+#xmap #details p { font-size: .85rem; margin: .35rem 0; }
+#xmap #details h2 { margin: .35rem 0; font-size: 1.13rem; line-height: 1.22; padding: 0; background: none; border: none; }
+#details code { white-space: normal; font-size: .75rem; background: none; padding: 0; }
+#details a { font-size: .9rem; font-weight: 700; display: block; margin: .5rem 0; }
+#details .match-context { padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+#details .match-context:last-child { border: 0; padding-bottom: 0; }
+#details .match-context > small, #details .match-context a { display: block; margin: 0 .4rem; font-size: .78rem; }
+#xmap #details .match, #xmap #rows button {
+  width: 100%; display: block; text-align: left; border: 0; border-radius: 6px; font-size: .83rem; padding: .48rem .4rem;
+}
+#details .match small, #rows button small { font-size: .76rem; color: var(--muted); display: block; font-weight: 500; }
+#rows { max-height: 26rem; overflow: auto; margin: .45rem -.1rem; padding: .3rem; }
+#xmap #rows button[aria-pressed=true] { background: var(--wash-b); box-shadow: inset 3px 0 var(--accent-2); }
+#details:not(:empty) ~ #rows { max-height: 10rem; }
+#range, .map-pager, #xmap #key button { font-size: .77rem; }
+#xmap .map-pager button { font-size: .8rem; min-height: 36px; }
+#key { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0; }
+#xmap #key button { border-radius: 24px; padding: .36rem .65rem; min-height: 34px; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+#xmap #key button[aria-pressed=true] { border-color: var(--ink); background: var(--wash-b); box-shadow: 0 0 0 1px var(--ink); }
+#key small { color: var(--muted); font-size: .73rem; font-variant-numeric: tabular-nums; }
+#xmap .dot { background: var(--swatch); display: inline-block; height: .69rem; width: .69rem; border-radius: 50%; margin-right: .32rem; }
+#key .dot { margin: 0; }
+.map-notes { border-top: 1px solid var(--line); padding: 1rem 0; }
+#xmap .map-notes p { margin: .4rem 0 .65rem; font-size: .93rem; }
+.map-notes summary { color: var(--ink); font-weight: 600; }
+@media (max-width: 800px) {
+  #xmap .map-layout { grid-template-columns: minmax(0,1fr); }
+  #plot { height: clamp(300px, 86vw, 520px); }
+  #catalogue { flex-basis: 100%; }
+  #xmap #map-query { font-size: 16px; }
+  #xmap #map-filters button { padding-inline: .55rem; }
+  #rows { max-height: 14rem; }
+}
+@media (max-width: 480px) {
+  #xmap .map-modes { width: 100%; }
+  #xmap .map-modes button { flex: auto; padding-inline: .4rem; }
+  #map-query { flex-basis: 100%; }
+  #map-filters button { flex: 1; }
+  #xmap #key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+  #xmap #key button { overflow-wrap: anywhere; }
+}

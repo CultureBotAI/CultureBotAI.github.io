@@ -10,8 +10,10 @@ import re
 
 DATA = Path(__file__).resolve().parents[2] / "_fleet/data"
 STATE = DATA / "registry_state.json"
-PUBLIC = frozenset({"directory", "cards", "capabilities", "website", "trees", "activity", "admissions"})
-RECORDS = frozenset({"census", "heatmap", "overlaps", "recent", "updates", "review_counts", "relationships"})
+PUBLIC = frozenset({"directory", "cards", "capabilities", "website", "trees", "activity", "admissions",
+                    "map_profiles"})
+RECORDS = frozenset({"census", "heatmap", "overlaps", "recent", "updates", "review_counts", "relationships",
+                     "map_records"})
 
 
 @dataclass(frozen=True, init=False)

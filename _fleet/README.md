@@ -1,5 +1,9 @@
 # Sources for the X-Mech Suite page
 
+The [cross-catalogue text map](text-map.md) uses the same public inventory
+and pins. When a census changes, rebuild its public assets and check the
+20 project profiles against the current card text.
+
 `mechs.md` at the site root is **generated**. Edit the sources here and rebuild:
 
 - `mechs_template.md` — the page prose, cards and cross-reference list. Membership

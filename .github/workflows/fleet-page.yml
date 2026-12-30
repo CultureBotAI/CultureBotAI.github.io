@@ -68,6 +68,10 @@ jobs:
           path: |
             .temp/ci-site/knowledge-gaps/
             .temp/ci-site/mechs/index.html
+            .temp/ci-site/mechs/map/
+            .temp/ci-site/assets/mech-map/
+            .temp/ci-site/assets/mech-map.js
+            .temp/ci-site/assets/mech-map.css
             .temp/ci-site/mechs/trees/
             .temp/ci-site/assets/gaps/
             .temp/ci-site/assets/main.css
