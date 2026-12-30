@@ -7,8 +7,9 @@ import json
 from pathlib import Path
 import re
 import struct
+from urllib.parse import quote
 
-from map_assets import OUT, COMPACT, LIMIT, SEED, SHARD, digest, public_label, schema_notes
+from map_assets import OUT, COMPACT, LIMIT, SEED, SHARD, ROOT, digest, encoded, public_label, schema_notes
 from map_inputs import CENSUS, MAX_TOKENS, MODEL, PINS, REV, WEIGHTS, CACHE, profiles
 from participation import eligible
 import aggregate_only
@@ -44,12 +45,40 @@ def group_rank(group, total, starts, raw):
     check(len({bisect_right(starts, i) for i in (group["start"], a, b)}) == 3, "Wrong match project")
 
 
+def check_profiles(meta, rows):
+    check(
+        meta["count"] == len(rows)
+        and meta["model"] == REV
+        and meta["tokens"] == MAX_TOKENS
+        and meta["source"] is None
+        and meta["sha256"] == digest(b"".join(encoded(row) + b"\n" for row in rows))
+        and HEX.fullmatch(meta["vectors"]),
+        "Stale profile inputs or model",
+    )
+
+
+def check_examples(folder, index, latest):
+    check(len(index["examples"]) == len(latest), "Missing recent example")
+    for example, row in zip(index["examples"], latest, strict=True):
+        g = index["sources"][row["mech"]]
+        local = example["local"]
+        check(example["mech"] == row["mech"] and type(local) is int and 0 <= local < g["count"],
+              "Invalid recent example")
+        shard, offset = divmod(local, SHARD)
+        blob = checked_bytes(folder, g["shards"][shard])
+        item = json.loads(gzip.decompress(blob))[offset]
+        url = g["base"] + quote(item[0], safe="") if g["base"] else item[2]
+        check(item[1] == example["label"] and url == row["url"], "Stale recent example")
+
+
 def validate(folder=OUT, compare_cache=False):
     """Check every shard, point and link. Optionally compare against the private inputs."""
     index = json.loads((folder / "index.json").read_text())
     check(index["schemas"] == schema_notes(), "Stale schema comparison")
     check(
         index["version"] == 1
+        and index["asOf"] == CENSUS["_as_of"]
+        and index["infrastructure"] == eligible("infrastructure")
         and index["chunk"] == SHARD
         and index["seed"] == SEED
         and index["limit"] == LIMIT
@@ -61,7 +90,11 @@ def validate(folder=OUT, compare_cache=False):
     sources, projects = index["sources"], index["projects"]
     check(set(sources) == set(eligible("map_records")) == set(PINS), "Catalogue membership drift")
     rows = profiles()
-    check(len(rows) == len(projects) == index["profiles"]["count"], "Missing project")
+    check_profiles(index["profiles"], rows)
+    check(len(rows) == len(projects), "Missing project")
+    if compare_cache:
+        check(index["profiles"]["vectors"] == digest((CACHE / "projects.npy").read_bytes()),
+              "Wrong profile vector checksum")
     for expected, row in zip(rows, projects):
         check([row["name"], row["summary"], row["url"]] == expected[:3], "Stale project profile")
         check(
@@ -131,8 +164,6 @@ def validate(folder=OUT, compare_cache=False):
                 if name == "TraitMech":
                     aggregate_only.check_public_text(" ".join(row[:3]))
                 if compare_cache:
-                    from urllib.parse import quote
-
                     link = base + quote(key, safe="") if g["base"] else row[2]
                     old_id, old_label, old_link, _ = json.loads(next(native))
                     check(
@@ -143,6 +174,8 @@ def validate(folder=OUT, compare_cache=False):
         check(compared == n and (not compare_cache or next(native, None) is None), f"{name}: records lost")
         start += n
     check(start == count and files == {p.name for p in folder.iterdir()}, "Wrong total or orphaned asset")
+    recent = json.loads((ROOT / "_fleet/data/recent_terms.json").read_text())
+    check_examples(folder, index, recent["latest_across_suite"])
     return count, len(sources), len(projects), len(files)
 
 

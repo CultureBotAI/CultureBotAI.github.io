@@ -16,7 +16,7 @@ const examples = mode==="--pilot" ? "AIMech" : "RNATraitsMech";
 const out = path.join(root,".temp/map-browser"+mode);
 fs.mkdirSync(out,{recursive:true});
 async function check(browser,width) {
-  const page=await browser.newPage({viewport:{width,height:900},colorScheme:"light"});
+  const page=await browser.newPage({viewport:{width,height:900},colorScheme:"light",hasTouch:width===390});
   const errors=[], responses=[];
   page.on("pageerror",e=>errors.push(String(e)));
   page.on("response",r=>{ if (r.url().includes("/assets/mech-map/")) responses.push([r.url(),r.status()]); });
@@ -58,6 +58,8 @@ async function check(browser,width) {
     await page.screenshot({fullPage:true,path:path.join(out,name+"-"+width+".png")});
   };
   await capture("records");
+  const painted=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+  assert((await by("scope").textContent()).includes(data.asOf));
   if (mode!=="--pilot" && width===1280 && Object.keys(data.sources).length>3) {
     // Load both compact URL formats, including the last partial shard. The
     // first page of search results cannot test the end of these ranges.
@@ -105,6 +107,8 @@ async function check(browser,width) {
     assert.equal(await page.locator("#rows button").count(),4);
     await page.locator("#details .match").nth(1).waitFor();
   }
+  await by("points").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+  await painted();
   const pin=await by("pin").boundingBox();
   await page.mouse.move(pin.x+pin.width/2,pin.y+pin.height/2);
   await page.locator("#hover span").waitFor();
@@ -115,7 +119,26 @@ async function check(browser,width) {
   await page.locator("#details h2").waitFor();
   assert.equal(await page.locator("#details h2").innerText(),label);
   await fits();
+  await by("points").press("ArrowRight");
+  await page.waitForFunction(old=>{const h=document.querySelector("#details h2");return h && h.textContent!==old;},label);
+  await by("points").press("ArrowLeft");
+  await waitText("details",label);
   await by("closer").click(); await waitText("magnification","2×");
+  if (width===1280) {
+    const canvas=await by("points").boundingBox();
+    const x=canvas.x+canvas.width/2, y=canvas.y+canvas.height/2;
+    const before=await by("pin").evaluate(el=>el.style.left);
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+45,y+30,{steps:4});
+    await page.mouse.up();
+    await painted();
+    assert.notEqual(await by("pin").evaluate(el=>el.style.left),before);
+    await page.keyboard.down("Control");
+    await page.mouse.wheel(0,-120);
+    await page.keyboard.up("Control");
+    await waitText("magnification","2.5×");
+  }
   await by("fit").click(); await waitText("magnification","1×");
   const query=mode==="--pilot"?"AbstractRNNCell":"uncg";
   await by("map-query").fill(query);
@@ -125,8 +148,16 @@ async function check(browser,width) {
   await page.locator("#details > a").waitFor();
   if (mode!=="--pilot") {
     assert((await page.locator("#details > a").getAttribute("href")).endsWith("/uncg_tetraloop.html"));
+    for (let i=0;i<5;i++) await by("closer").click();
+    await waitText("magnification","32×");
     await page.locator("#details .match").first().click();
     await page.waitForFunction(()=>document.querySelector("#details > a") && !document.querySelector("#details > a").href.includes("RNATraitsMech"));
+    await waitText("magnification","1×");
+    const position=()=>by("pin").evaluate(el=>[el.style.left,el.style.top]);
+    const initial=await position();
+    await by("fit").click();
+    await painted();
+    assert.deepEqual(await position(),initial);
     await fits();
   }
   await by("map-query").fill("absent-string-901983missing");
@@ -149,8 +180,57 @@ async function check(browser,width) {
   await page.locator("#key button[data-name='"+examples+"']").click();
   await page.locator("#details button").click();
   await waitText("range","of "+selectedCount.toLocaleString("en-US"));
+  const surface=()=>by("plot").evaluate(el=>getComputedStyle(el).backgroundColor);
+  const light=await surface();
   await page.emulateMedia({colorScheme:"dark"});
+  await painted();
+  assert.notEqual(await surface(),light);
+  assert(await by("points").evaluate(el=>{
+    const pixels=el.getContext("2d").getImageData(0,0,el.width,el.height).data;
+    return pixels.some((v,i)=>i%4===3 && v>0);
+  }));
   await fits();
+  if (width===390) {
+    const canvas=by("points");
+    await canvas.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    const frame=await canvas.boundingBox();
+    const client=await page.context().newCDPSession(page);
+    const touch=(type,dy)=>client.send("Input.dispatchTouchEvent",{type,touchPoints:type==="touchEnd"?[]:
+      [{x:frame.x+frame.width/2, y:frame.y+frame.height/2+dy}]});
+    const top=await page.evaluate(()=>window.scrollY);
+    assert((await canvas.evaluate(el=>getComputedStyle(el).touchAction)).includes("pan-y"));
+    await touch("touchStart",0);
+    for (let i=1;i<=6;i++) await touch("touchMove",-16*i);
+    await touch("touchEnd",0);
+    await page.waitForFunction(y=>window.scrollY>y+20,top);
+    await client.detach();
+    await painted();
+    console.log("Emulated touch scroll at fitted scale");
+  }
+  if (folder && mode!=="--pilot" && width===390) {
+    // Local fault injection and a future-registry fixture. Never change live data.
+    const mock=structuredClone(data);
+    mock.asOf="2027-02-01";
+    mock.sources.GapMech=mock.sources.AssayMech;
+    delete mock.sources.AssayMech;
+    mock.examples=[];
+    await page.route("**/assets/mech-map/index.json",r=>r.fulfill({json:mock}),{times:1});
+    const shard=mock.sources.AIMech.shards[0];
+    const bytes=Buffer.from(fs.readFileSync(path.join(root,"assets/mech-map",shard.path)));
+    bytes[bytes.length-1]^=1;
+    await page.route("**/assets/mech-map/"+shard.path,r=>r.fulfill({body:bytes}),{times:1});
+    await page.reload();
+    await waitText("rows","Retry loading names");
+    const coverage=await by("scope").textContent();
+    assert(coverage.includes(mock.asOf) && !coverage.includes("GapMech had no") && coverage.includes("ScaleupMech had no"));
+    await page.locator("#rows button").click();
+    await waitText("rows","AIMech");
+    await by("projects").click();
+    await page.locator('#key button[data-name="GapMech"]').click();
+    await by("details").locator("button").click();
+    await waitText("point-count",mock.sources.GapMech.count+" records");
+    console.log("Simulated corruption, retry and newly populated registry");
+  }
   assert.deepEqual(errors,[]);
   assert(responses.length>2 && responses.every(([,status])=>status===200));
   console.log(JSON.stringify({mode,width,projects:data.projects.length,points:data.count,label,url,requests:responses.length}));

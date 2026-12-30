@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from importlib.util import find_spec
 from pathlib import Path
 import re
 import sys
@@ -19,6 +20,48 @@ import participation
 
 
 class MapTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("numpy"), "numerical projection test requires NumPy")
+    def test_projection_pins_anchors_and_ranks_other_catalogues(self):
+        import numpy as np
+
+        class Single:
+            ntotal = 1
+
+            def __init__(self, point):
+                self.point = np.array(point, dtype=np.float32)
+
+            def search(self, batch, k):
+                scores = batch @ self.point[:, None]
+                return scores, np.zeros_like(scores, dtype=np.int32)
+
+        # A reference in A and one query equidistant from A and B.
+        root = 2 ** -0.5
+        matrix = np.array([[1, 0], [root, root]], dtype=np.float32)
+        refs = {"A": (Single([1, 0]), 0), "B": (Single([0, 1]), 1),
+                "C": (Single([-1, 0]), 2), "D": (Single([-root, -root]), 3)}
+        xy = np.array([[0, 0], [10, 0], [0, 10], [10, 10]], dtype=np.float32)
+        points, links = map_assets.place(matrix, "A", refs, xy, [0], np.array([0, 2, 4, 6]))
+        np.testing.assert_array_equal(points[0], xy[0])
+        np.testing.assert_allclose(points[1], [5, 0], atol=1e-6)
+        np.testing.assert_array_equal(links[1], [[2, 707], [4, -707]])
+        q = map_assets.quantize(points)
+        np.testing.assert_array_equal(q, [[768, 32768], [64768, 32768]])
+        for bad in (np.zeros((2, 2)), np.array([[0, 1], [2, np.nan]])):
+            with self.assertRaisesRegex(ValueError, "Degenerate"):
+                map_assets.quantize(bad)
+
+    def test_validator_rejects_stale_profile_and_example_metadata(self):
+        folder = map_assets.OUT
+        meta = json.loads((folder / "index.json").read_bytes())
+        rows = map_inputs.profiles()
+        for key in ("model", "tokens", "sha256", "vectors"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "Stale profile"):
+                release.check_profiles({**meta["profiles"], key: "stale"}, rows)
+        recent = json.loads((ROOT / "_fleet/data/recent_terms.json").read_text())["latest_across_suite"]
+        meta["examples"][0]["local"] = -1
+        with self.assertRaisesRegex(ValueError, "Invalid recent example"):
+            release.check_examples(folder, meta, recent)
+
     def test_schema_links_come_from_the_fleet_comparison(self):
         notes = map_assets.schema_notes()
         self.assertEqual(

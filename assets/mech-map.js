@@ -14,6 +14,7 @@ const colours = {
 };
 let data, sources, bySize, coordinates, projects = false;
 let filter = "", query = "", matches = null, offset = 0, chosen = -1;
+let matchRanges = new Map(), fitting = false;
 let width, height, scale, dx, dy, zoom = 1, center = [32768,32768], hits;
 let revision = 0, listVersion = 0, selection = 0, hover = -1, drag, frame;
 const colour = name => colours[name] || "#466458";
@@ -107,6 +108,8 @@ function draw() {
   scale = (Math.min(width, height) - 38) / 65536 * zoom;
   dx = width / 2 - center[0] * scale;
   dy = height / 2 - center[1] * scale;
+  fitting = false;
+  canvas.classList.toggle("zoomed", zoom > 1);
   ctx.scale(ratio, ratio);
   hits = new Int32Array(width*height);
   const ink = getComputedStyle(root).color;
@@ -169,7 +172,8 @@ function draw() {
       if (filter && filter !== g.name) continue;
       const c = rgb(g).map(v=>dark ? Math.round(70+v*.72) : v);
       if (matches !== null) {
-        for (const i of matches) if (i>=g.start && i<g.start+g.count) plot(i,c);
+        const range = matchRanges.get(g.name);
+        if (range) for (let i=range.start; i<range.end; i++) plot(matches[i],c);
       } else {
         for (let i=g.start; i<g.start+g.count; i++) plot(i,c);
       }
@@ -187,7 +191,7 @@ function redraw() {
   frame = requestAnimationFrame(draw);
 }
 function fit() {
-  zoom = 1; center = [32768,32768]; redraw();
+  fitting = true; zoom = 1; center = [32768,32768]; redraw();
 }
 function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
 function magnify(factor, x=width/2, y=height/2) {
@@ -276,9 +280,11 @@ async function select(id) {
   chosen=id;
   hideHover();
   const [x,y]=point(id);
-  if (x*scale+dx<12 || x*scale+dx>width-12 || y*scale+dy<12 || y*scale+dy>height-12) {
+  // A match can reset the filters and select its target in one event.
+  // The previous frame's transform is invalid until fit finishes.
+  if (!fitting && (x*scale+dx<12 || x*scale+dx>width-12 || y*scale+dy<12 || y*scale+dy>height-12)) {
     center=[x,y]; redraw();
-  } else mark();
+  } else if (!fitting) mark();
   const start=Math.floor(i/pageSize)*pageSize;
   if (offset!==start) { offset=start; list(); }
   for (const btn of $("rows").querySelectorAll("[data-id]")) btn.setAttribute("aria-pressed",String(Number(btn.dataset.id)===id));
@@ -298,7 +304,7 @@ async function select(id) {
       if (data.sources[row.name]) {
         box.append(action("Map "+fmt(data.sources[row.name].count)+" records",()=>setView(false,row.name)));
       } else {
-        box.append(node("p",row.name==="EdgeMech"?"Shared infrastructure. Edge occurrences are outside the record map.":"No curated records at this snapshot."));
+        box.append(node("p",data.infrastructure.includes(row.name)?"Shared infrastructure. Edge occurrences are outside the record map.":"No curated records at this snapshot."));
       }
       return;
     }
@@ -334,6 +340,7 @@ async function select(id) {
   }
 }
 function resetResults() {
+  matchRanges.clear();
   revision++; selection++; listVersion++; chosen=-1; offset=0; matches=null;
   $("details").replaceChildren(); $("rows").replaceChildren();
   hits=null; hideHover(); $("pin").hidden=true;
@@ -399,6 +406,16 @@ async function search() {
     if (token!==revision) return;
   }
   matches=found.sort((a,b)=>a-b);
+  if (!projects) {
+    // Sorted record IDs occupy consecutive runs. Keep the small catalogues
+    // on top without rescanning all results per catalogue on each frame.
+    let end = 0;
+    for (const group of sources) {
+      const start = end;
+      while (end < matches.length && matches[end] < group.start + group.count) end++;
+      if (start < end) matchRanges.set(group.name, {start,end});
+    }
+  }
   updateResults();
 }
 function setView(isProjects,name="") {
@@ -464,7 +481,7 @@ function controls() {
     if (drag.mode!==e.pointerId) return;
     const x=e.clientX-drag.x,y=e.clientY-drag.y;
     drag.moved ||= Math.hypot(x,y)>4;
-    if (!drag.moved) return;
+    if (!drag.moved || (e.pointerType==="touch" && zoom===1)) return;
     center=[clamp(drag.center[0]-x/scale,0,65535),clamp(drag.center[1]-y/scale,0,65535)];
     redraw();
   };
@@ -501,8 +518,15 @@ async function boot() {
   coordinates=new Uint16Array(2*offset);
   for (let i=0;i<coordinates.length;i++) coordinates[i]=view.getUint16(i*2,true);
   const excluded=sources.reduce((n,g)=>n+g.excluded,0);
-  $("scope").textContent="In the December 30, 2026 UTC snapshot, "+fmt(data.count)+" of "+fmt(data.count+excluded)+
-    " records have public points. "+excluded+" TraitMech entries contribute only to counts. EdgeMech supplies infrastructure. GapMech and ScaleupMech have no curated records yet. All three have project profiles.";
+  const coverage=["The "+data.asOf+" UTC census includes "+fmt(data.count+excluded)+
+    " records. This map shows "+fmt(data.count)+".",
+    "The map includes CommunityMech isolates in addition to the communities counted on its card."];
+  for (const g of sources) if (g.excluded) coverage.push(fmt(g.excluded)+" "+g.name+" entries contribute only to counts.");
+  for (const {name} of data.projects) {
+    if (data.infrastructure.includes(name)) coverage.push(name+" provides shared infrastructure.");
+    else if (!data.sources[name]) coverage.push(name+" had no curated records at this snapshot.");
+  }
+  $("scope").textContent=coverage.join(" ");
   $("projection").textContent="PaCMAP placed "+fmt(data.landmarks)+" reference records, up to "+fmt(data.limit)+
     " per catalogue. Other dots use a weighted average of the eight closest references in embedding space. Overlapping dots are individually accessible in the result list.";
   $("map-app").hidden=false;

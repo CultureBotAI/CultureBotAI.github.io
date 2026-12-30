@@ -13,6 +13,8 @@ import re
 import time
 from urllib.parse import quote
 
+import aggregate_only
+
 from map_inputs import (
     CACHE,
     CENSUS,
@@ -222,7 +224,7 @@ def build(names, folder):
         matrix, audit = vectors(name)
         n = len(matrix)
         omitted = CENSUS[name]["files"] - n
-        if omitted != (26 if name == "TraitMech" else 0):
+        if omitted != (aggregate_only.WIDTH if name == "TraitMech" else 0):
             raise ValueError(f"{name}: unexpected coverage change")
         matrices[name] = matrix
         picked = np.sort(rng.choice(n, min(n, LIMIT), replace=False))
@@ -257,6 +259,8 @@ def build(names, folder):
     positions = write_asset(folder, "positions", quantize(np.vstack(all_xy)).tobytes())
     result = {
         "version": 1,
+        "asOf": CENSUS["_as_of"],
+        "infrastructure": eligible("infrastructure"),
         "encoder": MODEL,
         "revision": REV,
         "weights": WEIGHTS,
