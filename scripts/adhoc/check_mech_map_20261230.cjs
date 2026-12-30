@@ -1,11 +1,11 @@
 // X-Mech text map, 2026-12-30. Verify a local pilot, CI preview or deployed Pages.
-// Input: --pilot SITE, --local SITE (base shell), --preview SITE, or --live, then widths.
+// Input: --pilot SITE, --local SITE (base shell), --nav SITE (local CSS), --preview SITE, or --live, then widths.
 // Output: JSON evidence on stdout, screenshots under .temp. No edits to site data.
 const {chromium} = require("playwright");
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 const root = path.resolve(__dirname,"../.."), args = process.argv.slice(2), mode = args.shift();
 const origin = "https://culturebotai.github.io", pagePath = "/mechs/map/";
-assert(["--local","--pilot","--preview","--live"].includes(mode));
+assert(["--local","--pilot","--preview","--nav","--live"].includes(mode));
 const folder = mode==="--live" ? null : path.resolve(args.shift());
 const widths = args.map(Number);
 assert(widths.length>0 && widths.every(n=>n>=320 && n<=2000));
@@ -42,8 +42,41 @@ async function check(browser,width) {
     await page.goto(origin+"/mechs/");
     const link=page.locator('nav.fleet-section-nav a[href="/mechs/map/"]');
     await link.locator("svg").waitFor();
+    if (mode==="--nav") {
+      const css=read("mechs.md").split("/* ---- On-page section links ---- */")[1].split("/* ---- Graph shell ---- */")[0];
+      // The generated hub places its navigation rules inside the page body.
+      await page.evaluate(content=>{
+        const style=document.createElement("style");
+        style.textContent=content;
+        document.body.append(style);
+      },css);
+    }
+    await page.evaluate(()=>document.fonts.ready);
+    for (const w of width===1280 ? [455,600,601,768,1050,1051,width] : [width]) {
+      await page.setViewportSize({width:w,height:900});
+      const bad=await page.locator(".fleet-section-nav a").evaluateAll(links=>links.flatMap(a=>{
+        const label=a.querySelector("span"), text=label.firstChild, r=document.createRange();
+        if (a.scrollWidth>a.clientWidth+1) return [label.textContent];
+        for (const word of text.data.matchAll(/[A-Za-z]+/g)) {
+          r.setStart(text,word.index);
+          r.setEnd(text,word.index+word[0].length);
+          if (r.getClientRects().length>1) return [label.textContent];
+        }
+        return [];
+      }));
+      if (bad.length) {
+        console.log(await page.locator(".fleet-section-nav").evaluate(nav=>{
+          const a=nav.firstElementChild, s=a.querySelector("span");
+          return [getComputedStyle(nav).gridTemplateColumns,getComputedStyle(a).minWidth,
+                  getComputedStyle(s).overflowWrap,getComputedStyle(s).wordBreak,a.clientWidth,a.scrollWidth,s.clientWidth];
+        }));
+        await page.locator(".fleet-section-nav").screenshot({path:path.join(out,"broken-"+w+".png")});
+      }
+      assert.deepEqual(bad,[],"Broken navigation labels at "+w+" px: "+bad.join(", "));
+    }
     await fits();
     await page.locator(".fleet-section-nav").screenshot({path:path.join(out,"nav-"+width+".png")});
+    if (mode==="--nav") { await page.close(); return; }
     await link.click();
     await page.waitForURL(origin+pagePath);
   } else await page.goto(origin+pagePath);
