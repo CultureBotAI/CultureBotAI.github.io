@@ -37,7 +37,7 @@ async function check(browser,width) {
       return route.abort();
     });
   }
-  const fits=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  const fits=async(expected=width)=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),expected);
   if (!local) {
     await page.goto(origin+"/mechs/");
     const link=page.locator('nav.fleet-section-nav a[href="/mechs/map/"]');
@@ -54,6 +54,11 @@ async function check(browser,width) {
     await page.evaluate(()=>document.fonts.ready);
     for (const w of width===1280 ? [455,600,601,768,1050,1051,width] : [width]) {
       await page.setViewportSize({width:w,height:900});
+      await fits(w);
+      assert(await page.locator(".fleet-section-nav").evaluate(nav=>{
+        const box=nav.getBoundingClientRect(), parent=nav.parentElement.getBoundingClientRect();
+        return nav.scrollWidth<=nav.clientWidth+1 && box.left>=parent.left-1 && box.right<=parent.right+1;
+      }),"Navigation overflows at "+w+" px");
       const bad=await page.locator(".fleet-section-nav a").evaluateAll(links=>links.flatMap(a=>{
         const label=a.querySelector("span"), text=label.firstChild, r=document.createRange();
         if (a.scrollWidth>a.clientWidth+1) return [label.textContent];
@@ -74,7 +79,6 @@ async function check(browser,width) {
       }
       assert.deepEqual(bad,[],"Broken navigation labels at "+w+" px: "+bad.join(", "));
     }
-    await fits();
     await page.locator(".fleet-section-nav").screenshot({path:path.join(out,"nav-"+width+".png")});
     if (mode==="--nav") { await page.close(); return; }
     await link.click();
