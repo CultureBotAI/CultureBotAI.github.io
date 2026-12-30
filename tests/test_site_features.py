@@ -30,8 +30,8 @@ class SiteFeatureTests(unittest.TestCase):
         self.inputs = [json.loads((ROOT / "_fleet/data" / name).read_text()) for name in
                        ("fleet_data.json", "manifest.json", "mech_stats.json", "prefix_census.json")]
         self.features = json.loads((ROOT / "_fleet/data/site_features.json").read_text())
-        self.order = card_names(self.template)
-        self.names = set(roots.ORDER)
+        self.order = [m for m in card_names(self.template) if m not in project_sites()]
+        self.names = set(roots.ORDER) - project_sites().keys()
 
     def render(self, features=None):
         return assemble(self.template, self.fragment, *self.inputs, features or self.features)

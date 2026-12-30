@@ -89,7 +89,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
             self.assertTrue(row.findtext("span", "").strip())
             self.assertTrue(row.get("style") or row.get("class"))
         self.assertIn(f'<b>{len(self.inputs[1]["mechs"])}</b><span>public CLAW members</span>', page)
-        self.assertIn("<b>17</b><span>corpus catalogues</span>", page)
+        self.assertIn(f"<b>{len(roots.ORDER)}</b><span>corpus catalogues</span>", page)
 
     def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
         page = self.render()
@@ -118,7 +118,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
                     self.assertEqual(cells.count('<i class="e"'), 1)
                     self.assertNotIn('<i class="u"', cells)
                     self.assertIn("vendored sync: enabled", cells.lower())
-        for name in {*REGISTRY_SITES, "EdgeMech"}:
+        for name in {*REGISTRY_SITES, "EdgeMech"} - set(roots.ORDER):
             self.assertNotIn(f'data-recent-mech="{name}"', page)
             self.assertNotIn(f'data-mech="{name}"', page)
             self.assertNotIn(name, roots.ORDER)
@@ -139,8 +139,9 @@ class InfrastructureMembershipTests(unittest.TestCase):
     def test_colored_cards_after_explorers_represent_all_public_projects(self):
         page = (ROOT / "mechs.md").read_text()
         cards = detailed_project_grid(page).findall("article")
-        catalogue_names = set(self.inputs[4]["mechs"])
-        other_projects = {name: row["site"] for name, row in project_sites().items()}
+        catalogue_names = set(roots.ORDER)
+        other_projects = {name: row["site"] for name, row in project_sites().items()
+                          if name not in catalogue_names}
         names = [card.findtext("header/h3") for card in cards]
         self.assertCountEqual(names, [*catalogue_names, *other_projects])
         self.assertEqual(set(names[:len(other_projects)]), set(other_projects))
@@ -316,8 +317,42 @@ class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
                        ("fleet_data.json", "manifest.json", "mech_stats.json", "prefix_census.json",
                         "site_features.json", "recent_terms.json")]
         self.infrastructure = json.loads((ROOT / "_fleet/infrastructure.json").read_text())
+        # Keep the pre-admission privacy fixture independent of any later
+        # native records. An unadmitted registry has no measured artifacts.
+        self.empty_registries()
         self.inputs[1]["mechs"].pop("ScaleupMech", None)
         self.enterContext(mock.patch.object(roots, "public_members", return_value=deepcopy(self.inputs[1]["mechs"])))
+
+    def empty_registries(self):
+        import participation
+        from recent_terms import highlights
+        graph, _, stats, census, _, recent = self.inputs
+        active = REGISTRY_SITES.keys() & set(roots.ORDER)
+        if not active:
+            return
+        order = [m for m in roots.ORDER if m not in active]
+        state = participation.registry_state()
+        for name in active:
+            state[name]["records"] = 0
+            census.pop(name)
+            census["_revisions"].pop(name)
+            graph["heat"].pop(name)
+            row = next(r for r in stats["mechs"] if r["mech"] == name)
+            stats["mechs"].remove(row)
+            stats["additional_repositories"].append({"repo": name, "merged_prs": row["merged_prs"]})
+        graph["order"] = order
+        graph["cells"] = {k: n for k, n in graph["cells"].items() if k.split("--")[0] not in active}
+        graph["vocab_edges"] = [e for e in graph["vocab_edges"] if not {e["a"], e["b"]} & active]
+        recent["mechs"] = [m for m in recent["mechs"] if m["mech"] not in active]
+        recent["latest_across_suite"] = highlights(recent["mechs"])
+        recent["latest_updates"] = highlights(recent["mechs"], "updates")
+        for target in ("assemble_page.registry_state", "card_markup.registry_state"):
+            self.enterContext(mock.patch(target, return_value=state))
+        for target in ("assemble_page.ORDER", "roots.ORDER", "mech_stats.MEMBERS"):
+            self.enterContext(mock.patch(target, order))
+        for target, original in (("check_cards.SOURCES", check_cards.SOURCES),
+                                 ("roots.RECORD_GLOBS", roots.RECORD_GLOBS)):
+            self.enterContext(mock.patch(target, {k: v for k, v in original.items() if k not in active}))
 
     def render(self):
         # Reconstruct the pre-admission activity roster and dates, too. Leaving
@@ -350,7 +385,8 @@ class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
         self.assertNotIn("ScaleupMech", roots.ORDER)
         self.assertNotIn("ScaleupMech", check_cards.SOURCES)
         self.assertNotIn("ScaleupMech", mech_stats.MEMBERS)
-        self.assertIn("ScaleupMech", mech_stats.ADDITIONAL_REPOS)  # current public snapshot, gated below
+        self.assertIn("ScaleupMech", mech_stats.ADDITIONAL_REPOS + tuple(
+            m["mech"] for m in json.loads((ROOT / "_fleet/data/mech_stats.json").read_text())["mechs"]))
         with self.assertRaisesRegex(SystemExit, "withheld"):
             roots.mech_root("ScaleupMech")
 

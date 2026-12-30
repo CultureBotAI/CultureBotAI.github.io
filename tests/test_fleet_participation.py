@@ -14,6 +14,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
+import admissions
 import assemble_page
 import build_cells
 import build_subsets
@@ -143,17 +144,51 @@ class PublicCoverageTests(unittest.TestCase):
             revision = "a" * 40
             base = policy.MEMBERS[name].paths[0].split("/*")[0]
             tree = {"sha": revision, "truncated": False, "tree": [{"type": "tree", "path": base}]}
+            tree["tree"].extend({"type": "blob", "mode": "100644", "path": base + "/" + f}
+                                for f in (".gitkeep", "README.md"))
             self.assertEqual(registry_inventory.count_files(name, tree, revision), 0)
             for invalid in (dict(tree, truncated=True), dict(tree, sha="b" * 40), dict(tree, tree=[])):
                 with self.assertRaises(ValueError):
                     registry_inventory.count_files(name, invalid, revision)
             tree["tree"].append({"type": "blob", "mode": "100644", "path": base + "/one.yaml"})
             self.assertEqual(registry_inventory.count_files(name, tree, revision), 1)
-            with mock.patch.object(check_updates, "registry_state", return_value={name: {"records": 0}}):
+            state = {m: {"records": int(m != name)} for m in policy.REGISTRIES}
+            with mock.patch.object(check_updates, "registry_state", return_value={}):
+                with self.assertRaisesRegex(ValueError, "every registered source"):
+                    check_updates.empty_registry_checks()
+            with mock.patch.object(check_updates, "registry_state", return_value=state):
                 api = mock.Mock(side_effect=[{"sha": revision}, tree])
                 self.assertEqual(check_updates.empty_registry_checks(api)[0][:2], ("grew", name))
                 api = mock.Mock(side_effect=check_updates.Unchecked("offline"))
                 self.assertEqual(check_updates.empty_registry_checks(api)[0][0], "UNCHECKED")
+
+    def test_admission_tracks_a_real_merge_on_the_first_parent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", root, "-c", "user.name=Fixture",
+                                                "-c", "user.email=fixture.invalid", "-c", "commit.gpgsign=false",
+                                                *args], text=True).strip()
+
+            git("init", "-b", "fixture")
+            path = root / "src/kg_microbe_fleet/fleet.yaml"
+            path.parent.mkdir(parents=True)
+            path.write_text("mechs:\n")
+            git("add", ".")
+            git("commit", "-m", "Create manifest")
+            git("switch", "-q", "-c", "admit")
+            path.write_text("mechs:\n  gapmech:\n    github: CultureBotAI/GapMech\n")
+            git("add", ".")
+            git("commit", "-m", "Propose member")
+            git("switch", "-q", "fixture")
+            git("merge", "--no-ff", "-m", "Admit on main", "admit")
+            snapshot = read("manifest")
+            revision = snapshot["source"]["revision"] = git("rev-parse", "HEAD")
+            latest = admissions.history(root, snapshot, latest=True)
+            self.assertEqual(latest["GapMech"]["revision"], revision)
+            snapshot["mechs"].pop("GapMech")
+            with self.assertRaisesRegex(ValueError, "explicit participation"):
+                admissions.history(root, snapshot, latest=True)
 
     def test_invalid_recent_events_are_rejected(self):
         stats = read("mech_stats")
@@ -210,23 +245,36 @@ class RegistryActivationTests(unittest.TestCase):
             git("add", ".")
             git("commit", "-m", "Add first native record")
             first = git("rev-parse", "HEAD")
-            record.write_text(record.read_text().replace("First record", "First record revised"))
-            git("add", path)
-            git("commit", "-m", "Edit existing record")
-            second = git("rev-parse", "HEAD")
-            (checkout / "README.md").write_text("Site release\n")
-            git("add", "README.md")
-            git("commit", "-m", "Publish website")
-            revision = git("rev-parse", "HEAD")
-            state = read("registry_state")
-            state[name] = {"source_revision": revision, "records": 1}
-            (data / "registry_state.json").write_text(json.dumps(state))
-            # Import the real readers in a clean process, as after --pin.
             script = root / "tests" / Path(__file__).name
             script.parent.mkdir()
             shutil.copyfile(__file__, script)
-            subprocess.run([sys.executable, "-B", str(script), "--activation", name, path, first, second],
-                           check=True, env={**os.environ, "MECHS_ROOT": str(root)})
+            for test in ("test_fleet_page", "test_pr_activity", "test_infrastructure_membership",
+                         "test_suite_integration", "test_site_features"):
+                shutil.copyfile(ROOT / "tests" / (test + ".py"), script.parent / (test + ".py"))
+
+            def replay(edit):
+                state = read("registry_state")
+                state[name] = {"source_revision": git("rev-parse", "HEAD"), "records": 1}
+                (data / "registry_state.json").write_text(json.dumps(state))
+                subprocess.run([sys.executable, "-B", str(script), "--activation", name, path, first, edit],
+                               check=True, env={**os.environ, "MECHS_ROOT": str(root)})
+
+            replay("")
+            old = record.with_name("first phase.yaml")
+            git("mv", path, str(old))
+            git("commit", "-m", "Rename without changing the content")
+            middle = record.with_name("second phase.yaml")
+            git("mv", str(old), str(middle))
+            middle.write_text(middle.read_text().replace("First record", "First record revised"))
+            git("add", str(middle))
+            git("commit", "-m", "Edit the record during a second rename")
+            second = git("rev-parse", "HEAD")
+            git("mv", str(middle), path)
+            git("commit", "-m", "Restore the preferred filename")
+            (checkout / "README.md").write_text("Site release\n")
+            git("add", "README.md")
+            git("commit", "-m", "Publish website")
+            replay(second)
 
 
 def activation(name, path, first, second):
@@ -251,9 +299,10 @@ def activation(name, path, first, second):
     check.assertEqual(cell["base"] + cell["records"][0][0], url)
     group = recent_terms.recent_for_mech(name)
     check.assertEqual([r["commit"] for r in group["records"]], [first[:7]])
-    check.assertEqual([r["commit"] for r in group["updates"]], [second[:7]])
+    check.assertEqual([r["commit"] for r in group["updates"]], [second[:7]] if second else [])
     check.assertEqual(group["records"][0]["url"], url)
-    check.assertEqual(group["updates"][0]["label"], "First record revised")
+    if second:
+        check.assertEqual(group["updates"][0]["label"], "First record revised")
     check.assertEqual(card_markup.card_figures(card_markup.REGISTRY_CARDS)[name], 1)
     node = assemble_page.add_registry_nodes("var MECHS = {", {name}, policy.registry_state(),
                                             {"heat": {name: {"GO": 1}}})
@@ -264,7 +313,8 @@ def activation(name, path, first, second):
     if name not in graph["order"]:
         row = next(m for m in stats["additional_repositories"] if m["repo"] == name)
         stats["additional_repositories"].remove(row)
-        stats["mechs"].append(dict(row, mech=name, source_revision=revision, records=1, reviewed=None))
+        stats["mechs"].append(dict(row, mech=name, source_revision=revision, records=1,
+                                   reviewed=mech_stats.review_census(name)[1]))
         graph["order"].append(name)
         graph["heat"][name] = {v: int(v == "GO") for v in graph["voc"]}
         graph["cells"][name + "--GO"] = 1
@@ -282,7 +332,27 @@ def activation(name, path, first, second):
         check.assertEqual(page.count(f'data-recent-mech="{name}"'), 1)
         grid = page.split('<div class="mech-cards">', 1)[1].split('## Recently onboarded Mechs', 1)[0]
         check.assertEqual(grid.count(f'<h3>{name}</h3>'), 1)
+        record_card = grid.split(f'data-mech="{name}"', 1)[1].split('</article>', 1)[0]
+        check.assertEqual("0 reviewed" in record_card, name == "GapMech")
         check.assertIn(url, page)
+        if second:
+            # Run the actual release assertions against the expanded roster
+            # in the isolated fixture, without touching the checked-in site.
+            (ROOT / "mechs.md").write_text(page)
+            for stem, payload in [("fleet_data", graph), ("prefix_census", census),
+                                  ("recent_terms", recent), ("mech_stats", stats)]:
+                (ROOT / "_fleet/data" / (stem + ".json")).write_text(json.dumps(payload))
+            checks = [
+                "test_pr_activity.PRActivityTests",
+                "test_fleet_page.FleetPageTests.test_directory_distinguishes_public_projects_claw_members_and_corpus_catalogues",
+                "test_suite_integration.SuiteIntegrationTests.test_seed_families_are_measured_without_inventing_claw_admission",
+                "test_infrastructure_membership.InfrastructureMembershipTests.test_both_comparisons_cover_the_directory_without_inventing_measurements",
+                "test_infrastructure_membership.InfrastructureMembershipTests.test_colored_cards_after_explorers_represent_all_public_projects",
+                "test_infrastructure_membership.WithheldMechExclusionTests.test_pre_admission_links_stay_in_reviewed_sections",
+                "test_site_features.SiteFeatureTests.test_every_suite_mech_has_a_row_in_card_order",
+            ]
+            result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromNames(checks))
+            check.assertTrue(result.wasSuccessful())
 
 
 if __name__ == "__main__":

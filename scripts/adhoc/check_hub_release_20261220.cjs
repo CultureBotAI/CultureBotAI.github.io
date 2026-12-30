@@ -101,11 +101,13 @@ async function check(browser,width) {
       ]);
       assert.ok(bytes(file).equals(await response.body()),file);
       const records = page.locator("#fleet-cell-panel .reclist a");
-      await page.waitForFunction(n=>document.querySelectorAll("#fleet-cell-panel .reclist a").length === n,
-        JSON.parse(bytes(file)).records.length);
-      for (const href of await records.evaluateAll(links=>links.map(a=>a.href))) {
-        assert.ok(recent.mechs.find(m=>m.mech==="RNATraitsMech").records.some(r=>r.url===href),href);
-      }
+      const cell = JSON.parse(bytes(file));
+      const expected = cell.records.map(ref => ref[2] || cell.base + ref[0]);
+      await page.waitForFunction(({n,prefix}) =>
+        document.querySelector("#fleet-cell-panel h3")?.textContent.includes(prefix) &&
+        document.querySelectorAll("#fleet-cell-panel .reclist a").length === n,
+        {n:expected.length,prefix});
+      assert.deepEqual(await records.evaluateAll(links=>links.map(a=>a.href)), expected);
     }
     await page.locator("#repository-activity summary").press("Enter");
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);

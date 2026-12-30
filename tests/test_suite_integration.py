@@ -10,7 +10,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
-from assemble_page import assemble, capability_rows
+from assemble_page import assemble, capability_rows, number_word
 from card_markup import card_figures
 import check_cards
 import roots
@@ -51,7 +51,7 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertGreater(figures["DUFMech"], 0)
         self.assertIn(f"<b>{sum(figures.values()):,}</b>", page)
         self.assertIn("records, seed families and concepts", page)
-        self.assertIn("all seventeen corpus catalogues", page)
+        self.assertIn(f"all {number_word(len(roots.ORDER))} corpus catalogues", page)
         members = set(self.inputs[1]["mechs"])
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),

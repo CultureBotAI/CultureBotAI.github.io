@@ -143,42 +143,46 @@ def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int
         os.path.relpath(p, root).replace(os.sep, "/"): p
         for p in paths
     }
-    chosen: list[tuple[str, str, str]] = []
-    seen_rel: set[str] = set()
-    # Only record files qualify. A later change to tooling or a Pages build
-    # must not give an old concept a new date. Let Git recognize renames.
+    # Read names as NUL-delimited fields so Git never quotes a record path.
+    # Follow current files backwards across detected renames, never treating
+    # an old file at the same path before an A as this record's history.
     limits = (["-n", "1"], []) if edits else (["-n", "50"], [])
     for limit in limits:
-        log_out = _git(
-            root,
-            "log",
-            *limit,
-            rev,
-            "--find-renames",
-            "--diff-filter=M" if edits else "--diff-filter=A",
-            "--format=COMMIT %H %aI",
-            "--name-only",
-            *(["--", *(":(glob)" + g for g in RECORD_GLOBS[mech])] if edits else []),
+        history = _git(
+            root, "log", *limit, rev, "--find-renames",
+            "--diff-filter=AMR" if edits else "--diff-filter=AR",
+            "--format=COMMIT %H %aI", "--name-status", "-z", "--",
+            *(":(glob)" + g for g in RECORD_GLOBS[mech]),
         )
-        cur_sha = ""
-        cur_iso = ""
-        for raw_line in log_out.splitlines():
-            line = raw_line.strip()
-            if not line:
+        pending = {rel: rel for rel in active_rel}
+        chosen = []
+        fields = iter(history.split("\0"))
+        for field in fields:
+            status = field.lstrip("\n")
+            if not status:
                 continue
-            if line.startswith("COMMIT "):
-                _, cur_sha, cur_iso = line.split(" ", 2)
+            if status.startswith("COMMIT "):
+                _, sha, date = status.split()
                 continue
-            if line in active_rel and line not in seen_rel:
-                seen_rel.add(line)
-                if mech == "TraitMech" and aggregate_only.counts_only(
-                    mech, Path(active_rel[line]).read_text(encoding="utf-8")
-                ):
-                    continue
-                chosen.append((line, cur_sha, cur_iso))
-                if len(chosen) >= count:
-                    break
-        if len(chosen) >= count:
+            previous = next(fields)
+            renamed = status.startswith("R")
+            path = next(fields) if renamed else previous
+            current = pending.pop(path, None)
+            if not current:
+                continue
+            if renamed and (not edits or status == "R100"):
+                pending[previous] = current
+                continue
+            if edits and status == "A":
+                continue
+            if mech == "TraitMech" and aggregate_only.counts_only(
+                mech, Path(active_rel[current]).read_text(encoding="utf-8")
+            ):
+                continue
+            chosen.append((current, sha, date))
+            if len(chosen) >= count:
+                break
+        if len(chosen) >= count or not pending:
             break
 
     records = []

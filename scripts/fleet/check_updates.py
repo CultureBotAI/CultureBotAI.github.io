@@ -45,9 +45,9 @@ import urllib.request
 from pathlib import Path
 
 import check_cards
-from participation import registry_state
+from participation import REGISTRIES, registry_state
 from registry_inventory import count_files
-from project_sites import REGISTRIES, project_sites, reviewed_site
+from project_sites import project_sites, reviewed_site
 from roots import EXCLUDE_DIRS, RECORD_GLOBS, SITE_URL, is_withheld
 
 UPDATE_RECORD_GLOBS = RECORD_GLOBS
@@ -557,8 +557,11 @@ def summary(rows: list[dict], cards: list[tuple[str, str, str]], manifest: str,
 def empty_registry_checks(api=gh):
     """Detect first records even when there is no numbered card to audit yet."""
     rows = []
-    for name, row in sorted(registry_state().items()):
-        if name not in REGISTRIES or row["records"]:
+    inventory = registry_state()
+    if set(inventory) != REGISTRIES:
+        raise ValueError("Registry inventory must cover every registered source")
+    for name, row in sorted(inventory.items()):
+        if row["records"]:
             continue
         try:
             repo = "repos/CultureBotAI/" + name

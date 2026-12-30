@@ -9,12 +9,14 @@ import json
 import re
 import subprocess
 
-from participation import DATA
+from participation import DATA, eligibility, registry_state
 
 
 def history(root, manifest, latest=False):
+    roles = eligibility(manifest["mechs"], registry_state())
+    admitted = {name for name, features in roles.items() if "admissions" in features}
     source = manifest["source"]
-    repo = {m["github"].lower(): name for name, m in manifest["mechs"].items()}
+    repo = {m["github"].lower(): name for name, m in manifest["mechs"].items() if name in admitted}
     cmd = ["git", "-C", root]
     # A different branch in this clone may be shallow. Verify that the
     # pinned first-parent chain reaches an actual root commit.
@@ -24,7 +26,7 @@ def history(root, manifest, latest=False):
     if b"\nparent " in header:
         raise ValueError("A full CLAW history is required for admission dates")
     path = "src/kg_microbe_fleet/fleet.yaml"
-    output = subprocess.check_output(cmd + ["log", "--first-parent", "--format=REV %H %cI",
+    output = subprocess.check_output(cmd + ["log", "--first-parent", "--diff-merges=first-parent", "--format=REV %H %cI",
                                            "-U0", "--no-color", "--no-ext-diff",
                                            *(["-1"] if latest else []), source["revision"], "--", path],
                                      text=True)
@@ -37,7 +39,7 @@ def history(root, manifest, latest=False):
         if match and (name := repo.get(match[1].lower())):
             # Newest first. The oldest addition wins over later reformatting.
             dates[name] = {"date": day, "revision": sha}
-    if not latest and set(dates) != set(manifest["mechs"]):
+    if not latest and set(dates) != admitted:
         raise ValueError("Could not verify one admission per public member")
     return dates
 

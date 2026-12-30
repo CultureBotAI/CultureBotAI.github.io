@@ -97,3 +97,24 @@ relationships. The existing inventories and cited files retained their content.
 The recent-link check verified 41 Git paths at the pins and 59 public Pages
 responses, covering 84 additions and 16 edits. A successful response from a
 dynamic browser establishes the route. The RNA links were also opened in Chrome.
+
+## Review checks
+
+- [First-record release checks](https://github.com/CultureBotAI/CultureBotAI.github.io/issues/824)
+  now use the measured roster. Each registry fixture goes through an empty edit
+  history, a move, a combined edit and move and a final move. The expanded page
+  is checked with 13 existing release assertions, including repository counts,
+  membership, capability rows and the website comparison.
+- [Rename history](https://github.com/CultureBotAI/CultureBotAI.github.io/issues/825)
+  follows detected Git moves backwards. Recomputing all additions and updates
+  reproduced the published inputs byte for byte. A move that Git classifies as
+  deletion and addition can still get a new date.
+- The [merge check](https://github.com/CultureBotAI/CultureBotAI.github.io/issues/826)
+  verified first-parent history and reproduced all 20 dates. The reported
+  [missing import](https://github.com/CultureBotAI/CultureBotAI.github.io/issues/827)
+  did not reproduce. The monitor now imports the registry set directly and
+  rejects a partial inventory.
+- The [RNA browser check](https://github.com/CultureBotAI/CultureBotAI.github.io/issues/828)
+  uses the complete cell list. The [initial registry test](https://github.com/CultureBotAI/CultureBotAI.github.io/issues/829)
+  verifies the supported review count before and after the first edit and
+  ignores README and directory placeholder files.

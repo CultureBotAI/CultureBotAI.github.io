@@ -147,7 +147,7 @@ class FleetPageTests(unittest.TestCase):
         self.assertEqual(page, (ROOT / "mechs.md").read_text())
         members = set(self.snapshot["mechs"])
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
-        self.assertIn('Relationship graph of the seventeen autonomous knowledge factories', page)
+        self.assertIn(f'Relationship graph of the {number_word(len(roots.ORDER))} autonomous knowledge factories', page)
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
                          len(set(card_figures(self.template)) - members))
         self.assertNotIn('one revision behind', page)
@@ -165,9 +165,9 @@ class FleetPageTests(unittest.TestCase):
         self.assertIn('<b>20</b><span>public Mech projects</span>', page)
         self.assertIn(f'{len(self.snapshot["mechs"])} public CLAW members', page)
         self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
-        self.assertIn('[17 corpus catalogues](#the-seventeen-mechs)', page)
+        self.assertIn(f'[{len(roots.ORDER)} corpus catalogues](#the-{number_word(len(roots.ORDER))}-mechs)', page)
         self.assertRegex(page, r'(?:id="the-sixteen-mechs"|\{:[^}\n]*#the-sixteen-mechs\b)')
-        self.assertIn('census covers all seventeen corpus catalogues', page)
+        self.assertIn(f'census covers all {number_word(len(roots.ORDER))} corpus catalogues', page)
 
     def test_the_meta_description_opens_like_a_sentence(self):
         # It is the snippet search engines show, and every other page's
@@ -1419,9 +1419,9 @@ class RefreshProvenanceTests(unittest.TestCase):
     def test_every_graph_panel_states_its_card_figure(self):
         # #248: the MECHS block repeats each card's figure as records:, and a
         # correction to one used to leave the other behind unnoticed.
-        fragment = (ROOT / "_fleet/fleet_fragment.html").read_text()
+        fragment = (ROOT / "mechs.md").read_text()
         metadata = fragment.split("var MECHS = {", 1)[1].split("\n  };", 1)[0]
-        panels = {m: int(n) for m, n in re.findall(r"^\s+([A-Za-z]+Mech):\s*\{.*?\brecords:\s*(\d+)", metadata, re.M)}
+        panels = {m: int(n) for m, n in re.findall(r'^\s+([A-Za-z]+Mech):\s*\{.*?\brecords"?:\s*(\d+)', metadata, re.M)}
         self.assertEqual(panels, card_figures((ROOT / "_fleet/mechs_template.md").read_text()))
 
     def test_every_card_equals_the_figure_its_source_stated_at_the_pin(self):

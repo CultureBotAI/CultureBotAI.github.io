@@ -816,14 +816,16 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     prs_total, pr_repo_count = pr_activity(stats)
     additional = project_sites()
     if active:
-        features = {**features, "mechs": {**features["mechs"], **{m: additional[m] for m in active}}}
         for row in stats["mechs"]:
             name = row["mech"]
             if name in active and (row["records"] != inventory[name]["records"]
                                    or row["source_revision"] != inventory[name]["source_revision"]):
                 raise ValueError(f"{name}: registry and census inventories disagree")
-    validate_site_features(features, names)
-    project_order = sorted(infrastructure_names | empty)
+    # Keep the independently dated site audits in their original groups even
+    # when a registry joins (or leaves) the measured record catalogue.
+    site_cards = [name for name in cards if name not in registries]
+    validate_site_features(features, site_cards)
+    project_order = sorted(infrastructure_names | registries)
     extra = {name: additional[name] for name in project_order}
     for name, item in infrastructure["members"].items():
         if not item["site"]:
@@ -910,12 +912,12 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         "<!--FLEET_CAPABILITY_HEAD-->": capability_head(snapshot),
         "<!--FLEET_SITE_COLGROUPS-->": site_feature_colgroups(features),
         "<!--FLEET_SITE_HEAD-->": site_feature_head(features),
-        "<!--FLEET_SITE_ROWS-->": site_feature_rows(features, cards),
+        "<!--FLEET_SITE_ROWS-->": site_feature_rows(features, site_cards),
         "<!--FLEET_SITE_TOTALS-->": site_feature_totals(all_sites),
         "<!--FLEET_SITE_KEY-->": site_feature_key(all_sites),
-        "<!--FLEET_SITE_EVIDENCE-->": site_feature_evidence(features, cards),
+        "<!--FLEET_SITE_EVIDENCE-->": site_feature_evidence(features, site_cards),
         "<!--FLEET_SITE_DATE-->": datetime.date.fromisoformat(features["checked_on"]).strftime("%B %-d, %Y"),
-        "<!--FLEET_SITE_RECHECKS-->": site_feature_rechecks(features, cards),
+        "<!--FLEET_SITE_RECHECKS-->": site_feature_rechecks(features, site_cards),
         "<!--FLEET_PROJECT_DATES-->": project_check_dates(extra),
         "<!--FLEET_DUF_SCHEMA_NOTE-->": site_schema_note(features, "DUFMech"),
         "<!--FLEET_SITE_COUNT_WORD-->": number_word(sum(m.get("site") is not None for m in all_sites["mechs"].values())),
@@ -951,7 +953,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
     coverage = []
     for admitted in (True, False):
         links = [f'<a href="{escape(p.url, quote=True)}">{escape(p.name)}</a>'
-                 for p in projects if (p.name in members) == admitted]
+                 for p in DIRECTORY_LINKS.values() if (p.name in members) == admitted]
         if not links:
             continue
         names_text = " and ".join(links)
