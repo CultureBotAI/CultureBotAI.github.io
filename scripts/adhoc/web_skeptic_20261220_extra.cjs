@@ -64,13 +64,15 @@ async function collect({page,url,name,base,open}){
     await open(page,browse);
     const domain=page.locator("#taxon-domain-filter");
     const counts=()=>page.evaluate(()=>document.body.innerText.match(/[\d,]+ of [\d,]+ records match/)?.[0]);
-    await page.waitForFunction(()=>document.querySelector("#taxon-domain-filter")?.options.length>1);
-    await domain.selectOption({index:1});
+    // The static controls exist before the dynamic browser is ready.
+    const ready=page.locator("#taxon-dynamic-pages");
+    await ready.waitFor({timeout:90000});
+    await domain.selectOption("BACTERIA");
     await page.waitForTimeout(700);
     report.domain={value:await domain.inputValue(),selection:await counts(),url:page.url()};
-    await page.reload();
-    await page.waitForFunction(()=>document.querySelector("#taxon-domain-filter")?.options.length>1);
-    await page.waitForTimeout(700);
+    await page.goto("about:blank");
+    await open(page,report.domain.url);
+    await ready.waitFor({timeout:90000});
     report.domain.reloaded=await counts();
     report.domain.restored=await domain.inputValue();
   }

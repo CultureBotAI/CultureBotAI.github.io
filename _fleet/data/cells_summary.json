@@ -1,17 +1,17 @@
 {
  "_revisions": {
-  "HabitatMech": "9fcb3683a8218d62d9463a99a01093183e532109",
+  "HabitatMech": "e7bb8a4764bf1c35512184d2ff287263283071ef",
   "CommunityMech": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
   "TraitMech": "12ea142ccfd3416eb9ba1879be22905230ca830d",
-  "PathwayMech": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6",
-  "CellStructureMech": "570b7a29f6296b6eda9fdb8e1fecac864c479858",
-  "ProteinTraitsMech": "d3cbb624da941fd774ee191ca3f65a02e89f22b4",
+  "PathwayMech": "400368900a1dff93efa5bab97f8829e9118f2f9d",
+  "CellStructureMech": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
+  "ProteinTraitsMech": "3153e1bf719d75d3d70fdae62fb34c2adf213278",
   "DUFMech": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf",
   "NaturalProductMech": "2f567597fccbac73df9af045181745343e925cb3",
   "AntibioticMech": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
   "CMMMech": "7f6bff1be7291381b3a5c770df2f3de029c061ac",
   "MediaIngredientMech": "468999a218feda6871451e71d41268bdc6262819",
-  "CultureMech": "3d84470ad97751a3003a76ec968cbaa0ed969646",
+  "CultureMech": "5430a6f98c45d75cc277b24e85f0d3632e334b97",
   "TaxonMech": "583754945aa97b9251ba089c906c147d5fc164a5",
   "AIMech": "c9d7a4c00c9fe7fd52119605312109e12686e701",
   "CofactorMech": "1919112e8b8a824d370def41ea549f67349aca0f",
@@ -1521,97 +1521,97 @@
   "CultureMech|BacDive": {
    "records": 1,
    "occurrences": 1,
-   "sha256": "95b27a420879df50aff29a9aab7bfe762c2c6f165602d05e342fa62798954322"
+   "sha256": "39e81bda293c20ba0816153cefb1f77d271b5e71413c2356c0ebd52d0635fa72"
   },
   "CultureMech|CAS": {
    "records": 1,
    "occurrences": 1,
-   "sha256": "24d819f9c52cbc13a203338f83d0d19597b0deed469a00cbda36584a93e7259e"
+   "sha256": "6e98ed1af8654f07a5e3b7eff67a325d6ed1477dfadeb26b9b8dc86231b3b43c"
   },
   "CultureMech|CHEBI": {
    "records": 6146,
    "occurrences": 160911,
-   "sha256": "9d16bf8a0c139163b26d5740a3f3a070998d551b6221d954e02a76fd0fc73afb"
+   "sha256": "f91973daff4aca23b54630e0f234dce3381b66a40f11cdb9be2dc6084a1f1b7f"
   },
   "CultureMech|CultureCollection": {
    "records": 160,
    "occurrences": 176,
-   "sha256": "7ea5f51f28f06977cbe1956e6f78558db4a0fa3b031f2cc49ae3deec88a2388d"
+   "sha256": "725e081bb61aded9228acba767893f8c122b1b2c1048abdeee6871f318f08573"
   },
   "CultureMech|DOI": {
    "records": 14,
    "occurrences": 76,
-   "sha256": "6658bb88c3a8692381e4083310a6c532dc211db7d5431d71f215335d2ced9600"
+   "sha256": "f4dfda04ebe97b42143a595debeb29df2ba76ee4159290dd8df3ea586c776c08"
   },
   "CultureMech|ENVO": {
    "records": 13,
    "occurrences": 14,
-   "sha256": "39ef15c1ccfb8d6b6899c8d2029cdee30ec44c8a07238a1467200b9caf315c74"
+   "sha256": "58d1cf54abb191ec93a61c83173ff21248d2d6535aec29a87a990dab172cfa1d"
   },
   "CultureMech|FOODON": {
    "records": 207,
    "occurrences": 227,
-   "sha256": "4362912b4cb3e14ef7a8c38db1d50a7d56679e5bb1a9eaed5853b60656aafb21"
+   "sha256": "e5b0c594e3e6537fe129c18c28922ced15a1886729b0beb44c04c32a850b5a46"
   },
   "CultureMech|KEGG": {
    "records": 329,
    "occurrences": 1406,
-   "sha256": "ae9cf8f8c5f984957f0d10ef54e6b0984f9b74b84383ac1e824712ae145f3f19"
+   "sha256": "0d772bbb31d19d5cf25445892348fee1fe0c8a7ce99abd1ab6b978d67e40748a"
   },
   "CultureMech|KOMODO": {
    "records": 1087,
    "occurrences": 3262,
-   "sha256": "47cfdb7b12a46f2ef4ad04416eda3d6d91e0192eb1fdd01769075e7cbec76593"
+   "sha256": "1e6ef59130447b55d43ef53ecd3023dffc5e85ee8f52006ae2a55d4957ea444c"
   },
   "CultureMech|MEDIADB": {
    "records": 368,
    "occurrences": 459,
-   "sha256": "2736a27deef46f2291acea1318f67ee192a7b8ac110096dd7c59d1e94111f84a"
+   "sha256": "a79f7a148cc39384dbb88aa2fc391b209c6e03a2bcbab52c0a3aa88e366b8ae2"
   },
   "CultureMech|MICRO": {
    "records": 298,
    "occurrences": 356,
-   "sha256": "906c213649c98ce6a7bd07f33e5fc1fe9d7353e65df418acdfa512427fde41e4"
+   "sha256": "5a19e0807df690686385e26b887becc88f774a8fedf48ef90dd36b9eafd0c630"
   },
   "CultureMech|MediaDive": {
    "records": 3604,
    "occurrences": 4941,
-   "sha256": "e0992cc500d7c635cb344fb3dc0b29b580ada4f43059be4117cbdcee715eb91f"
+   "sha256": "1a3933a3d1c6174f1788e3f634e20f1cb56ace1a8c84d9ee806ee16e1467b5eb"
   },
   "CultureMech|NCBITaxon": {
    "records": 30,
    "occurrences": 63,
-   "sha256": "eeb30f645ac15dd42bff4d17a87d9a4a5211bed3ce5daa0aca0ad4d681efc5f9"
+   "sha256": "1c753fb75ae6684f9f12460037a426d5c2dae85ca77c0a366e47544eab3c7169"
   },
   "CultureMech|NCIT": {
    "records": 1,
    "occurrences": 1,
-   "sha256": "35479409594183f21166f62eab34c55f7d856733c1d823bc8e43123439332b83"
+   "sha256": "f9d2ee95593c373f4519475a319ba7dcbebd0cec4b8081c1df7cd29976cb4631"
   },
   "CultureMech|PMID": {
    "records": 24,
    "occurrences": 68,
-   "sha256": "15b9228d74f803c362652c6e38dccbfaa0d7efa489ccbe04019994211565eded"
+   "sha256": "36a2a4a5786d791d6d3a3808de13f36584d17d1254f125145e4298c7bc228793"
   },
   "CultureMech|TOGO": {
    "records": 2500,
    "occurrences": 2833,
-   "sha256": "4cc3970c6476a567870259cd1573f1a0854e7867c970b59e31cd3ee618bfb217"
+   "sha256": "89d4482d5d2595c4aec9b2bad0ced245854e4c4dc7da819ee01fdf61a5a8b782"
   },
   "CultureMech|UBERON": {
    "records": 72,
    "occurrences": 138,
-   "sha256": "7d2ae839398a2d35582b96d94463c8647e9a3f8a136ab0e19368e8ce07e31a16"
+   "sha256": "454d201e4c95c1d756c593cc5c85c331885d24fcf24d7d145d50c8d09d49e9fb"
   },
   "CultureMech|biosample": {
    "records": 1,
    "occurrences": 1,
-   "sha256": "0002c3b06ed8d3b395f9880054d9e7f0d9e2bc03ec5cd4c52557a821e121de53"
+   "sha256": "23228366ca7631cd7fe1b310a65be2c757cdce11f47ebc7e3d14e60cbdfe5e9b"
   },
   "CultureMech|genbank": {
    "records": 1,
    "occurrences": 1,
-   "sha256": "ddb590cd1d5d20f6f337075efd752a7405752bb85cb6fd7f14eb522005e20e0d"
+   "sha256": "3f327893231c795941bf914416866f18018a270ed411c723cd5494143120d07c"
   },
   "TaxonMech|BFO": {
    "records": 5,

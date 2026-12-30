@@ -2,6 +2,7 @@
 // Input: named catalogue, gh and Playwright with Chrome. Output: per-catalogue
 // JSON observations and independent judgments under _fleet/reviews.
 // Use node scripts/adhoc/web_skeptic_20261220.cjs with a mode and Mech names.
+// Set SKEPTIC_BATCH=YYYYMMDD for all commands in a multi-day run.
 // Add --plan to inspect targets without launching Chrome or calling GitHub.
 // First run AssayMech with no mode for the self-contained canary. For the
 // others run --observe, then --extra on the examples named in _extra.cjs.
@@ -14,7 +15,10 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const root = path.resolve(__dirname, "../..");
-const output = path.join(root, "_fleet/reviews/site-features-20261220/skeptic");
+// Keep each refresh's observations separate from the historical review.
+const batch = process.env.SKEPTIC_BATCH || new Date().toISOString().slice(0,10).replaceAll("-","");
+assert.match(batch, /^\d{8}$/);
+const output = path.join(root, "_fleet/reviews/site-features-"+batch+"/skeptic");
 const base = JSON.parse(execFileSync("git",["show","039e1672dd4d60f015b0307c4f216e39a7289522:_fleet/data/site_features.json"],{cwd:root}));
 const treeLinks = require(path.join(root, "_data/mech_trees.json"));
 const extra = ["catalogue_tree","content_profile","causal_diagrams","shared_map"];

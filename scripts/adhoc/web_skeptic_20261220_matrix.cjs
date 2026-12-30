@@ -205,6 +205,9 @@ async function inspect({name,page,url,tree,base,open,checkTree,examples=[]}){
     receipt.pages[target]=await attempt(async()=>{
       await open(page,target);
       await wait(page,name);
+      // A record shard can still be loading after the catalogue is visible.
+      if(name==="ProteinTraitsMech" && new URL(target).hash.startsWith("#record="))
+        await page.locator("h1").first().waitFor({timeout:40000});
       return page.evaluate(summarize);
     });
   }

@@ -11,7 +11,7 @@ permalink: /communitymech/
 
 **CommunityMech** is an autonomous knowledge factory for microbial community composition, ecological interactions, cultivation conditions, environments, and supporting evidence, with human oversight. Canonical YAML records feed schema validation, static browsing, and graph exports. [Repository overview](https://github.com/CultureBotAI/CommunityMech/blob/a39992e59abe74ddc4a594ec3e62598234bb1c9a/README.md).
 
-The repository contains **512 community records** and **thirty-seven additional isolate records**. The published browser lists **512 communities across 16 categories**, matching the landing page checked on December 20, 2026 (UTC). Its landing page also advertises **512-dimensional v3 embeddings**; the embedding views are separate derived artifacts and can cover a different set of records from the current browser. [Published site](https://culturebotai.github.io/CommunityMech/).
+The repository contains **512 community records** and **thirty-seven additional isolate records**. The published browser lists **512 communities across 16 categories**, matching the landing page checked on December 29, 2026 (UTC). Its landing page also advertises **512-dimensional v3 embeddings**; the embedding views are separate derived artifacts and can cover a different set of records from the current browser. [Published site](https://culturebotai.github.io/CommunityMech/).
 
 ## Explore the Published Site
 

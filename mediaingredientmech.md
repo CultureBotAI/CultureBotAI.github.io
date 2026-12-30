@@ -11,7 +11,7 @@ permalink: /mediaingredientmech/
 
 **MediaIngredientMech** is an autonomous knowledge factory for culture-media ingredient identity and ontology mappings, with LLM-assisted curation and human oversight. It maintains ingredient records, synonyms, mapping quality, environmental context, and an audit trail for curation decisions. [Repository overview](https://github.com/CultureBotAI/MediaIngredientMech/blob/468999a218feda6871451e71d41268bdc6262819/README.md).
 
-The published browser contains **2,956 ingredients: 2,611 MAPPED, 262 UNMAPPED, 82 REJECTED, and 1 AMBIGUOUS**, giving **88% mapped coverage** after rounding. These figures were checked on December 20, 2026 (UTC) against the [browser's live data index](https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json).
+The published browser contains **2,956 ingredients: 2,611 MAPPED, 262 UNMAPPED, 82 REJECTED, and 1 AMBIGUOUS**, giving **88% mapped coverage** after rounding. These figures were checked on December 29, 2026 (UTC) against the [browser's live data index](https://culturebotai.github.io/MediaIngredientMech/data/ingredients.json).
 
 ## Explore the Published Site
 

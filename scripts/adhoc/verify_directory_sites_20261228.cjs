@@ -7,7 +7,7 @@ const {execFileSync} = require('node:child_process');
 const {chromium} = require('playwright');
 const routes = {
   EdgeMech: ['', 'tree.html'],
-  GapMech: ['', 'records/', 'records/tree.html', 'corpus/', 'downloads/', 'elements/'],
+  GapMech: ['', 'records/', 'records/tree.html', 'corpus/', 'downloads/', 'elements/', 'guide/', 'claims-and-gaps/'],
   ScaleupMech: ['', 'tree.html'],
   RNATraitsMech: ['', 'records/', 'records/records/gnra_tetraloop.html', 'guide/', 'downloads/', 'corpus/', 'elements/']
 };
@@ -22,10 +22,10 @@ function deployed() {
   const [deployment] = gh('deployments?environment=github-pages&per_page=1');
   const [status] = gh('deployments/' + deployment.id + '/statuses?per_page=1');
   assert.equal(status.state,'success');
-  return {sha:deployment.sha, published:status.created_at,id:deployment.id};
+  return {sha:deployment.sha, created:deployment.created_at, published:status.created_at,id:deployment.id,state:status.state};
 }
 async function capture() {
-  const data = {project:name, ...deployed(), pages:[], checks:{}};
+  const data = {project:name, ...deployed(), started:new Date().toISOString(), pages:[], checks:{}};
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
     const page = await browser.newPage();
@@ -38,6 +38,7 @@ async function capture() {
       assert(response.ok(),path + ' ' + response.status());
       assert(page.url().startsWith(base));
       if (name === 'EdgeMech' && !path) await page.waitForSelector('#results tbody tr');
+      if (name === 'GapMech' && !path) await page.waitForSelector('.gap-open');
       await page.waitForTimeout(650);
       const row = await page.evaluate(() => ({
         url: location.href, title:document.title, text:document.body.innerText.slice(0,12500),
@@ -45,6 +46,9 @@ async function capture() {
         links: [...new Set([...document.links].map(e=> e.href))].slice(0,65)
       }));
       assert(row.text.length>30);
+      row.modified = response.headers()['last-modified'];
+      assert(response.headers()['x-github-request-id']);
+      assert(Date.parse(row.modified) >= Date.parse(data.created), path + ' is stale');
       await page.setViewportSize({width:390,height:850});
       await page.waitForTimeout(300);
       row.width = await page.evaluate(()=>document.documentElement.scrollWidth);
@@ -53,17 +57,22 @@ async function capture() {
     }
     data.requests = [...traffic];
     await interact(page, data.checks);
-    assert.deepEqual(deployed(),{sha:data.sha,published:data.published,id:data.id});
+    data.after = deployed();
+    assert.deepEqual(data.after,{sha:data.sha,created:data.created,published:data.published,id:data.id,state:data.state});
+    data.finished = new Date().toISOString();
     fs.mkdirSync('.temp/site-observations',{recursive:true});
     fs.writeFileSync('.temp/site-observations/'+name+'.json', JSON.stringify(data,null,2)+'\n');
   } finally {await browser.close();}
 }
 async function interact(page,checks) {
   await page.setViewportSize({width:1280,height:850});
+  if (name === 'GapMech') await require('./gap_directory_20261229.cjs')(page, base, checks);
   if (name === 'EdgeMech') {
     await page.goto(base);
     const first = page.locator('#results tbody tr').first();
     await first.waitFor();
+    checks.license = await page.locator('footer').innerText();
+    checks.downloads = await page.locator('#downloads a').evaluateAll(nodes=>nodes.map(a=>a.href));
     checks.first = (await first.innerHTML()).slice(0,1700);
     const link = first.locator('a').first();
     const href = await link.getAttribute('href');
@@ -80,6 +89,16 @@ async function interact(page,checks) {
     await page.locator('#detail').waitFor();
     checks.detail = await page.locator('#detail').innerText();
     checks.links = await page.locator('#detail a').evaluateAll(nodes=>nodes.map(a=>a.href));
+    await page.goto(base+'tree.html');
+    await page.locator('.mt-chart-link').first().press('Enter');
+    const row = page.locator('.mt-record').first();
+    const id = (await row.locator('.mt-id').innerText()).trim();
+    await row.press('Enter');
+    const target = await page.getByRole('link',{name:'Open full record',exact:true}).evaluate(a=>a.href);
+    await page.goto(target);
+    await page.locator('#detail').waitFor();
+    assert((await page.locator('#detail').innerText()).includes(id));
+    checks.tree = {id,target};
     await page.goto(base+'?content-change=missing#browse');
     await first.waitFor();
     checks.absent = await page.locator('#result-count').innerText();

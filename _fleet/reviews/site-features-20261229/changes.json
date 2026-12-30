@@ -1,0 +1,28 @@
+{
+  "HabitatMech": {},
+  "CommunityMech": {},
+  "TraitMech": {},
+  "PathwayMech": {
+    "build_provenance": [
+      "partial",
+      "present"
+    ]
+  },
+  "CellStructureMech": {},
+  "ProteinTraitsMech": {},
+  "DUFMech": {},
+  "NaturalProductMech": {},
+  "AntibioticMech": {},
+  "CMMMech": {},
+  "MediaIngredientMech": {},
+  "CultureMech": {
+    "build_provenance": [
+      "missing",
+      "present"
+    ]
+  },
+  "TaxonMech": {},
+  "AIMech": {},
+  "CofactorMech": {},
+  "AssayMech": {}
+}

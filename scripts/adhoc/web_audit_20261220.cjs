@@ -16,9 +16,9 @@ const root = path.resolve(__dirname, '../..');
 const baseline = require('./web_audit_20261220_baseline.cjs');
 const input = baseline('_fleet/data/site_features.json');
 const treeLinks = baseline('_data/mech_trees.json');
-const output = path.join(root, '_fleet/reviews/site-features-20261220/audit');
+const output = path.join(root, '_fleet/reviews/site-features-'+baseline.edition+'/audit');
 const name = process.argv[2];
-const stage = path.join(root, '.temp/web-audit-20261220');
+const stage = path.join(root, '.temp/web-audit-'+baseline.edition);
 const entry = input.mechs[name];
 assert.ok(entry, 'Supply one catalogue name');
 const site = entry.site;
@@ -226,7 +226,7 @@ async function assay(browser,page,dep) {
 }
 async function main(){
   if(process.argv.includes('--plan')){
-    console.log({name,repository,site,listing,record,tree,keys:[...keys]});
+    console.log({name,repository,site,listing,record,tree,output,stage,keys:[...keys]});
     return;
   }
   const started_at=new Date().toISOString();

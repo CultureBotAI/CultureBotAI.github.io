@@ -9,6 +9,11 @@ module.exports=async ({page,entry,name,seen,site,listing,record,tree,checkTree,d
   const base='https://culturebotai.github.io/'+entry.repository.split('/').pop()+'/';
   const aggregate=name==='TraitMech';
   const loaded=[], errors=[];
+  // Taxon's static first page and restored query can appear before its
+  // interactive index is ready. Wait on each listing visit, including reload.
+  const ready=async()=>{
+    if(name==='TaxonMech')await page.locator('#taxon-dynamic-pages').waitFor({state:'visible',timeout:90000});
+  };
   let requests=[];
   page.on('pageerror',e=>errors.push(e.name));
   page.on('response',r=>{if(['fetch','xhr'].includes(r.request().resourceType()))requests.push([r.status(),r.url()])});
@@ -49,7 +54,9 @@ module.exports=async ({page,entry,name,seen,site,listing,record,tree,checkTree,d
       const clipped=(re,n=3)=>s.split('\n').map(l=>l.trim()).filter(l=>re.test(l)).slice(0,n).map(l=>l.slice(0,154));
       const graphs=[...document.querySelectorAll('svg')].filter(e=>e.getBoundingClientRect().width>30).slice(0,4).map(e=>({
         shapes:e.querySelectorAll('path,rect,polygon,line,circle').length,
-        arrows:e.querySelectorAll('[marker-end],marker,.arrow,.arrowhead,.edgePath').length,
+        // A marker in <defs> is a reusable glyph, not a graph connection (#817).
+        directedPaths:e.querySelectorAll('path[marker-end],line[marker-end],polyline[marker-end]').length,
+        markerDefinitions:e.querySelectorAll('marker').length,
         labels:e.querySelectorAll('text').length,targets:e.querySelectorAll('a[href]').length,
         linked:[...e.querySelectorAll('a[href^="#"]')].filter(a=>!!document.getElementById(a.getAttribute('href').slice(1))).length,
         id:e.getAttribute('class')||e.id||''}));
@@ -81,7 +88,8 @@ module.exports=async ({page,entry,name,seen,site,listing,record,tree,checkTree,d
     seen.themeAfter=await page.evaluate(()=>document.documentElement.dataset.theme||getComputedStyle(document.body).backgroundColor);
   }
   await go(listing);
-  if(name==='TaxonMech'||name==='CultureMech'||name==='MediaIngredientMech')await page.waitForTimeout(1700);
+  await ready();
+  if(name==='CultureMech'||name==='MediaIngredientMech')await page.waitForTimeout(1700);
   const q=page.locator(selector).first();
   await q.waitFor({timeout:32000});
   seen.controls=await page.evaluate(()=>({
@@ -96,6 +104,7 @@ module.exports=async ({page,entry,name,seen,site,listing,record,tree,checkTree,d
   await q.fill(label);await settle();
   const before=page.url();
   await page.reload({waitUntil:'domcontentloaded',timeout:60000});await settle();
+  await ready();
   search.reload={url:before,query:await q.inputValue(),...await glance()};
   await q.fill('');await settle();
   const change=async selector=>{
@@ -115,6 +124,7 @@ module.exports=async ({page,entry,name,seen,site,listing,record,tree,checkTree,d
     await page.locator(reset).first().press('Enter');await settle();seen.reset=await glance();
   }
   await go(listing);
+  await ready();
   const candidates='select[data-content-filter],select[name^=content-],.mech-content-filters select';
   const filtered=page.locator(candidates).filter({has:page.locator('option[value=present]:enabled')}).filter({has:page.locator('option[value=missing]:enabled')});
   const f=(await filtered.count()?filtered:page.locator(candidates)).first();

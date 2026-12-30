@@ -1,0 +1,226 @@
+{
+  "EdgeMech": {
+    "deployment": {
+      "sha": "0a3d6d72becb31c877ddc320097b98bb0570c087",
+      "created": "2026-12-29T03:30:24Z",
+      "published": "2026-12-29T03:30:44Z",
+      "id": 8920943572,
+      "state": "success"
+    },
+    "started": "2026-12-29T22:49:49.084Z",
+    "finished": "2026-12-29T22:49:59.252Z",
+    "routes": [
+      {
+        "url": "https://culturebotai.github.io/EdgeMech/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 03:30:39 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/EdgeMech/tree.html",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 03:30:37 GMT"
+      }
+    ],
+    "observations": {
+      "tree": {
+        "id": "urn:kg-microbe:occurrence:v1:7369fe76dbf67f6b2cecd5095093142141f89fe93a5b871902b4df797e325f10",
+        "target": "https://culturebotai.github.io/EdgeMech/index.html?id=urn%3Akg-microbe%3Aoccurrence%3Av1%3A7369fe76dbf67f6b2cecd5095093142141f89fe93a5b871902b4df797e325f10#detail"
+      },
+      "next": "Page 2 of 200",
+      "absent": "8,441 matching / 10,000 published sample occurrences",
+      "assessed": "100 matching / 10,000 published sample occurrences",
+      "unassessed": "9,900 matching / 10,000 published sample occurrences",
+      "loadError": "The public sample could not be loaded (Failed to fetch). Use the static catalogue or downloads below; no results are being inferred.",
+      "license": "EdgeMech · infrastructure for accountable edge review\nBrowser schema edgemech-public-sample-browser/v1 · source commit 0a3d6d72becb31c877ddc320097b98bb0570c087\nNo repository-wide license is declared. Upstream source terms still apply. Report a problem ↗"
+    }
+  },
+  "GapMech": {
+    "deployment": {
+      "sha": "95dd8e7ce52938f5ebc9d2239e1353e890988f43",
+      "created": "2026-12-29T20:00:43Z",
+      "published": "2026-12-29T20:03:54Z",
+      "id": 8940824643,
+      "state": "success"
+    },
+    "started": "2026-12-29T22:45:36.330Z",
+    "finished": "2026-12-29T22:46:01.251Z",
+    "routes": [
+      {
+        "url": "https://culturebotai.github.io/GapMech/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:55 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/records/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:55 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/records/tree.html",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:57 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/corpus/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:57 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/downloads/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:57 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/elements/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:55 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/guide/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:55 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/GapMech/claims-and-gaps/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 20:00:55 GMT"
+      }
+    ],
+    "observations": {
+      "initial": "1,187 matching discussions in 1,094 records. Showing 1–50.",
+      "all": "3,830 matching discussions in 2,550 records. Showing 1–50.",
+      "next": "3,830 matching discussions in 2,550 records. Showing 51–100.",
+      "candidates": "8 matching discussions in 8 records. Showing 1–8.",
+      "exported": [
+        3830,
+        3830
+      ],
+      "label": {
+        "query": "6A-MBL system",
+        "count": "1 matching discussions in 1 records. Showing 1–1.",
+        "url": "https://culturebotai.github.io/GapMech/?q=6A-MBL+system",
+        "first": "6A-MBL system · traitmech:000314"
+      },
+      "id": {
+        "query": "traitmech:000314",
+        "count": "1 matching discussions in 1 records. Showing 1–1.",
+        "url": "https://culturebotai.github.io/GapMech/?q=traitmech%3A000314",
+        "first": "6A-MBL system · traitmech:000314"
+      },
+      "restored": [
+        "traitmech:000314",
+        "1 matching discussions in 1 records. Showing 1–1."
+      ],
+      "map": [
+        1187,
+        "Embedding map loaded."
+      ],
+      "hover": "CommunityMech · CommunityMech:000210\nWhich sulfur species and cellular release/uptake routes mediate rescue in the live pairs?",
+      "recordRestored": "Which sulfur species and cellular release/uptake routes mediate rescue in the live pairs?",
+      "termSelection": "Showing discussions containing growth (GO:0040007). Other search filters still apply.",
+      "termLinks": [
+        "https://github.com/CultureBotAI/proteintraitsmech/blob/a9de5cfb9e36b68fd20e4c93be26a52c24e72064/data/traits/function/pathway/go/growth-go0040007.yaml"
+      ],
+      "narrow": 390,
+      "failure": "Search could not load: Failed to fetch The static source summary remains available below."
+    }
+  },
+  "ScaleupMech": {
+    "deployment": {
+      "sha": "0e3e8bd09573e7559623e5fa664cc7f0cb2dac73",
+      "created": "2026-12-29T01:28:19Z",
+      "published": "2026-12-29T01:28:38Z",
+      "id": 8919046928,
+      "state": "success"
+    },
+    "started": "2026-12-29T22:44:47.521Z",
+    "finished": "2026-12-29T22:44:51.691Z",
+    "routes": [
+      {
+        "url": "https://culturebotai.github.io/ScaleupMech/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 01:28:33 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/ScaleupMech/tree.html",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 01:28:33 GMT"
+      }
+    ],
+    "observations": {}
+  },
+  "RNATraitsMech": {
+    "deployment": {
+      "sha": "08fd862341830a1005b6c8b67b5348b80e0b6157",
+      "created": "2026-12-29T22:32:43Z",
+      "published": "2026-12-29T22:33:01Z",
+      "id": 8944038549,
+      "state": "success"
+    },
+    "started": "2026-12-29T22:44:19.246Z",
+    "finished": "2026-12-29T22:44:31.273Z",
+    "routes": [
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:56 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:57 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:56 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/guide/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:56 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/downloads/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:57 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/corpus/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:56 GMT"
+      },
+      {
+        "url": "https://culturebotai.github.io/RNATraitsMech/elements/",
+        "width": 390,
+        "modified": "Tue, 29 Dec 2026 22:32:57 GMT"
+      }
+    ],
+    "observations": {
+      "GNRA tetraloop": "1 of 4 traits",
+      "present": [
+        "https://culturebotai.github.io/RNATraitsMech/records/",
+        "1 of 4 traits",
+        [
+          "++-"
+        ]
+      ],
+      "missing": [
+        "https://culturebotai.github.io/RNATraitsMech/records/",
+        "3 of 4 traits",
+        [
+          "+--",
+          "---",
+          "+-+"
+        ]
+      ],
+      "restored": "",
+      "sorted": [
+        "GNRA tetraloop",
+        "UNCG tetraloop",
+        "RNA tetraloop",
+        "RNA Z-turn"
+      ]
+    }
+  }
+}

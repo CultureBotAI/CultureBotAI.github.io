@@ -1,0 +1,978 @@
+{
+  "name": "ProteinTraitsMech",
+  "site": "https://culturebotai.github.io/proteintraitsmech/",
+  "repository": "https://github.com/CultureBotAI/proteintraitsmech",
+  "started_at": "2026-12-29T22:53:25.550Z",
+  "finished_at": "2026-12-29T22:54:05.767Z",
+  "checked_on": "2026-12-29",
+  "deployed_revision": "b6c9489690908a90dddf270969a2fb7cfccb4301",
+  "before": {
+    "id": 8941961373,
+    "sha": "b6c9489690908a90dddf270969a2fb7cfccb4301",
+    "created": "2026-12-29T20:52:37Z",
+    "success": "2026-12-29T20:53:16Z",
+    "served": "Tue, 29 Dec 2026 20:53:10 GMT",
+    "request": "0B1E:9734:D2D5FF:F131BF:6B3439E7"
+  },
+  "after": {
+    "id": 8941961373,
+    "sha": "b6c9489690908a90dddf270969a2fb7cfccb4301",
+    "created": "2026-12-29T20:52:37Z",
+    "success": "2026-12-29T20:53:16Z",
+    "served": "Tue, 29 Dec 2026 20:52:58 GMT",
+    "request": "0B1E:9734:D2DB3A:F1375A:6B343A0D"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and CDD:cd00001. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/trait-tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/trait-tree.html#group=SEQUENCE&category=SEQ_DOMAIN"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Evidence references strip segment follows both filter states. The menu offers Recorded (78875) and Not recorded (350546). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/map.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "MCSA:1 shows 20 directed edges alongside supporting evidence. The diagram catalogue links seven records.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "At a 390-pixel viewport, expanding all 63 browser categories widens the document to 400 pixels. The sampled record and maps fit.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (label).",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the homogentisate 1,2-dioxygenase search restored its query.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#q=homogentisate+1%2C2-dioxygenase"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/"
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "note": "The landing page switch left its background unchanged. The SLC10 pilot does not share the browser theme.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/slc10.html"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "curation_history": {
+      "status": "present",
+      "note": "The causal graph history for MCSA:1 includes the dated event, action and change summary.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "review_status": {
+      "status": "present",
+      "note": "Record details display workflow status alongside the classification. MCSA:1 is marked REVIEWED.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled page links source references alongside record evidence.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "license": {
+      "status": "partial",
+      "note": "Core pages state the terms for data and code. The SLC10 pilot omits these notices.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/slc10.html"
+    },
+    "schema_docs": {
+      "status": "present",
+      "note": "The schema guide explains ProteinTraitRecord, field groups and enumerations and links the source.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/schema.html"
+    },
+    "build_provenance": {
+      "status": "partial",
+      "note": "The site gives upstream versions and map coverage but omits a date or revision for the published site build.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/"
+    },
+    "search": {
+      "status": "present",
+      "note": "cd05137 found one record. The query homogentisate 1,2-dioxygenase found 16 and retained them on reload.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The text map plots 344,797 of 429,421 records. The protein and sequence views show 68,657 and 12,705 proteins.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "All 429,421 entries are indexed. The evidence filter splits them into 78,875 with references and 350,546 without.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "term_links": {
+      "status": "partial",
+      "note": "The browser links labeled terms. The sampled ECOD record lacks a source-entry resolver.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=ECOD%3AF.3755.3.1.364"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The landing page gives a breakdown by axis and the same 429,421 total as the browser.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/"
+    },
+    "cross_mech_links": {
+      "status": "missing",
+      "note": "Sampled record pages link internal records and external databases. The suite link goes to the directory.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=METPO%3A1000639"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "Catalogue shards provide listing fields. Full details load by record and map exports cover plotted subsets.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    },
+    "load_failure": {
+      "status": "present",
+      "note": "Failed catalogue and map requests both produce explicit errors with retry controls.",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "ProteinTraitsMech — protein sequence & structure traits",
+      "chars": 11555,
+      "links": 133,
+      "theme": "rgb(252, 227, 176)",
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0
+      },
+      "terms": {
+        "count": 1
+      },
+      "related": {
+        "count": 6
+      },
+      "schema": {
+        "count": 2
+      },
+      "source": {
+        "count": 2
+      },
+      "exports": {
+        "count": 0
+      },
+      "domain": {
+        "count": 3
+      },
+      "nav": {
+        "count": 2
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        1,
+        [
+          200,
+          "https://culturebotai.github.io/proteintraitsmech/data/map-coverage.json"
+        ]
+      ]
+    },
+    "themeAfter": "rgb(252, 227, 176)",
+    "controls": {
+      "fields": [
+        "q",
+        "sort",
+        "content-evidence",
+        "content-synonyms",
+        "content-cross-references"
+      ],
+      "buttons": [
+        "Clear all"
+      ]
+    },
+    "browse": {
+      "title": "Browse — ProteinTraitsMech",
+      "chars": 1096,
+      "links": 21,
+      "theme": "rgb(250, 250, 250)",
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0
+      },
+      "terms": {
+        "count": 0
+      },
+      "related": {
+        "count": 3
+      },
+      "schema": {
+        "count": 2
+      },
+      "source": {
+        "count": 3
+      },
+      "exports": {
+        "count": 2
+      },
+      "domain": {
+        "count": 1
+      },
+      "nav": {
+        "count": 2
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        1,
+        [
+          200,
+          "https://culturebotai.github.io/proteintraitsmech/data/facets.json"
+        ]
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#",
+        "counts": [
+          "429,421 records"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 21,
+        "rows": 0
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#q=cd05137",
+        "counts": [
+          "429,421 records",
+          "1 matching records. Page 1 of 1."
+        ],
+        "strips": 1,
+        "first": "Evidence references: Not recorded. Synonyms: Not recorded. Source cross-references: Not recorded",
+        "links": 21,
+        "rows": 1
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#q=homogentisate+1%2C2-dioxygenase",
+        "counts": [
+          "429,421 records",
+          "16 matching records. Page 1 of 1."
+        ],
+        "strips": 16,
+        "first": "Evidence references: Recorded. Synonyms: Not recorded. Source cross-references: Recorded",
+        "links": 96,
+        "rows": 16
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#q=zzzzzHubZero20261220",
+        "counts": [
+          "429,421 records",
+          "0 matching records. Page 1 of 1."
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 16,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#q=homogentisate+1%2C2-dioxygenase",
+        "query": "homogentisate 1,2-dioxygenase",
+        "counts": [
+          "429,421 records",
+          "16 matching records. Page 1 of 1."
+        ],
+        "strips": 16,
+        "first": "Evidence references: Recorded. Synonyms: Not recorded. Source cross-references: Recorded",
+        "links": 96,
+        "rows": 16
+      }
+    },
+    "sort": {
+      "option": "label",
+      "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#sort=label",
+      "counts": [
+        "429,421 records"
+      ],
+      "strips": 0,
+      "first": "",
+      "links": 21,
+      "rows": 0
+    },
+    "content": {
+      "field": {
+        "key": "evidence",
+        "label": "Evidence references",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (78875)"
+          ],
+          [
+            "missing",
+            "Not recorded (350546)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#content-evidence=present",
+        "counts": [
+          "429,421 records",
+          "1 active",
+          "78,875 matching records. Page 1 of 1315."
+        ],
+        "strips": 60,
+        "first": "Evidence references: Recorded. Synonyms: Not recorded. Source cross-references: Recorded",
+        "links": 316,
+        "rows": 60
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#content-evidence=missing",
+        "counts": [
+          "429,421 records",
+          "1 active",
+          "350,546 matching records. Page 1 of 5843."
+        ],
+        "strips": 60,
+        "first": "Evidence references: Not recorded. Synonyms: Not recorded. Source cross-references: Not recorded",
+        "links": 316,
+        "rows": 60
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#",
+        "counts": [
+          "429,421 records"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 21,
+        "rows": 0
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1": {
+        "title": "glutamate racemase — ProteinTraitsMech",
+        "chars": 7159,
+        "links": 40,
+        "theme": "rgb(250, 250, 250)",
+        "graphs": [
+          {
+            "shapes": 37,
+            "labels": 36,
+            "targets": 0,
+            "linked": 0,
+            "id": "causal-diagram",
+            "arrowIndicators": 21
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 11
+        },
+        "terms": {
+          "count": 4
+        },
+        "related": {
+          "count": 4
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 4
+        },
+        "exports": {
+          "count": 3
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 2
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          7,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/lookup/0080.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/records.STRUCTURE.STRUCT_ACTIVE_SITE.json"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/proteintraitsmech/browse.html#record=ECOD%3AF.3755.3.1.364": {
+        "title": "WIP_coiled_coil — ProteinTraitsMech",
+        "chars": 1934,
+        "links": 23,
+        "theme": "rgb(250, 250, 250)",
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 2
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 4
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 4
+        },
+        "exports": {
+          "count": 3
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 2
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          4,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/lookup/0088.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/records.STRUCTURE.STRUCT_FOLD.00.json"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/proteintraitsmech/browse.html#record=METPO%3A1000639": {
+        "title": "chemolithotrophic — ProteinTraitsMech",
+        "chars": 1889,
+        "links": 24,
+        "theme": "rgb(250, 250, 250)",
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 2
+        },
+        "terms": {
+          "count": 1
+        },
+        "related": {
+          "count": 4
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 4
+        },
+        "exports": {
+          "count": 3
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 2
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          4,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/lookup/0087.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/records.FUNCTION.FUNC_ENZYMATIC_ACTIVITY.00.json"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/proteintraitsmech/schema.html": {
+        "title": "Schema — ProteinTraitsMech",
+        "chars": 6216,
+        "links": 20,
+        "theme": "rgb(255, 255, 255)",
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 1
+        },
+        "related": {
+          "count": 7
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 3
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/proteintraitsmech/slc10.html": {
+        "title": "SLC10 molecular evidence pilot — ProteinTraitsMech",
+        "chars": 23590,
+        "links": 107,
+        "theme": "rgb(251, 252, 249)",
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 17
+        },
+        "terms": {
+          "count": 13
+        },
+        "related": {
+          "count": 0
+        },
+        "schema": {
+          "count": 0
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 36
+        },
+        "domain": {
+          "count": 4
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [],
+        "fetches": [
+          2,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/slc10-pilot-manifest.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/slc10-pilot-v1.json"
+          ]
+        ]
+      },
+      "https://culturebotai.github.io/proteintraitsmech/map.html": {
+        "title": "Corpus map — ProteinTraitsMech",
+        "chars": 2339,
+        "links": 8,
+        "theme": "rgb(252, 227, 176)",
+        "graphs": [],
+        "canvas": [
+          [
+            1120,
+            660
+          ]
+        ],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 2
+        },
+        "schema": {
+          "count": 0
+        },
+        "source": {
+          "count": 2
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 0
+        },
+        "nav": {
+          "count": 2
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          2,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/map-coverage.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/corpus_map.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "map-coverage.js",
+            "biophysical-map.js",
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "Search traits in browser",
+            "Browse",
+            "seg-btn active",
+            "seg-btn",
+            "seg-btn",
+            "seg-btn",
+            "search",
+            "cat-filter",
+            "depth-filter",
+            "biophysical-descriptor",
+            "biophysical-min",
+            "biophysical-max",
+            "biophysical-available",
+            "EVOLUTION\n9",
+            "FUNCTION\n141,057"
+          ],
+          "labels": [
+            "Trait records positioned by text similarity · home · browse · SLC10 pilot · All Mech projects",
+            "344,797 of 429,421 current records plotted; 84,624 current records are outside this embedding snapsh",
+            "Total344,797",
+            "Visible344,797"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/proteintraitsmech/map.html#proteins": {
+        "title": "Corpus map — ProteinTraitsMech",
+        "chars": 1021,
+        "links": 8,
+        "theme": "rgb(252, 227, 176)",
+        "graphs": [],
+        "canvas": [
+          [
+            1120,
+            660
+          ]
+        ],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 2
+        },
+        "schema": {
+          "count": 0
+        },
+        "source": {
+          "count": 2
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 0
+        },
+        "nav": {
+          "count": 2
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          1,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/protein_map.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "map-coverage.js",
+            "biophysical-map.js",
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "Search traits in browser",
+            "Browse",
+            "seg-btn",
+            "seg-btn",
+            "seg-btn active",
+            "seg-btn",
+            "search",
+            "cat-filter",
+            "depth-filter",
+            "biophysical-descriptor",
+            "biophysical-min",
+            "biophysical-max",
+            "biophysical-available",
+            "Eukaryota\n60,951",
+            "Bacteria\n6,423"
+          ],
+          "labels": [
+            "Proteins positioned by shared annotated traits · home · browse · SLC10 pilot · All Mech projects",
+            "Total68,657",
+            "Visible68,657",
+            "Alpha-beta (21,025)"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/proteintraitsmech/map.html#sequences": {
+        "title": "Corpus map — ProteinTraitsMech",
+        "chars": 1646,
+        "links": 8,
+        "theme": "rgb(252, 227, 176)",
+        "graphs": [],
+        "canvas": [
+          [
+            1120,
+            660
+          ]
+        ],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 2
+        },
+        "schema": {
+          "count": 0
+        },
+        "source": {
+          "count": 2
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 0
+        },
+        "nav": {
+          "count": 2
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          2,
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/sequence_map.json"
+          ],
+          [
+            200,
+            "https://culturebotai.github.io/proteintraitsmech/data/sequence_biophysical.json"
+          ]
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "map-coverage.js",
+            "biophysical-map.js",
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "Search traits in browser",
+            "Browse",
+            "seg-btn",
+            "seg-btn",
+            "seg-btn",
+            "seg-btn active",
+            "search",
+            "cat-filter",
+            "depth-filter",
+            "biophysical-descriptor",
+            "biophysical-min",
+            "biophysical-max",
+            "biophysical-available",
+            "Eukaryota\n8,105",
+            "Bacteria\n4,204"
+          ],
+          "labels": [
+            "Proteins positioned by sequence similarity · home · browse · SLC10 pilot · All Mech projects",
+            "Total12,705",
+            "Visible12,705",
+            "Alpha-beta (2,753)"
+          ]
+        }
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/proteintraitsmech/trait-tree.html#group=SEQUENCE&category=SEQ_DOMAIN",
+      "id": "CDD:cd00001",
+      "detail": "https://culturebotai.github.io/proteintraitsmech/trait-tree.html#group=SEQUENCE&category=SEQ_DOMAIN&record=CDD%3Acd00001",
+      "target": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=CDD%3Acd00001",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/proteintraitsmech/",
+        390,
+        390,
+        11555
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/browse.html",
+        390,
+        390,
+        1096
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1",
+        390,
+        390,
+        7159
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/trait-tree.html",
+        390,
+        390,
+        711
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/map.html",
+        390,
+        390,
+        2339
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/map.html#proteins",
+        390,
+        390,
+        1021
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/map.html#sequences",
+        390,
+        390,
+        1646
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/proteintraitsmech/browse.html",
+        1,
+        "Failed to load index: Failed to fetch Retry"
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/map.html",
+        2,
+        "Selected map could not be loaded. · home · browse · SLC10 pilot · All Mech projects",
+        "Current browser coverage could not be loaded. Retry the map to reload coverage.",
+        "This map could not be loaded. Check your connection and try again. Retry map"
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/map.html#proteins",
+        1,
+        "Selected map could not be loaded. · home · browse · SLC10 pilot · All Mech projects",
+        "This map could not be loaded. Check your connection and try again. Retry map",
+        "Download data (CSV)"
+      ],
+      [
+        "https://culturebotai.github.io/proteintraitsmech/map.html#sequences",
+        1,
+        "Selected map could not be loaded. · home · browse · SLC10 pilot · All Mech projects",
+        "This map could not be loaded. Check your connection and try again. Retry map",
+        "Download data (CSV)"
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "mobile": [
+        [
+          "https://culturebotai.github.io/proteintraitsmech/browse.html",
+          390,
+          400,
+          2513
+        ]
+      ],
+      "opened": "63 categories",
+      "sha": "b6c9489690908a90dddf270969a2fb7cfccb4301",
+      "before": {
+        "id": 8941961373,
+        "sha": "b6c9489690908a90dddf270969a2fb7cfccb4301",
+        "created": "2026-12-29T20:52:37Z",
+        "success": "2026-12-29T20:53:16Z",
+        "served": "Tue, 29 Dec 2026 20:52:58 GMT",
+        "request": "0B1E:9734:D2DB3A:F1375A:6B343A0D"
+      },
+      "after": {
+        "id": 8941961373,
+        "sha": "b6c9489690908a90dddf270969a2fb7cfccb4301",
+        "created": "2026-12-29T20:52:37Z",
+        "success": "2026-12-29T20:53:16Z",
+        "served": "Tue, 29 Dec 2026 20:52:58 GMT",
+        "request": "0B1E:9734:D2DB3A:F1375A:6B343A0D"
+      },
+      "started_at": "2026-12-29T22:54:07.741Z",
+      "finished_at": "2026-12-29T22:54:11.904Z"
+    }
+  }
+}

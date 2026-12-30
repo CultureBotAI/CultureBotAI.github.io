@@ -32,8 +32,8 @@ class DirectoryProject:
 DIRECTORY_LINKS = {
     "<!--KNOWLEDGE_GAP_PROJECT-->": DirectoryProject(
         "GapMech", "https://culturebotai.github.io/GapMech/",
-        "A registry for curating open research questions across the Mech projects.",
-        "Browse the registry", "questions", "Open questions"),
+        "Search open questions across the Mechs, explore the discussion map and compare terms across projects.",
+        "Explore knowledge gaps", "questions", "Open questions"),
     "<!--SCALE_TRANSFER_PROJECT-->": DirectoryProject(
         "ScaleupMech", "https://culturebotai.github.io/ScaleupMech/",
         "A registry for evidence about microbial cultivation at different scales.",
@@ -852,7 +852,7 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
         names_text = " and ".join(links)
         if admitted:
             noun = "registry" if len(links) == 1 else "registries"
-            coverage.append(f"The {names_text} {noun} joined CLAW after the census.")
+            coverage.append(f"The website comparison also includes the {names_text} {noun}.")
         else:
             verb = "is" if len(links) == 1 else "are"
             coverage.append(f"{names_text} {verb} outside the CLAW manifest.")

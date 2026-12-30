@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-20",
+  "checked_on": "2026-12-29",
   "scope": "Two independent Chrome reviews examined 28 features on each of 16 corpus sites. We checked the served revision against GitHub Pages and compared findings across sites. The evidence describes the controls and example records tested. A working diagram on one record does not establish coverage across a catalogue. The map column measures adoption of the shared CLAW viewer. Each map keeps its own scientific inputs.",
   "groups": [
     {
@@ -349,7 +349,7 @@
     "CellStructureMech": {
       "site": "https://culturebotai.github.io/CellStructureMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/CellStructureMech",
-      "deployed_revision": "570b7a29f6296b6eda9fdb8e1fecac864c479858",
+      "deployed_revision": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -643,7 +643,7 @@
     "CultureMech": {
       "site": "https://culturebotai.github.io/CultureMech/app/",
       "repository": "https://github.com/CultureBotAI/CultureMech",
-      "deployed_revision": "3d84470ad97751a3003a76ec968cbaa0ed969646",
+      "deployed_revision": "5430a6f98c45d75cc277b24e85f0d3632e334b97",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -766,9 +766,9 @@
           "url": "https://culturebotai.github.io/CultureMech/app/"
         },
         "build_provenance": {
-          "status": "missing",
-          "note": "The sampled pages identify record sources and generators without a dated project build or commit.",
-          "url": "https://culturebotai.github.io/CultureMech/pages/normalized/000252.html"
+          "status": "present",
+          "note": "The growth evidence report dates its generation and identifies the normalized corpus by the full commit matching the deployed site.",
+          "url": "https://culturebotai.github.io/CultureMech/pages/media_growth_review.html"
         },
         "theme_toggle": {
           "status": "partial",
@@ -937,7 +937,7 @@
     "HabitatMech": {
       "site": "https://culturebotai.github.io/HabitatMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/HabitatMech",
-      "deployed_revision": "9fcb3683a8218d62d9463a99a01093183e532109",
+      "deployed_revision": "e7bb8a4764bf1c35512184d2ff287263283071ef",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -961,8 +961,8 @@
         },
         "search": {
           "status": "present",
-          "note": "The ENVO identifier matched one record and marine sediment matched three. For water, Show more expanded 200 results to all 310 and the last record opened.",
-          "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html?q=water"
+          "note": "The ENVO identifier matched one record and marine sediment matched three. For water, Show more expanded the listing from 200 to 310 results.",
+          "url": "https://culturebotai.github.io/HabitatMech/pages/browse.html"
         },
         "facets": {
           "status": "present",
@@ -1365,7 +1365,7 @@
         },
         "responsive": {
           "status": "partial",
-          "note": "At a 390-pixel viewport the linked page expands to 409 pixels and requires horizontal scrolling.",
+          "note": "At a 390-pixel viewport, linked tags widened the anisomycin page to 409 pixels and another alkaloid page to 464 pixels.",
           "url": "https://culturebotai.github.io/NaturalProductMech/pages/alkaloids/anisomycin.html"
         },
         "load_failure": {
@@ -1378,7 +1378,7 @@
     "PathwayMech": {
       "site": "https://culturebotai.github.io/PathwayMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/PathwayMech",
-      "deployed_revision": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6",
+      "deployed_revision": "400368900a1dff93efa5bab97f8829e9118f2f9d",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -1392,7 +1392,7 @@
         },
         "causal_diagrams": {
           "status": "present",
-          "note": "The two pathway networks contain 17 and 18 directed edges. The links target the corresponding components and mechanism evidence.",
+          "note": "The PWY-6543 diagram shows 16 directed edges and the GO:0036040 diagram shows 17. Links lead to component and mechanism evidence.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
         },
         "shared_map": {
@@ -1501,9 +1501,9 @@
           "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
         },
         "build_provenance": {
-          "status": "partial",
-          "note": "The sampled pages provide a digest or upstream version details without dating the published site build.",
-          "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
+          "status": "present",
+          "note": "The text map names the full source revision, matching the published site commit.",
+          "url": "https://culturebotai.github.io/PathwayMech/pages/map.html"
         },
         "theme_toggle": {
           "status": "partial",
@@ -1525,7 +1525,7 @@
     "ProteinTraitsMech": {
       "site": "https://culturebotai.github.io/proteintraitsmech/",
       "repository": "https://github.com/CultureBotAI/proteintraitsmech",
-      "deployed_revision": "d3cbb624da941fd774ee191ca3f65a02e89f22b4",
+      "deployed_revision": "b6c9489690908a90dddf270969a2fb7cfccb4301",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -1539,7 +1539,7 @@
         },
         "causal_diagrams": {
           "status": "present",
-          "note": "MCSA:1 renders 21 directed edges and provides record evidence links. Diagrams apply to selected records.",
+          "note": "MCSA:1 shows 20 directed edges alongside supporting evidence. The diagram catalogue links seven records.",
           "url": "https://culturebotai.github.io/proteintraitsmech/browse.html#record=MCSA%3A1"
         },
         "shared_map": {
@@ -1659,7 +1659,7 @@
         },
         "responsive": {
           "status": "partial",
-          "note": "Expanding the 63 category values widened the document to 400 pixels at a viewport width of 390 pixels.",
+          "note": "At a 390-pixel viewport, expanding all 63 browser categories widens the document to 400 pixels. The sampled record and maps fit.",
           "url": "https://culturebotai.github.io/proteintraitsmech/browse.html"
         },
         "load_failure": {
@@ -1716,8 +1716,8 @@
         },
         "shareable_state": {
           "status": "present",
-          "note": "The combined search, sort and synonym filter restored 79 results. The domain filter also restored Bacteria in a fresh tab.",
-          "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?domain=BACTERIA"
+          "note": "Both the combined search and the Bacteria domain filter restored their selections after reopening the links.",
+          "url": "https://culturebotai.github.io/TaxonMech/pages/browse.html?sort=sources_desc&content-synonyms=present&q=Methanobrevibacter"
         },
         "full_catalogue": {
           "status": "present",
@@ -1833,7 +1833,7 @@
         },
         "causal_diagrams": {
           "status": "present",
-          "note": "The two sampled public metabolism records show diagrams with nine and sixteen directed edges respectively, alongside linked evidence.",
+          "note": "The aerobic respiration diagram shows 7 directed edges and the Wood–Ljungdahl diagram shows 14. Both records link to evidence.",
           "url": "https://culturebotai.github.io/TraitMech/pages/traits/metabolism/aerobic_respiration.html"
         },
         "shared_map": {
@@ -2247,7 +2247,7 @@
         },
         "responsive": {
           "status": "partial",
-          "note": "The imported TrainingStrategy page reached 412 pixels in a 390-pixel viewport.",
+          "note": "At a 390-pixel viewport the linked page expands to 412 pixels and requires horizontal scrolling.",
           "url": "https://culturebotai.github.io/AIMech/pages/aio/TrainingStrategy.html"
         },
         "load_failure": {

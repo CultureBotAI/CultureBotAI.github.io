@@ -6,9 +6,19 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const {chromium} = require("playwright");
-const root = path.resolve(__dirname, "../../_fleet/reviews/site-features-20261220");
+const edition = process.env.XMECH_AUDIT_EDITION || "20261220";
+assert.match(edition, /^\d{8}$/);
+const root = path.resolve(__dirname, "../../_fleet/reviews/site-features-" + edition);
 const urls = {
+  DiagramProtein: "proteintraitsmech/browse.html#record=MCSA%3A1",
+  DiagramTrait: "TraitMech/pages/traits/metabolism/aerobic_respiration.html",
+  DiagramWood: "TraitMech/pages/traits/metabolism/wood_ljungdahl_pathway.html",
+  DiagramMetaCyc: "PathwayMech/pages/records/MetaCyc_PWY-6543.html",
+  DiagramGO: "PathwayMech/pages/records/GO_0036040.html",
+  DiagramCommunity: "CommunityMech/communities/Yogurt_TwoSpecies_Starter_Culture.html",
   AIMech: "AIMech/pages/aio/TrainingStrategy.html",
+  NaturalProductMech: "NaturalProductMech/pages/alkaloids/dehydrohistidyltryptophanyldiketopiperazine.html",
+  NaturalProductShort: "NaturalProductMech/pages/alkaloids/anisomycin.html",
   ProteinTraitsMech: "proteintraitsmech/browse.html",
   AntibioticMech: "AntibioticMech/pages/browse.html",
   TaxonMech: "TaxonMech/pages/browse.html",
@@ -37,7 +47,21 @@ async function inspect(name) {
     report.modified = response.headers()["last-modified"];
     assert.ok(report.modified);
     await page.evaluate(() => document.fonts.ready);
-    if (name === "TaxonMech") {
+    if (name.startsWith("Diagram")) {
+      await page.waitForFunction(() => document.querySelector("svg [marker-end],svg .edgePath"));
+      await page.waitForTimeout(1000);
+      report.graphs = await page.evaluate(() => [...document.querySelectorAll("svg")]
+        .filter(g => g.querySelector("[marker-end],.edgePath"))
+        .map(g => ({
+          width: g.getBoundingClientRect().width,
+          markers: g.querySelectorAll("marker").length,
+          paths: g.querySelectorAll("path[marker-end],line[marker-end],polyline[marker-end]").length,
+          groups: g.querySelectorAll("g.edgePath").length,
+          sample: [...g.querySelectorAll("[marker-end],.edgePath")].slice(0,2)
+            .map(e => [e.tagName, e.getAttribute("class"), e.getAttribute("marker-end")])
+        })));
+      assert.ok(report.graphs.some(g => g.width > 0 && (g.paths || g.groups)));
+    } else if (name === "TaxonMech") {
       const active = page.locator("#taxon-dynamic-pages");
       const domain = page.locator("#taxon-domain-filter");
       await active.waitFor({state:"visible"});

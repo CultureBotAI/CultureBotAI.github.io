@@ -13,12 +13,14 @@ const args = process.argv.slice(2);
 const mode = args.shift();
 assert.ok(["--plan","--preview","--live","--baseline"].includes(mode));
 const preview = mode === "--preview" ? path.resolve(args.shift()) : null;
-const base = "039e1672dd4d60f015b0307c4f216e39a7289522";
+const base = process.env.XMECH_BASE || "d1abbeefd8cf959d15094068502bf90687854a7c";
 const bytes = file => mode === "--baseline" ?
   execFileSync("git", ["show",base + ":" + file], {cwd:root,maxBuffer:8*1024*1024}) :
   fs.readFileSync(path.join(root,file));
 const data = stem => JSON.parse(bytes("_fleet/data/" + stem + ".json"));
 const sites = data("site_features");
+const projects = Object.keys({...sites.mechs, ...data("project_sites")}).sort();
+const members = Object.keys(data("manifest").mechs).length;
 const stats = data("mech_stats");
 const graph = data("fleet_data");
 const recent = data("recent_terms");
@@ -55,6 +57,7 @@ async function check(browser,width) {
       width:document.documentElement.scrollWidth,
       stats:numbers(".fleet-stats b"),
       directory:all("#projects li a").length,
+      names:all("#projects li a").map(a=>a.textContent.trim()).sort(),
       cards:all("article.mech-card").length,
       total:figures.reduce((a,b)=>a+b,0),
       recent:all(".fleet-recent-card li a").map(el => el.getAttribute("href")),
@@ -69,14 +72,15 @@ async function check(browser,width) {
   const {recent:links,top,...view} = summary;
   console.log(JSON.stringify({width,mode,view,links:links.length,top:top.length}));
   assert.equal(view.width,width);
-  assert.equal(view.directory,19);
-  assert.equal(view.cards,19);
-  assert.equal(view.rows,19);
-  assert.equal(view.judgments,16*Object.keys(sites.catalogue).length);
+  assert.deepEqual(view.names,projects);
+  assert.equal(view.directory,projects.length);
+  assert.equal(view.cards,projects.length);
+  assert.equal(view.rows,projects.length);
+  assert.equal(view.judgments,projects.length*Object.keys(sites.catalogue).length);
   assert.deepEqual(view.anchors,[]);
-  assert.deepEqual(view.stats,[19,17,16,view.total,graph.voc.length,stats.merged_prs_total]);
+  assert.deepEqual(view.stats,[projects.length,members,graph.order.length,view.total,graph.voc.length,stats.merged_prs_total]);
   assert.ok(view.total > 1000000 && view.trees > 0 && view.chords > 0);
-  assert.equal(view.cells,17);
+  assert.equal(view.cells,graph.order.length+Object.keys(graph.comparisons).length);
   assert.deepEqual(links.sort(),recent.mechs.flatMap(m => m.records.map(r => r.url)).sort());
   assert.deepEqual(top,recent.latest_across_suite.map(r => r.url));
   const vocab = page.locator('button[data-layer="vocab"]');

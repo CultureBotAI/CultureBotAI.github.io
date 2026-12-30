@@ -47,10 +47,10 @@
   feature spot-check cannot redate the entire row. An entry without a published
   site cannot carry a website recheck. Adding these optional fields is a
   provenance assertion, not an automatic browser test or approval of a feature.
-  The [December 20, 2026 audit](reviews/site-features-20261220/README.md) covers
-  28 features on all sixteen corpus sites. It adds record trees, content strips
-  with filters, causal diagrams and shared maps to the 24 criteria from the
-  [November audit](reviews/site-features-20261119/README.md).
+  The [December 29, 2026 audit](reviews/site-features-20261229/README.md) covers
+  28 features on all 20 sites. The [December 20 audit](reviews/site-features-20261220/README.md)
+  added record trees, content strips with filters, causal diagrams and shared maps
+  to the 24 criteria from the [November audit](reviews/site-features-20261119/README.md).
   EdgeMech publishes a [release-edge sample browser](https://culturebotai.github.io/EdgeMech/)
   in its role as infrastructure. The feature matrix also includes the four additional
   websites in `data/project_sites.json`, each with its own check date and revision.
@@ -265,7 +265,7 @@ These evidence leads do not establish functional validation or kg-microbe ingest
 
 ## Vocabulary census updates
 
-The December 20, 2026 (UTC) census measures all sixteen Mechs. PathwayMech contributes
+The December 29, 2026 (UTC) census measures all sixteen catalogues. PathwayMech contributes
 330 pathway records. CofactorMech contributes 122 cofactor records and AssayMech
 contributes 12 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
 JSON worklist, with Pfam and InterPro identifiers read from their typed fields.
@@ -328,7 +328,7 @@ shared-term summary; provenance checks reject a missing or inconsistent input.
 but writes only edge assets, so an overlap scan cannot overwrite complete
 heatmap lists.
 
-The December 20 snapshot includes 26 TraitMech records in aggregate counts only.
+The December 29 snapshot includes 26 TraitMech records in aggregate counts only.
 They contribute to corpus totals, heatmap occurrences and distinct matching
 record counts. The graph excludes them before extracting shared terms, choosing
 labels or linking records. Heatmap lists and recent entries draw their links
@@ -446,12 +446,13 @@ defines the namespace and the same model/reaction identifiers carried by
 PathwayMech. The identifier namespace is counted separately from ontology
 terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
 
-## Published-site refresh (December 20, 2026 (UTC))
+## Published-site refresh on December 29, 2026
 
-Since December 11, the cards gained eleven habitats and two assays. Feature observations use the review dates in
-`data/site_features.json`.
+The [refresh record](reviews/refresh-20261229/README.md) compares the new pins with December 20.
+Card counts held steady. ProteinTraitsMech added sequence provenance to 622 existing files.
+Website observations use the dates in `data/site_features.json` and `data/project_sites.json`.
 
-The sixteen corpus revisions were captured by 08:35 UTC on December 20, 2026.
+The sixteen corpus revisions were captured by 22:39:27 UTC on December 29, 2026.
 EdgeMech and `culturebotai-claw` were checked separately that day.
 The census, shared-term subsets, heatmap record lists,
 repository statistics and `data/site_audit.json` record the same revisions across all sixteen Mechs; provenance checks reject a

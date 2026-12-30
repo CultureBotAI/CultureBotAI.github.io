@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-20",
- "merged_prs_total": 8620,
+ "as_of": "2026-12-29",
+ "merged_prs_total": 8680,
  "mechs": [
   {
    "mech": "HabitatMech",
@@ -8,8 +8,8 @@
    "records": 3220,
    "reviewed": 1418,
    "status_field": "mapping_status",
-   "merged_prs": 1137,
-   "source_revision": "9fcb3683a8218d62d9463a99a01093183e532109"
+   "merged_prs": 1139,
+   "source_revision": "e7bb8a4764bf1c35512184d2ff287263283071ef"
   },
   {
    "mech": "CommunityMech",
@@ -35,8 +35,8 @@
    "records": 330,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 369,
-   "source_revision": "cc9ffe2e5b516fff391e45478a41bce7e259b1f6"
+   "merged_prs": 370,
+   "source_revision": "400368900a1dff93efa5bab97f8829e9118f2f9d"
   },
   {
    "mech": "CellStructureMech",
@@ -44,8 +44,8 @@
    "records": 1022,
    "reviewed": 0,
    "status_field": "mapping_status",
-   "merged_prs": 1151,
-   "source_revision": "570b7a29f6296b6eda9fdb8e1fecac864c479858"
+   "merged_prs": 1152,
+   "source_revision": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b"
   },
   {
    "mech": "ProteinTraitsMech",
@@ -53,8 +53,8 @@
    "records": 429421,
    "reviewed": 39591,
    "status_field": "mapping_status",
-   "merged_prs": 561,
-   "source_revision": "d3cbb624da941fd774ee191ca3f65a02e89f22b4"
+   "merged_prs": 596,
+   "source_revision": "3153e1bf719d75d3d70fdae62fb34c2adf213278"
   },
   {
    "mech": "DUFMech",
@@ -107,8 +107,8 @@
    "records": 6325,
    "reviewed": null,
    "status_field": null,
-   "merged_prs": 301,
-   "source_revision": "3d84470ad97751a3003a76ec968cbaa0ed969646"
+   "merged_prs": 302,
+   "source_revision": "5430a6f98c45d75cc277b24e85f0d3632e334b97"
   },
   {
    "mech": "TaxonMech",
@@ -150,11 +150,11 @@
  "additional_repositories": [
   {
    "repo": "culturebotai-claw",
-   "merged_prs": 315
+   "merged_prs": 326
   },
   {
    "repo": "CultureBotAI.github.io",
-   "merged_prs": 101
+   "merged_prs": 110
   }
  ]
 }

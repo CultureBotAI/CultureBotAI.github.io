@@ -1,0 +1,991 @@
+{
+  "name": "CommunityMech",
+  "site": "https://culturebotai.github.io/CommunityMech/",
+  "repository": "https://github.com/CultureBotAI/CommunityMech",
+  "started_at": "2026-12-29T22:46:28.451Z",
+  "finished_at": "2026-12-29T22:47:08.437Z",
+  "checked_on": "2026-12-29",
+  "deployed_revision": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+  "before": {
+    "id": 8589097312,
+    "sha": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+    "created": "2026-12-16T03:55:54Z",
+    "success": "2026-12-16T03:56:17Z",
+    "served": "Wed, 16 Dec 2026 03:56:10 GMT",
+    "request": "1952:3F1E0:D2DA31:F12E5F:6B3437D7"
+  },
+  "after": {
+    "id": 8589097312,
+    "sha": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+    "created": "2026-12-16T03:55:54Z",
+    "success": "2026-12-16T03:56:17Z",
+    "served": "Wed, 16 Dec 2026 03:56:10 GMT",
+    "request": "1952:3F1E0:D2DA31:F12E5F:6B3437D7"
+  },
+  "features": {
+    "catalogue_tree": {
+      "status": "present",
+      "note": "Keyboard selection opened a category and CommunityMech:000139. The selection survived reload and the full record destination responded.",
+      "url": "https://culturebotai.github.io/CommunityMech/tree.html"
+    },
+    "category_browse": {
+      "status": "present",
+      "note": "The linked tree opens a category with selectable records. The selected entry remained available on reload.",
+      "url": "https://culturebotai.github.io/CommunityMech/tree.html#group=Communities&category=BIOTECHNOLOGY"
+    },
+    "content_profile": {
+      "status": "present",
+      "note": "The Associated datasets strip segment follows both filter states. The menu offers Recorded (133) and Not recorded (379). Clearing the filter restores the listing.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    },
+    "shared_map": {
+      "status": "missing",
+      "note": "The published map uses its own viewer. The sampled page loads no shared CLAW map interface.",
+      "url": "https://culturebotai.github.io/CommunityMech/text_map.html"
+    },
+    "causal_diagrams": {
+      "status": "present",
+      "note": "The yogurt starter page shows two directed downstream interactions alongside the supporting descriptions and references. Only selected communities have this view.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/Yogurt_TwoSpecies_Starter_Culture.html"
+    },
+    "responsive": {
+      "status": "partial",
+      "note": "At a 390-pixel viewport the linked page expands to 1321 pixels and requires horizontal scrolling.",
+      "url": "https://culturebotai.github.io/CommunityMech/schema.html"
+    },
+    "sorting": {
+      "status": "present",
+      "note": "The sort control accepted a different order (name-desc).",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    },
+    "result_counts": {
+      "status": "present",
+      "note": "The result counter changes with the query and filters. A deliberately unmatched term yields zero.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    },
+    "facets": {
+      "status": "present",
+      "note": "Record content filters narrow the listing. Clearing the selected property restores the unfiltered view.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    },
+    "shareable_state": {
+      "status": "present",
+      "note": "The address reflects the selected filters. Reloading the ANME-SRB Marine Methane Seep Consortium search restored its query.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html?q=ANME-SRB+Marine+Methane+Seep+Consortium"
+    },
+    "record_pages": {
+      "status": "present",
+      "note": "A direct record URL opened the populated detail page. The catalogue tree also links to full record views.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html"
+    },
+    "suite_nav": {
+      "status": "present",
+      "note": "The site links to the X-Mech project directory.",
+      "url": "https://culturebotai.github.io/CommunityMech/"
+    },
+    "theme_toggle": {
+      "status": "partial",
+      "note": "Dark persisted on the catalogue and community details, while the text and sequence maps kept a light background.",
+      "url": "https://culturebotai.github.io/CommunityMech/"
+    },
+    "source_link": {
+      "status": "present",
+      "note": "The sampled detail links its own source record in the GitHub repository.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html"
+    },
+    "curation_history": {
+      "status": "missing",
+      "note": "Sampled community records show references and source details without a dated list of curator changes.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/Aalborg_East_Full_Scale_EBPR_Community.html"
+    },
+    "review_status": {
+      "status": "missing",
+      "note": "The sample pages show ecological properties and claim evidence without an overall record review label.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html"
+    },
+    "evidence": {
+      "status": "present",
+      "note": "The sampled page links source references alongside record evidence.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/Alseth_FourSpecies_Pathogen_Phage_Community.html"
+    },
+    "license": {
+      "status": "partial",
+      "note": "The footer gives BSD-3-Clause without distinguishing the project’s data licence from the code licence.",
+      "url": "https://culturebotai.github.io/CommunityMech/"
+    },
+    "schema_docs": {
+      "status": "present",
+      "note": "The linked schema page documents the community data model and its fields.",
+      "url": "https://culturebotai.github.io/CommunityMech/schema.html"
+    },
+    "build_provenance": {
+      "status": "missing",
+      "note": "Provenance identifies the source directory and schema without a dated build or repository revision.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html"
+    },
+    "search": {
+      "status": "partial",
+      "note": "The full ANME-SRB community name found one result, but CommunityMech:000134 returned none.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    },
+    "domain_view": {
+      "status": "present",
+      "note": "The sampled record pages include directed community interaction networks. The separate text map reports 458 communities.",
+      "url": "https://culturebotai.github.io/CommunityMech/text_map.html"
+    },
+    "full_catalogue": {
+      "status": "present",
+      "note": "The catalogue exposes 512 community entries with record links and content strips.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    },
+    "term_links": {
+      "status": "present",
+      "note": "The sampled communities link labelled organism and environmental terms to external authorities.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/Aalborg_East_Full_Scale_EBPR_Community.html"
+    },
+    "corpus_stats": {
+      "status": "present",
+      "note": "The landing page and catalogue report 512 communities.",
+      "url": "https://culturebotai.github.io/CommunityMech/"
+    },
+    "cross_mech_links": {
+      "status": "partial",
+      "note": "The Copper Biomining page links a working CultureMech recipe. Its TaxonMech link for NCBITaxon:920 returned HTTP 404.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities/Copper_Biomining_Heap_Leach.html"
+    },
+    "downloads": {
+      "status": "partial",
+      "note": "The landing links community summaries as JSON and TSV. Complete interaction evidence is on the individual pages.",
+      "url": "https://culturebotai.github.io/CommunityMech/communities.json"
+    },
+    "load_failure": {
+      "status": "not_applicable",
+      "note": "No data requests were intercepted when fetch and XHR were blocked on the tested listing, record and map pages.",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html"
+    }
+  },
+  "evidence": {
+    "landing": {
+      "title": "CommunityMech — microbial communities",
+      "chars": 1656,
+      "links": 41,
+      "theme": "rgb(203, 221, 246)",
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0
+      },
+      "terms": {
+        "count": 1
+      },
+      "related": {
+        "count": 8
+      },
+      "schema": {
+        "count": 3
+      },
+      "source": {
+        "count": 0
+      },
+      "exports": {
+        "count": 5
+      },
+      "domain": {
+        "count": 3
+      },
+      "nav": {
+        "count": 2
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "themeAfter": "dark",
+    "controls": {
+      "fields": [
+        "search",
+        "sort-by",
+        "content-datasets",
+        "content-resources",
+        "content-related"
+      ],
+      "buttons": [
+        "Clear All"
+      ]
+    },
+    "browse": {
+      "title": "CommunityMech - Microbial Community Knowledge Base",
+      "chars": 379177,
+      "links": 530,
+      "theme": "dark",
+      "graphs": [],
+      "canvas": [],
+      "refs": {
+        "count": 0
+      },
+      "terms": {
+        "count": 0
+      },
+      "related": {
+        "count": 0
+      },
+      "schema": {
+        "count": 2
+      },
+      "source": {
+        "count": 0
+      },
+      "exports": {
+        "count": 4
+      },
+      "domain": {
+        "count": 1
+      },
+      "nav": {
+        "count": 1
+      },
+      "themeControls": [
+        "theme-toggle"
+      ],
+      "fetches": [
+        0
+      ]
+    },
+    "search": {
+      "initial": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html",
+        "counts": [
+          "Showing 512 of 512 communities",
+          "512"
+        ],
+        "strips": 512,
+        "first": "Associated datasets: Recorded. External resources: Not recorded. Related communities: Not recorded",
+        "links": 530,
+        "rows": 512
+      },
+      "id": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html?q=CommunityMech%3A000134",
+        "counts": [
+          "Showing 0 of 512 communities",
+          "0"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 18,
+        "rows": 0
+      },
+      "label": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html?q=ANME-SRB+Marine+Methane+Seep+Consortium",
+        "counts": [
+          "Showing 1 of 512 communities",
+          "1"
+        ],
+        "strips": 1,
+        "first": "Associated datasets: Recorded. External resources: Not recorded. Related communities: Not recorded",
+        "links": 19,
+        "rows": 1
+      },
+      "empty": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html?q=zzzzzHubZero20261220",
+        "counts": [
+          "Showing 0 of 512 communities",
+          "0"
+        ],
+        "strips": 0,
+        "first": "",
+        "links": 18,
+        "rows": 0
+      },
+      "reload": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html?q=ANME-SRB+Marine+Methane+Seep+Consortium",
+        "query": "ANME-SRB Marine Methane Seep Consortium",
+        "counts": [
+          "Showing 1 of 512 communities",
+          "1"
+        ],
+        "strips": 1,
+        "first": "Associated datasets: Recorded. External resources: Not recorded. Related communities: Not recorded",
+        "links": 19,
+        "rows": 1
+      }
+    },
+    "sort": {
+      "option": "name-desc",
+      "url": "https://culturebotai.github.io/CommunityMech/browser.html?sort=name-desc",
+      "counts": [
+        "Showing 512 of 512 communities",
+        "512"
+      ],
+      "strips": 512,
+      "first": "Associated datasets: Not recorded. External resources: Recorded. Related communities: Not recorded",
+      "links": 530,
+      "rows": 512
+    },
+    "content": {
+      "field": {
+        "key": "datasets",
+        "label": "Associated datasets",
+        "choices": [
+          [
+            "",
+            "Any"
+          ],
+          [
+            "present",
+            "Recorded (133)"
+          ],
+          [
+            "missing",
+            "Not recorded (379)"
+          ]
+        ]
+      },
+      "present": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html?content-datasets=present",
+        "counts": [
+          "Showing 133 of 512 communities",
+          "133"
+        ],
+        "strips": 133,
+        "first": "Associated datasets: Recorded. External resources: Not recorded. Related communities: Not recorded",
+        "links": 151,
+        "rows": 133
+      },
+      "missing": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html?content-datasets=missing",
+        "counts": [
+          "Showing 379 of 512 communities",
+          "379"
+        ],
+        "strips": 379,
+        "first": "Associated datasets: Not recorded. External resources: Recorded. Related communities: Not recorded",
+        "links": 397,
+        "rows": 379
+      },
+      "reset": {
+        "url": "https://culturebotai.github.io/CommunityMech/browser.html",
+        "counts": [
+          "Showing 512 of 512 communities",
+          "512"
+        ],
+        "strips": 512,
+        "first": "Associated datasets: Recorded. External resources: Not recorded. Related communities: Not recorded",
+        "links": 530,
+        "rows": 512
+      }
+    },
+    "pages": {
+      "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html": {
+        "title": "ANME-SRB Marine Methane Seep Consortium - CommunityMech",
+        "chars": 9617,
+        "links": 66,
+        "theme": "dark",
+        "graphs": [
+          {
+            "shapes": 13,
+            "labels": 6,
+            "targets": 0,
+            "linked": 0,
+            "id": "network-svg",
+            "arrowIndicators": 7
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 19
+        },
+        "terms": {
+          "count": 10
+        },
+        "related": {
+          "count": 27
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/CommunityMech/communities/Aalborg_East_Full_Scale_EBPR_Community.html": {
+        "title": "Aalborg East Full-Scale EBPR Activated Sludge Community - CommunityMech",
+        "chars": 9313,
+        "links": 68,
+        "theme": "dark",
+        "graphs": [
+          {
+            "shapes": 19,
+            "labels": 8,
+            "targets": 0,
+            "linked": 0,
+            "id": "network-svg",
+            "arrowIndicators": 11
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 16
+        },
+        "terms": {
+          "count": 11
+        },
+        "related": {
+          "count": 30
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/CommunityMech/communities/Alseth_FourSpecies_Pathogen_Phage_Community.html": {
+        "title": "Four-Species Pathogen Community Under DMS3vir Phage Predation - CommunityMech",
+        "chars": 16702,
+        "links": 74,
+        "theme": "dark",
+        "graphs": [
+          {
+            "shapes": 15,
+            "labels": 8,
+            "targets": 0,
+            "linked": 0,
+            "id": "network-svg",
+            "arrowIndicators": 7
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 30
+        },
+        "terms": {
+          "count": 7
+        },
+        "related": {
+          "count": 26
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/CommunityMech/community_umap.html": {
+        "title": "Community Embedding Space - CommunityMech",
+        "chars": 1570,
+        "links": 331,
+        "theme": "dark",
+        "graphs": [
+          {
+            "shapes": 335,
+            "labels": 13,
+            "targets": 0,
+            "linked": 0,
+            "id": "",
+            "arrowIndicators": 0
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 0
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 0
+        },
+        "exports": {
+          "count": 0
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [
+            "d3.v7.min.js",
+            "theme-toggle.js"
+          ],
+          "index": "",
+          "controls": [
+            "color-by",
+            "size-by",
+            "filter-sidebar-toggle",
+            "search",
+            "search-clear",
+            "reset-all",
+            "facet-header",
+            "select-all",
+            "clear-all",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "labels": [
+            "2D projection of 322 microbial communities based on taxonomic composition",
+            "Showing 322 of 322 communities",
+            "(56)",
+            "(50)"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/CommunityMech/communities/Copper_Biomining_Heap_Leach.html": {
+        "title": "Copper Biomining Heap Leach Consortium - CommunityMech",
+        "chars": 19603,
+        "links": 134,
+        "theme": "dark",
+        "graphs": [
+          {
+            "shapes": 21,
+            "labels": 10,
+            "targets": 0,
+            "linked": 0,
+            "id": "network-svg",
+            "arrowIndicators": 11
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 27
+        },
+        "terms": {
+          "count": 28
+        },
+        "related": {
+          "count": 69
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/CommunityMech/schema.html": {
+        "title": "CommunityMech — LinkML Schema Documentation",
+        "chars": 62399,
+        "links": 11,
+        "theme": "dark",
+        "graphs": [],
+        "canvas": [],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 1
+        },
+        "schema": {
+          "count": 3
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      },
+      "https://culturebotai.github.io/CommunityMech/text_map.html": {
+        "title": "CommunityMech — Text Embedding Map",
+        "chars": 1312,
+        "links": 12,
+        "theme": "rgb(248, 250, 252)",
+        "graphs": [],
+        "canvas": [
+          [
+            570,
+            580
+          ]
+        ],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 0
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 0
+        },
+        "exports": {
+          "count": 0
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [],
+          "index": "",
+          "controls": [
+            "search",
+            "reset-btn",
+            "projection-select",
+            "color-select",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "labels": [
+            "Interactive 2D PaCMAP & PCA projection of natural-language embeddings across all curated microbial c",
+            "Model: BAAI/bge-small-en-v1.5",
+            "Dimension: 384D",
+            "Communities: 458"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/CommunityMech/sequence_map.html": {
+        "title": "CommunityMech — Protein Sequence Embedding Map (ESM-2)",
+        "chars": 2257,
+        "links": 12,
+        "theme": "rgb(248, 250, 252)",
+        "graphs": [],
+        "canvas": [
+          [
+            550,
+            580
+          ]
+        ],
+        "refs": {
+          "count": 0
+        },
+        "terms": {
+          "count": 0
+        },
+        "related": {
+          "count": 0
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 0
+        },
+        "exports": {
+          "count": 0
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [],
+        "fetches": [
+          0
+        ],
+        "map": {
+          "shared": false,
+          "scripts": [],
+          "index": "",
+          "controls": [
+            "search",
+            "reset-btn",
+            "projection-select",
+            "color-select",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "labels": [
+            "Protein Language Model (ESM-2) Sequence Embedding Map",
+            "2D PaCMAP & PCA projection of 1,280-D ESM-2 protein sequence embeddings for CommunityMech functional",
+            "pLM: facebook/esm2_t33_650M_UR50D",
+            "Dimension: 1280D"
+          ]
+        }
+      },
+      "https://culturebotai.github.io/CommunityMech/communities/Yogurt_TwoSpecies_Starter_Culture.html": {
+        "title": "Yogurt Two-Species Starter Culture - CommunityMech",
+        "chars": 11430,
+        "links": 77,
+        "theme": "dark",
+        "graphs": [
+          {
+            "shapes": 15,
+            "labels": 6,
+            "targets": 0,
+            "linked": 0,
+            "id": "network-svg",
+            "arrowIndicators": 9
+          },
+          {
+            "shapes": 6,
+            "labels": 5,
+            "targets": 0,
+            "linked": 0,
+            "id": "",
+            "arrowIndicators": 3
+          }
+        ],
+        "canvas": [],
+        "refs": {
+          "count": 25
+        },
+        "terms": {
+          "count": 14
+        },
+        "related": {
+          "count": 28
+        },
+        "schema": {
+          "count": 2
+        },
+        "source": {
+          "count": 1
+        },
+        "exports": {
+          "count": 1
+        },
+        "domain": {
+          "count": 1
+        },
+        "nav": {
+          "count": 1
+        },
+        "themeControls": [
+          "theme-toggle"
+        ],
+        "fetches": [
+          0
+        ]
+      }
+    },
+    "tree": {
+      "category": "https://culturebotai.github.io/CommunityMech/tree.html#group=Communities&category=BIOTECHNOLOGY",
+      "id": "CommunityMech:000139",
+      "detail": "https://culturebotai.github.io/CommunityMech/tree.html#group=Communities&category=BIOTECHNOLOGY&record=CommunityMech%3A000139",
+      "target": "https://culturebotai.github.io/CommunityMech/communities/Aalborg_East_Full_Scale_EBPR_Community.html",
+      "status": 200
+    },
+    "mobile": [
+      [
+        "https://culturebotai.github.io/CommunityMech/",
+        390,
+        390,
+        1656
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/browser.html",
+        390,
+        390,
+        378449
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html",
+        390,
+        390,
+        9617
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/tree.html",
+        390,
+        390,
+        749
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/schema.html",
+        390,
+        1321,
+        62399
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/text_map.html",
+        390,
+        390,
+        1312
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/sequence_map.html",
+        390,
+        390,
+        2257
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/community_umap.html",
+        390,
+        390,
+        1122
+      ]
+    ],
+    "failure": [
+      [
+        "https://culturebotai.github.io/CommunityMech/browser.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/communities/ANME_SRB_Marine_Methane_Seep_Consortium.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/text_map.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/sequence_map.html",
+        0
+      ],
+      [
+        "https://culturebotai.github.io/CommunityMech/community_umap.html",
+        0
+      ]
+    ],
+    "pageErrors": [],
+    "followup": {
+      "destinations": [
+        [
+          "https://culturebotai.github.io/TaxonMech/taxa/NCBITaxon_920.html",
+          404
+        ],
+        [
+          "https://culturebotai.github.io/CultureMech/pages/normalized/003277.html",
+          200
+        ]
+      ],
+      "sha": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+      "before": {
+        "id": 8589097312,
+        "sha": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+        "created": "2026-12-16T03:55:54Z",
+        "success": "2026-12-16T03:56:17Z",
+        "served": "Wed, 16 Dec 2026 03:56:10 GMT",
+        "request": "1952:3F1E0:D2DA31:F12E5F:6B3437D7"
+      },
+      "after": {
+        "id": 8589097312,
+        "sha": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+        "created": "2026-12-16T03:55:54Z",
+        "success": "2026-12-16T03:56:17Z",
+        "served": "Wed, 16 Dec 2026 03:56:10 GMT",
+        "request": "1952:3F1E0:D2DA31:F12E5F:6B3437D7"
+      },
+      "started_at": "2026-12-29T22:47:19.814Z",
+      "finished_at": "2026-12-29T22:47:24.040Z"
+    }
+  }
+}
