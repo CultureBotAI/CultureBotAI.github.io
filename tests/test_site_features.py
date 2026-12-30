@@ -14,6 +14,7 @@ from assemble_page import (GROUP_START, MECH_CELL, NO_SITE, SITE_KEY, SITE_STATU
                            site_feature_columns, site_feature_key, site_feature_rows,
                            site_feature_totals, validate_site_features)
 from card_markup import card_names
+from project_sites import project_sites
 import roots
 
 
@@ -213,8 +214,8 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertNotIn('role="img"', row)
         # One fewer than the table's published sites, whatever that count is (#404).
         published = sum(m.get("site") is not None for m in self.features["mechs"].values()) - 1
-        self.assertIn(f"across all {number_word(published + 4)} public sites", page)
-        self.assertIn(f"of {published + 4} sites", table.split("<tfoot>")[1])
+        self.assertIn(f"across all {number_word(published + len(project_sites()))} public sites", page)
+        self.assertIn(f"of {published + len(project_sites())} sites", table.split("<tfoot>")[1])
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         self.assertIn("<h4>DUFMech</h4><p>No published website yet.</p>", notes)
 
@@ -310,7 +311,6 @@ class SiteFeatureTests(unittest.TestCase):
         # #387, #374: the visible number, and a tooltip naming every status.
         foot = self.table().split("<tfoot>", 1)[1]
         cells = re.findall(r'<td[^>]* title="([^"]*)" aria-label="[^"]*">(\d+)</td>', foot)
-        from project_sites import project_sites
         sites = self.published() + list(project_sites().values())
         columns = site_feature_columns(self.features)
         self.assertEqual(len(cells), len(columns))
@@ -348,7 +348,6 @@ class SiteFeatureTests(unittest.TestCase):
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
         columns = site_feature_columns(self.features)
         blocks = re.findall(r'<h4><a href="([^"]*)">([^<]*)</a></h4>(?:<p>.*?</p>)?<ul>(.*?)</ul>', notes, re.S)
-        from project_sites import project_sites
         extra = project_sites()
         self.assertEqual([name for _, name, _ in blocks],
                          [name for name in self.order if self.features["mechs"][name].get("site")] + sorted(extra))
@@ -394,7 +393,7 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertIn(escape(baseline["scope"].strip()), page)
         self.assertIn("<h4>Baseline audit</h4>", page)
         self.assertNotIn("Site-specific rechecks:", page)
-        self.assertEqual(page.count("Site-specific check on"), 4)
+        self.assertEqual(page.count("Site-specific check on"), len(project_sites()))
 
     def test_duf_recheck_is_dated_without_redating_other_sites_or_changing_verdicts(self):
         changed = deepcopy(self.features)
@@ -411,7 +410,7 @@ class SiteFeatureTests(unittest.TestCase):
         self.assertIn(f"Site-specific rechecks: DUFMech ({day}).", page)
         self.assertIn("Other sites retain the baseline audit date and method.", page)
         notes = section(page, '<details class="fleet-site-notes">', "</details>")
-        self.assertEqual(notes.count("Site-specific check on"), 5)
+        self.assertEqual(notes.count("Site-specific check on"), 1 + len(project_sites()))
         self.assertIn(f"Site-specific check on {day}", notes)
         self.assertIn("DUF-only &lt;browser&gt; checks; no other sites rechecked.", notes)
         self.assertIn(f'{duf["repository"]}/tree/{"a" * 40}', notes)

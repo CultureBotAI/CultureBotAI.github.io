@@ -92,8 +92,13 @@ def members(revision):
             raise ValueError(f"Unexpected repository for {name}")
         if name in sites:
             site, pin = sites[name]["site"], pins[name.lower()]
-        elif name in projects and reviewed_site(name, projects[name]):
+        elif (name in projects and name == "RNATraitsMech"
+              and projects[name].get("site") == "https://culturebotai.github.io/RNATraitsMech/"
+              and projects[name].get("repository") == "https://github.com/" + repo):
+            # The pre-census release listed the RNA browser without a record pin.
             site, pin = projects[name]["site"], None
+        elif name in projects and reviewed_site(name, projects[name]):
+            site, pin = projects[name]["site"], pins.get(name.lower())
         else:
             raise ValueError(f"{name}: missing reviewed website for public member")
         result[name] = {"repo": repo, "site": site, "pin": pin}

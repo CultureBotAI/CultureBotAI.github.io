@@ -77,7 +77,7 @@ Infrastructure links come from `infrastructure.json`. Registry links are maintai
 their badges and capability rows. A registry joins the numeric cards only
 after the census measures its records.
 The [pinned CLAW snapshot](data/manifest.json) declares
-20 public members (sixteen census Mechs, RNATraitsMech, GapMech, ScaleupMech and EdgeMech), 26 governed
+20 public members (seventeen census Mechs, GapMech, ScaleupMech and EdgeMech), 26 governed
 artifacts and 29 capabilities, including record-review declarations and the
 `evidence_reference_validation` contract (enabled for MediaIngredientMech,
 CellStructureMech and HabitatMech, and disabled with explicit reasons for the
@@ -265,7 +265,7 @@ These evidence leads do not establish functional validation or kg-microbe ingest
 
 ## Vocabulary census updates
 
-The December 29, 2026 (UTC) census measures all sixteen catalogues. PathwayMech contributes
+The December 30, 2026 (UTC) census measures all seventeen catalogues. RNATraitsMech contributes four proposed traits. PathwayMech contributes
 330 pathway records. CofactorMech contributes 122 cofactor records and AssayMech
 contributes 12 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
 JSON worklist, with Pfam and InterPro identifiers read from their typed fields.
@@ -446,24 +446,46 @@ defines the namespace and the same model/reaction identifiers carried by
 PathwayMech. The identifier namespace is counted separately from ontology
 terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
 
-## Published-site refresh on December 29, 2026
+## Fleet participation and the December 30, 2026 refresh
+
+[Research, plan and checks](reviews/integration-20261230/README.md)
+
+1. Validate the public projection against [participation.py](../scripts/fleet/participation.py).
+   Each member has a role and native record paths where applicable. Every public project has
+   a card, directory entry, website row, capability row, tree route or fallback, activity
+   count and [first admission](data/admissions.json). After membership changes run
+   `python3 scripts/fleet/admissions.py --claw-root CLAW --write` with first-parent history.
+2. Freeze both registry inventories before deriving record rosters. The pinning command
+   in `scripts/adhoc/freeze_hub_20261220.py` reads both Git trees. Missing or truncated
+   trees fail the refresh. A nonempty inventory moves the project from an empty card to
+   a counted card, graph, census, heatmap, overlaps, recent history and review statistics
+   on that build. Run checkout and build commands in new Python processes after pinning.
+   The update check also watches the empty directories for first files.
+3. RNATraitsMech records are individual YAML files under `data/traits`. They link to
+   the published record pages. Sequence Ontology identifiers use exact seven-digit
+   matches in structured fields. Four proposed classes contribute zero reviewed records.
+   New entries use Git additions or first appearances of DUF families. Edits use Git
+   modifications to active record files. A file edit can be metadata-only.
+4. EdgeMech contributes a separately documented native comparison and review routing.
+   Its sampled occurrences never enter scientific counts. The retained gap harvest has
+   16 licensed sources at its own pins. Refreshing that dataset requires its own source
+   and evidence review.
 
 The [refresh record](reviews/refresh-20261229/README.md) compares the new pins with December 20.
 Card counts held steady. ProteinTraitsMech added sequence provenance to 622 existing files.
 Website observations use the dates in `data/site_features.json` and `data/project_sites.json`.
 
-The sixteen corpus revisions were captured by 22:39:27 UTC on December 29, 2026.
-EdgeMech and `culturebotai-claw` were checked separately that day.
+The seventeen corpus revisions were captured by 02:20:54 UTC on December 30, 2026.
+The two registry trees and CLAW have independent pins.
 The census, shared-term subsets, heatmap record lists,
-repository statistics and `data/site_audit.json` record the same revisions across all sixteen Mechs; provenance checks reject a
+repository statistics and `data/site_audit.json` record the same revisions across all seventeen Mechs. Provenance checks reject a
 mixture of snapshots. The corpora are read from isolated snapshots of committed
 Git blobs, never from shared checkouts' uncommitted files.
 Record statistics use those pinned commits. Merged-PR totals are all-time GitHub
 counts queried during the refresh, rather than counts cut off at the pin time.
-The headline PR total includes all sixteen Mechs, `culturebotai-claw` and
-`CultureBotAI.github.io`. The two supporting repositories are stored in
-`mech_stats.json` under `additional_repositories`; each Mech card retains its
-own PR count. The directory lists all 20 public CLAW members.
+The headline PR total includes all 20 Mechs, `culturebotai-claw` and
+`CultureBotAI.github.io`. The latter two, EdgeMech and the empty registries are in
+`mech_stats.json` under `additional_repositories`. A registry moves to `mechs` when counted. The directory lists all 20 public CLAW members.
 `.claude/skills/update-xmech-page/` documents the refresh procedure.
 
 `data/site_audit.json` records each pinned revision, card source URL, count at the
@@ -511,11 +533,10 @@ Reviewed-record counts are reported only where the measured corpus has a
 schema-defined status that can mark a record REVIEWED. DUFMech's seed worklist has no such field even
 though its separate native FamilyRecord schema does. A Mech without a measured
 REVIEWED-bearing status still receives its merged-PR count and pinned
-provenance, rather than an invented zero reviewed count. All sixteen repositories
-participate in statistics collection.
+provenance, rather than an invented zero reviewed count. Activity covers 22 repositories.
 
-The [CLAW governance snapshot](data/manifest.json) declares 20 public members (sixteen census
-Mechs, RNATraitsMech, GapMech, ScaleupMech and EdgeMech), 26 governed artifacts and 29 capabilities,
+The [CLAW governance snapshot](data/manifest.json) declares 20 public members (seventeen census
+Mechs, GapMech, ScaleupMech and EdgeMech), 26 governed artifacts and 29 capabilities,
 including record-review declarations. The added evidence-reference validation contract is
 enabled for MediaIngredientMech, CellStructureMech and HabitatMech. The other seventeen
 members record explicit reasons for leaving it disabled.

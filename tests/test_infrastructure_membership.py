@@ -71,7 +71,6 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertLess(directory_start, page.index('id="fleet-graph"'))
 
         expected = {
-            "RNA catalogue": {"RNATraitsMech": "https://culturebotai.github.io/RNATraitsMech/"},
             "Registries": REGISTRY_SITES,
             "Shared infrastructure": {
                 name: item.get("site") or "https://github.com/" + item["repository"]
@@ -90,7 +89,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
             self.assertTrue(row.findtext("span", "").strip())
             self.assertTrue(row.get("style") or row.get("class"))
         self.assertIn(f'<b>{len(self.inputs[1]["mechs"])}</b><span>public CLAW members</span>', page)
-        self.assertIn("<b>16</b><span>corpus catalogues</span>", page)
+        self.assertIn("<b>17</b><span>corpus catalogues</span>", page)
 
     def test_both_comparisons_cover_the_directory_without_inventing_measurements(self):
         page = self.render()
@@ -119,7 +118,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
                     self.assertEqual(cells.count('<i class="e"'), 1)
                     self.assertNotIn('<i class="u"', cells)
                     self.assertIn("vendored sync: enabled", cells.lower())
-        for name in {*REGISTRY_SITES, "EdgeMech", "RNATraitsMech"}:
+        for name in {*REGISTRY_SITES, "EdgeMech"}:
             self.assertNotIn(f'data-recent-mech="{name}"', page)
             self.assertNotIn(f'data-mech="{name}"', page)
             self.assertNotIn(name, roots.ORDER)
@@ -128,7 +127,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
             self.assertNotIn(name, mech_stats.MEMBERS)
 
     def test_website_evidence_does_not_authorize_a_longer_name_or_backdate_a_recheck(self):
-        self.assertIn("We checked four additional sites on December 29, 2026.", self.render())
+        self.assertIn("We checked three additional sites on December 29, 2026.", self.render())
         entries = project_sites()
         with mock.patch("assemble_page.project_sites", return_value=entries):
             entries["GapMech"]["checked_on"] = "2026-12-30"
@@ -151,7 +150,7 @@ class InfrastructureMembershipTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn("mech-card", card.get("class", "").split())
                 if name in other_projects:
-                    role = {"EdgeMech": "Shared infrastructure", "RNATraitsMech": "RNA traits",
+                    role = {"EdgeMech": "Shared infrastructure",
                             "GapMech": "Open questions", "ScaleupMech": "Process scale-up"}[name]
                     if name in REGISTRY_SITES:
                         if name in self.inputs[1]["mechs"]:
@@ -184,46 +183,28 @@ class InfrastructureMembershipTests(unittest.TestCase):
         self.assertEqual(site, "https://culturebotai.github.io/EdgeMech/")
         self.assertIn(f'<a href="{site}">Open the EdgeMech browser</a>', page)
         self.assertIn("10,000 occurrences", page)
-        self.assertIn("not independent scientific approvals", page)
-        self.assertEqual(len(card_names(page)), 16)
+        self.assertIn("None qualified for inherited approval.", page)
+        self.assertEqual(len(card_names(page)), len(roots.ORDER))
         self.assertNotIn("EdgeMech", card_figures(page))
         self.assertNotIn("EdgeMech", self.inputs[0]["order"])
         self.assertNotIn("EdgeMech", self.inputs[4]["mechs"])
         self.assertEqual(self.inputs, before)
-        self.assertIn("Across 18 repositories: the sixteen corpus projects, CLAW and this website", page)
+        self.assertIn("Across 22 repositories including all 20 Mechs, CLAW and this website", page)
 
     def test_admission_is_not_inferred_from_infrastructure_description(self):
         self.inputs[1]["mechs"].pop("EdgeMech")
-        page = self.render()
-        self.assertIn("# X-Mech directory of 20 public projects", page)
-        self.assertIn(f'{len(self.inputs[1]["mechs"])} public CLAW members', page)
-        self.assertRegex(page, r'(?:id="project-cards"|\{:[^}\n]*#project-cards\b)')
-        self.assertIn("The support matrix has no CLAW declaration for EdgeMech.", page)
-        self.assertIn("The pinned CLAW manifest lists 19 of the 20 public projects.", page)
-        self.assertIn("Dashed circles mark projects outside the manifest.", page)
-        self.assertIn('<i class="u"></i>not declared in CLAW', page)
-        edge = page.split('<th scope="row">EdgeMech</th>', 1)[1].split("</tr>", 1)[0]
-        self.assertEqual(edge.count('<i class="u"'), len(self.inputs[1]["capability_catalogue"]))
-        self.assertIn("No infrastructure member has a manifest declaration.", page)
-        self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertNotIn("All rows in the support matrix have a manifest declaration.", page)
+        with self.assertRaisesRegex(ValueError, "Activity must cover"):
+            self.render()
+        # A missing declaration cannot silently inherit capabilities.
+        from assemble_page import capability_rows
+        row = capability_rows(self.inputs[1], ["EdgeMech"])
+        self.assertEqual(row.count('<i class="u"'), len(self.inputs[1]["capability_catalogue"]))
 
-    def test_removing_an_infrastructure_project_changes_only_the_relevant_totals(self):
+    def test_removal_also_requires_refreshing_activity_and_admissions(self):
         self.inputs[1]["mechs"].pop("EdgeMech")
         self.infrastructure["members"].pop("EdgeMech")
-        page = self.render()
-        self.assertIn("# X-Mech directory of 19 public projects", page)
-        self.assertIn("<b>19</b><span>public Mech projects</span>", page)
-        size = len(self.inputs[1]["mechs"])
-        self.assertIn(f"{size} public CLAW members", page)
-        self.assertEqual(len(card_names(page)), 16)
-        self.assertIn(f"lists {size} public members.", page)
-        self.assertIn("The pinned CLAW manifest lists all 19 public projects.", page)
-        self.assertNotIn("EdgeMech", ["".join(a.itertext()) for a in project_directory(page).iter("a")])
-        cards = detailed_project_grid(page).findall("article")
-        self.assertEqual(len(cards), 19)
-        self.assertNotIn("EdgeMech", [card.findtext("header/h3") for card in cards])
-        self.assertNotIn("(#shared-curation-infrastructure)", page)
+        with self.assertRaisesRegex(ValueError, "Activity must cover"):
+            self.render()
 
     def test_omitted_infrastructure_representation_still_fails_closed(self):
         self.infrastructure["members"] = {}
@@ -339,7 +320,19 @@ class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
         self.enterContext(mock.patch.object(roots, "public_members", return_value=deepcopy(self.inputs[1]["mechs"])))
 
     def render(self):
-        return assemble(self.template, self.fragment, *self.inputs, infrastructure=self.infrastructure)
+        # Reconstruct the pre-admission activity roster and dates, too. Leaving
+        # today's totals in this fixture would disclose a nonpublic Mech.
+        members = self.inputs[1]["mechs"]
+        stats = deepcopy(self.inputs[2])
+        stats["additional_repositories"] = [
+            r for r in stats["additional_repositories"] if not roots.is_withheld(r["repo"])]
+        stats["merged_prs_total"] = sum(r["merged_prs"] for r in stats["mechs"] + stats["additional_repositories"])
+        admissions = json.loads((ROOT / "_fleet/data/admissions.json").read_text())
+        with (mock.patch("assemble_page.ADDITIONAL_REPOS", [r["repo"] for r in stats["additional_repositories"]]),
+              mock.patch("assemble_page.eligible", side_effect=lambda f: members if f == "activity" else roots.ORDER),
+              mock.patch("assemble_page.admission_rows", return_value={m: admissions[m] for m in members})):
+            return assemble(self.template, self.fragment, *self.inputs[:2], stats, *self.inputs[3:],
+                            infrastructure=self.infrastructure)
 
     def test_withheld_identifier_matching_and_root_rejection(self):
         for token in ("ScaleupMech", "scaleupmech", "CultureBotAI/ScaleupMech",
@@ -357,7 +350,7 @@ class WithheldMechExclusionTests(RegistryLinkChecks, unittest.TestCase):
         self.assertNotIn("ScaleupMech", roots.ORDER)
         self.assertNotIn("ScaleupMech", check_cards.SOURCES)
         self.assertNotIn("ScaleupMech", mech_stats.MEMBERS)
-        self.assertNotIn("ScaleupMech", mech_stats.ADDITIONAL_REPOS)
+        self.assertIn("ScaleupMech", mech_stats.ADDITIONAL_REPOS)  # current public snapshot, gated below
         with self.assertRaisesRegex(SystemExit, "withheld"):
             roots.mech_root("ScaleupMech")
 

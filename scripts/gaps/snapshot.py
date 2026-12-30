@@ -24,7 +24,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
-from roots import ORDER, contains_unlisted_mech, is_withheld, validate_public_sources
+from roots import contains_unlisted_mech, is_withheld, validate_public_sources
+from participation import eligible
+
+ORDER = eligible("gap_harvest")
 
 
 def git(repo, *args):

@@ -51,7 +51,7 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertGreater(figures["DUFMech"], 0)
         self.assertIn(f"<b>{sum(figures.values()):,}</b>", page)
         self.assertIn("records, seed families and concepts", page)
-        self.assertIn("all sixteen corpus catalogues", page)
+        self.assertIn("all seventeen corpus catalogues", page)
         members = set(self.inputs[1]["mechs"])
         self.assertEqual(page.count('<span class="badge">in fleet manifest</span>'), len(members))
         self.assertEqual(page.count('<span class="badge">not yet in fleet manifest</span>'),
@@ -61,11 +61,10 @@ class SuiteIntegrationTests(unittest.TestCase):
         self.assertNotIn("Dashed circles mark", page)
         self.assertNotIn('not declared in CLAW', page)
 
-    def test_undeclared_duf_fixture_retains_a_seed_card_and_unknown_capabilities(self):
+    def test_undeclared_duf_requires_reconciliation_and_has_unknown_capabilities(self):
         self.inputs[1]["mechs"].pop("DUFMech", None)
-        page = self.render()
-        self.assertIn('<span class="badge">not yet in fleet manifest</span>', page)
-        self.assertIn("The support matrix has no CLAW declaration for DUFMech.", page)
+        with self.assertRaisesRegex(ValueError, "Activity must cover"):
+            self.render()
         rows = capability_rows(self.inputs[1], ["DUFMech"])
         self.assertEqual(rows.count('class="u"'), len(self.inputs[1]["capability_catalogue"]))
         self.assertIn("not declared in CLAW manifest", rows)

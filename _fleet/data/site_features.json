@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-29",
-  "scope": "Two independent Chrome reviews examined 28 features on each of 16 corpus sites. We checked the served revision against GitHub Pages and compared findings across sites. The evidence describes the controls and example records tested. A working diagram on one record does not establish coverage across a catalogue. The map column measures adoption of the shared CLAW viewer. Each map keeps its own scientific inputs.",
+  "scope": "Two independent Chrome reviews examined 28 features on each of the original 16 corpus sites. RNATraitsMech has a separate review described below. We checked the served revision against GitHub Pages and compared findings across sites. The evidence describes the controls and example records tested. A working diagram on one record does not establish coverage across a catalogue. The map column measures adoption of the shared CLAW viewer. Each map keeps its own scientific inputs.",
   "groups": [
     {
       "title": "Explore",
@@ -2548,6 +2548,155 @@
           "status": "not_applicable",
           "note": "The listing and sampled records used no fetch or XHR data requests. All 12 records were listed with JavaScript disabled.",
           "url": "https://culturebotai.github.io/AssayMech/"
+        }
+      }
+    },
+    "RNATraitsMech": {
+      "site": "https://culturebotai.github.io/RNATraitsMech/",
+      "repository": "https://github.com/CultureBotAI/RNATraitsMech",
+      "checked_on": "2026-12-30",
+      "deployed_revision": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d",
+      "scope": "The December 29 audit covered 28 features. On December 30 we checked seven routes in Chrome at 1280 and 390 pixels, including search, content filters, reload and sorting. All four proposed traits opened at their published URLs.",
+      "features": {
+        "catalogue_tree": {
+          "status": "missing",
+          "note": "The catalogue lists four traits and offers an axis selector without a tree link.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "content_profile": {
+          "status": "present",
+          "note": "The multiple-publications filter found one card with the feature and three without. The corresponding strip marks agreed.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "causal_diagrams": {
+          "status": "missing",
+          "note": "The GNRA view shows evidence and sequence features without a directed mechanism diagram.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "shared_map": {
+          "status": "not_applicable",
+          "note": "This catalogue has no corpus map.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "search": {
+          "status": "present",
+          "note": "Searching for the GNRA label and its complete record ID each found one of four traits.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "facets": {
+          "status": "present",
+          "note": "Trait axis and content filters can be cleared with Reset.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "result_counts": {
+          "status": "present",
+          "note": "The result count changed from four to one and three under complementary filters.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "sorting": {
+          "status": "present",
+          "note": "Sorting by axis put GNRA and UNCG together. Name, category and status are also available.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "shareable_state": {
+          "status": "missing",
+          "note": "The filter left the URL unchanged. Reload discarded the selected content state.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "full_catalogue": {
+          "status": "present",
+          "note": "Four record links correspond to the four traits counted on the landing page.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "record_pages": {
+          "status": "present",
+          "note": "GNRA tetraloop has its own static record URL.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "term_links": {
+          "status": "present",
+          "note": "The GNRA record labels tetraloop and links SO:0001008 to Bioregistry.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "evidence": {
+          "status": "present",
+          "note": "The definition and sequence feature link to separate PubMed articles.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "review_status": {
+          "status": "present",
+          "note": "The record marks proposed status and explains that a human review is pending.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "curation_history": {
+          "status": "missing",
+          "note": "Creation and update dates appear without a history of individual changes and curators.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "source_link": {
+          "status": "partial",
+          "note": "The footer opens the repository root rather than the trait file.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "domain_view": {
+          "status": "partial",
+          "note": "The landing page illustrates the stem and loop. The sample detail describes the sequence feature in text.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/"
+        },
+        "cross_mech_links": {
+          "status": "missing",
+          "note": "The sampled record links to the directory but has no link to a specific sibling record.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/records/gnra_tetraloop.html"
+        },
+        "corpus_stats": {
+          "status": "present",
+          "note": "The landing page reports four traits, four publications and four proposed records.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/"
+        },
+        "category_browse": {
+          "status": "partial",
+          "note": "Axis filtering groups traits without separate category pages.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
+        },
+        "suite_nav": {
+          "status": "present",
+          "note": "The header links to X-Mech.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/"
+        },
+        "downloads": {
+          "status": "partial",
+          "note": "The downloads page links the repository and explains local exports. No release offers a bulk record file.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/downloads/"
+        },
+        "schema_docs": {
+          "status": "present",
+          "note": "The Schema link leads to a browsable class, slot and enumeration reference.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/elements/"
+        },
+        "license": {
+          "status": "present",
+          "note": "The guide states CC BY 4.0 for original curation and BSD-3-Clause for code and distinguishes imported material.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/guide/"
+        },
+        "build_provenance": {
+          "status": "missing",
+          "note": "The landing page counts traits but does not state a build date or source revision.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/"
+        },
+        "theme_toggle": {
+          "status": "partial",
+          "note": "The documentation has a palette control. It is absent from the catalogue and GNRA record.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/guide/"
+        },
+        "responsive": {
+          "status": "present",
+          "note": "All seven checked routes fit 390 pixels.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/"
+        },
+        "load_failure": {
+          "status": "not_applicable",
+          "note": "The catalogue filters inline records and detail pages are static.",
+          "url": "https://culturebotai.github.io/RNATraitsMech/records/"
         }
       }
     }

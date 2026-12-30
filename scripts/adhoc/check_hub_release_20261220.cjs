@@ -83,6 +83,33 @@ async function check(browser,width) {
   assert.equal(view.cells,graph.order.length+Object.keys(graph.comparisons).length);
   assert.deepEqual(links.sort(),recent.mechs.flatMap(m => m.records.map(r => r.url)).sort());
   assert.deepEqual(top,recent.latest_across_suite.map(r => r.url));
+  if (graph.order.includes("RNATraitsMech")) {
+    assert.deepEqual(await page.locator("[data-admission]").evaluateAll(rows=>rows.map(r=>r.dataset.admission).sort()),projects);
+    assert.deepEqual(await page.locator("[data-update-mech]").evaluateAll(rows=>rows.map(r=>r.dataset.updateMech)),recent.latest_updates.map(r=>r.mech));
+    assert.deepEqual(await page.locator("#repository-activity [data-repo]").evaluateAll(rows=>rows.map(r=>r.dataset.repo).sort()),
+      stats.mechs.concat(stats.additional_repositories).map(r=>r.repo).sort());
+    assert.equal(await page.locator("#edge-relationships li").count(),4);
+    await page.locator('article[data-mech="RNATraitsMech"] [data-show]').press("Enter");
+    assert.match(await page.locator("#fleet-detail").innerText(),/ProteinTraitsMech → RNATraitsMech/);
+    await page.locator('article[data-mech="TaxonMech"] [data-show]').press("Enter");
+    assert.match(await page.locator("#fleet-detail").innerText(),/EdgeMech comparison/);
+    for (const prefix of ["SO","PMID"]) {
+      const file = "assets/fleet/cells/RNATraitsMech--"+prefix+".json";
+      const [response] = await Promise.all([
+        page.waitForResponse(res => new URL(res.url()).pathname === "/" + file),
+        page.locator('#fleet-heat button[data-mech="RNATraitsMech"][data-voc="'+prefix+'"]').press("Enter")
+      ]);
+      assert.ok(bytes(file).equals(await response.body()),file);
+      const records = page.locator("#fleet-cell-panel .reclist a");
+      await page.waitForFunction(n=>document.querySelectorAll("#fleet-cell-panel .reclist a").length === n,
+        JSON.parse(bytes(file)).records.length);
+      for (const href of await records.evaluateAll(links=>links.map(a=>a.href))) {
+        assert.ok(recent.mechs.find(m=>m.mech==="RNATraitsMech").records.some(r=>r.url===href),href);
+      }
+    }
+    await page.locator("#repository-activity summary").press("Enter");
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  }
   const vocab = page.locator('button[data-layer="vocab"]');
   if (await vocab.getAttribute("aria-pressed") !== "true") await vocab.click();
   for (const [file,trigger,loaded] of [

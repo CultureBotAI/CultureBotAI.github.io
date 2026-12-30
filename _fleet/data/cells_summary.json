@@ -5,7 +5,7 @@
   "TraitMech": "12ea142ccfd3416eb9ba1879be22905230ca830d",
   "PathwayMech": "400368900a1dff93efa5bab97f8829e9118f2f9d",
   "CellStructureMech": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
-  "ProteinTraitsMech": "3153e1bf719d75d3d70fdae62fb34c2adf213278",
+  "ProteinTraitsMech": "7eec25f85148dcba5677b49abafebce2bffa4f61",
   "DUFMech": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf",
   "NaturalProductMech": "2f567597fccbac73df9af045181745343e925cb3",
   "AntibioticMech": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
@@ -15,7 +15,8 @@
   "TaxonMech": "583754945aa97b9251ba089c906c147d5fc164a5",
   "AIMech": "c9d7a4c00c9fe7fd52119605312109e12686e701",
   "CofactorMech": "1919112e8b8a824d370def41ea549f67349aca0f",
-  "AssayMech": "e0feaa4845d1a0b5735992054098ebb3230ff80f"
+  "AssayMech": "e0feaa4845d1a0b5735992054098ebb3230ff80f",
+  "RNATraitsMech": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d"
  },
  "cells": {
   "HabitatMech|BFO": {
@@ -1827,6 +1828,16 @@
    "records": 11,
    "occurrences": 22,
    "sha256": "e326613ddeb2d747803a3be514a3fa0a7a293d730536ecfc8116c774e60a538d"
+  },
+  "RNATraitsMech|PMID": {
+   "records": 4,
+   "occurrences": 17,
+   "sha256": "dd1062043d06b538129c88a00bfba0f7d5ea519e6917942c3d55ca7d470c60c7"
+  },
+  "RNATraitsMech|SO": {
+   "records": 3,
+   "occurrences": 4,
+   "sha256": "6661275f0d5e0cf648d80f58e7444739615f8e66e628321160dd0dd4d443e808"
   }
  }
 }

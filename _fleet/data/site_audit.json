@@ -1,9 +1,9 @@
 {
- "checked_at_utc": "2026-12-29T23:31:19+00:00",
- "membership_checked_at_utc": "2026-12-29T23:31:19+00:00",
+ "checked_at_utc": "2026-12-30T02:56:09+00:00",
+ "membership_checked_at_utc": "2026-12-30T02:56:09+00:00",
  "local_date": "2026-12-29",
- "pinned_at_utc": "2026-12-29T22:39:26.757328+00:00",
- "scope": "The December 29 census, heatmap, overlaps, record statistics and recent additions use the same 16 catalogue revisions captured by 22:39:27 UTC. Cards use the published figures or repository inventories named in each entry. All-time merged pull request counts cover the 16 catalogues, CLAW and the hub at query time. The website audit covers all 20 public projects at their deployed revisions. The pinned kg-microbe comparison remains separate from Mech totals.",
+ "pinned_at_utc": "2026-12-30T02:20:53.488459+00:00",
+ "scope": "The December 30 census, heatmap, overlaps, record statistics and recent entries use the same 17 catalogue revisions captured by 02:20:54 UTC. Counts on the cards come from published figures or repository inventories. All-time merged PR counts cover all 20 public Mechs, CLAW and the website. Website evidence has its own dates. The kg-microbe comparison and the EdgeMech occurrence sample are separate from catalogue totals.",
  "repositories": [
   {
    "repo": "AIMech",
@@ -105,7 +105,7 @@
    "sha": "86b15e0b9ef0e143eca697e1188a735df99cf758",
    "commit_date": "2026-12-29T07:47:34Z",
    "readme_url": "https://github.com/CultureBotAI/culturebotai-claw/blob/86b15e0b9ef0e143eca697e1188a735df99cf758/README.md",
-   "notes": "The public manifest at 86b15e0b9ef0e143eca697e1188a735df99cf758 declares 20 members and 26 applicable governed artifacts. The census covers 16 catalogues. EdgeMech supplies shared infrastructure. RNATraitsMech, GapMech and ScaleupMech participate in governed file synchronization. The website matrix assesses the published sites independently of those declarations."
+   "notes": "The public manifest at 86b15e0b9ef0e143eca697e1188a735df99cf758 declares 20 members and 26 applicable governed artifacts. The census covers 17 catalogues. EdgeMech supplies shared infrastructure. RNATraitsMech, GapMech and ScaleupMech participate in governed file synchronization. The website matrix assesses the published sites independently of those declarations."
   },
   {
    "repo": "CultureMech",
@@ -190,16 +190,30 @@
   },
   {
    "repo": "proteintraitsmech",
-   "sha": "3153e1bf719d75d3d70fdae62fb34c2adf213278",
-   "commit_date": "2026-12-29T21:37:52Z",
-   "readme_url": "https://github.com/CultureBotAI/proteintraitsmech/blob/3153e1bf719d75d3d70fdae62fb34c2adf213278/README.md",
+   "sha": "7eec25f85148dcba5677b49abafebce2bffa4f61",
+   "commit_date": "2026-12-29T23:02:34Z",
+   "readme_url": "https://github.com/CultureBotAI/proteintraitsmech/blob/7eec25f85148dcba5677b49abafebce2bffa4f61/README.md",
    "card_records": 429421,
-   "merged_prs": 596,
+   "merged_prs": 599,
    "site": "https://culturebotai.github.io/proteintraitsmech/",
    "site_html_sha256": "69046a620e003de20ab368e518c5133eb0896595781197fd89fa72275ad3353e",
    "data_url": "https://culturebotai.github.io/proteintraitsmech/data/facets.json",
    "data_sha256": "b4f75ccb357d3ddab95f8b5f0771e8a188f7fbc99b8322915107abdb2b71586e",
    "notes": "The landing page, browser index and YAML corpus each contain 429,421 records. The index lists 34 source labels. The source-label fallback manual groups several imported sources; it is not a distinct evidence source. The retained corpus map covers 344,797 current records, with 84,624 outside that snapshot. The protein map covers 68,657 Swiss-Prot proteins and the sequence map covers 12,705; these derived views are distinct from the complete record browser. The committed cross-Mech snapshot scans thirteen sibling repositories and retains 16,082 recognized UniProt mentions from six of them, including structured fields and prose references. These discovery records are separate from the measured data/traits corpus. Its protein inventory distinguishes 958 proteins with qualified examples, 648 with legacy examples only and 996 discovery-only proteins; those qualifications are not whole-record REVIEWED statuses, and sibling assertions alone do not qualify examples. The served file is built in CI rather than committed, so there is no copy at the pin to compare."
+  },
+  {
+   "repo": "RNATraitsMech",
+   "sha": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d",
+   "commit_date": "2026-12-30T01:45:10Z",
+   "readme_url": "https://github.com/CultureBotAI/RNATraitsMech/blob/7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d/README.md",
+   "card_records": 4,
+   "figure_at_pin": 4,
+   "merged_prs": 35,
+   "site": "https://github.com/CultureBotAI/RNATraitsMech/tree/7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d/data/traits",
+   "data_url": "https://api.github.com/repos/CultureBotAI/RNATraitsMech/git/trees/main?recursive=1",
+   "data_sha256": "0ba6e111b22e6ad8242df79e1798593c5f2eec1a1b1042ab4ade277d8810dd48",
+   "data_sha256_at_pin": "0ba6e111b22e6ad8242df79e1798593c5f2eec1a1b1042ab4ade277d8810dd48",
+   "notes": "The four RNA trait files describe classes of structure or combined sequence and structure. All four have proposed status. The registry of sequence occurrences and private source material are outside this inventory. The live traits inventory is byte-identical to data/traits inventory at the pin."
   },
   {
    "repo": "TaxonMech",

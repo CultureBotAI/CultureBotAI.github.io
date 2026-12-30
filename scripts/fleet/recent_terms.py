@@ -1,4 +1,4 @@
-"""Build _fleet/data/recent_terms.json with the 5 most recently added records per Mech.
+"""Build recent additions and a separate sample of changes to existing records.
 
 Run from the site root: `python3 scripts/fleet/recent_terms.py`. Reads the Mech
 checkouts through scripts/fleet/roots.py (set MECHS_ROOT to relocate them) at
@@ -19,12 +19,14 @@ import yaml
 
 import aggregate_only
 import build_subsets
+from participation import eligible
 import duf_records
-from roots import ORDER, mech_root, record_paths, revision, unchanged
+from roots import ORDER, RECORD_GLOBS, mech_root, record_paths, revision, unchanged
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "_fleet/data/recent_terms.json"
 COUNT = 5
+EDIT_HISTORY = frozenset(eligible("updates"))
 GH_REPO = {"ProteinTraitsMech": "proteintraitsmech"}
 BLOB_MECHS = build_subsets.BLOB_MECHS
 ORIGINAL_NAME = re.compile(r"^original_name\s*:\s*(.+)$", re.M)
@@ -135,22 +137,28 @@ def _duf_recent(root: str, rev: str, paths: list[str], count: int = COUNT) -> li
     return items
 
 
-def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int) -> list[dict]:
+def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int,
+                    *, edits=False) -> list[dict]:
     active_rel = {
         os.path.relpath(p, root).replace(os.sep, "/"): p
         for p in paths
     }
     chosen: list[tuple[str, str, str]] = []
     seen_rel: set[str] = set()
-    for limit in (["-n", "50"], []):
+    # Only record files qualify. A later change to tooling or a Pages build
+    # must not give an old concept a new date. Let Git recognize renames.
+    limits = (["-n", "1"], []) if edits else (["-n", "50"], [])
+    for limit in limits:
         log_out = _git(
             root,
             "log",
             *limit,
             rev,
-            "--diff-filter=A",
+            "--find-renames",
+            "--diff-filter=M" if edits else "--diff-filter=A",
             "--format=COMMIT %H %aI",
             "--name-only",
+            *(["--", *(":(glob)" + g for g in RECORD_GLOBS[mech])] if edits else []),
         )
         cur_sha = ""
         cur_iso = ""
@@ -186,8 +194,8 @@ def _history_recent(mech: str, root: str, rev: str, paths: list[str], count: int
             "url": url,
             "path": rel,
             "commit": commit_sha[:7],
-            "added_at": commit_iso,
-            "added_date": added_date,
+            "updated_at" if edits else "added_at": commit_iso,
+            "updated_date" if edits else "added_date": added_date,
         })
     return records
 
@@ -200,7 +208,10 @@ def recent_for_mech(mech: str, count: int = COUNT) -> dict:
         records = _duf_recent(os.path.realpath(root), rev, paths, count=count)
     else:
         records = _history_recent(mech, root, rev, paths, count)
-    for record in records:
+    # DUF additions use distinct family IDs across dated worklists. A change
+    # to a whole worklist cannot establish an edit to a particular family.
+    edits = [] if mech not in EDIT_HISTORY else _history_recent(mech, root, rev, paths, 1, edits=True)
+    for record in records + edits:
         for field in ("id", "label", "url", "path"):
             aggregate_only.check_public_text(record[field])
     unchanged(mech, rev)
@@ -209,30 +220,35 @@ def recent_for_mech(mech: str, count: int = COUNT) -> dict:
         "repo": GH_REPO.get(mech, mech),
         "source_revision": rev,
         "records": records,
+        "updates": edits,
     }
 
 
-def build_all(count: int = COUNT) -> dict:
-    build_subsets.prepare()
-    mechs = [recent_for_mech(mech, count=count) for mech in ORDER]
-    # Pick the 5 most recently added records across the suite (at most 1 per Mech
-    # so the suite-wide highlight spans multiple repositories).
+def highlights(mechs, field="records", count=COUNT):
+    timestamp = "added_at" if field == "records" else "updated_at"
     newest_per_mech = []
     for entry in mechs:
-        if entry["records"]:
-            first = dict(entry["records"][0], mech=entry["mech"])
+        if entry[field]:
+            first = dict(entry[field][0], mech=entry["mech"])
             newest_per_mech.append(first)
     newest_per_mech.sort(
         key=lambda r: (
-            datetime.datetime.fromisoformat(r["added_at"].replace("Z", "+00:00")),
+            datetime.datetime.fromisoformat(r[timestamp].replace("Z", "+00:00")),
             r["mech"],
             r["id"],
         ),
         reverse=True,
     )
+    return newest_per_mech[:count]
+
+
+def build_all(count: int = COUNT) -> dict:
+    build_subsets.prepare()
+    mechs = [recent_for_mech(mech, count=count) for mech in ORDER]
     return {
         "count_per_mech": count,
-        "latest_across_suite": newest_per_mech[:count],
+        "latest_across_suite": highlights(mechs, count=count),
+        "latest_updates": highlights(mechs, "updates", count=count),
         "mechs": mechs,
     }
 

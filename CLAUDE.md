@@ -86,16 +86,16 @@ page, run a membership-only update, change its pipeline (`_fleet/`, `scripts/fle
 kg-microbe ties, the website feature table), or add or change a Mech's description, figure,
 membership, website or licence statement on any page. It holds the dated refresh and membership
 record, the infrastructure scope, build and heatmap details, refresh procedures, figures at
-the pins, cross-reference evidence rules and the sixteen corpus descriptions and sites.
+the pins, cross-reference evidence rules and the seventeen corpus descriptions and sites.
 
 ### Project scope and evidence
 
-- The directory covers all 20 public CLAW members. These include the 16 census
-  catalogues, EdgeMech as infrastructure, and RNATraitsMech, GapMech and ScaleupMech for governed files.
-  Both comparison tables cover all 20. The December 29 census supplies record totals and
-  graph nodes. The four additional website audits in `_fleet/data/project_sites.json`
+- The directory covers all 20 public CLAW members. These include the 17 census
+  catalogues (including RNATraitsMech), EdgeMech as infrastructure, and GapMech and ScaleupMech
+  as native registries. Both comparison tables and activity cover all 20. The December 30 census
+  supplies record totals and graph nodes. The three additional website audits in `_fleet/data/project_sites.json`
   use the same 28 criteria as the baseline and count toward the website totals.
-- Use the roster in the notes for corpus lists. Link to `/mechs/` for the full directory.
+- Derive the relevant roster from `scripts/fleet/participation.py`. Link to `/mechs/` for the full directory.
   Use consistent ontology names (ChEBI, NCBITaxon, METPO, ENVO) and verify groundings against
   records at the relevant pin.
 - Read CLAW membership from `_fleet/data/manifest.json`. Apply `FleetManifest.public()` before

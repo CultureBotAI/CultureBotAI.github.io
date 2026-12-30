@@ -5,7 +5,7 @@ checkout runs, --object-stores may point to read-only repositories providing
 the same Git objects. No worktree files are used for record counts. Output:
 _fleet/reviews/refresh-20261220/claims.json for the original edition.
 For another --base supply --output in a new directory. Run --plan and --only AssayMech
-before the complete comparison. Compare git trees, not checkout file visibility.
+before the complete comparison. With --current, check the updated hub sources and allow a new inventory.
 """
 from __future__ import annotations
 
@@ -173,6 +173,7 @@ def main():
     parser.add_argument("--object-stores", type=Path)
     parser.add_argument("--only", choices=roots.ORDER)
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--current", action="store_true", help="Audit the revised hub at the new pins")
     args = parser.parse_args()
     if args.base != BASE and (args.output is None or
                               args.output.resolve().is_relative_to(OUTPUT.parent.resolve())):
@@ -182,10 +183,18 @@ def main():
     pins = json.loads((args.snapshot / "revisions.json").read_text())["mechs"]
     old = {r["mech"]: r["source_revision"] for r in
            json.loads(read(ROOT, args.base, "_fleet/data/mech_stats.json"))["mechs"]}
-    if not set(old) == set(pins) == set(roots.ORDER):
-        raise ValueError("Corpus scope changed")
-    by_sha = {v: k for k, v in old.items()}
-    sources = {p: read(ROOT, args.base, p) for p in SOURCES}
+    if set(pins) != set(roots.ORDER) or not set(old) <= set(pins):
+        raise ValueError("Corpus sources do not match the planned inventory")
+    if args.current:
+        if output.resolve().is_relative_to(OUTPUT.parent.resolve()):
+            parser.error("Use a new output directory for current sources")
+        by_sha = {row["sha"]: name for name, row in pins.items()}
+        sources = {p: (ROOT / p).read_text() for p in SOURCES}
+    else:
+        if set(old) != set(pins):
+            raise ValueError("Corpus scope changed. Audit new sources with --current")
+        by_sha = {v: k for k, v in old.items()}
+        sources = {p: read(ROOT, args.base, p) for p in SOURCES}
     fragment = sources["_fleet/fleet_fragment.html"]
     pairs = re.findall(r'<div class="pair"><b>([^<]+)</b><i>→</i><b class="to">([^<]+)</b>',
                        sources["_fleet/mechs_template.md"])
@@ -211,8 +220,11 @@ def main():
         return
     stores = args.object_stores or args.snapshot / "mechs"
     for name in [args.only] if args.only else sorted(pins):
-        evidence["projects"][name] = source_check(stores / name, name,
-                                                   old[name], pins[name]["sha"], citations[name])
+        current = pins[name]["sha"]
+        row = source_check(stores / name, name, old.get(name, current), current, citations[name])
+        if name not in old:
+            row.update(previous=None, changed_record_trees=None, changed_locator_sources=None)
+        evidence["projects"][name] = row
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
     print(dest, dest.stat().st_size, "bytes")

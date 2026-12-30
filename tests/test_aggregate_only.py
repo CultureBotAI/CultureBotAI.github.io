@@ -107,7 +107,7 @@ class AggregateOnlyTests(unittest.TestCase):
               mock.patch.object(recent_terms, "record_paths", return_value=[d[0] for d in self.docs]),
               mock.patch.object(recent_terms, "_clean_revision", return_value=self.pin),
               mock.patch.object(recent_terms, "unchanged"),
-              mock.patch.object(recent_terms, "_git", side_effect=[intro+"\n".join(rels[:2]), intro+"\n".join(rels)]),
+              mock.patch.object(recent_terms, "_git", side_effect=[intro+"\n".join(rels[:2]), intro+"\n".join(rels), "", ""]),
               mock.patch.object(Path, "read_text", autospec=True, side_effect=lambda p, **kw:text_by_path[p])):
             records = recent_terms.recent_for_mech("TraitMech", count=1)["records"]
         self.assertEqual([record["label"] for record in records], ["ordinary"])

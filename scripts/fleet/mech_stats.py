@@ -50,6 +50,7 @@ except ModuleNotFoundError:  # the only pipeline script that needs it; see #68
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from participation import eligible
 from roots import ORDER, RECORD_GLOBS, is_withheld, mech_root, record_documents, record_paths, revision, unchanged
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -60,8 +61,9 @@ OUT = os.path.join(REPO, "_fleet", "data", "mech_stats.json")
 # search API does not follow.
 GH_REPO = {"ProteinTraitsMech": "proteintraitsmech"}
 
-# Development activity only: these are not scientific Mechs or record corpora.
-ADDITIONAL_REPOS = ("culturebotai-claw", "CultureBotAI.github.io")
+# Count infrastructure and empty registries once even when outside the census.
+SERVICE_REPOS = ("culturebotai-claw", "CultureBotAI.github.io")
+ADDITIONAL_REPOS = SERVICE_REPOS + tuple(name for name in eligible("activity") if name not in ORDER)
 
 # Site coverage and canonical CLAW admission are separate facts.
 MEMBERS = ORDER
@@ -76,8 +78,8 @@ RECORD_GLOBS.update({m: g for m, g in EXTRA_GLOBS.items() if m not in RECORD_GLO
 # describes one entry inside a record, not the record, and counting those would
 # report more reviewed records than a Mech has records.
 STATUS = re.compile(
-    r"^(?:(mapping_status|curation_status)\s*:\s*[\"']?([A-Z_]+)[\"']?"
-    r"|  \"(mapping_status|curation_status)\"\s*:\s*\"([A-Z_]+)\"\s*,?)\s*$",
+    r"^(?:(mapping_status|curation_status|status)\s*:\s*[\"']?([A-Z_]+)[\"']?"
+    r"|  \"(mapping_status|curation_status|status)\"\s*:\s*\"([A-Z_]+)\"\s*,?)\s*$",
     re.M,
 )
 
@@ -111,7 +113,8 @@ def review_slot(mech: str) -> str | None:
         for cls in (doc.get("classes") or {}).values():
             for name, defn in (cls.get("attributes") or {}).items():
                 slots.setdefault(name, defn)
-    for field in ("mapping_status", "curation_status"):
+    candidates = ("status",) if mech in {"RNATraitsMech", "GapMech"} else ("mapping_status", "curation_status")
+    for field in candidates:
         defn = slots.get(field)
         rng = defn.get("range") if isinstance(defn, dict) else None
         allowed = (enums.get(rng) or {}).get("permissible_values") or {}
@@ -155,12 +158,16 @@ def merged_prs(mech: str) -> int:
         raise SystemExit(f"{mech}: withheld Mech must not contribute to suite statistics")
     out = subprocess.run(
         ["gh", "api", "-X", "GET", "search/issues", "-f",
-         f"q=repo:CultureBotAI/{repo} is:pr is:merged", "--jq", ".total_count"],
+         f"q=repo:CultureBotAI/{repo} is:pr is:merged"],
         capture_output=True, text=True,
     )
     if out.returncode != 0:
         raise SystemExit(f"{mech}: gh could not count merged PRs for {repo}: {out.stderr.strip()}")
-    return int(out.stdout.strip())
+    result = json.loads(out.stdout)
+    if (not isinstance(result, dict) or result.get("incomplete_results") is not False
+            or type(result.get("total_count")) is not int or result["total_count"] < 0):
+        raise SystemExit(f"{mech}: incomplete GitHub PR count")
+    return result["total_count"]
 
 
 def cached_prs() -> dict[str, int]:
@@ -231,14 +238,14 @@ def main() -> None:
         print(f"{repo:<22} {'development activity only':<34} {prs:>5,} merged PRs")
 
     blob = {
-        "as_of": _dt.date.today().isoformat(),
+        "as_of": _dt.datetime.now(_dt.timezone.utc).date().isoformat(),
         "merged_prs_total": sum(m["merged_prs"] for m in mechs + additional),
         "mechs": mechs,
         "additional_repositories": additional,
     }
     with open(OUT, "w", encoding="utf-8") as handle:
         json.dump(blob, handle, indent=1, ensure_ascii=False)
-    print(f"\n{blob['merged_prs_total']:,} merged PRs across {len(mechs)} Mechs, CLAW and the website -> {OUT}")
+    print(f"\n{blob['merged_prs_total']:,} merged PRs across {len(mechs) + len(additional)} repositories -> {OUT}")
 
 
 if __name__ == "__main__":

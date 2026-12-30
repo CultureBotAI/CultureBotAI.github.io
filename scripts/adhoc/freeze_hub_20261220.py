@@ -14,6 +14,8 @@ import sys
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "scripts/fleet"))
 import roots
+from participation import REGISTRIES, eligibility
+from registry_inventory import observe
 
 
 def run(*args):
@@ -49,10 +51,20 @@ def main():
         query = "query { " + " ".join(
             f'{name}:repository(owner:"CultureBotAI",name:"{name}")'
             '{name defaultBranchRef{name target{... on Commit{oid committedDate}}}}'
-            for name in roots.ORDER) + " }"
+            for name in sorted(set(roots.ORDER) | REGISTRIES)) + " }"
         response = json.loads(run("gh", "api", "graphql", "-f", "query=" + query))["data"]
         pins = {}
-        for name in roots.ORDER:
+        inventories = {}
+        for name in sorted(REGISTRIES):
+            repo = manifest["mechs"][name]["github"]
+            ref = response[name]["defaultBranchRef"]
+            if ref["name"] != "main":
+                raise ValueError(name)
+            inventories[name] = observe(name, repo, ref["target"]["oid"])
+        from participation import STATE
+        roles = eligibility(manifest["mechs"], inventories)
+        active = [m for m in roles if "census" in roles[m]]
+        for name in active:
             item = response[name]
             ref = item["defaultBranchRef"]
             if item["name"].lower() != name.lower() or ref["name"] != "main":
@@ -63,6 +75,7 @@ def main():
                       mechs=pins, claw=claw)
         with file.open("x") as handle:
             json.dump(frozen, handle, indent=2)
+        STATE.write_text(json.dumps(inventories, indent=2) + "\n")
         print(file, len(json.loads(file.read_text())["mechs"]), "repositories")
         return
     snapshot = json.loads(file.read_text())

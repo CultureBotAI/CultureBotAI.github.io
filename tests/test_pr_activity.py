@@ -42,38 +42,46 @@ class PRActivityTests(unittest.TestCase):
             "additional_repositories": [
                 {"repo": "culturebotai-claw", "merged_prs": 301},
                 {"repo": "CultureBotAI.github.io", "merged_prs": 17},
+                {"repo": "GapMech", "merged_prs": 3},
+                {"repo": "ScaleupMech", "merged_prs": 9},
+                {"repo": "EdgeMech", "merged_prs": 7},
             ],
             # Recompute the aggregate from its components, not a stale total.
             "merged_prs_total": -1,
         }
 
-    def test_queries_all_eighteen_repositories_and_keeps_sixteen_record_rows(self):
+    def test_queries_all_twenty_two_repositories_and_keeps_seventeen_record_rows(self):
         expected_repos = ["proteintraitsmech" if name == "ProteinTraitsMech" else name
-                          for name in roots.ORDER] + ["culturebotai-claw", "CultureBotAI.github.io"]
-        values = dict(zip(expected_repos, range(10, 28)))
+                          for name in roots.ORDER] + ["culturebotai-claw", "CultureBotAI.github.io",
+                                                      "GapMech", "ScaleupMech", "EdgeMech"]
+        values = dict(zip(expected_repos, range(10, 32)))
 
         def answer(command, **kwargs):
             query = command[command.index("-f") + 1]
             repo = query.removeprefix("q=repo:CultureBotAI/").removesuffix(" is:pr is:merged")
-            return subprocess.CompletedProcess(command, 0, stdout=str(values[repo]), stderr="")
+            return subprocess.CompletedProcess(command, 0, stdout=json.dumps({"total_count": values[repo], "incomplete_results": False}), stderr="")
 
         self.gh.side_effect = answer
         actual = self.run_stats()
-        self.assertEqual(len(expected_repos), 18)
+        self.assertEqual(len(expected_repos), 22)
         self.assertEqual(self.gh.call_args_list, [mock.call(
             ["gh", "api", "-X", "GET", "search/issues", "-f",
-             f"q=repo:CultureBotAI/{repo} is:pr is:merged", "--jq", ".total_count"],
+             f"q=repo:CultureBotAI/{repo} is:pr is:merged"],
             capture_output=True, text=True,
         ) for repo in expected_repos])
         self.assertEqual([row["mech"] for row in actual["mechs"]], list(roots.ORDER))
         self.assertEqual(self.census.call_args_list, [mock.call(name) for name in roots.ORDER])
-        self.assertEqual([row["merged_prs"] for row in actual["mechs"]], list(range(10, 26)))
+        self.assertEqual([row["merged_prs"] for row in actual["mechs"]], list(range(10, 27)))
         self.assertEqual(actual["additional_repositories"], [
-            {"repo": "culturebotai-claw", "merged_prs": 26},
-            {"repo": "CultureBotAI.github.io", "merged_prs": 27},
+            {"repo": repo, "merged_prs": values[repo]} for repo in expected_repos[17:]
         ])
-        self.assertEqual(actual["merged_prs_total"], sum(range(10, 28)))
-        self.assertEqual(sum(row["records"] for row in actual["mechs"]), 16 * 7)
+        self.assertEqual(actual["merged_prs_total"], sum(range(10, 32)))
+        self.assertEqual(sum(row["records"] for row in actual["mechs"]), 17 * 7)
+
+    def test_incomplete_pr_search_must_stop_the_refresh(self):
+        self.gh.return_value = subprocess.CompletedProcess([], 0, stdout='{"total_count":10,"incomplete_results":true}')
+        with self.assertRaisesRegex(SystemExit, "incomplete"):
+            self.run_stats()
 
     def test_no_prs_preserves_every_cached_count_without_querying(self):
         cached = self.cached_snapshot()
@@ -83,7 +91,7 @@ class PRActivityTests(unittest.TestCase):
         self.assertEqual([row["merged_prs"] for row in actual["mechs"]],
                          [row["merged_prs"] for row in cached["mechs"]])
         self.assertEqual(actual["additional_repositories"], cached["additional_repositories"])
-        self.assertEqual(actual["merged_prs_total"], sum(range(16)) + 301 + 17)
+        self.assertEqual(actual["merged_prs_total"], sum(range(17)) + 301 + 17 + 3 + 9 + 7)
         self.assertTrue(all(row["records"] == 7 for row in actual["mechs"]))
 
     def test_no_prs_missing_cache_fails_before_queries_or_record_scan(self):
