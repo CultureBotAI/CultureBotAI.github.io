@@ -338,11 +338,13 @@ class MachineTests(unittest.TestCase):
     def test_branch_and_detached_worktree_selection_and_dates(self):
         answers = ["https://github.com/" + REPO + ".git\n", "/main/.git\nfalse\n",
                    f"worktree /main\0HEAD {A}\0branch refs/heads/main\0\0worktree /other\0HEAD {B}\0detached\0",
+                   f"{A}\n", f"{B}\n",
                    f"{T} {A}\n{T+1} {B} {A}\n{machines.epoch(END)+1} {D}\n"]
         with patch.object(Path, "exists", return_value=True), patch.object(
                 subprocess, "check_output", side_effect=answers) as git:
             row = machines.checkout(Path("/test"), NAME, REPO, SITE, END)
-        self.assertEqual(row, {"worktrees": 2, "records": {B: [T+1, [A]]}, "shallow": False})
+        self.assertEqual(row, {"worktrees": 2, "records": {B: [T+1, [A]]}, "shallow": False,
+                               "tips": [B], "empty": False})
         args = git.call_args.args[0]
         self.assertIn("--branches", args)
         self.assertIn(B, args)
@@ -382,3 +384,142 @@ class MachineTests(unittest.TestCase):
             config.read_text.return_value = '{"machine": {"ssh":["-V"], "host_key":"example"}}'
             with self.assertRaisesRegex(ValueError, "Invalid SSH"):
                 machines.settings()
+
+
+class WarningTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name).resolve()
+        self.primary = self.home / "Documents/VIMSS/ontology/Mechs" / NAME
+        self.extra = self.home / "agent-work" / NAME
+        self.request = {"members": {NAME: {"repo": REPO, "start": START}}, "end": END}
+        self.url = "https://github.com/" + REPO + ".git"
+
+    def seed(self, path, url=None, when=SITE):
+        git(self.home, "init", "-b", "main", str(path))
+        if url:
+            git(path, "remote", "add", "origin", url)
+        if when:
+            git(path, "commit", "--allow-empty", "-m", "fixture", when=when)
+        return path
+
+    def read(self):
+        with patch.object(Path, "home", return_value=self.home):
+            row = machines.collect(self.request)[NAME]
+        self.assertNotIn(str(self.home), json.dumps(row))
+        return row
+
+    def report(self, row, answer=None, two=False):
+        report = {"rows": {NAME: ROW}, "since": START, "end": END}
+        targets = {"First": {"local": True}}
+        if two:
+            targets["Second"] = REMOTE
+        with patch.object(machines, "read_machine", return_value=({NAME: row}, None)), \
+                patch.object(machines, "github_holds", return_value=answer) as lookup, \
+                contextlib.redirect_stderr(io.StringIO()):
+            machines.check(report, targets)
+        return report, lookup
+
+    def test_foreign_and_empty_are_notes_without_disclosing_checkout_paths(self):
+        self.seed(self.primary, self.url)
+        self.seed(self.extra / "private-label", "https://github.com/CultureBotAI/culturebotai-claw")
+        self.seed(self.extra / "unrelated", "https://github.com/Knowledge-Graph-Hub/kg-microbe.git")
+        self.seed(self.extra / "notes", when=None)
+        row = self.read()
+        self.assertEqual(row["warnings"], [])
+        self.assertEqual(len(row["records"]), 1)
+        self.assertIn("kg-microbe", str(row["notes"]))
+        self.assertIn("culturebotai-claw", str(row["notes"]))
+        self.assertIn("empty", str(row["notes"]).lower())
+        self.assertNotIn("private-label", str(row))
+        report, _ = self.report(row, set())
+        self.assertEqual(report["machines"]["First"]["status"], "verified")
+
+    def test_local_chain_file_url_and_missing_default(self):
+        upstream = self.seed(self.home / "base", self.url)
+        parent = self.seed(self.home / "middle", upstream.as_uri())
+        child = self.seed(self.extra / "child", str(parent))
+        row = self.read()
+        self.assertEqual(row["warnings"], [])
+        self.assertEqual(row["clones"], 1)
+        self.assertIn(git(child, "rev-parse", "HEAD"), row["records"])
+        self.assertIn("default", str(row["notes"]).lower())
+        self.assertEqual(self.report(row, set())[0]["machines"]["First"]["status"], "verified")
+
+    def test_cycle_bundle_and_broken_checkout_are_still_partial(self):
+        self.seed(self.primary, self.url)
+        first = self.seed(self.home / "first", str(self.extra / "loop"))
+        self.seed(self.extra / "loop", str(first))
+        bundle = self.home / "private.bundle"
+        bundle.write_bytes(b"unverifiable")
+        self.seed(self.extra / "bundle", str(bundle))
+        broken = self.extra / "broken"
+        broken.mkdir()
+        (broken / ".git").write_text("gitdir: missing\n")
+        row = self.read()
+        self.assertEqual(len(row["warnings"]), 3)
+        self.assertNotIn("private.bundle", str(row))
+        self.assertEqual(self.report(row, set())[0]["machines"]["First"]["status"], "partial")
+
+    def test_absent_sole_checkout_stays_partial(self):
+        row = self.read()
+        self.assertIn("error", row)
+        self.assertEqual(self.report(row)[0]["machines"]["First"]["status"], "partial")
+
+    def test_only_reachable_shallow_boundaries_inside_the_window_warn(self):
+        source = self.seed(self.home / "source", self.url, START)
+        git(source, "commit", "--allow-empty", "-m", "inside", when=SITE)
+        git(source, "commit", "--allow-empty", "-m", "last", when=END)
+        for depth, expected in [(3, 0), (2, 1)]:
+            path = self.extra / str(depth)
+            git(self.home, "clone", "--depth", str(depth), source.as_uri(), str(path))
+            git(path, "remote", "set-url", "origin", self.url)
+            row = self.read()
+            self.assertEqual(row["shallow"], expected)
+            self.assertEqual(len(row["records"]), 2)
+            self.assertEqual(self.report(row, set())[0]["machines"]["First"]["status"],
+                             "partial" if expected else "verified")
+
+    def test_unlimited_tips_remote_ancestry_detached_and_duplicate_heads(self):
+        path = self.seed(self.primary, self.url, START)
+        git(path, "branch", "old")
+        git(path, "commit", "--allow-empty", "-m", "tracked", when=START)
+        git(path, "update-ref", "refs/remotes/upstream/main", "HEAD")
+        git(path, "commit", "--allow-empty", "-m", "older local", when=START)
+        git(path, "branch", "alias")
+        local = git(path, "rev-parse", "HEAD")
+        git(path, "switch", "--detach")
+        git(path, "commit", "--allow-empty", "-m", "detached", when=START)
+        detached = git(path, "rev-parse", "HEAD")
+        row = self.read()
+        self.assertEqual(row["records"], {})
+        self.assertEqual(set(row["tips"]), {local, detached})
+        report, lookup = self.report(row, {detached}, two=True)
+        self.assertEqual(lookup.call_count, 1)
+        self.assertEqual(report["machine_union"]["observed"]["unpublished_tips"], 1)
+        self.assertEqual(report["machines"]["First"]["observed"]["commits"], 0)
+        self.assertEqual(report["machines"]["Second"]["rows"][NAME]["unpublished_tips"], [local])
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            machines.markdown(report)
+        self.assertIn("Unpublished tips", output.getvalue())
+        self.assertNotIn(str(self.home), output.getvalue())
+        self.assertNotIn(local, output.getvalue())
+        failed, _ = self.report(row, None)
+        self.assertEqual(failed["machines"]["First"]["status"], "partial")
+        self.assertIsNone(failed["machine_union"]["observed"]["unpublished_tips"])
+
+    def test_github_batch_absence_is_distinct_from_errors(self):
+        replies = [{"data": {"repository": {"a0": {"oid": A}, "a1": None}}},
+                   {"data": {"repository": {"a0": None}}, "errors": [{"message": "unknown"}]},
+                   {"data": {"repository": {}}}, {"data": {"repository": None}}]
+        with patch.object(subprocess, "run", side_effect=[
+                Mock(returncode=0, stdout=json.dumps(response)) for response in replies]) as run:
+            self.assertEqual(machines.github_holds(REPO, {A, B}), {A})
+            for _ in replies[1:]:
+                self.assertIsNone(machines.github_holds(REPO, {A}))
+            self.assertIn("graphql", run.call_args.args[0])
+        with patch.object(subprocess, "run") as run:
+            self.assertIsNone(machines.github_holds(REPO, {"not-an-object-id"}))
+            run.assert_not_called()

@@ -48,7 +48,73 @@ def git_output(path, *args):
         env=env, stderr=subprocess.DEVNULL, timeout=30, text=True, errors="replace")
 
 
-def checkout(path, name, repo, start, end, *, covered=None):
+# Only public roster entries and known public dependencies can be named.
+DEPENDENCIES = ("CultureBotAI/culturebotai-claw", "Knowledge-Graph-Hub/kg-microbe")
+ORIGIN_ERROR = "Checkout origin differs from the public repository"
+
+
+class KnownCheckout(ValueError):
+    """A different, recognized public repository. Never include local URLs."""
+
+
+def identity(path, repo, known):
+    """Follow local clones without fetching, executing helpers or searching parent directories."""
+    public = {item.lower(): item for item in (*DEPENDENCIES, *known)}
+    seen = set()
+    for _ in range(12):
+        path = path.resolve()
+        if path in seen:
+            break
+        seen.add(path)
+        try:
+            origin = git_output(path, "config", "--get", "remote.origin.url").strip()
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode != 1:
+                raise
+            if len(seen) == 1 and not git_output(path, "for-each-ref", "--count=1"):
+                return None
+            break
+        remote = re.fullmatch(
+            r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+            r"([a-z0-9_.-]+/[a-z0-9_.-]+?)(?:\.git)?/?", origin, re.I)
+        if remote:
+            slug = remote[1].lower()
+            if slug == repo.lower():
+                return len(seen) > 1
+            if slug in public:
+                raise KnownCheckout(public[slug])
+            break
+        if origin.startswith("file:///"):
+            from urllib.parse import unquote
+            origin = unquote(origin[7:])
+        if not origin or ":" in origin or "\n" in origin or "\0" in origin:
+            break
+        path = (path / origin).resolve()
+        if not path.is_dir():
+            break
+        # Bare repositories and explicit .git paths are also valid clone sources.
+        if not (path / ".git").exists() and not (path / "HEAD").is_file():
+            break
+        if not (path / ".git").exists() and Path(git_output(
+                path, "rev-parse", "--absolute-git-dir").strip()).resolve() != path:
+            break
+    raise ValueError(ORIGIN_ERROR)
+
+
+def local_tips(git, heads, local_origin):
+    """Find distinct branch and detached tips outside remote history, regardless of date."""
+    branches = set(git("for-each-ref", "--format=%(objectname)", "refs/heads").splitlines())
+    if not all(OID.fullmatch(sha) for sha in branches):
+        raise ValueError("Invalid local branch")
+    if not heads and not branches:
+        return []
+    # Tracking a filesystem clone is not evidence of publication.
+    exclude = ["--exclude=origin/*"] if local_origin else []
+    missing = git("rev-list", "--branches", *heads, "--not", *exclude, "--remotes", "--")
+    return sorted((branches | heads).intersection(missing.splitlines()))
+
+
+def checkout(path, name, repo, start, end, *, covered=None, known=()):
     """Read all local branch tips plus detached HEADs, excluding tracking refs."""
     if not re.fullmatch(r"[a-zA-Z0-9]+Mech", name) or repo.lower() != "culturebotai/" + name.lower():
         raise ValueError("Unexpected fleet member")
@@ -63,10 +129,7 @@ def checkout(path, name, repo, start, end, *, covered=None):
     if (nested_agent or path.parent.name == ".temp") and git(
             "rev-parse", "--show-superproject-working-tree").strip():
         return None
-    origin = git("config", "--get", "remote.origin.url").strip().lower().rstrip("/").removesuffix(".git")
-    if origin not in {prefix + repo.lower() for prefix in
-                      ("https://github.com/", "git@github.com:", "ssh://git@github.com/")}:
-        raise ValueError("Checkout origin differs from the public repository")
+    local_origin = identity(path, repo, known)
     # Registered paths can be stale or reused by another clone. Ask the
     # checkout itself which repository owns it before skipping a second walk.
     common, depth = git("rev-parse", "--path-format=absolute", "--git-common-dir",
@@ -81,6 +144,9 @@ def checkout(path, name, repo, start, end, *, covered=None):
     # Git lists a worktree on an unborn branch with an all-zero HEAD. Count
     # that checkout, but never pass the sentinel to rev-list as a commit.
     tips = set(heads) - {"0" * 40}
+    if local_origin is None and tips:
+        raise ValueError(ORIGIN_ERROR)
+    untracked = local_tips(git, tips, local_origin)
     history = git("rev-list", "--timestamp", "--parents", "--branches",
                   "--since-as-filter=" + start, *tips, "--")
     lower, upper = epoch(start), epoch(end)
@@ -89,11 +155,20 @@ def checkout(path, name, repo, start, end, *, covered=None):
         stamp, revision, *parents = line.split()
         if lower < int(stamp) <= upper:
             records[revision] = [int(stamp), parents]
+    if shallow:
+        # Only boundaries reached in this local walk and in (start, end] can
+        # qualify. The shallow file may also list remote-only roots.
+        boundary = Path(git("rev-parse", "--path-format=absolute", "--git-path", "shallow").strip())
+        edges = boundary.read_text().splitlines()
+        if not edges or not all(OID.fullmatch(sha) for sha in edges):
+            raise ValueError("Invalid shallow boundary")
+        shallow = not records.keys().isdisjoint(edges)
     if covered is not None:
         # A successful walk includes every registered HEAD. A failed candidate
         # must not prevent another worktree from providing that history.
         covered.add(common)
-    return {"worktrees": len(heads), "records": records, "shallow": shallow}
+    return {"worktrees": len(heads), "records": records, "shallow": shallow,
+            "tips": untracked, "empty": not tips and not records and not untracked}
 
 
 def hub_release_roots():
@@ -165,16 +240,29 @@ def collect(request):
     except (subprocess.SubprocessError, OSError):
         releases, partial = [], True
     warnings = ["Could not verify all hub release worktrees"] if partial else []
+    known = [item["repo"] for item in request["members"].values()
+             if re.fullmatch(r"CultureBotAI/[a-zA-Z0-9]+Mech", item["repo"], re.I)]
     for name, item in request["members"].items():
         row = {"worktrees": 0, "clones": 0, "shallow": 0, "records": {}, "warnings": warnings.copy()}
-        covered = set()
+        covered, tips = set(), set()
+        row["notes"] = []
+        missing = False
         for path in checkouts(root, name, releases):
             try:
+                if path == root / name:
+                    try:
+                        path.lstat()
+                    except FileNotFoundError:
+                        missing = True
+                        continue
                 current = checkout(path, name, item["repo"], item["start"], request["end"],
-                                   covered=covered)
+                                   covered=covered, known=known)
+            except KnownCheckout as exc:
+                row["notes"].append(f"Different repository ({exc}) skipped")
             except ValueError as exc:
-                row["warnings"].append(str(exc))
-            except (subprocess.SubprocessError, OSError):
+                row["warnings"].append(ORIGIN_ERROR if str(exc) == ORIGIN_ERROR
+                                       else "Could not verify checkout")
+            except (subprocess.SubprocessError, OSError, RuntimeError):
                 row["warnings"].append("Could not read Git history")
             else:
                 if current is None:
@@ -182,7 +270,13 @@ def collect(request):
                 row["clones"] += 1
                 row["worktrees"] += current["worktrees"]
                 row["shallow"] += int(current["shallow"])
+                if current.get("empty"):
+                    row["notes"].append("Read an empty checkout")
+                tips.update(current.get("tips", []))
                 combine(row["records"], current["records"])
+        row["tips"] = sorted(tips)
+        if missing and row["clones"]:
+            row["notes"].append("Missing default folder, read another checkout")
         if not row["clones"]:
             row["error"] = "No readable matching checkout"
         rows[name] = row
@@ -221,6 +315,12 @@ def valid_reply(raw, request):
         if not isinstance(row, dict) or not isinstance(row.get("warnings"), list):
             return False
         if not all(isinstance(w, str) for w in row["warnings"]):
+            return False
+        if "notes" in row and (not isinstance(row["notes"], list) or
+                               not all(isinstance(n, str) for n in row["notes"])):
+            return False
+        if "tips" in row and (not isinstance(row["tips"], list) or
+                              not all(isinstance(t, str) and OID.fullmatch(t) for t in row["tips"])):
             return False
         if "error" in row:
             continue
@@ -271,7 +371,67 @@ def summarize(rows):
     result = {"read": len(valid)}
     for key in ("commits", "outside_main", "opened_prs", "unmatched", "since_site"):
         result[key] = sum(len(r[key]) for r in valid) if valid and all(key in r for r in valid) else None
+    if any("unpublished_tips" in r for r in valid):
+        result["unpublished_tips"] = (sum(len(r["unpublished_tips"]) for r in valid)
+                                      if all(r.get("unpublished_tips") is not None for r in valid)
+                                      else None)
     return result
+
+
+def github_holds(repo, tips):
+    """One public-repository object lookup per 100 candidates, including deleted PR branches."""
+    if (not re.fullmatch(r"CultureBotAI/[a-zA-Z0-9]+Mech", repo, re.I)
+            or not all(isinstance(t, str) and OID.fullmatch(t) for t in tips)):
+        return None
+    ordered = sorted(tips)
+    present = set()
+    for start in range(0, len(ordered), 100):
+        batch = ordered[start:start + 100]
+        fields = " ".join(f'a{i}:object(oid:"{sha}"){{oid}}' for i, sha in enumerate(batch))
+        query = ('query{repository(owner:"CultureBotAI",name:"' + repo.split("/")[1]
+                 + '"){' + fields + '}}')
+        try:
+            proc = subprocess.run(["gh", "api", "graphql", "-f", "query=" + query],
+                                  text=True, capture_output=True, timeout=30)
+            if proc.returncode:
+                return None
+            answer = json.loads(proc.stdout)
+            if not isinstance(answer, dict) or answer.get("errors"):
+                return None
+            objects = answer["data"]["repository"]
+            for i, sha in enumerate(batch):
+                value = objects[f"a{i}"]
+                if value is not None:
+                    if value != {"oid": sha}:
+                        return None
+                    present.add(sha)
+        except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
+            return None
+    return present
+
+
+def verify_tips(report, machines, merged):
+    """Deduplicate lookups across hosts without confusing unverified with zero."""
+    for name, result in merged.items():
+        owners = [(host, host["rows"][name]) for host in machines.values()
+                  if name in host.get("rows", {}) and "tips" in host["rows"][name]]
+        if not owners:  # Earlier snapshots contain no all-time observation.
+            continue
+        candidates = {sha for _, row in owners for sha in row["tips"]}
+        present = github_holds(report["rows"][name]["repo"], candidates) if candidates else set()
+        if present is not None:
+            result["unpublished_tips"] = sorted(candidates - present)
+        for host, row in owners:
+            tips = row.pop("tips")
+            if present is not None:
+                row["unpublished_tips"] = sorted(set(tips) - present)
+            elif tips:
+                row["warnings"].append("Could not verify all-time tips on GitHub")
+                host["status"] = "partial"
+                row["unpublished_tips"] = None
+                result["unpublished_tips"] = None
+            else:
+                row["unpublished_tips"] = []
 
 
 def check(report, targets):
@@ -295,12 +455,19 @@ def check(report, targets):
             records = data["records"]
             rows[name] = classify(report["rows"][name], records, report["since"])
             rows[name].update({key: data[key] for key in ("worktrees", "clones", "shallow", "warnings")})
+            rows[name]["notes"] = data.get("notes", [])
+            if "tips" in data:
+                rows[name]["tips"] = data["tips"]
             combine(union.setdefault(name, {}), records)
         status = "partial" if any(r.get("warnings") or r.get("shallow") or "error" in r
                                   for r in rows.values()) else "verified"
-        machines[label] = {"status": status, "rows": rows, "observed": summarize(rows)}
+        machines[label] = {"status": status, "rows": rows}
     merged = {name: classify(report["rows"][name], records, report["since"])
               for name, records in union.items()}
+    verify_tips(report, machines, merged)
+    for item in machines.values():
+        if "rows" in item:
+            item["observed"] = summarize(item["rows"])
     report["machines"] = machines
     report["machine_union"] = {"observed": summarize(merged), "rows": merged}
 
@@ -312,17 +479,17 @@ def observed_commits(item):
 def markdown(report):
     copies = Counter(pair for host in report["machines"].values() for pair in observed_commits(host))
     print("\n## By MacBook since the hub refresh\n")
-    print("| MacBook | Mechs read | Active Mechs | Commits | On one Mac | Outside default | New PR heads | Unmatched | Since own site |")
-    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    print("| MacBook | Mechs read | Active Mechs | Commits | On one Mac | Outside default | New PR heads | Unmatched | Since own site | Unpublished tips (all dates) |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for label, item in [*report["machines"].items(), ("Distinct observed", report["machine_union"])]:
         if "observed" not in item:
-            print(f"| {label} (unavailable) | ? | ? | ? | ? | ? | ? | ? | ? |")
+            print(f"| {label} (unavailable) | ? | ? | ? | ? | ? | ? | ? | ? | ? |")
             continue
         values = item["observed"]
         active = sum(bool(row.get("commits")) for row in item["rows"].values()) if values["read"] else None
         exclusive = sum(copies[pair] == 1 for pair in observed_commits(item)) if values["read"] else None
         counts = [active, values["commits"], exclusive, values["outside_main"], values["opened_prs"],
-                  values["unmatched"], values["since_site"]]
+                  values["unmatched"], values["since_site"], values.get("unpublished_tips")]
         cells = [str(value) if value is not None else "?" for value in counts]
         suffix = " (partial)" if item.get("status") == "partial" else ""
         print(f"| {label}{suffix} | {values['read']}/{len(report['rows'])} | " + " | ".join(cells) + " |")
@@ -333,13 +500,19 @@ def markdown(report):
     print("\nActive Mechs have at least one local commit in the window. New PR heads match recent local "
           "commits and do not establish authorship. Unmatched commits are outside the default branch "
           "with no observed link to a recent PR head. They may still be pushed.")
+    print("\nUnpublished tips count distinct local branch and detached HEAD commits of any age "
+          "outside observed remote-tracking history and absent from the public GitHub repository. "
+          "Tracking refs can be stale. A question mark means the check was unavailable.")
     for name, row in report["rows"].items():
         if "machine_warning" in row:
             print(f"\n- {name} — {row['machine_warning']}")
     for label, item in report["machines"].items():
         for name, row in item.get("rows", {}).items():
+            for note, count in Counter(row.get("notes", [])).items():
+                suffix = f" ({count})" if count > 1 else ""
+                print(f"\n- {label} {name} — {note}{suffix}")
             if row.get("shallow"):
-                print(f"\n- {label} {name} includes shallow history. Counts cover available commits.")
+                print(f"\n- {label} {name} has a shallow boundary in the reporting window. Counts cover available commits.")
             for warning in set(row.get("warnings", [])):
                 print(f"\n- {label} {name} — {warning}")
 
