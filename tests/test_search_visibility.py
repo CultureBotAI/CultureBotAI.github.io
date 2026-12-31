@@ -48,6 +48,46 @@ class SearchTests(unittest.TestCase):
             audit.examine(sample.replace(b'"@graph"', b"bad"), "")["invalid"]
         )
 
+    def test_native_metadata_matches_and_does_not_leak(self):
+        home = audit.HOST + "/DemoMech/"
+        tags = f"""<title>A &amp; B</title><link rel="canonical" href="{home}">
+        <meta name="description" content="Summary">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{home}">
+        <meta property="og:title" content="A &amp; B">
+        <meta property="og:description" content="Summary">"""
+        data = {
+            "@type": "CollectionPage",
+            "name": "A & B",
+            "description": "Summary",
+            "url": home,
+        }
+
+        def check(head, items, landing=True):
+            raw = f'<head>{head}<script type="application/ld+json">{json.dumps(items)}</script></head><body><h1>Index</h1></body>'
+            return audit.examine(raw.encode(), home, home=home, landing=landing)[
+                "identity_findings"
+            ]
+
+        self.assertEqual(
+            check(tags, {"@graph": [data, {"@type": "WebSite", "url": home}]}), []
+        )
+        self.assertTrue(check(tags, [data, data]))
+        self.assertTrue(check(tags, {**data, "description": "Stale"}))
+        self.assertTrue(check(tags.replace("Summary", "Wrong", 1), data))
+        self.assertTrue(check(tags.replace("og:title", "other"), data))
+        self.assertTrue(
+            check(tags + f'<meta property="og:url" content="{home}">', data)
+        )
+        self.assertTrue(check(tags, data, False))
+        self.assertTrue(check("", data, False))
+        self.assertEqual(
+            check(
+                "", {**data, "url": home + "tree/", "isPartOf": {"url": home}}, False
+            ),
+            [],
+        )
+
     def test_unpublished_trees(self):
         self.assertEqual(audit.browsing_url({"published": False, "tree": "draft"}), "")
         self.assertEqual(audit.browsing_url({"published": True, "tree": "  "}), "")

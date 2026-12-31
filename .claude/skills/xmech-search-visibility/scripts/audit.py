@@ -113,6 +113,8 @@ class Document(HTMLParser):
         super().__init__()
         self.canonical, self.links, self.text, self.title, self.ld = [], [], [], [], []
         self.meta = {}
+        self.head_values = {}
+        self.titles = 0
         self.in_head = self.ignored = self.in_title = self.in_ld = False
         self.h1 = 0
         self.invalid = False
@@ -122,6 +124,7 @@ class Document(HTMLParser):
         if tag == "head":
             self.in_head = True
         elif self.in_head and tag == "title":
+            self.titles += 1
             self.in_title = True
         elif tag == "meta":
             key = (a.get("name") or a.get("property", "")).strip().lower()
@@ -132,8 +135,14 @@ class Document(HTMLParser):
             ):
                 content = self.meta[key] + ", " + content
             self.meta[key] = content
+            if self.in_head:
+                self.head_values.setdefault(key, []).append(content)
         elif tag == "link" and "canonical" in a.get("rel", "").lower().split():
             self.canonical.append(a.get("href", ""))
+            if self.in_head:
+                self.head_values.setdefault("canonical-link", []).append(
+                    a.get("href", "")
+                )
         elif tag in ("style", "script"):
             self.ignored = True
             self.in_ld = (
@@ -177,7 +186,64 @@ def types(value):
         yield from types(value.get("@graph", []))
 
 
-def examine(raw, url, header=""):
+def page_entities(value):
+    """Only page identities, never nested site or publisher references."""
+    if isinstance(value, list):
+        for item in value:
+            yield from page_entities(item)
+    elif isinstance(value, dict):
+        kind = value.get("@type")
+        kinds = kind if isinstance(kind, list) else [kind]
+        if "WebPage" in kinds or "CollectionPage" in kinds:
+            yield value
+        yield from page_entities(value.get("@graph"))
+
+
+def identity_findings(doc, home, landing):
+    pages = list(page_entities(doc.ld))
+    if not landing:
+        # A sibling may have its own canonical URL and structured data.
+        claims = (
+            doc.canonical
+            + doc.head_values.get("og:url", [])
+            + [p.get("url") for p in pages]
+        )
+        return ["sibling claims the project root"] if home in claims else []
+    findings = []
+    title = "".join(doc.title).strip()
+    summary = doc.meta.get("description", "")
+    if doc.titles != 1 or not title or doc.h1 != 1:
+        findings.append("missing or multiple titles or main headings")
+    if not summary:
+        findings.append("missing description")
+    if doc.canonical != [home] or doc.head_values.get("canonical-link") != [home]:
+        findings.append("wrong or duplicate canonical")
+    for key, expected in {
+        "description": summary,
+        "og:description": summary,
+        "og:title": title,
+        "og:type": "website",
+        "og:url": home,
+    }.items():
+        if doc.head_values.get(key) != [expected]:
+            findings.append("missing, inconsistent or duplicate " + key)
+    if (
+        doc.invalid
+        or len(pages) != 1
+        or any(
+            pages[0].get(key) != expected
+            for key, expected in (
+                ("name", title),
+                ("description", summary),
+                ("url", home),
+            )
+        )
+    ):
+        findings.append("invalid, inconsistent or duplicate structured page identity")
+    return findings
+
+
+def examine(raw, url, header="", *, home=None, landing=False):
     doc = Document()
     doc.feed(raw.decode("utf-8"))
     doc.close()
@@ -187,6 +253,7 @@ def examine(raw, url, header=""):
         + [meta.get(k, "") for k in ("robots", "googlebot", "bingbot", "oai-searchbot")]
     )
     return dict(
+        identity_findings=identity_findings(doc, home, landing) if home else [],
         title=" ".join(doc.title).strip()[:200],
         h1=doc.h1,
         description=meta.get("description", "")[:350],
@@ -202,7 +269,7 @@ def examine(raw, url, header=""):
     )
 
 
-def scan(name, group, output, policy, save):
+def scan(name, group, output, policy, save, verify_native=False):
     results = {}
     folder = output / name
     folder.mkdir(exist_ok=True, parents=True)
@@ -221,7 +288,14 @@ def scan(name, group, output, policy, save):
                     index=doc.tag.endswith("sitemapindex"),
                 )
             else:
-                result.update(examine(raw, final, header))
+                home = group["home"] if name != "X-Mech" else None
+                result.update(
+                    examine(raw, final, header, home=home, landing=kind == "home")
+                )
+                if home and kind == "home" and (final != home or result["blocked"]):
+                    result["identity_findings"].append(
+                        "redirected or index-restricted home"
+                    )
                 if save:
                     (folder / (kind + ".html")).write_bytes(raw)
                 result["allowed"] = {
@@ -254,6 +328,15 @@ def scan(name, group, output, policy, save):
         results["sitemap"].get("entries"),
         flush=True,
     )
+    findings = [
+        (kind, issue)
+        for kind, row in results.items()
+        if kind != "checked"
+        for issue in row.get("identity_findings", [])
+    ]
+    if verify_native and findings:
+        print(name, findings, file=sys.stderr)
+        return True
     return any(
         r.get("status") != 200
         for k, r in results.items()
@@ -269,6 +352,11 @@ def main():
     parser.add_argument("--skip", choices=routes)
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--save-html", action="store_true")
+    parser.add_argument(
+        "--verify-native",
+        action="store_true",
+        help="Fail on native landing identity or sibling conflicts",
+    )
     a = parser.parse_args()
     jobs = {
         k: v for k, v in routes.items() if (not a.only or k == a.only) and k != a.skip
@@ -282,7 +370,14 @@ def main():
     policy.parse(robots.decode("utf-8").splitlines())
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "robots.txt").write_bytes(robots)
-    return int(any([scan(k, v, a.out, policy, a.save_html) for k, v in jobs.items()]))
+    return int(
+        any(
+            [
+                scan(k, v, a.out, policy, a.save_html, a.verify_native)
+                for k, v in jobs.items()
+            ]
+        )
+    )
 
 
 if __name__ == "__main__":
