@@ -22,6 +22,13 @@ HOST = "https://culturebotai.github.io"
 LIMIT = 32 * 1024 * 1024
 
 
+def browsing_url(row):
+    tree = (row.get("tree") or "").strip()
+    if row.get("published") and tree:
+        return tree
+    return (row.get("catalogue") or "").strip()
+
+
 def urls():
     def read(name):
         return json.loads(Path(name).read_text())
@@ -58,8 +65,10 @@ def urls():
         nested = urljoin(home, "sitemap.xml")
         if nested != group["sitemap"]:
             group["nested_sitemap"] = nested
-        tree = trees[name].get("tree") or trees[name].get("catalogue")
+        tree = browsing_url(trees[name])
         if tree:
+            if not tree.startswith(base):
+                raise ValueError("Unexpected browsing route for " + name)
             group["tree"] = tree
         for row in recent.get(name, []):
             if row["url"].startswith(base):
@@ -92,7 +101,11 @@ def fetch(url):
         raw = response.read(LIMIT + 1)
         if len(raw) > LIMIT:
             raise ValueError("Oversize response")
-        return raw, response.url, response.headers.get("X-Robots-Tag", "")
+        return (
+            raw,
+            response.url,
+            ", ".join(response.headers.get_all("X-Robots-Tag", [])),
+        )
 
 
 class Document(HTMLParser):
@@ -111,9 +124,14 @@ class Document(HTMLParser):
         elif self.in_head and tag == "title":
             self.in_title = True
         elif tag == "meta":
-            self.meta[(a.get("name") or a.get("property", "")).lower()] = a.get(
-                "content", ""
-            ).strip()
+            key = (a.get("name") or a.get("property", "")).strip().lower()
+            content = a.get("content", "").strip()
+            if (
+                key in {"robots", "googlebot", "bingbot", "oai-searchbot"}
+                and key in self.meta
+            ):
+                content = self.meta[key] + ", " + content
+            self.meta[key] = content
         elif tag == "link" and "canonical" in a.get("rel", "").lower().split():
             self.canonical.append(a.get("href", ""))
         elif tag in ("style", "script"):
@@ -165,7 +183,8 @@ def examine(raw, url, header=""):
     doc.close()
     meta = doc.meta
     robots = " ".join(
-        [header] + [meta.get(k, "") for k in ("robots", "googlebot", "bingbot")]
+        [header]
+        + [meta.get(k, "") for k in ("robots", "googlebot", "bingbot", "oai-searchbot")]
     )
     return dict(
         title=" ".join(doc.title).strip()[:200],

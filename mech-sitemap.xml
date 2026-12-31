@@ -5,6 +5,6 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% for project in site.data.mech_discovery %}  <url><loc>{{ project.url | xml_escape }}</loc></url>
-{% endfor %}{% for row in site.data.mech_trees %}{% if row.published %}  <url><loc>{{ row.tree | xml_escape }}</loc></url>
-{% elsif row.catalogue %}  <url><loc>{{ row.catalogue | xml_escape }}</loc></url>
+{% endfor %}{% for row in site.data.mech_trees %}{% assign tree = row.tree | strip %}{% assign catalogue = row.catalogue | strip %}{% if row.published and tree != empty %}  <url><loc>{{ tree | xml_escape }}</loc></url>
+{% elsif catalogue != empty %}  <url><loc>{{ catalogue | xml_escape }}</loc></url>
 {% endif %}{% endfor %}</urlset>

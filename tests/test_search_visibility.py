@@ -1,6 +1,8 @@
 """Check reader-visible destinations, the search audit and production discovery files."""
 
+from email.message import Message
 import importlib.util
+from unittest.mock import MagicMock, patch
 import json
 import os
 from pathlib import Path
@@ -45,6 +47,37 @@ class SearchTests(unittest.TestCase):
         self.assertTrue(
             audit.examine(sample.replace(b'"@graph"', b"bad"), "")["invalid"]
         )
+
+    def test_unpublished_trees(self):
+        self.assertEqual(audit.browsing_url({"published": False, "tree": "draft"}), "")
+        self.assertEqual(audit.browsing_url({"published": True, "tree": "  "}), "")
+        self.assertEqual(
+            audit.browsing_url(
+                {"published": True, "tree": "", "catalogue": "fallback"}
+            ),
+            "fallback",
+        )
+        self.assertEqual(
+            audit.browsing_url(
+                {"published": True, "tree": "ok", "catalogue": "fallback"}
+            ),
+            "ok",
+        )
+
+    def test_repeated_index_controls(self):
+        url = audit.HOST + "/mechs/"
+        response = MagicMock()
+        response.headers = Message()
+        response.headers.add_header("X-Robots-Tag", "index")
+        response.headers.add_header("X-Robots-Tag", "noindex")
+        response.url = url
+        response.read.return_value = b"<head></head>"
+        with patch.object(audit, "build_opener") as build:
+            build.return_value.open.return_value.__enter__.return_value = response
+            self.assertTrue(audit.examine(*audit.fetch(url))["blocked"])
+        for agent in ("robots", "googlebot", "bingbot", "oai-searchbot"):
+            html = f'<meta name="{agent}" content="noindex"><meta name="{agent}" content="follow">'
+            self.assertTrue(audit.examine(html.encode(), url)["blocked"])
 
     def test_metadata_guard(self):
         for response in ("https://example.org/", "http://culturebotai.github.io/"):

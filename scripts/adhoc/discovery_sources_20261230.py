@@ -84,7 +84,7 @@ def inspect(name, root, output):
             "GET",
             "search/issues",
             "-f",
-            f"q=repo:{repo} is:open in:title SEO OR sitemap OR llms.txt OR discoverability OR canonical",
+            f"q=repo:{repo} is:open in:title (SEO OR sitemap OR llms.txt OR discoverability OR canonical)",
             "-f",
             "per_page=100",
         )

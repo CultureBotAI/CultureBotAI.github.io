@@ -128,9 +128,9 @@ def modify(name, wt, info):
         raw = once(
             raw,
             marker,
-            'discovery = """'
-            + tags
-            + '"""\n    return _page("'
+            "discovery = "
+            + repr(tags)
+            + '\n    return _page("'
             + title
             + '", body, homepage=True, extra_head=discovery)',
         )
@@ -138,7 +138,7 @@ def modify(name, wt, info):
         raw = once(
             raw,
             "def page_shell(",
-            'LANDING_METADATA = """' + tags + '"""\n\n\ndef page_shell(',
+            "LANDING_METADATA = " + repr(tags) + "\n\n\ndef page_shell(",
         )
         raw = once(
             raw,
@@ -229,37 +229,6 @@ def render_head(name, wt, info):
             )
 
         template = read(file)
-        if name in {"DUFMech", "PathwayMech"}:
-            # These two builders use Python, not Jinja. Extract only the literal
-            # metadata passed by the homepage renderer. No evaluation of source.
-            import ast
-
-            node = ast.parse(template)
-            constants = [
-                s.value
-                for s in ast.walk(node)
-                if isinstance(s, ast.Constant)
-                and isinstance(s.value, str)
-                and 'rel="canonical"' in s.value
-            ]
-            if base:
-                if constants:
-                    raise ValueError("Already has metadata")
-                return old[start:end]
-            tags, title = home_tags(PROFILES[name], info)
-            if constants != [tags]:
-                raise ValueError("Check Python metadata")
-            if name == "PathwayMech":
-                return once(
-                    once(
-                        old[start:end],
-                        "<title>PathwayMech</title>",
-                        f"<title>{title}</title>",
-                    ),
-                    "\n\n</head>",
-                    "\n" + tags + "\n</head>",
-                )
-            return once(old[start:end], "</title>", "</title>" + tags)
         trim = name not in {"CommunityMech", "TraitMech"}
         if '{% extends "base.html" %}' in template:
             templates = {
@@ -291,6 +260,45 @@ def render_head(name, wt, info):
     fresh = once(dest.read_text(), before, render(False))
     verify(name, fresh.encode(), info)
     dest.write_text(fresh)
+
+
+def verify_boundaries(name, wt):
+    """Exercise another route whenever the landing uses a shared renderer."""
+    examples = {
+        "RNATraitsMech": "site/records/index.html",
+        "GapMech": "site/records/index.html",
+        "DUFMech": "pages/browse/2.html",
+        "PathwayMech": "pages/browse.html",
+        "AssayMech": "build/site/tree.html",
+        "CofactorMech": "build/site/tree.html",
+    }
+    if name in examples:
+        raw = (wt / examples[name]).read_bytes()
+    elif name in {"AIMech", "CMMMech", "HabitatMech", "NaturalProductMech"}:
+        from jinja2 import Environment, StrictUndefined
+
+        # A minimal sibling inheriting the same native head without a landing override.
+        text = (
+            (wt / source(name)).with_name("base.html").read_text().split("</head>")[0]
+        )
+        env = Environment(
+            trim_blocks=True, lstrip_blocks=True, undefined=StrictUndefined
+        )
+        raw = env.from_string(text + "</head>").render(root="../").encode()
+    else:
+        return  # A single standalone HTML file or a dedicated template without a parent.
+    url = PROFILES[name]["url"]
+    data = examine(raw, "")
+    if (
+        not data["title"]
+        or url in data["canonical"]
+        or data["og"] == url
+        or (
+            "application/ld+json" in raw.decode()
+            and url in raw.decode().split("</head>")[0]
+        )
+    ):
+        raise ValueError("Check sibling metadata in " + name)
 
 
 def paths(name):
@@ -364,6 +372,11 @@ def process(name, a):
                 *["/" + p for p in paths(name)],
             )
             git(wt, "checkout", "--quiet")
+    if a.phase == "boundaries":
+        if git(wt, "branch", "--show-current") != BRANCH:
+            raise ValueError("Review branch")
+        verify_boundaries(name, wt)
+        return
     if (
         git(wt, "branch", "--show-current") != BRANCH
         or git(wt, "rev-parse", "HEAD") != repo_info["head"]
@@ -383,7 +396,11 @@ def process(name, a):
     if a.phase == "render":
         if name not in GENERATED:
             raise ValueError("Native build or static source required")
-        render_head(name, wt, info)
+        if name in {"DUFMech", "PathwayMech"}:
+            git(wt, "sparse-checkout", "disable")
+            run("uv", "run", "--locked", "python", "scripts/render_pages.py", cwd=wt)
+        else:
+            render_head(name, wt, info)
         return
     if a.phase == "check":
         path = wt / (output(name) if name in GENERATED else source(name))
@@ -391,13 +408,36 @@ def process(name, a):
             path = wt / "site/index.html"
         elif name in {"AssayMech", "CofactorMech"}:
             path = wt / "build/site/index.html"
+        # The two Python builders regenerate and byte-compare all outputs with
+        # --check. Require the full native build, including non-landing pages.
+        if name in {"DUFMech", "PathwayMech"}:
+            run(
+                "uv",
+                "run",
+                "--locked",
+                "python",
+                "scripts/render_pages.py",
+                "--check",
+                cwd=wt,
+            )
+        verify_boundaries(name, wt)
         verify(name, path.read_bytes(), info)
         git(wt, "diff", "--check")
+        if name == "DUFMech":
+            from check_duf_discovery_20261230 import audit as check_site
+
+            check_site(wt, repo_info["head"])
+            print("Inspect and stage the complete reviewed DUFMech diff separately.")
+            return
         if sorted(git(wt, "diff", "--name-only").splitlines()) != paths(name):
             raise ValueError("Unexpected diff")
         (out / "checked.diff").write_text(git(wt, "diff", "--", *paths(name)) + "\n")
         return
     if a.phase == "publish":
+        if name == "DUFMech":
+            raise ValueError(
+                "DUFMech requires the complete reviewed renderer fingerprint update"
+            )
         if (out / "checked.diff").read_text() != git(
             wt, "diff", "--", *paths(name)
         ) + "\n":
@@ -450,7 +490,7 @@ if __name__ == "__main__":
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument(
         "--phase",
-        choices=("plan", "prepare", "edit", "render", "check", "publish"),
+        choices=("plan", "prepare", "edit", "render", "check", "boundaries", "publish"),
         default="plan",
     )
     parser.add_argument("--only", choices=PROFILES, nargs="+")
