@@ -1,0 +1,22 @@
+{% if page.url == '/mechs/' %}
+<link rel="alternate" type="application/json" title="X-Mech project directory" href="{{ '/mechs/projects.json' | absolute_url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page.title | jsonify | replace: '<', '\u003c' }},
+  "description": {{ page.description | jsonify | replace: '<', '\u003c' }},
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": {{ site.data.mech_discovery.size }},
+    "itemListOrder": "https://schema.org/ItemListUnordered",
+    "itemListElement": [
+      {% for project in site.data.mech_discovery %}
+        {"@type":"ListItem","position":{{ forloop.index }},"name":{{ project.name | jsonify }},"url":{{ project.url | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endif %}

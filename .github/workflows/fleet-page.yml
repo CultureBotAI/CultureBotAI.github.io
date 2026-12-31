@@ -56,6 +56,9 @@ jobs:
       - run: bundle exec jekyll build --destination .temp/ci-site
         env:
           JEKYLL_ENV: production
+      - run: python -m unittest discover -s tests -p test_search_visibility.py -v
+        env:
+          BUILT_SITE: .temp/ci-site
       - run: python -m unittest discover -s tests -p test_tree_directory.py -v
         env:
           BUILT_SITE: .temp/ci-site
@@ -69,6 +72,11 @@ jobs:
           path: |
             .temp/ci-site/knowledge-gaps/
             .temp/ci-site/mechs/index.html
+            .temp/ci-site/mechs/projects.json
+            .temp/ci-site/llms.txt
+            .temp/ci-site/robots.txt
+            .temp/ci-site/mech-sitemap.xml
+            .temp/ci-site/sitemap.xml
             .temp/ci-site/mechs/map/
             .temp/ci-site/assets/mech-map/
             .temp/ci-site/assets/mech-map.js

@@ -24,6 +24,10 @@
     {%- include google-analytics.html -%}
   {%- endif -%}
 
+  {% assign mech_routes = '/mechs/|/mechs/map/|/mechs/trees/|/knowledge-gaps/|/communitymech/|/culturemech/|/mediaingredientmech/' | split: '|' %}
+  {% if mech_routes contains page.url %}
+    {% include mech-discovery.html %}
+  {% else %}
   <!-- JSON-LD structured data -->
   <script type="application/ld+json">
   {
@@ -239,4 +243,5 @@
     ]
   }
   </script>
+  {% endif %}
 </head>

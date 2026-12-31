@@ -1,0 +1,6 @@
+---
+layout: null
+permalink: /mechs/projects.json
+sitemap: false
+---
+{{ site.data.mech_discovery | jsonify }}

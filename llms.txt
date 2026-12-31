@@ -1,0 +1,20 @@
+---
+layout: null
+sitemap: false
+---
+# X-Mech
+
+> CultureBotAI's X-Mech directory connects public knowledge bases for microbial science and artificial intelligence. Each project maintains its own records and evidence.
+
+## Start here
+
+- [Project directory]({{ '/mechs/' | absolute_url }}): Compare corpus coverage, feature availability and recent additions.
+- [Record trees and catalogues]({{ '/mechs/trees/' | absolute_url }}): Follow the groupings used by each project.
+- [Text map]({{ '/mechs/map/' | absolute_url }}): Compare descriptions. Text similarity alone does not establish a biological relationship.
+- [Knowledge gaps]({{ '/knowledge-gaps/' | absolute_url }}): Explore questions and discussions. Check the underlying records before citing a claim.
+- [Project links and summaries in JSON]({{ '/mechs/projects.json' | absolute_url }})
+
+## Projects
+
+{% for project in site.data.mech_discovery %}- [{{ project.name }}]({{ project.url }}): {{ project.description }}
+{% endfor %}
