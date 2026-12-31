@@ -108,7 +108,6 @@ class SearchTests(unittest.TestCase):
         policy = MagicMock()
         policy.can_fetch.return_value = True
         with (
-            TemporaryDirectory() as folder,
             patch.object(audit.time, "sleep"),
             patch("builtins.print"),
         ):
@@ -117,6 +116,7 @@ class SearchTests(unittest.TestCase):
                 responses = [(raw, final, header), (b"<urlset/>", group["sitemap"], "")]
                 with (
                     self.subTest(name=name, final=final, header=header, strict=strict),
+                    TemporaryDirectory() as folder,
                     patch.object(audit, "fetch", side_effect=responses),
                 ):
                     self.assertEqual(
