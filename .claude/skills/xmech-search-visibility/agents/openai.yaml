@@ -1,0 +1,4 @@
+interface:
+  display_name: "X-Mech search visibility"
+  short_description: "Audit X-Mech pages for search and AI retrieval"
+  default_prompt: "Use $xmech-search-visibility to audit the hub and public Mech sites and verify search metadata fixes."

@@ -24,6 +24,9 @@
     {%- include google-analytics.html -%}
   {%- endif -%}
 
+  {% if page.url contains 'mech' or page.url == '/knowledge-gaps/' %}
+    {% include mech-discovery.html %}
+  {% else %}
   <!-- JSON-LD structured data -->
   <script type="application/ld+json">
   {
@@ -239,4 +242,5 @@
     ]
   }
   </script>
+  {% endif %}
 </head>

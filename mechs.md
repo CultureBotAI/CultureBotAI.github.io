@@ -1,12 +1,16 @@
 ---
 layout: default
-title: "X-Mech Suite"
+title: "X-Mech directory"
+seo:
+  title: "X-Mech directory of microbial science and AI knowledge bases"
 description: "Browse 20 public X-Mech projects for microbial science and AI. Compare website features and explore the 17 catalogues in the corpus census."
 permalink: /mechs/
 ---
 
 # X-Mech directory of 20 public projects
 {: .fleet-title}
+
+X-Mech connects knowledge bases for microbial science and artificial intelligence. Use the directory to find records, compare evidence and trace links between projects.
 
 Explore [17 corpus catalogues](#the-seventeen-mechs) and [shared infrastructure](#shared-curation-infrastructure). Compare [20 public CLAW members](#mech-repository-support-matrix) or see [all project cards](#project-cards).
 
@@ -36,6 +40,8 @@ Explore [17 corpus catalogues](#the-seventeen-mechs) and [shared infrastructure]
 </nav>
 
 [Browse the Mech tree directory](/mechs/trees/){: .tree-directory-navigation} or explore open questions in the [cross-corpus knowledge-gap browser](/knowledge-gaps/).
+
+[Project summaries (Markdown)](/llms.txt) · [Project directory (JSON)](/mechs/projects.json)
 
 <!-- ===== Mech fleet: interactive component (self-contained: styles, markup, script) ===== -->
 <style>
