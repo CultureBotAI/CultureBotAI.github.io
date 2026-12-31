@@ -5,6 +5,7 @@ import importlib.util
 from unittest.mock import MagicMock, patch
 import json
 import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 from xml.etree import ElementTree
@@ -87,6 +88,54 @@ class SearchTests(unittest.TestCase):
             ),
             [],
         )
+
+    def test_strict_response_checks_and_hub_exemption(self):
+        url = audit.HOST + "/ExampleMech/"
+        group = {"home": url, "sitemap": url + "sitemap.xml"}
+        body = f"""<head><title>Example</title><link rel="canonical" href="{url}">
+        <meta name="description" content="Demo"><meta property="og:description" content="Demo">
+        <meta property="og:title" content="Example"><meta property="og:url" content="{url}">
+        <meta property="og:type" content="website">
+        <script type="application/ld+json">{{"@type":"WebPage","name":"Example","description":"Demo","url":"{url}"}}</script>
+        </head><body><h1>Example</h1></body>""".encode()
+        cases = [
+            ("ExampleMech", url, "", True, False),
+            ("ExampleMech", url + "other/", "", True, True),
+            ("ExampleMech", url, "noindex", True, True),
+            ("ExampleMech", url, "noindex", False, False),
+            ("X-Mech", url, "", True, False),
+        ]
+        policy = MagicMock()
+        policy.can_fetch.return_value = True
+        with (
+            TemporaryDirectory() as folder,
+            patch.object(audit.time, "sleep"),
+            patch("builtins.print"),
+        ):
+            for name, final, header, strict, failure in cases:
+                raw = body if name != "X-Mech" else b"<h1>Hub</h1>"
+                responses = [(raw, final, header), (b"<urlset/>", group["sitemap"], "")]
+                with (
+                    self.subTest(name=name, final=final, header=header, strict=strict),
+                    patch.object(audit, "fetch", side_effect=responses),
+                ):
+                    self.assertEqual(
+                        audit.scan(
+                            name,
+                            group,
+                            Path(folder),
+                            policy,
+                            False,
+                            verify_native=strict,
+                        ),
+                        failure,
+                    )
+                    saved = json.loads((Path(folder) / name / "audit.json").read_text())
+                    self.assertEqual(saved["home"]["status"], 200)
+                    self.assertEqual(
+                        bool(saved["home"]["identity_findings"]),
+                        bool(header or final != url),
+                    )
 
     def test_unpublished_trees(self):
         self.assertEqual(audit.browsing_url({"published": False, "tree": "draft"}), "")
