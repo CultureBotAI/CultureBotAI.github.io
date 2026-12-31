@@ -89,11 +89,16 @@ async function check(browser,width) {
     assert.deepEqual(await page.locator("#repository-activity [data-repo]").evaluateAll(rows=>rows.map(r=>r.dataset.repo).sort()),
       stats.mechs.concat(stats.additional_repositories).map(r=>r.repo).sort());
     assert.equal(await page.locator("#edge-relationships li").count(),4);
+    for (const name of ["RNATraitsMech","CofactorMech"]) {
+      const card = page.locator('article[data-mech="'+name+'"] .num b');
+      const inventory = stats.mechs.find(row=>row.mech===name);
+      assert.equal(await card.innerText(),inventory.records.toLocaleString("en-US"),name);
+    }
     await page.locator('article[data-mech="RNATraitsMech"] [data-show]').press("Enter");
     assert.match(await page.locator("#fleet-detail").innerText(),/ProteinTraitsMech → RNATraitsMech/);
     await page.locator('article[data-mech="TaxonMech"] [data-show]').press("Enter");
     assert.match(await page.locator("#fleet-detail").innerText(),/EdgeMech comparison/);
-    for (const prefix of ["SO","PMID"]) {
+    for (const prefix of graph.voc.filter(v=>graph.heat.RNATraitsMech[v]>0)) {
       const file = "assets/fleet/cells/RNATraitsMech--"+prefix+".json";
       const [response] = await Promise.all([
         page.waitForResponse(res => new URL(res.url()).pathname === "/" + file),

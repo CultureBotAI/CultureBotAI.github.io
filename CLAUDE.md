@@ -74,10 +74,11 @@ flow from recipes to ingredients to communities.
 `build_cells.py`, `build_data.py`, `mech_stats.py`, `recent_terms.py`, `build_site_audit.py` and `assemble_page.py`.
 `_fleet/README.md` describes it, and `.claude/skills/update-xmech-page/` is the refresh procedure.
 
-Last refreshed on December 29, 2026 (UTC). The catalogue revisions were captured by 22:39:27 UTC.
+Last refreshed on December 31, 2026 (UTC). The catalogue revisions were captured by 21:04:32 UTC.
 The [membership snapshot](_fleet/data/manifest.json) records the CLAW commit in `source.revision`. The December 29
 [website audit](_fleet/reviews/site-features-20261229/README.md) covers 28 features
 on each of 20 sites, including trees, content filters, causal diagrams and shared maps.
+The [December 31 refresh](_fleet/reviews/refresh-20261231/README.md) includes the latest RNA and cofactor checks.
 Keep this summary and the refresh record in the notes in sync.
 
 Read [_fleet/AGENT_NOTES.md](_fleet/AGENT_NOTES.md) before you refresh, check or audit the suite
@@ -92,7 +93,7 @@ the pins, cross-reference evidence rules and the seventeen corpus descriptions a
 
 - The directory covers all 20 public CLAW members. These include the 17 census
   catalogues (including RNATraitsMech), EdgeMech as infrastructure, and GapMech and ScaleupMech
-  as native registries. Both comparison tables and activity cover all 20. The December 30 census
+  as native registries. Both comparison tables and activity cover all 20. The December 31 census
   supplies record totals and graph nodes. The three additional website audits in `_fleet/data/project_sites.json`
   use the same 28 criteria as the baseline and count toward the website totals.
 - Derive the relevant roster from `scripts/fleet/participation.py`. Link to `/mechs/` for the full directory.

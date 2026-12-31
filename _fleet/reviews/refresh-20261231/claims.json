@@ -1,0 +1,385 @@
+{
+  "directed_pairs": 64,
+  "hub_base": "9f1ed659a38e8ca7376a0cad34c26cabeeaccdaf",
+  "hub_relationships": 13,
+  "projects": {
+    "AIMech": {
+      "anchored_locators": 4,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "c9d7a4c00c9fe7fd52119605312109e12686e701",
+      "record_trees": {
+        "data/aio": "a60f66f02530512d760f8e2b5622b2790d7cee89",
+        "data/curated": "219cb682f9331015f91a667d81b79a2c43a9062d"
+      },
+      "sha": "313f6e06e87abd00551defb4fb644f24a38ed1c4",
+      "source_locators": 8
+    },
+    "AntibioticMech": {
+      "anchored_locators": 4,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
+      "record_trees": {
+        "data/antibiotics": "1302f709d05eee470f0857595246fbc4979cdbc6"
+      },
+      "sha": "6edff5ad17d9fb4508959850a104df0b54c88c5e",
+      "source_locators": 5
+    },
+    "AssayMech": {
+      "anchored_locators": 4,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "e0feaa4845d1a0b5735992054098ebb3230ff80f",
+      "record_trees": {
+        "data/assays": "b143231214756bfa3dec1fc53c3cebd8a8081bc0"
+      },
+      "recount": {
+        "categories": {
+          "BIOACCUMULATION": 1,
+          "BIOPROCESSING": 1,
+          "BIOTRANSFORMATION": 1,
+          "MICROBIAL_CHARACTERIZATION": 9
+        },
+        "cross_references": {
+          "cmmmech": {
+            "distinct_source_paths": 4,
+            "links": 4,
+            "owners": 3,
+            "relations": {
+              "MEASURES_PROCESS": 4
+            },
+            "status": {},
+            "targets": 4,
+            "with_evidence": 4
+          }
+        },
+        "record_kinds": {
+          "ONTOLOGY_ASSAY_CONCEPT": 6,
+          "OPERATIONAL_ASSAY": 6
+        },
+        "records": 12,
+        "with_METPO_grounding": 11
+      },
+      "sha": "275c9e727aae3228d7be9f07c0e3b6671c711e2d",
+      "source_locators": 9
+    },
+    "CMMMech": {
+      "anchored_locators": 2,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "7f6bff1be7291381b3a5c770df2f3de029c061ac",
+      "record_trees": {
+        "data/records": "e62d1c5e44ae8721cac8d127b9b90c4b998b31ca"
+      },
+      "sha": "05cf45732e1998257615ea1422f447d138475526",
+      "source_locators": 3
+    },
+    "CellStructureMech": {
+      "anchored_locators": 4,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
+      "record_trees": {
+        "data/structures": "ca982765d2ac1d6b7734d9f2dbc9d90d22d63603"
+      },
+      "sha": "979751e1a034af579a1b28b2a38e6d43d7252c49",
+      "source_locators": 8
+    },
+    "CofactorMech": {
+      "anchored_locators": 12,
+      "changed_licenses": [],
+      "changed_locator_sources": [
+        "data/cofactors"
+      ],
+      "changed_record_trees": [
+        "data/cofactors"
+      ],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "1919112e8b8a824d370def41ea549f67349aca0f",
+      "record_trees": {
+        "data/cofactors": "6e477549e95b0ce158b82511488f9896b44b1c4c"
+      },
+      "recount": {
+        "categories": {
+          "COENZYME": 31,
+          "METAL_ION": 17,
+          "PROSTHETIC_GROUP": 82
+        },
+        "cross_references": {
+          "mediaingredientmech": {
+            "distinct_source_paths": 40,
+            "links": 41,
+            "owners": 21,
+            "relations": {
+              "PRECURSOR_SUPPLIED_BY": 6,
+              "SUPPLIED_BY": 35
+            },
+            "status": {
+              "PROVISIONAL": 41
+            },
+            "targets": 36,
+            "with_evidence": 41
+          },
+          "pathwaymech": {
+            "distinct_source_paths": 37,
+            "links": 52,
+            "owners": 48,
+            "relations": {
+              "CONJUGATE_FORM_PRODUCED_BY": 15,
+              "CONJUGATE_FORM_USED_BY": 13,
+              "PRODUCED_BY": 6,
+              "USED_BY": 18
+            },
+            "status": {
+              "VERIFIED": 52
+            },
+            "targets": 37,
+            "with_evidence": 52
+          },
+          "proteintraitsmech": {
+            "distinct_source_paths": 150,
+            "links": 154,
+            "owners": 100,
+            "relations": {
+              "CONJUGATE_FORM_REQUIRED_BY": 38,
+              "REQUIRED_BY": 116
+            },
+            "status": {
+              "VERIFIED": 154
+            },
+            "targets": 150,
+            "with_evidence": 154
+          }
+        },
+        "graph_records": 119,
+        "graphs": 120,
+        "multiple_categories": 5,
+        "primary_CHEBI_ids": 125,
+        "records": 125
+      },
+      "sha": "931f8bbbc2e400734c55428cc2aa050ca9e336a8",
+      "source_locators": 21
+    },
+    "CommunityMech": {
+      "anchored_locators": 0,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
+      "record_trees": {
+        "data/isolates": "af53c74ab1653dee380ba4a360d69cc39bf6f930",
+        "kb/communities": "66756a3180139fa27e4ef874c15bfb1919cd4bab"
+      },
+      "sha": "c789dcb8d2c274f9e30f967a7989b7b6e0b1de53",
+      "source_locators": 17
+    },
+    "CultureMech": {
+      "anchored_locators": 0,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "5430a6f98c45d75cc277b24e85f0d3632e334b97",
+      "record_trees": {
+        "data/merge_yaml/merged": "fa2e391ddca26e96ce3c4acc839bfcd1d7d307c4"
+      },
+      "sha": "6aac86e3f2843f41bf09233b0d75614a250fc35f",
+      "source_locators": 16
+    },
+    "DUFMech": {
+      "anchored_locators": 0,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf",
+      "record_trees": {
+        "data/worklists": "1d8f1728cd5f0af4b0517f05eaaf70e9c6632da1"
+      },
+      "sha": "01f43db1b9cdfa1c1e4dffc10163f8d764abe038",
+      "source_locators": 17
+    },
+    "HabitatMech": {
+      "anchored_locators": 0,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "e7bb8a4764bf1c35512184d2ff287263283071ef",
+      "record_trees": {
+        "data/habitats": "de3ebe62e926ed8043980fe3f49a86dd47d226b4"
+      },
+      "recount": {
+        "grounding_status": {
+          "BROAD": 12,
+          "CLOSE": 93,
+          "EXACT": 1042,
+          "NARROW": 920,
+          "NOT_APPLICABLE": 107,
+          "UNGROUNDED": 1046
+        },
+        "mapping_status": {
+          "REVIEWED": 1418,
+          "SEEDED": 1802
+        },
+        "multiple_distinct_sources": 166,
+        "ontology_grounded": 2067,
+        "records": 3220
+      },
+      "sha": "68dbfa82e97452500bf288cb80d173148dce538d",
+      "source_locators": 2
+    },
+    "MediaIngredientMech": {
+      "anchored_locators": 42,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "468999a218feda6871451e71d41268bdc6262819",
+      "record_trees": {
+        "data/ingredients": "17eac22a4a30a0d0ed1f8d0c4e6a654ad6985ef2"
+      },
+      "sha": "d5d99b0403e36ce6fe61fe321eedbf8cdd9e182d",
+      "source_locators": 63
+    },
+    "NaturalProductMech": {
+      "anchored_locators": 4,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "2f567597fccbac73df9af045181745343e925cb3",
+      "record_trees": {
+        "data/natural_products": "e39ee53690264e1032498d5a453ca0dd5a1d2154"
+      },
+      "sha": "94a3491c61681aa448db4b4b2ed34c0148ce1fad",
+      "source_locators": 7
+    },
+    "PathwayMech": {
+      "anchored_locators": 42,
+      "changed_licenses": [],
+      "changed_locator_sources": [
+        "data/pathways",
+        "output/sssom/source_mappings.sssom.tsv",
+        "pages/downloads",
+        "src/pathwaymech/schema/pathwaymech.yaml"
+      ],
+      "changed_record_trees": [
+        "data/pathways"
+      ],
+      "changed_schema_files": [
+        "src/pathwaymech/schema/pathwaymech.yaml"
+      ],
+      "moved_lines": {},
+      "previous": "400368900a1dff93efa5bab97f8829e9118f2f9d",
+      "record_trees": {
+        "data/pathways": "72159f77f5af37ab0e11c0dd5f5c4347b81f6aac"
+      },
+      "sha": "8ba586d69dd6ba321ab78b9de7c888152b369b67",
+      "source_locators": 46
+    },
+    "ProteinTraitsMech": {
+      "anchored_locators": 28,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [
+        "data/traits"
+      ],
+      "changed_schema_files": [
+        "src/proteintraitsmech/schema/proteintraitsmech.yaml"
+      ],
+      "moved_lines": {},
+      "previous": "7eec25f85148dcba5677b49abafebce2bffa4f61",
+      "record_trees": {
+        "data/traits": "496714e608590e830081cf9dc791c6d41cc25d6d"
+      },
+      "sha": "bf230d29d247b415c1942fe4f7d0f2af556c8a60",
+      "source_locators": 29
+    },
+    "RNATraitsMech": {
+      "anchored_locators": 3,
+      "changed_licenses": [],
+      "changed_locator_sources": [
+        "curation/SOURCE_RIGHTS.md",
+        "data/traits",
+        "docs/DOMAIN.md"
+      ],
+      "changed_record_trees": [
+        "data/traits"
+      ],
+      "changed_schema_files": [],
+      "moved_lines": {
+        "curation/SOURCE_RIGHTS.md#L24": 31,
+        "curation/SOURCE_RIGHTS.md#L29": 45,
+        "docs/DOMAIN.md#L37": 52,
+        "docs/DOMAIN.md#L47": 62
+      },
+      "previous": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d",
+      "record_trees": {
+        "data/traits": "a397cb10502731ec2daac41a5893cd59cee8eb80"
+      },
+      "sha": "7c67e2162c309fc9bfbdbd029c93a72049afdee8",
+      "source_locators": 4
+    },
+    "TaxonMech": {
+      "anchored_locators": 0,
+      "changed_licenses": [],
+      "changed_locator_sources": [
+        "src/taxonmech/schema/taxonmech.yaml"
+      ],
+      "changed_record_trees": [
+        "data/taxa"
+      ],
+      "changed_schema_files": [
+        "src/taxonmech/schema/taxonmech.yaml"
+      ],
+      "moved_lines": {},
+      "previous": "583754945aa97b9251ba089c906c147d5fc164a5",
+      "record_trees": {
+        "data/taxa": "b5e7ea1016b47372e33425a69157bab326a67ca3"
+      },
+      "sha": "92dfe9ce59df371f4a8025d0752f65c3038da5d6",
+      "source_locators": 6
+    },
+    "TraitMech": {
+      "anchored_locators": 6,
+      "changed_licenses": [],
+      "changed_locator_sources": [],
+      "changed_record_trees": [
+        "data/traits"
+      ],
+      "changed_schema_files": [],
+      "moved_lines": {},
+      "previous": "12ea142ccfd3416eb9ba1879be22905230ca830d",
+      "record_trees": {
+        "data/traits": "5d8c7a649a6468a4f985a07f30ab6eddac6fce53"
+      },
+      "sha": "01a6ac9f86af4c9155f3b0d1745082005d324774",
+      "source_locators": 10
+    }
+  }
+}

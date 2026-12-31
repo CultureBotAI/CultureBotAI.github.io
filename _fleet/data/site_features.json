@@ -1378,7 +1378,9 @@
     "PathwayMech": {
       "site": "https://culturebotai.github.io/PathwayMech/pages/index.html",
       "repository": "https://github.com/CultureBotAI/PathwayMech",
-      "deployed_revision": "400368900a1dff93efa5bab97f8829e9118f2f9d",
+      "deployed_revision": "8ba586d69dd6ba321ab78b9de7c888152b369b67",
+      "checked_on": "2026-12-31",
+      "scope": "Two Chrome sessions checked the 28 criteria, including search, filters, the record tree and map coverage. Separate SVG checks counted directed paths in the two example records.",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -1387,12 +1389,12 @@
         },
         "content_profile": {
           "status": "present",
-          "note": "The Publication IDs strip segment follows both filter states. The menu offers Present (211) and Not recorded (119). Clearing the filter restores the listing.",
+          "note": "The Publication IDs filter shows all 330 pathways for Present and zero for Not recorded. Reset restores all 330.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/browse.html"
         },
         "causal_diagrams": {
           "status": "present",
-          "note": "The PWY-6543 diagram shows 16 directed edges and the GO:0036040 diagram shows 17. Links lead to component and mechanism evidence.",
+          "note": "The PWY-6543 diagram shows 34 directed edges and the GO:0036040 diagram shows 21. Links lead to component and mechanism evidence.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/records/MetaCyc_PWY-6543.html"
         },
         "shared_map": {
@@ -1472,7 +1474,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The catalogue shows 330 pathways. The text and sequence maps separately report their coverage.",
+          "note": "The catalogue reports 330 pathways, 131 taxa, 20,666 mechanistic edges and 10,359 references. The text and sequence maps separately report their coverage.",
           "url": "https://culturebotai.github.io/PathwayMech/pages/index.html"
         },
         "category_browse": {
@@ -2260,7 +2262,9 @@
     "CofactorMech": {
       "site": "https://culturebotai.github.io/CofactorMech/",
       "repository": "https://github.com/CultureBotAI/CofactorMech",
-      "deployed_revision": "1919112e8b8a824d370def41ea549f67349aca0f",
+      "deployed_revision": "931f8bbbc2e400734c55428cc2aa050ca9e336a8",
+      "checked_on": "2026-12-31",
+      "scope": "Two Chrome sessions checked the listing, filters, record evidence, category tree and narrow layouts against the 28 criteria. Both sessions recovered all 125 records after resetting filters.",
       "features": {
         "catalogue_tree": {
           "status": "present",
@@ -2269,7 +2273,7 @@
         },
         "content_profile": {
           "status": "present",
-          "note": "The Linked records strip segment follows both filter states. The menu offers Recorded (102) and Not recorded (20). Clearing the filter restores the listing.",
+          "note": "The Linked records strip segment follows both filter states. The menu offers Recorded (103) and Not recorded (22). Clearing the filter restores the listing.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "causal_diagrams": {
@@ -2309,7 +2313,7 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "The complete catalogue lists 122 records, each with a record link.",
+          "note": "The complete catalogue lists 125 records, each with a record link.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "record_pages": {
@@ -2354,7 +2358,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The catalogue reports 122 cofactors. Categories overlap and include 30 coenzymes.",
+          "note": "The catalogue reports 125 cofactors. Categories overlap and include 31 coenzymes.",
           "url": "https://culturebotai.github.io/CofactorMech/"
         },
         "category_browse": {
@@ -2554,18 +2558,18 @@
     "RNATraitsMech": {
       "site": "https://culturebotai.github.io/RNATraitsMech/",
       "repository": "https://github.com/CultureBotAI/RNATraitsMech",
-      "checked_on": "2026-12-30",
-      "deployed_revision": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d",
-      "scope": "The December 29 audit covered 28 features. On December 30 we checked seven routes in Chrome at 1280 and 390 pixels, including search, content filters, reload and sorting. All four proposed traits opened at their published URLs.",
+      "checked_on": "2026-12-31",
+      "deployed_revision": "7c67e2162c309fc9bfbdbd029c93a72049afdee8",
+      "scope": "We checked the 28 criteria on seven routes in Chrome at 1280 and 390 pixels, including search by name and identifier, complementary publication filters, reload and sorting.",
       "features": {
         "catalogue_tree": {
           "status": "missing",
-          "note": "The catalogue lists four traits and offers an axis selector without a tree link.",
+          "note": "The catalogue lists seven traits and offers an axis selector without a tree link.",
           "url": "https://culturebotai.github.io/RNATraitsMech/records/"
         },
         "content_profile": {
           "status": "present",
-          "note": "The multiple-publications filter found one card with the feature and three without. The corresponding strip marks agreed.",
+          "note": "The multiple-publications filter found four cards with the feature and three without. The corresponding strip marks agreed.",
           "url": "https://culturebotai.github.io/RNATraitsMech/records/"
         },
         "causal_diagrams": {
@@ -2580,7 +2584,7 @@
         },
         "search": {
           "status": "present",
-          "note": "Searching for the GNRA label and its complete record ID each found one of four traits.",
+          "note": "Searching for the GNRA label and its complete record ID each found one of seven traits.",
           "url": "https://culturebotai.github.io/RNATraitsMech/records/"
         },
         "facets": {
@@ -2590,7 +2594,7 @@
         },
         "result_counts": {
           "status": "present",
-          "note": "The result count changed from four to one and three under complementary filters.",
+          "note": "The count changed from seven to four with multiple publications and three without.",
           "url": "https://culturebotai.github.io/RNATraitsMech/records/"
         },
         "sorting": {
@@ -2605,7 +2609,7 @@
         },
         "full_catalogue": {
           "status": "present",
-          "note": "Four record links correspond to the four traits counted on the landing page.",
+          "note": "Seven record links correspond to the seven traits counted on the landing page.",
           "url": "https://culturebotai.github.io/RNATraitsMech/records/"
         },
         "record_pages": {
@@ -2650,7 +2654,7 @@
         },
         "corpus_stats": {
           "status": "present",
-          "note": "The landing page reports four traits, four publications and four proposed records.",
+          "note": "The landing page reports seven traits, 11 publications and seven proposed records.",
           "url": "https://culturebotai.github.io/RNATraitsMech/"
         },
         "category_browse": {

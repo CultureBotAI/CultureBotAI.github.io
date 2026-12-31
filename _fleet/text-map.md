@@ -76,7 +76,7 @@ PY=.temp/mapenv/bin/python
 "$PY" -B scripts/fleet/map_inputs.py embed --only AssayMech
 ```
 
-Verify 12 input lines and 12 unit vectors at the December 30 snapshot.
+Verify 12 input lines and 12 unit vectors at the December 31 snapshot.
 On a CPU host use `--device cpu` for both the pilot and the remaining
 embeddings. The release uses Apple MPS. Float rounding can vary by runtime.
 Vectors and source text remain local. Public revisions, hash commitments,
@@ -108,6 +108,6 @@ node scripts/adhoc/check_mech_map_20261230.cjs --preview .temp/preview 320 1280
 The preview checks need Playwright with Chrome and the Fleet page workflow's
 Jekyll artifact at the path shown. After release use `--live 390`, then
 `--live 320 1280`. The route audit accepts `routes --only RNATraitsMech`
-and `routes`. It checks one destination per catalogue plus all four RNA
+and `routes`. It checks one destination per catalogue plus all seven RNA
 records, and each profile link. An HTTP response can be a client-side shell.
 The browser test verifies actual interactions on the map.

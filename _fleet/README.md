@@ -269,8 +269,8 @@ These evidence leads do not establish functional validation or kg-microbe ingest
 
 ## Vocabulary census updates
 
-The December 30, 2026 (UTC) census measures all seventeen catalogues. RNATraitsMech contributes four proposed traits. PathwayMech contributes
-330 pathway records. CofactorMech contributes 122 cofactor records and AssayMech
+The December 31, 2026 (UTC) census measures all seventeen catalogues. RNATraitsMech contributes seven proposed traits. PathwayMech contributes
+330 pathway records. CofactorMech contributes 125 cofactor records and AssayMech
 contributes 12 assay records. DUFMech contributes 8,296 seed-family rows from its frozen
 JSON worklist, with Pfam and InterPro identifiers read from their typed fields.
 A worklist row is one measured family; the JSON container and its redundant TSV
@@ -332,7 +332,7 @@ shared-term summary; provenance checks reject a missing or inconsistent input.
 but writes only edge assets, so an overlap scan cannot overwrite complete
 heatmap lists.
 
-The December 29 snapshot includes 26 TraitMech records in aggregate counts only.
+The December 31 snapshot includes 26 TraitMech records in aggregate counts only.
 They contribute to corpus totals, heatmap occurrences and distinct matching
 record counts. The graph excludes them before extracting shared terms, choosing
 labels or linking records. Heatmap lists and recent entries draw their links
@@ -450,7 +450,7 @@ defines the namespace and the same model/reaction identifiers carried by
 PathwayMech. The identifier namespace is counted separately from ontology
 terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
 
-## Fleet participation and the December 30, 2026 refresh
+## Fleet participation and the December 31, 2026 refresh
 
 [Research, plan and checks](reviews/integration-20261230/README.md)
 
@@ -475,11 +475,11 @@ terms in GO. Metamodel prefixes such as skos and semapv remain excluded.
    16 licensed sources at its own pins. Refreshing that dataset requires its own source
    and evidence review.
 
-The [refresh record](reviews/refresh-20261229/README.md) compares the new pins with December 20.
-Card counts held steady. ProteinTraitsMech added sequence provenance to 622 existing files.
+The [refresh record](reviews/refresh-20261231/README.md) compares the new pins with December 30.
+RNATraitsMech and CofactorMech each added three records.
 Website observations use the dates in `data/site_features.json` and `data/project_sites.json`.
 
-The seventeen corpus revisions were captured by 02:20:54 UTC on December 30, 2026.
+The seventeen corpus revisions were captured by 21:04:32 UTC on December 31, 2026.
 The two registry trees and CLAW have independent pins.
 The census, shared-term subsets, heatmap record lists,
 repository statistics and `data/site_audit.json` record the same revisions across all seventeen Mechs. Provenance checks reject a
@@ -507,9 +507,9 @@ describe metadata and naming history, not functional validation. All families
 remain UNSCORED. Native family records with schema, evidence and history do
 not replace the worklist in this census. AIMech counts 442 imported AIO concepts
 and 1,490 maintained concepts; their NOT_REVIEWED/DRAFT states do not imply
-scientific review. CofactorMech contributes 122 cofactor records (81 prosthetic groups, 30 coenzymes and 16 metal ions, with five records in two categories). The cofactor records include 117 causal graphs across 116 entries. AssayMech contributes 12 assay records (six METPO concepts and six operational assays). The aggregate label includes records, seed families and concepts.
+scientific review. CofactorMech contributes 125 cofactor records (82 prosthetic groups, 31 coenzymes and 17 metal ions, with five records in two categories). The cofactor records include 120 causal graphs across 119 entries. AssayMech contributes 12 assay records (six METPO concepts and six operational assays). The aggregate label includes records, seed families and concepts.
 PathwayMech contributes 330 records,
-16,450 mechanistic edges and 130 taxa. Its KGX and SSSOM products are available in
+20,666 mechanistic edges and 131 taxa. Its KGX and SSSOM products are available in
 the repository; their existence does not establish ingestion into kg-microbe.
 
 CellStructureMech's pin contains 1,022 records, 873 GO-grounded, and TraitMech's

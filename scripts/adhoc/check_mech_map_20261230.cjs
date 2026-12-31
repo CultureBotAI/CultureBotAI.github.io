@@ -141,7 +141,13 @@ async function check(browser,width) {
   assert(url.startsWith("https://"));
   if (mode!=="--pilot") {
     assert.match(url,/RNATraitsMech\/records\/records\/.+\.html$/);
-    assert.equal(await page.locator("#rows button").count(),4);
+    // The selected inventory can outgrow the viewer's twelve-row page (#860).
+    const firstPage=Math.min(selectedCount,12);
+    await page.locator("#rows button[data-id]").nth(firstPage-1).waitFor();
+    assert.deepEqual(await page.locator("#rows button[data-id]").evaluateAll(
+      rows=>rows.map(row=>Number(row.dataset.id))),
+      Array.from({length:firstPage},(_,i)=>data.sources[examples].start+i));
+    assert.equal(await by("next").isDisabled(),selectedCount===firstPage);
     await page.locator("#details .match").nth(1).waitFor();
   }
   await by("points").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));

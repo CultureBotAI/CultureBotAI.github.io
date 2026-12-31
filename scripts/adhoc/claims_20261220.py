@@ -31,7 +31,7 @@ SOURCES = [
     "index.md", "research.md", "microgrowagents.md", "culturemech.md",
     "mediaingredientmech.md", "communitymech.md", "kg-microbe.md",
 ]
-GITHUB = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(?:blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(?:#L(\d+))?')
+GITHUB = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(?:blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(?:#L(\d+(?:-L\d+)?))?')
 CAPTION = re.compile(r'([\w./-]+)@([0-9a-f]{40})(?::(\d+))?')
 
 
@@ -118,7 +118,28 @@ def summarize_records(repo, sha, folder, name):
     return counts
 
 
-def source_check(repo, name, old, new, locators):
+def check_anchor(repo, path, cited, new, anchor):
+    """Map both endpoints from the cited version, even for --current (#859)."""
+    after = read(repo, new, path).splitlines()
+    source = after if cited == new else read(repo, cited, path).splitlines()
+    lines = [int(i) for i in anchor.split("-L")]
+    if not 1 <= lines[0] <= lines[-1] <= len(source):
+        raise ValueError(f"Invalid anchor {path}#L{anchor} at {cited}")
+    moved = {}
+    for line in lines:
+        before = source[line - 1]
+        if line <= len(after) and after[line - 1] == before:
+            moved[line] = line
+        elif after.count(before) == 1:
+            moved[line] = after.index(before) + 1
+        else:
+            raise ValueError(f"Changed anchor {path} line {line}")
+    if moved[lines[0]] > moved[lines[-1]]:
+        raise ValueError(f"Reversed anchor {path}#L{anchor} at {new}")
+    return moved
+
+
+def source_check(repo, name, old, new, locators, *, current=False):
     if git(repo, "rev-parse", "--verify", new + "^{commit}").strip() != new:
         raise ValueError(f"{name} pin unavailable")
     directories = set(roots._record_dirs(name))
@@ -138,15 +159,8 @@ def source_check(repo, name, old, new, locators):
     for p, idx in locators:
         if idx is None:
             continue
-        line = int(idx)
-        before = read(repo, old, p).splitlines()[line - 1]
-        after = read(repo, new, p).splitlines()
-        if line <= len(after) and after[line - 1] == before:
-            anchors[p, line] = line
-        elif after.count(before) == 1:
-            anchors[p, line] = after.index(before) + 1
-        else:
-            raise ValueError(f"{name} changed anchor {p} line {line}")
+        moved = check_anchor(repo, p, new if current else old, new, idx)
+        anchors.update({(p, line): target for line, target in moved.items()})
     result = {
         "previous": old, "sha": new,
         "record_trees": {p: b[p] for p in directories},
@@ -221,7 +235,8 @@ def main():
     stores = args.object_stores or args.snapshot / "mechs"
     for name in [args.only] if args.only else sorted(pins):
         current = pins[name]["sha"]
-        row = source_check(stores / name, name, old.get(name, current), current, citations[name])
+        row = source_check(stores / name, name, old.get(name, current), current, citations[name],
+                           current=args.current)
         if name not in old:
             row.update(previous=None, changed_record_trees=None, changed_locator_sources=None)
         evidence["projects"][name] = row

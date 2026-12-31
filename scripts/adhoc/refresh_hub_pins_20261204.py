@@ -20,7 +20,7 @@ FILES = [
     "index.md", "research.md", "microgrowagents.md", "culturemech.md",
     "mediaingredientmech.md", "communitymech.md",
 ]
-LINK = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(#L(\d+))?')
+LINK = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(?:#L(\d+)(?:-L(\d+))?)?')
 
 
 def git(root, *args):
@@ -35,6 +35,28 @@ def translated_line(repo, path, old, new, line):
         if a <= line - 1 < a + size:
             return line - a + b
     raise ValueError(f"Evidence line changed: {repo.name}/{path}:{line}")
+
+
+def advance_link(match, planned):
+    """Translate a complete source URL, including both endpoints of a range (#858)."""
+    repo, kind, old, path, first, last = match.groups()
+    if old not in planned:
+        return match[0]
+    expected, new, clone = planned[old]
+    if repo.lower() != expected:
+        raise ValueError(f"Repository and revision disagree: {match[0]}")
+    git(clone, "cat-file", "-e", f"{new}:{path}")
+    url = f"https://github.com/CultureBotAI/{repo}/{kind}/{new}/{path}"
+    if not first:
+        return url
+    start = translated_line(clone, path, old, new, int(first))
+    url += f"#L{start}"
+    if last:
+        end = translated_line(clone, path, old, new, int(last))
+        if int(last) < int(first) or end < start:
+            raise ValueError(f"Reversed evidence range: {match[0]}")
+        url += f"-L{end}"
+    return url
 
 
 def main():
@@ -57,20 +79,7 @@ def main():
     changes = {}
     for rel in [args.only] if args.only else FILES:
         original = (ROOT / rel).read_text()
-        result = original
-        for match in LINK.finditer(original):
-            repo, kind, old, path, anchor, line = match.groups()
-            if old not in planned:
-                continue
-            expected, new, clone = planned[old]
-            if repo.lower() != expected:
-                raise ValueError(f"Repository and revision disagree: {match[0]}")
-            git(clone, "cat-file", "-e", f"{new}:{path}")
-            if line:
-                new_line = translated_line(clone, path, old, new, int(line))
-                result = result.replace(match[0], match[0].replace(old, new).replace(anchor, f"#L{new_line}"))
-                result = re.sub(re.escape(path + "@" + old + ":" + line) + r"(?!\d)",
-                                lambda _: f"{path}@{new}:{new_line}", result)
+        result = LINK.sub(lambda match: advance_link(match, planned), original)
         # Some evidence captions cite additional path@hash:line pairs.
         for match in re.finditer(r'([\w./-]+)@([0-9a-f]{40})(?::(\d+))?', result):
             path, old, line = match.groups()
