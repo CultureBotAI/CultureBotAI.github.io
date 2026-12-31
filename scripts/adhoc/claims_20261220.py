@@ -19,6 +19,7 @@ import subprocess
 import sys
 
 import yaml
+from refresh_hub_pins_20261204 import CAPTION, FILES as SOURCES, LINK, line_numbers
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "039e1672dd4d60f015b0307c4f216e39a7289522"
@@ -26,13 +27,6 @@ sys.path.insert(0, str(ROOT / "scripts/fleet"))
 import roots
 
 OUTPUT = ROOT / "_fleet/reviews/refresh-20261220/claims.json"
-SOURCES = [
-    "_fleet/fleet_fragment.html", "_fleet/mechs_template.md", "resources.md",
-    "index.md", "research.md", "microgrowagents.md", "culturemech.md",
-    "mediaingredientmech.md", "communitymech.md", "kg-microbe.md",
-]
-GITHUB = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(?:blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(?:#L(\d+(?:-L\d+)?))?')
-CAPTION = re.compile(r'([\w./-]+)@([0-9a-f]{40})(?::(\d+))?')
 
 
 def git(repo, *args, data=None):
@@ -220,11 +214,12 @@ def main():
                 "hub_relationships": len(hub), "projects": {}}
     citations = collections.defaultdict(list)
     for text in sources.values():
-        for repo, sha, path, line in GITHUB.findall(text):
+        for link in LINK.finditer(text):
+            repo, _, sha, path, fragment = link.groups()
             if sha in by_sha:
                 if repo.lower() != pins[by_sha[sha]]["repo"].lower():
                     raise ValueError("Source repository mismatch")
-                citations[by_sha[sha]].append((path.rstrip(".,"), line or None))
+                citations[by_sha[sha]].append((path.rstrip(".,"), line_numbers(fragment)))
         for path, sha, line in CAPTION.findall(text):
             if sha in by_sha:
                 citations[by_sha[sha]].append((path, line or None))

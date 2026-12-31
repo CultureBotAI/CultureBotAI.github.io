@@ -98,7 +98,12 @@ async function check(browser,width) {
     assert.match(await page.locator("#fleet-detail").innerText(),/ProteinTraitsMech → RNATraitsMech/);
     await page.locator('article[data-mech="TaxonMech"] [data-show]').press("Enter");
     assert.match(await page.locator("#fleet-detail").innerText(),/EdgeMech comparison/);
-    for (const prefix of graph.voc.filter(v=>graph.heat.RNATraitsMech[v]>0)) {
+    const census = data("prefix_census").RNATraitsMech.prefixes;
+    const prefixes = Object.keys(census).sort();
+    assert.ok(prefixes.length>0,"Expected RNA vocabulary cells in the census");
+    assert.deepEqual(graph.voc.filter(v=>graph.heat.RNATraitsMech[v]>0).sort(),prefixes);
+    for (const prefix of prefixes) {
+      assert.equal(graph.heat.RNATraitsMech[prefix],census[prefix],prefix);
       const file = "assets/fleet/cells/RNATraitsMech--"+prefix+".json";
       const [response] = await Promise.all([
         page.waitForResponse(res => new URL(res.url()).pathname === "/" + file),

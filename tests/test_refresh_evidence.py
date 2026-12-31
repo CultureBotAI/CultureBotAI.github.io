@@ -18,10 +18,27 @@ from verify_matrix_20261229 import DAY, checked_rows
 
 
 class RefreshEvidenceTests(unittest.TestCase):
+    def test_source_audit_and_refresh_include_kg_microbe(self):
+        self.assertIn("kg-microbe.md", pins.FILES)
+        self.assertEqual(claims.SOURCES, pins.FILES)
+
+    def test_pin_captions_with_shared_prefixes_are_independent(self):
+        old, new = "a" * 40, "b" * 40
+        plan = {old: ("example", new, Path("Example"))}
+        before, after = "docs/a.md@" + old, "docs/a.md@" + new
+        with patch.object(pins, "git"), patch.object(
+            pins, "translated_line", side_effect=lambda *args: args[-1] + 1
+        ):
+            for suffix in ("", ":2"):
+                text = f"{before}{suffix} {before}:22"
+                result = pins.CAPTION.sub(lambda m: pins.advance_caption(m, plan), text)
+                self.assertEqual(result, f"{after}{':3' if suffix else ''} {after}:23")
+
     def test_current_anchors_use_new_line_numbers_and_validate_the_end(self):
         path = "docs/DOMAIN.md"
         url = f"https://github.com/CultureBotAI/Example/blob/{'a' * 40}/{path}#L2-L4"
-        anchor = claims.GITHUB.fullmatch(url)[4]
+        anchor = claims.line_numbers(claims.LINK.search(f"[domain]({url})")[5])
+        self.assertIsNone(claims.line_numbers(claims.LINK.search(url.split("#")[0])[5]))
         with patch.object(claims, "read", return_value="intro\none\nextra\ntwo") as read:
             self.assertEqual(claims.check_anchor(".", path, "new", "new", anchor), {2: 2, 4: 4})
             read.assert_called_once_with(".", "new", path)
@@ -49,6 +66,12 @@ class RefreshEvidenceTests(unittest.TestCase):
                 return pins.LINK.sub(lambda m: pins.advance_link(m, plan), text)
 
             target = source.replace(old, new)
+            for fragment in ("#L", "#L0", "#L1C1-L3C5", "#L1-3", "#L1-L3-L5"):
+                text = f"[domain]({source}{fragment})"
+                with self.assertRaisesRegex(ValueError, "Unsupported GitHub"):
+                    advance(text)
+                with self.assertRaisesRegex(ValueError, "Unsupported GitHub"):
+                    claims.line_numbers(claims.LINK.search(text)[5])
             self.assertEqual(advance(f"{source}#L1 {source}#L1-L3"),
                              f"{target}#L2 {target}#L2-L5")
             with self.assertRaisesRegex(ValueError, "Reversed"):
