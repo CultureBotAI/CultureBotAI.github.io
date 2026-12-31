@@ -42,7 +42,7 @@ Verify a tree on its native site before marking its route published.
   112 verdicts for the edge browser, question registry, RNA catalogue and scale-up site.
   Keep the dated corpus rows intact when adding sites. The table now has 560 verdicts.
   The [new member](https://github.com/CultureBotAI/culturebotai-claw/pull/1529)
-  publishes four proposed RNA traits and enables governed file synchronization.
+  published four proposed RNA traits at admission and enabled governed file synchronization.
   [GapMech](https://github.com/CultureBotAI/culturebotai-claw/pull/1530) joined on
   December 28 UTC as the nineteenth public member.
 - **December 29 UTC.** [ScaleupMech](https://github.com/CultureBotAI/culturebotai-claw/pull/1536)
@@ -56,7 +56,9 @@ Verify a tree on its native site before marking its route published.
   out of corpus totals. Read the [refresh procedure](README.md) before a new acquisition.
 
 The [membership snapshot](data/manifest.json) records the CLAW commit in `source.revision`.
-We captured the catalogue revisions by 22:39:27 UTC on December 29.
+We captured the catalogue revisions by 21:04:32 UTC on December 31. The
+[December 31 refresh](reviews/refresh-20261231/README.md) adds three proposed RNA traits
+and three cofactors to the previous snapshot.
 The [site audit](data/site_audit.json) identifies the sources used for the figures below.
 
 ## Build outputs and the heatmap
@@ -115,7 +117,7 @@ totals and overlap indexes.
 ## Census pins, figures and cross-reference evidence
 
 All seventeen corpus projects participate in the census, overlap assets and repository statistics.
-The December 30 pins include four proposed RNA traits, 330 PathwayMech records, 8,296 DUFMech seed families, 122 cofactors,
+The December 31 pins include seven proposed RNA traits, 330 PathwayMech records, 8,296 DUFMech seed families, 125 cofactors,
 713 CMMMech material records, 12 AssayMech records and 1,932 AIMech concepts. TraitMech has
 1,162 records and CellStructureMech 1,022 at those pins. TaxonMech joined the census in #87.
 Shared identifiers draw vocabulary chords. Direct-reference arrows require committed evidence
@@ -136,8 +138,8 @@ seven directed imports. Those links provide leads for further study and do not v
   with participants, reactions, causal edges and reference-backed evidence.
 - **CellStructureMech** (https://culturebotai.github.io/CellStructureMech/) - microbial cell
   structures, between the trait and protein layers.
-- **RNATraitsMech** (https://culturebotai.github.io/RNATraitsMech/) - proposed RNA motif classes
-  with sequence and structure evidence. The 17th inventory uses `data/traits/**/*.yaml`.
+- **RNATraitsMech** (https://culturebotai.github.io/RNATraitsMech/) - proposed RNA traits
+  covering sequence, structure, function and evolution. The 17th inventory uses `data/traits/**/*.yaml`.
 - **ProteinTraitsMech** (https://culturebotai.github.io/proteintraitsmech/) - protein sequence,
   structure and function trait classes.
 - **DUFMech** (https://culturebotai.github.io/DUFMech/, repository

@@ -18,9 +18,19 @@ BASE = "8effb4aac3dbac2561c11677aba3285a332b1f92"
 FILES = [
     "_fleet/fleet_fragment.html", "_fleet/mechs_template.md", "resources.md",
     "index.md", "research.md", "microgrowagents.md", "culturemech.md",
-    "mediaingredientmech.md", "communitymech.md",
+    "mediaingredientmech.md", "communitymech.md", "kg-microbe.md",
 ]
-LINK = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(#L(\d+))?')
+LINK = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(#L[^\s<>"()]*)?')
+CAPTION = re.compile(r'([\w./-]+)@([0-9a-f]{40})(?::(\d+))?')
+
+
+def line_numbers(fragment):
+    """Reject a partial match before moving or verifying a line reference (#863)."""
+    if fragment is None:
+        return None
+    if not re.fullmatch(r"#L[1-9][0-9]*(?:-L[1-9][0-9]*)?", fragment):
+        raise ValueError(f"Unsupported GitHub line anchor: {fragment}")
+    return fragment[2:]
 
 
 def git(root, *args):
@@ -35,6 +45,43 @@ def translated_line(repo, path, old, new, line):
         if a <= line - 1 < a + size:
             return line - a + b
     raise ValueError(f"Evidence line changed: {repo.name}/{path}:{line}")
+
+
+def advance_link(match, planned):
+    """Translate a complete source URL, including both endpoints of a range (#858)."""
+    repo, kind, old, path, fragment = match.groups()
+    if old not in planned:
+        return match[0]
+    expected, new, clone = planned[old]
+    if repo.lower() != expected:
+        raise ValueError(f"Repository and revision disagree: {match[0]}")
+    anchor = line_numbers(fragment)
+    git(clone, "cat-file", "-e", f"{new}:{path}")
+    url = f"https://github.com/CultureBotAI/{repo}/{kind}/{new}/{path}"
+    if not anchor:
+        return url
+    first, _, last = anchor.partition("-L")
+    start = translated_line(clone, path, old, new, int(first))
+    url += f"#L{start}"
+    if last:
+        end = translated_line(clone, path, old, new, int(last))
+        if int(last) < int(first) or end < start:
+            raise ValueError(f"Reversed evidence range: {match[0]}")
+        url += f"-L{end}"
+    return url
+
+
+def advance_caption(match, planned):
+    """Only replace the matched token, even if another shares a prefix (#862)."""
+    path, old, line = match.groups()
+    if old not in planned:
+        return match[0]
+    _, new, clone = planned[old]
+    git(clone, "cat-file", "-e", f"{new}:{path}")
+    replacement = path + "@" + new
+    if line:
+        replacement += ":" + str(translated_line(clone, path, old, new, int(line)))
+    return replacement
 
 
 def main():
@@ -57,31 +104,9 @@ def main():
     changes = {}
     for rel in [args.only] if args.only else FILES:
         original = (ROOT / rel).read_text()
-        result = original
-        for match in LINK.finditer(original):
-            repo, kind, old, path, anchor, line = match.groups()
-            if old not in planned:
-                continue
-            expected, new, clone = planned[old]
-            if repo.lower() != expected:
-                raise ValueError(f"Repository and revision disagree: {match[0]}")
-            git(clone, "cat-file", "-e", f"{new}:{path}")
-            if line:
-                new_line = translated_line(clone, path, old, new, int(line))
-                result = result.replace(match[0], match[0].replace(old, new).replace(anchor, f"#L{new_line}"))
-                result = re.sub(re.escape(path + "@" + old + ":" + line) + r"(?!\d)",
-                                lambda _: f"{path}@{new}:{new_line}", result)
+        result = LINK.sub(lambda match: advance_link(match, planned), original)
         # Some evidence captions cite additional path@hash:line pairs.
-        for match in re.finditer(r'([\w./-]+)@([0-9a-f]{40})(?::(\d+))?', result):
-            path, old, line = match.groups()
-            if old not in planned:
-                continue
-            _, new, clone = planned[old]
-            git(clone, "cat-file", "-e", f"{new}:{path}")
-            replacement = path + "@" + new
-            if line:
-                replacement += ":" + str(translated_line(clone, path, old, new, int(line)))
-            result = result.replace(match[0], replacement)
+        result = CAPTION.sub(lambda match: advance_caption(match, planned), result)
         for old, (_, new, _) in planned.items():
             if old in result:
                 result = result.replace(old, new)

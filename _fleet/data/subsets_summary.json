@@ -1,22 +1,22 @@
 {
  "_revisions": {
-  "HabitatMech": "e7bb8a4764bf1c35512184d2ff287263283071ef",
-  "CommunityMech": "a39992e59abe74ddc4a594ec3e62598234bb1c9a",
-  "TraitMech": "12ea142ccfd3416eb9ba1879be22905230ca830d",
-  "PathwayMech": "400368900a1dff93efa5bab97f8829e9118f2f9d",
-  "CellStructureMech": "7e278cdc19d4a31c731dcc4d8e042231f2930e3b",
-  "ProteinTraitsMech": "7eec25f85148dcba5677b49abafebce2bffa4f61",
-  "DUFMech": "c5f1d92e32bd9c7fe5f4ea3e30d8f9c4579e5dcf",
-  "NaturalProductMech": "2f567597fccbac73df9af045181745343e925cb3",
-  "AntibioticMech": "f8aa4402a6e7059e42249bbfc5528074ab817d7b",
-  "CMMMech": "7f6bff1be7291381b3a5c770df2f3de029c061ac",
-  "MediaIngredientMech": "468999a218feda6871451e71d41268bdc6262819",
-  "CultureMech": "5430a6f98c45d75cc277b24e85f0d3632e334b97",
-  "TaxonMech": "583754945aa97b9251ba089c906c147d5fc164a5",
-  "AIMech": "c9d7a4c00c9fe7fd52119605312109e12686e701",
-  "CofactorMech": "1919112e8b8a824d370def41ea549f67349aca0f",
-  "AssayMech": "e0feaa4845d1a0b5735992054098ebb3230ff80f",
-  "RNATraitsMech": "7d0eb2fb94b45553d98e0b1d3f19b38fb4c8115d"
+  "HabitatMech": "68dbfa82e97452500bf288cb80d173148dce538d",
+  "CommunityMech": "c789dcb8d2c274f9e30f967a7989b7b6e0b1de53",
+  "TraitMech": "01a6ac9f86af4c9155f3b0d1745082005d324774",
+  "PathwayMech": "8ba586d69dd6ba321ab78b9de7c888152b369b67",
+  "CellStructureMech": "979751e1a034af579a1b28b2a38e6d43d7252c49",
+  "ProteinTraitsMech": "bf230d29d247b415c1942fe4f7d0f2af556c8a60",
+  "DUFMech": "01f43db1b9cdfa1c1e4dffc10163f8d764abe038",
+  "NaturalProductMech": "94a3491c61681aa448db4b4b2ed34c0148ce1fad",
+  "AntibioticMech": "6edff5ad17d9fb4508959850a104df0b54c88c5e",
+  "CMMMech": "05cf45732e1998257615ea1422f447d138475526",
+  "MediaIngredientMech": "d5d99b0403e36ce6fe61fe321eedbf8cdd9e182d",
+  "CultureMech": "6aac86e3f2843f41bf09233b0d75614a250fc35f",
+  "TaxonMech": "92dfe9ce59df371f4a8025d0752f65c3038da5d6",
+  "AIMech": "313f6e06e87abd00551defb4fb644f24a38ed1c4",
+  "CofactorMech": "931f8bbbc2e400734c55428cc2aa050ca9e336a8",
+  "AssayMech": "275c9e727aae3228d7be9f07c0e3b6671c711e2d",
+  "RNATraitsMech": "7c67e2162c309fc9bfbdbd029c93a72049afdee8"
  },
  "edges": {
   "HabitatMech|CommunityMech": {
@@ -66,9 +66,9 @@
    ]
   },
   "HabitatMech|PathwayMech": {
-   "n": 64,
+   "n": 61,
    "by": {
-    "NCBITaxon": 63,
+    "NCBITaxon": 60,
     "CHEBI": 1
    },
    "ex": [
@@ -81,8 +81,8 @@
      "label": "Pseudomonas putida"
     },
     {
-     "id": "NCBITaxon:2",
-     "label": "Bacteria"
+     "id": "NCBITaxon:1773",
+     "label": "Mycobacterium tuberculosis"
     }
    ]
   },
@@ -282,11 +282,11 @@
    ]
   },
   "CommunityMech|PathwayMech": {
-   "n": 138,
+   "n": 137,
    "by": {
-    "CHEBI": 99,
-    "NCBITaxon": 32,
-    "GO": 7
+    "CHEBI": 97,
+    "NCBITaxon": 31,
+    "GO": 9
    },
    "ex": [
     {
@@ -298,8 +298,8 @@
      "label": "dioxygen"
     },
     {
-     "id": "CHEBI:29033",
-     "label": "iron(2+)"
+     "id": "CHEBI:30089",
+     "label": "acetate"
     }
    ]
   },
@@ -501,11 +501,11 @@
    ]
   },
   "TraitMech|PathwayMech": {
-   "n": 135,
+   "n": 138,
    "by": {
     "CHEBI": 74,
-    "NCBITaxon": 37,
-    "GO": 12,
+    "NCBITaxon": 36,
+    "GO": 16,
     "UniProt": 12
    },
    "ex": [
@@ -753,21 +753,21 @@
    ]
   },
   "PathwayMech|CellStructureMech": {
-   "n": 139,
+   "n": 156,
    "by": {
-    "UniProt": 53,
-    "GO": 41,
-    "NCBITaxon": 30,
+    "UniProt": 58,
+    "GO": 52,
+    "NCBITaxon": 31,
     "CHEBI": 15
    },
    "ex": [
     {
-     "id": "NCBITaxon:83333",
-     "label": "Escherichia coli K-12"
-    },
-    {
      "id": "NCBITaxon:559292",
      "label": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c)"
+    },
+    {
+     "id": "NCBITaxon:83333",
+     "label": "Escherichia coli K-12"
     },
     {
      "id": "NCBITaxon:562",
@@ -776,13 +776,13 @@
    ]
   },
   "PathwayMech|ProteinTraitsMech": {
-   "n": 3811,
+   "n": 4918,
    "by": {
-    "RHEA": 1263,
-    "UniProt": 1157,
-    "CHEBI": 1121,
-    "GO": 185,
-    "NCBITaxon": 77,
+    "RHEA": 1952,
+    "UniProt": 1352,
+    "CHEBI": 1253,
+    "GO": 275,
+    "NCBITaxon": 78,
     "KEGG": 8
    },
    "ex": [
@@ -801,13 +801,14 @@
    ]
   },
   "PathwayMech|NaturalProductMech": {
-   "n": 183,
+   "n": 187,
    "by": {
-    "CHEBI": 92,
+    "CHEBI": 94,
     "NCBITaxon": 39,
     "UniProt": 28,
-    "RHEA": 21,
-    "MIBiG": 3
+    "RHEA": 22,
+    "MIBiG": 3,
+    "GO": 1
    },
    "ex": [
     {
@@ -825,11 +826,11 @@
    ]
   },
   "PathwayMech|AntibioticMech": {
-   "n": 60,
+   "n": 70,
    "by": {
-    "CHEBI": 30,
+    "CHEBI": 38,
     "NCBITaxon": 18,
-    "UniProt": 10,
+    "UniProt": 12,
     "GO": 2
    },
    "ex": [
@@ -848,10 +849,10 @@
    ]
   },
   "PathwayMech|CMMMech": {
-   "n": 30,
+   "n": 38,
    "by": {
-    "NCBITaxon": 16,
-    "GO": 12,
+    "GO": 19,
+    "NCBITaxon": 17,
     "UniProt": 2
    },
    "ex": [
@@ -870,9 +871,9 @@
    ]
   },
   "PathwayMech|MediaIngredientMech": {
-   "n": 186,
+   "n": 192,
    "by": {
-    "CHEBI": 186
+    "CHEBI": 192
    },
    "ex": [
     {
@@ -890,9 +891,9 @@
    ]
   },
   "PathwayMech|CultureMech": {
-   "n": 85,
+   "n": 88,
    "by": {
-    "CHEBI": 82,
+    "CHEBI": 85,
     "NCBITaxon": 3
    },
    "ex": [
@@ -911,9 +912,9 @@
    ]
   },
   "PathwayMech|TaxonMech": {
-   "n": 141,
+   "n": 140,
    "by": {
-    "NCBITaxon": 134,
+    "NCBITaxon": 133,
     "UniProt": 6,
     "CHEBI": 1
    },
@@ -933,12 +934,16 @@
    ]
   },
   "PathwayMech|CofactorMech": {
-   "n": 67,
+   "n": 72,
    "by": {
-    "CHEBI": 65,
+    "CHEBI": 70,
     "GO": 2
    },
    "ex": [
+    {
+     "id": "CHEBI:59789",
+     "label": "S-adenosyl-L-methionine zwitterion"
+    },
     {
      "id": "CHEBI:18420",
      "label": "magnesium(2+)"
@@ -946,10 +951,6 @@
     {
      "id": "CHEBI:29105",
      "label": "zinc(2+)"
-    },
-    {
-     "id": "CHEBI:57945",
-     "label": "NADH(2-)"
     }
    ]
   },
@@ -1143,6 +1144,18 @@
     }
    ]
   },
+  "CellStructureMech|RNATraitsMech": {
+   "n": 1,
+   "by": {
+    "GO": 1
+   },
+   "ex": [
+    {
+     "id": "GO:0004526",
+     "label": "ribonuclease P activity"
+    }
+   ]
+  },
   "ProteinTraitsMech|DUFMech": {
    "n": 16531,
    "by": {
@@ -1305,12 +1318,16 @@
    ]
   },
   "ProteinTraitsMech|CofactorMech": {
-   "n": 138,
+   "n": 140,
    "by": {
-    "CHEBI": 136,
+    "CHEBI": 138,
     "GO": 2
    },
    "ex": [
+    {
+     "id": "CHEBI:59789",
+     "label": "S-adenosyl-L-methionine zwitterion"
+    },
     {
      "id": "CHEBI:17015",
      "label": "riboflavin"
@@ -1318,10 +1335,6 @@
     {
      "id": "CHEBI:57287",
      "label": "coenzyme A(4-)"
-    },
-    {
-     "id": "CHEBI:58349",
-     "label": "NADP(3-)"
     }
    ]
   },
@@ -1342,6 +1355,18 @@
     {
      "id": "METPO:1005016",
      "label": "Voges-Proskauer test"
+    }
+   ]
+  },
+  "ProteinTraitsMech|RNATraitsMech": {
+   "n": 1,
+   "by": {
+    "GO": 1
+   },
+   "ex": [
+    {
+     "id": "GO:0004526",
+     "label": "ribonuclease P activity"
     }
    ]
   },
@@ -1479,12 +1504,12 @@
    },
    "ex": [
     {
-     "id": "CHEBI:29034",
-     "label": "iron(3+)"
-    },
-    {
      "id": "CHEBI:59789",
      "label": "S-adenosyl-L-methionine zwitterion"
+    },
+    {
+     "id": "CHEBI:29034",
+     "label": "iron(3+)"
     },
     {
      "id": "CHEBI:57692",
@@ -1673,9 +1698,9 @@
    ]
   },
   "MediaIngredientMech|CofactorMech": {
-   "n": 45,
+   "n": 47,
    "by": {
-    "CHEBI": 45
+    "CHEBI": 47
    },
    "ex": [
     {
@@ -1714,9 +1739,9 @@
    ]
   },
   "CultureMech|CofactorMech": {
-   "n": 39,
+   "n": 41,
    "by": {
-    "CHEBI": 39
+    "CHEBI": 41
    },
    "ex": [
     {
@@ -1758,14 +1783,15 @@
   "TraitMech|NCBITaxon": 585,
   "TraitMech|PATO": 49,
   "TraitMech|UniProt": 234,
-  "PathwayMech|CHEBI": 328,
-  "PathwayMech|GO": 232,
+  "PathwayMech|CAS": 1,
+  "PathwayMech|CHEBI": 330,
+  "PathwayMech|GO": 249,
   "PathwayMech|KEGG": 8,
   "PathwayMech|MIBiG": 4,
   "PathwayMech|NCBITaxon": 329,
   "PathwayMech|PDB": 1,
-  "PathwayMech|RHEA": 217,
-  "PathwayMech|UniProt": 308,
+  "PathwayMech|RHEA": 318,
+  "PathwayMech|UniProt": 320,
   "CellStructureMech|CHEBI": 37,
   "CellStructureMech|GO": 1015,
   "CellStructureMech|InterPro": 164,
@@ -1836,12 +1862,13 @@
   "TaxonMech|METPO": 2,
   "TaxonMech|NCBITaxon": 626048,
   "TaxonMech|UniProt": 15,
-  "CofactorMech|CHEBI": 122,
+  "CofactorMech|CHEBI": 125,
   "CofactorMech|GO": 2,
   "CofactorMech|PDB": 1,
   "CofactorMech|RHEA": 26,
   "CofactorMech|UniProt": 97,
   "AssayMech|METPO": 11,
-  "RNATraitsMech|SO": 3
+  "RNATraitsMech|GO": 1,
+  "RNATraitsMech|SO": 5
  }
 }

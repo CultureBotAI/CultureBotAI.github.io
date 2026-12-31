@@ -19,6 +19,7 @@ import subprocess
 import sys
 
 import yaml
+from refresh_hub_pins_20261204 import CAPTION, FILES as SOURCES, LINK, line_numbers
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "039e1672dd4d60f015b0307c4f216e39a7289522"
@@ -26,13 +27,6 @@ sys.path.insert(0, str(ROOT / "scripts/fleet"))
 import roots
 
 OUTPUT = ROOT / "_fleet/reviews/refresh-20261220/claims.json"
-SOURCES = [
-    "_fleet/fleet_fragment.html", "_fleet/mechs_template.md", "resources.md",
-    "index.md", "research.md", "microgrowagents.md", "culturemech.md",
-    "mediaingredientmech.md", "communitymech.md", "kg-microbe.md",
-]
-GITHUB = re.compile(r'https://github\.com/CultureBotAI/([\w.-]+)/(?:blob|tree)/([0-9a-f]{40})/([^\s<>"()#]+)(?:#L(\d+))?')
-CAPTION = re.compile(r'([\w./-]+)@([0-9a-f]{40})(?::(\d+))?')
 
 
 def git(repo, *args, data=None):
@@ -118,7 +112,28 @@ def summarize_records(repo, sha, folder, name):
     return counts
 
 
-def source_check(repo, name, old, new, locators):
+def check_anchor(repo, path, cited, new, anchor):
+    """Map both endpoints from the cited version, even for --current (#859)."""
+    after = read(repo, new, path).splitlines()
+    source = after if cited == new else read(repo, cited, path).splitlines()
+    lines = [int(i) for i in anchor.split("-L")]
+    if not 1 <= lines[0] <= lines[-1] <= len(source):
+        raise ValueError(f"Invalid anchor {path}#L{anchor} at {cited}")
+    moved = {}
+    for line in lines:
+        before = source[line - 1]
+        if line <= len(after) and after[line - 1] == before:
+            moved[line] = line
+        elif after.count(before) == 1:
+            moved[line] = after.index(before) + 1
+        else:
+            raise ValueError(f"Changed anchor {path} line {line}")
+    if moved[lines[0]] > moved[lines[-1]]:
+        raise ValueError(f"Reversed anchor {path}#L{anchor} at {new}")
+    return moved
+
+
+def source_check(repo, name, old, new, locators, *, current=False):
     if git(repo, "rev-parse", "--verify", new + "^{commit}").strip() != new:
         raise ValueError(f"{name} pin unavailable")
     directories = set(roots._record_dirs(name))
@@ -138,15 +153,8 @@ def source_check(repo, name, old, new, locators):
     for p, idx in locators:
         if idx is None:
             continue
-        line = int(idx)
-        before = read(repo, old, p).splitlines()[line - 1]
-        after = read(repo, new, p).splitlines()
-        if line <= len(after) and after[line - 1] == before:
-            anchors[p, line] = line
-        elif after.count(before) == 1:
-            anchors[p, line] = after.index(before) + 1
-        else:
-            raise ValueError(f"{name} changed anchor {p} line {line}")
+        moved = check_anchor(repo, p, new if current else old, new, idx)
+        anchors.update({(p, line): target for line, target in moved.items()})
     result = {
         "previous": old, "sha": new,
         "record_trees": {p: b[p] for p in directories},
@@ -206,11 +214,12 @@ def main():
                 "hub_relationships": len(hub), "projects": {}}
     citations = collections.defaultdict(list)
     for text in sources.values():
-        for repo, sha, path, line in GITHUB.findall(text):
+        for link in LINK.finditer(text):
+            repo, _, sha, path, fragment = link.groups()
             if sha in by_sha:
                 if repo.lower() != pins[by_sha[sha]]["repo"].lower():
                     raise ValueError("Source repository mismatch")
-                citations[by_sha[sha]].append((path.rstrip(".,"), line or None))
+                citations[by_sha[sha]].append((path.rstrip(".,"), line_numbers(fragment)))
         for path, sha, line in CAPTION.findall(text):
             if sha in by_sha:
                 citations[by_sha[sha]].append((path, line or None))
@@ -221,7 +230,8 @@ def main():
     stores = args.object_stores or args.snapshot / "mechs"
     for name in [args.only] if args.only else sorted(pins):
         current = pins[name]["sha"]
-        row = source_check(stores / name, name, old.get(name, current), current, citations[name])
+        row = source_check(stores / name, name, old.get(name, current), current, citations[name],
+                           current=args.current)
         if name not in old:
             row.update(previous=None, changed_record_trees=None, changed_locator_sources=None)
         evidence["projects"][name] = row
