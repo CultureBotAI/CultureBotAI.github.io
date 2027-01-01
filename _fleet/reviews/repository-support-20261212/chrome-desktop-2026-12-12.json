@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-12T23:06:55.821763+00:00",
+  "device": "desktop",
+  "chrome": "159.0.8154.58",
+  "playwright": "1.66.0",
+  "url": "https://culturebotai.github.io/mechs/#recent-additionsj",
+  "status": 200,
+  "headings": {
+    "recent-additionsj": [],
+    "recent-additions": [
+      "Recent additions"
+    ],
+    "mech-repository-support-matrix": [
+      "Mech repository support matrix"
+    ]
+  },
+  "in_page_links": {
+    "recent-additionsj": [],
+    "recent-additions": [
+      {
+        "text": "Recent",
+        "label": "Recent additions"
+      }
+    ],
+    "mech-repository-support-matrix": [
+      {
+        "text": "Repo support",
+        "label": "Mech repository support matrix"
+      }
+    ]
+  },
+  "region_label": "Fleet capability adoption, one column per capability",
+  "region_tabindex": "0",
+  "rows": 17,
+  "cells": 493,
+  "nonempty_visible_cells": 0,
+  "descendant_focus_targets": 0,
+  "in_region_disclosures": 0,
+  "manifest_links": [
+    {
+      "text": "CLAW fleet manifest at 952f1c6",
+      "href": "https://github.com/CultureBotAI/culturebotai-claw/blob/952f1c614e083a4ba7fbec8d47fe3fa22399b53c/src/kg_microbe_fleet/fleet.yaml"
+    }
+  ],
+  "sample_cell": {
+    "repo": "DUFMech",
+    "capability": "Causal-graph coverage",
+    "declared_state": "disabled",
+    "has_explanation": true,
+    "role": "img",
+    "title_equals_aria_label": true,
+    "aria_label_in_chrome_snapshot": true
+  },
+  "reason_visible_before": false,
+  "focus_before_tab": {
+    "tag": "DIV",
+    "id": "",
+    "text": "MECH\tID LABEL VALIDATION\tCURATION HISTORY\tRECORD REVIEW\tSTRICT VALIDATION\tSCHEMA",
+    "inMatrix": false
+  },
+  "focus_after_tab": {
+    "tag": "A",
+    "id": "",
+    "text": "present",
+    "inMatrix": false
+  },
+  "reason_visible_after": false,
+  "open_popovers_or_dialogs": 0,
+  "displayed_legend": "enabled\ndisabled, with a recorded reason\nnot applicable to this corpus\nnot declared in CLAW"
+}
