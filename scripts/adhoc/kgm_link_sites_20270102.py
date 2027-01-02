@@ -114,6 +114,7 @@ def update(work, name, apply):
             run(repo, "git", "diff", "--exit-code", "HEAD", "--", folder)
     page = repo / source
     text = page.read_text()
+    original = text
     link = f'<a href="{BASE}{name}">KG-Microbe map</a>'
     if name == "NaturalProductMech":
         # Keep the first word away from the floating theme button on phones (#1313).
@@ -127,14 +128,18 @@ def update(work, name, apply):
             indent = text[: text.index(anchor)].rsplit("\n", 1)[-1]
             new = link + ("" if indent.strip() else "\n" + indent) + anchor
         else:
-            new = anchor + " · " + link
+            # Mirror the generator's line continuations without changing rendered bytes.
+            continuation = "\\" + "\n" if name == "PathwayMech" else ""
+            new = anchor + " · " + continuation + link
         text = text.replace(anchor, new)
     if text.count(link) != 1:
         raise ValueError("Duplicate map link")
     print(name, source, build, flush=True)
     if not apply:
         return
-    page.write_text(text)
+    already_linked = text == original
+    if not already_linked:
+        page.write_text(text)
     if build == "edge":
         run(repo, "node", "--test", "tests/browser.test.cjs")
         os.environ["PYTHONPATH"] = "src"
@@ -154,7 +159,7 @@ def update(work, name, apply):
     expected = {source}
     if output.startswith(("pages/", "docs/")):
         expected.add(output)
-    if changes != expected:
+    if changes != expected and not (already_linked and not changes):
         raise ValueError(f"{name}: expected changes only to {expected}, found {len(changes)} files")
     run(repo, "git", "diff", "--stat")
     print(name, "link verified", flush=True)
