@@ -73,3 +73,11 @@ the published site. Publish the hub first. The native-site links use
 of the coordinates. The dated site inventory, isolated checkout and link
 helpers under `scripts/adhoc/` document this rollout. Check each site's build
 and source instructions before reusing them.
+
+After building a native site in `$WORK/sites-src/`, run
+`python scripts/adhoc/kgm_check_links_20270102.py "$WORK" HabitatMech --browser`
+with Playwright and Chrome. The check tests keyboard focus, viewport bounds and
+pointer targets at phone and desktop widths. Use `--live` after deployment to
+follow the actual link into the shared map and verify the filtered results.
+For a release status check, put each PR URL in `$WORK/NAME-pr` and omit both
+flags. Compare the local and remote heads before publishing.

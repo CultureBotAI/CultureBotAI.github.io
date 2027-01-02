@@ -115,6 +115,11 @@ def update(work, name, apply):
     page = repo / source
     text = page.read_text()
     link = f'<a href="{BASE}{name}">KG-Microbe map</a>'
+    if name == "NaturalProductMech":
+        # Keep the first word away from the floating theme button on phones (#1313).
+        together = link.replace("<a ", '<a style="display:inline-block" ')
+        text = text.replace(link, together)
+        link = together
     if text.count(anchor) != 1:
         raise ValueError(f"Ambiguous anchor for {name}")
     if link not in text:

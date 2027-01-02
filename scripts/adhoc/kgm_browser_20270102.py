@@ -72,6 +72,32 @@ def interact(page, base, name, count):
     print(name, page.viewport_size["width"], count, term, "OK", flush=True)
 
 
+def overview(page, base, report):
+    page.locator('a[href="/mechs/kgm/"]').click()
+    expect(page.locator("#point-count")).to_have_text(f"{report['count']:,} records", timeout=20000)
+    expect(page.locator("#coverage tr")).to_have_count(len(report["coverage"]))
+    expect(page.locator("#coverage a")).to_have_count(len(report["sources"]) + 1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#catalogue").select_option("AssayMech")
+    expect(page).to_have_url(base + "/mechs/kgm/?mech=AssayMech")
+    page.locator("#catalogue").select_option("")
+    expect(page).to_have_url(base + "/mechs/kgm/")
+    if page.viewport_size["width"] == 1360:
+        search = page.locator("#map-query")
+        search.fill("CHEBI:15377")
+        search.press("Enter")
+        expect(page.locator("#rows button").first).to_be_visible(timeout=90000)
+        page.locator("#rows button").first.click()
+        expect(page.locator("#details")).to_contain_text("CHEBI:15377")
+    page.locator("#coverage a[href='?mech=EdgeMech']").click()
+    n = report["coverage"]["EdgeMech"]["matched"]
+    expect(page.locator("#point-count")).to_have_text(f"{n:,} sampled occurrences")
+    expect(page.locator("#catalogue")).to_be_hidden()
+    page.locator("#catalogues").click()
+    expect(page.locator("#point-count")).to_have_text(f"{report['count']:,} records", timeout=20000)
+    print("Overview", page.viewport_size["width"], "OK", flush=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--site", type=Path)
@@ -89,6 +115,7 @@ def main():
             report = page.request.get(base + "/assets/kgm-map/index.json").json()
             assert page.goto(base + "/mechs/").ok
             expect(page.locator('a[href="/mechs/kgm/"]')).to_be_visible()
+            overview(page, base, report)
             for name, row in report["coverage"].items():
                 if row["included"]:
                     interact(page, base, name, row["matched"])
