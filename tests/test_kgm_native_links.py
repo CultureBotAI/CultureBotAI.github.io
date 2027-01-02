@@ -8,9 +8,44 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/adhoc"))
 import kgm_link_sites_20270102 as rollout  # noqa: E402
+import kgm_check_links_20270102 as checks  # noqa: E402
 
 
 class NativeLinksTests(unittest.TestCase):
+    def test_legacy_statuses(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        import json
+
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "hub-pr").write_text(
+                "https://github.com/CultureBotAI/CultureBotAI.github.io/pull/866"
+            )
+            contexts = [
+                {"context": "passing", "state": "SUCCESS"},
+                {"context": "waiting", "state": "PENDING"},
+                {"name": "failing", "conclusion": "FAILURE"},
+            ]
+            roll = {"contexts": {"nodes": contexts}}
+            pr = {
+                "state": "OPEN",
+                "isDraft": True,
+                "mergeable": "MERGEABLE",
+                "headRefOid": "tip",
+                "commits": {"nodes": [{"commit": {"statusCheckRollup": roll}}]},
+            }
+            data = json.dumps({"data": {"hub": {"pullRequest": pr}}})
+            output = StringIO()
+            with (
+                patch.object(checks.subprocess, "check_output", side_effect=[data, "tip"]),
+                redirect_stdout(output),
+            ):
+                checks.check(work, ["hub"])
+            self.assertIn("waiting", output.getvalue())
+            self.assertIn("failing", output.getvalue())
+            self.assertNotIn("passing", output.getvalue())
+
     def test_generator_wrap_repeat_and_rejection_of_drift(self):
         name = "PathwayMech"
         source, anchor, build, landing = rollout.TARGETS[name]

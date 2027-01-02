@@ -2,6 +2,8 @@
 
 # ruff: noqa: E402
 import gzip
+import hashlib
+from importlib.util import find_spec
 import json
 from collections import Counter
 from pathlib import Path
@@ -36,6 +38,30 @@ from participation import eligible, registry_state
 
 
 class KgmTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("numpy"), "optional private projection dependency")
+    def test_reference_lookup_accepts_iterables_and_rejects_missing_ids(self):
+        import kgm_reference as ref
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            row = ("CHEBI:15377" + "\t1" * DIM + "\n").encode()
+            keys = f"CHEBI:15377\t0\t{len(row)}\n".encode()
+            (folder / "keys.tsv").write_bytes(keys)
+            (folder / "rows.tsv").write_bytes(row)
+            (folder / "verified.json").write_text(json.dumps({"source": SOURCE}))
+            with patch.multiple(
+                ref, KEY_SHA=hashlib.sha256(keys).hexdigest(), ROWS_SHA=hashlib.sha256(row).hexdigest()
+            ):
+                for requested in (["CHEBI:15377"], iter(["CHEBI:15377", "CHEBI:15377"])):
+                    vectors = ref.load_vectors(folder, requested)
+                    self.assertEqual(list(vectors), ["CHEBI:15377"])
+                    self.assertEqual(vectors["CHEBI:15377"].shape, (DIM,))
+                with self.assertRaisesRegex(ValueError, "Missing"):
+                    ref.load_vectors(folder, ["CHEBI:15377", "missing"])
+                (folder / "rows.tsv").write_bytes(row + b"changed")
+                with self.assertRaisesRegex(ValueError, "Unverified"):
+                    ref.load_vectors(folder, ["CHEBI:15377"])
+
     def test_only_declared_paths_and_exact_terms(self):
         kg = {"METPO:1", "GO:0000123", "NCBITaxon:22", "CHEBI:123"}
         self.assertEqual(

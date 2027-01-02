@@ -86,8 +86,8 @@ TARGETS = {
 }
 
 
-def run(repo, *args):
-    subprocess.run(args, cwd=repo, check=True)
+def run(repo, *args, env=None):
+    subprocess.run(args, cwd=repo, check=True, env=env)
 
 
 def update(work, name, apply):
@@ -142,10 +142,9 @@ def update(work, name, apply):
         page.write_text(text)
     if build == "edge":
         run(repo, "node", "--test", "tests/browser.test.cjs")
-        os.environ["PYTHONPATH"] = "src"
+        env = {**os.environ, "PYTHONPATH": "src"}
         for mode in (["--plan"], ["--canary", "--output", "build/canary"], ["--output", "build/pages"]):
-            run(repo, "python3", "-m", "edgemech.site", *mode)
-        del os.environ["PYTHONPATH"]
+            run(repo, "python3", "-m", "edgemech.site", *mode, env=env)
     elif build:
         run(repo, "just", build)
     if (repo / output).read_text().count(link) != 1:

@@ -307,7 +307,11 @@ async function select(id) {
     if (kgm) {
       const kinds={self:"Own identifier",mapping:"Mapped identifier",linked:sample?"Matched endpoints":"Linked terms"};
       box.append(node("strong",kinds[row.kind]+" · "+fmt(row.nodes.length)));
-      box.append(node("p",row.nodes.join(" · "),"kgm-nodes"));
+      const identifiers=node("div",row.nodes.join(" · "),"kgm-nodes");
+      identifiers.tabIndex=0;
+      identifiers.setAttribute("role","region");
+      identifiers.setAttribute("aria-label","Matched KG-Microbe identifiers");
+      box.append(identifiers);
       return;
     }
     if (projects) {
@@ -455,7 +459,8 @@ function setView(isProjects,name="") {
   if (!kgm) $("map-lede").textContent=projects ?
     "Compare the scope of all "+data.projects.length+" public Mechs. Select a profile to visit its site or browse its records." :
     "Explore "+fmt(data.count)+" records across "+sources.length+" catalogues. Select a dot to find similar text in other Mechs.";
-  const groups = projects ? data.projects : sources;
+  const groups = sample ? [] : projects ? data.projects : sources;
+  $("key").hidden=sample;
   $("key").replaceChildren(...groups.map((g,i)=>{
     const button=action("",()=>{
       if (projects) {
@@ -532,7 +537,9 @@ function kgmCoverage() {
   $("kgm-data").href=base+"index.json";
   $("scope").textContent="The "+data.asOf+" X-Mech census supplies the record totals. Projects qualify when at least "+
     data.minimumPercent+"% of records have a usable vector. Empty registries have no denominator.";
-  for (const [name,r] of Object.entries(data.coverage).sort(([a],[b])=>a.localeCompare(b))) {
+  const rows=Object.entries(data.coverage).sort(([a],[b])=>
+    Number(a==="EdgeMech")-Number(b==="EdgeMech") || a.localeCompare(b));
+  for (const [name,r] of rows) {
     const tr=node("tr"), head=node("th");
     head.scope="row";
     if (name==="EdgeMech") tr.className="sample";
@@ -585,7 +592,7 @@ async function boot() {
   $("map-app").hidden=false;
   controls();
   const invalid=requested && !Object.hasOwn(data.sources,requested);
-  setView(false,invalid?"":requested);
+  setView(false,invalid || sample ? "" : requested);
   if (invalid) message("That project has no map in this release. Showing all mapped catalogues.");
 }
 boot().catch(()=>{

@@ -75,7 +75,7 @@ def verified_keys(cache):
     with path.open("rb") as f:
         if info["source"] != SOURCE or hashlib.file_digest(f, "sha256").hexdigest() != KEY_SHA:
             raise ValueError("Unverified KG-Microbe index")
-    with path.open() as f:
+    with path.open(encoding="utf-8", newline="\n") as f:
         for line in f:
             yield line.split("\t")
 
@@ -83,6 +83,7 @@ def verified_keys(cache):
 def load_vectors(cache, wanted):
     import numpy as np
 
+    wanted = set(wanted)
     result = {}
     with (cache / "rows.tsv").open("rb") as raw:
         if hashlib.file_digest(raw, "sha256").hexdigest() != ROWS_SHA:

@@ -18,6 +18,16 @@ def prepare(source, work, repo, sha):
         git(source, "clone", "--quiet", "--shared", "--no-checkout", source / repo, clone)
         git(clone, "remote", "set-url", "origin", f"https://github.com/CultureBotAI/{repo}.git")
         git(clone, "fetch", "--quiet", "--no-tags", "origin", sha)
+        if repo == "CMMMech":
+            # Review bundles can refer to tagged pre-squash revisions outside main.
+            git(
+                clone,
+                "fetch",
+                "--quiet",
+                "--no-tags",
+                "origin",
+                "refs/tags/review-base/*:refs/tags/review-base/*",
+            )
         if repo == "PathwayMech":
             git(
                 clone,

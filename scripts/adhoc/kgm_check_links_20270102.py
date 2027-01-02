@@ -21,7 +21,9 @@ def check(work, names):
             f'{name}:repository(owner:"CultureBotAI",name:"{repo}")'
             + "{pullRequest(number:"
             + number
-            + "){isDraft headRefOid mergeable state commits(last:1){nodes{commit{statusCheckRollup{state contexts(first:60){nodes{... on CheckRun{name status conclusion databaseId}}}}}}}}}"
+            + "){isDraft headRefOid mergeable state commits(last:1){nodes{commit{statusCheckRollup{state "
+            + "contexts(first:60){nodes{... on CheckRun{name status conclusion databaseId}"
+            + "... on StatusContext{context state}}}}}}}}}"
         )
     response = json.loads(
         subprocess.check_output(["gh", "api", "graphql", "-f", "query=query {" + " ".join(query) + "}"])
@@ -31,7 +33,9 @@ def check(work, names):
         roll = pr["commits"]["nodes"][0]["commit"]["statusCheckRollup"] or {}
         checks = roll.get("contexts", {}).get("nodes", [])
         problems = [
-            row for row in checks if row.get("conclusion") not in ("SUCCESS", "SKIPPED", "NEUTRAL")
+            row
+            for row in checks
+            if row.get("conclusion", row.get("state")) not in ("SUCCESS", "SKIPPED", "NEUTRAL")
         ]
         local = work / "sites-src" / name if name != "hub" else Path(__file__).resolve().parents[2]
         status = subprocess.check_output(["git", "-C", local, "rev-parse", "HEAD"], text=True).strip()
@@ -114,6 +118,8 @@ if __name__ == "__main__":
     parser.add_argument("--live", action="store_true", help="Follow deployed links to the filtered map")
     args = parser.parse_args()
     if args.browser or args.live:
+        if "hub" in args.names:
+            parser.error("Use kgm_browser_20270102.py for hub browser checks.")
         browser(args.work, args.names, args.live)
     else:
         check(args.work, args.names)
