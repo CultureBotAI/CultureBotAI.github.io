@@ -30,7 +30,7 @@ from kgm_coverage import (
     verified_report,
 )
 from kgm_inputs import terms, receipt
-from kgm_map import DEST, LIMIT, labels
+from kgm_map import DEST, LIMIT, labels, positions
 from kgm_reference import SOURCE, DIM, MODEL, RELEASE
 from map_assets import OUT, SHARD, SEED
 from map_inputs import PINS, CENSUS
@@ -116,6 +116,9 @@ class KgmTests(unittest.TestCase):
         self.assertEqual(classify(EDGE, [("predicate", "METPO:1")], kg), ("missing", []))
 
     def test_threshold(self):
+        for population in ([], [EDGE]):
+            with self.assertRaisesRegex(ValueError, "20%"):
+                positions(None, population)
         self.assertTrue(qualifies(1, 5))
         self.assertFalse(qualifies(1, 6))
         self.assertFalse(qualifies(19999, 100000))
@@ -135,6 +138,11 @@ class KgmTests(unittest.TestCase):
             source.with_suffix(".receipt").write_text(json.dumps(receipt(name, source)))
             report(root, name, {"METPO:1"})
             self.assertTrue(verified_report(root, name)["included"])
+            with patch.dict(CENSUS, {name: {"files": CENSUS[name]["files"] + 1}}):
+                with self.assertRaisesRegex(ValueError, "Bad input count"):
+                    report(root, name, set())
+            self.assertTrue(verified_report(root, name)["included"])
+            self.assertEqual(len(list((root / "matched").iterdir())), 3)
             with patch.dict(PINS, {name: "0" * 40}), self.assertRaises(ValueError):
                 verified_report(root, name)
             source.write_text(raw.replace("METPO:1", "METPO:2"))

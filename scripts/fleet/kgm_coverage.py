@@ -5,6 +5,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 
 from kgm_reference import verified_keys, SOURCE
@@ -122,14 +123,20 @@ def report(directory, name, nodes):
         rows = records()
     output = directory / "matched"
     output.mkdir(exist_ok=True)
-    with (output / (name + ".jsonl")).open("w") as stream:
-        for i, (key, pairs, detail) in enumerate(rows):
-            kind, hits = classify(name, pairs, nodes)
-            counts[kind] += 1
-            if hits:
-                print(json.dumps([i, key, kind, hits, detail], separators=(",", ":")), file=stream)
-    if counts.total() + hidden != total:
-        raise ValueError(f"Bad input count for {name}")
+    stream = NamedTemporaryFile("w", dir=output, prefix=name, delete=False)
+    staged = Path(stream.name)
+    try:
+        with stream:
+            for i, (key, pairs, detail) in enumerate(rows):
+                kind, hits = classify(name, pairs, nodes)
+                counts[kind] += 1
+                if hits:
+                    print(json.dumps([i, key, kind, hits, detail], separators=(",", ":")), file=stream)
+        if counts.total() + hidden != total:
+            raise ValueError(f"Bad input count for {name}")
+        staged.replace(output / (name + ".jsonl"))
+    finally:
+        staged.unlink(missing_ok=True)
     matched = counts.total() - counts["missing"]
     data = dict(
         source=EDGE_PIN if edge else PINS[name],

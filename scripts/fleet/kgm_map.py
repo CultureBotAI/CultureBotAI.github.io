@@ -68,6 +68,9 @@ def matrix(groups, vectors):
 
 
 def positions(directory, names):
+    if not any(name != EDGE for name in names):
+        raise ValueError("No catalogue qualifies for the map. At least 20% of records must match.")
+
     import faiss
     import numpy as np
 
