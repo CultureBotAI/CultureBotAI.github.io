@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -28,6 +29,21 @@ def terms(obj, path=""):
             key = ":".join(m.groups())
         if len(key) <= 150 and CURIE.fullmatch(key) and "://" not in key:
             yield path, key
+
+
+def digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def receipt(name, path):
+    return dict(source=PINS[name], file=digest(path), reader=digest(Path(__file__)))
+
+
+def verify_input(name, path):
+    expected = json.loads(path.with_suffix(".receipt").read_text())
+    if expected != receipt(name, path):
+        raise ValueError(f"{name}: stale KG input, extract again")
 
 
 def extract(name, directory):
@@ -62,6 +78,7 @@ def extract(name, directory):
     if n != CENSUS[name]["files"]:
         raise ValueError(f"Expected {CENSUS[name]['files']} {name} records, found {n}")
     result.with_suffix(".tmp").replace(result)
+    result.with_suffix(".receipt").write_text(json.dumps(receipt(name, result)))
     result.with_suffix(".paths").write_text(
         "".join(f"{p} {v} {n}\n" for (p, v), n in keys.most_common())
     )

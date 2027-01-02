@@ -7,15 +7,27 @@ from collections import Counter
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/fleet"))
 
 from check_text_map import checked_bytes, UNSAFE
-from kgm_coverage import EDGE, EDGE_PIN, EDGE_SHA, FIELDS, MAPPINGS, classify, qualifies
-from kgm_inputs import terms
+from kgm_coverage import (
+    EDGE,
+    EDGE_PIN,
+    EDGE_SHA,
+    FIELDS,
+    MAPPINGS,
+    classify,
+    qualifies,
+    report,
+    verified_report,
+)
+from kgm_inputs import terms, receipt
 from kgm_map import DEST, LIMIT, labels
 from kgm_reference import SOURCE, DIM, MODEL, RELEASE
 from map_assets import OUT, SHARD, SEED
@@ -82,6 +94,34 @@ class KgmTests(unittest.TestCase):
         self.assertFalse(qualifies(1, 6))
         self.assertFalse(qualifies(19999, 100000))
         self.assertFalse(qualifies(0, 0))
+
+    def test_stale_private_inputs(self):
+        name = "AssayMech"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "inputs").mkdir()
+            source = root / "inputs/AssayMech.jsonl"
+            raw = "".join(
+                json.dumps([str(i), [["ontology_groundings.term_id", "METPO:1"]]]) + "\n"
+                for i in range(CENSUS[name]["files"])
+            )
+            source.write_text(raw)
+            source.with_suffix(".receipt").write_text(json.dumps(receipt(name, source)))
+            report(root, name, {"METPO:1"})
+            self.assertTrue(verified_report(root, name)["included"])
+            with patch.dict(PINS, {name: "0" * 40}), self.assertRaises(ValueError):
+                verified_report(root, name)
+            source.write_text(raw.replace("METPO:1", "METPO:2"))
+            with self.assertRaises(ValueError):
+                report(root, name, {"METPO:2"})
+            source.write_text(raw)
+            for ext in (".jsonl", ".json"):
+                path = root / "matched" / (name + ext)
+                old = path.read_text()
+                path.write_text(old + " ")
+                with self.assertRaises(ValueError):
+                    verified_report(root, name)
+                path.write_text(old)
 
     def test_release(self):
         text = json.loads((OUT / "index.json").read_text())

@@ -100,8 +100,18 @@ def update(work, name, apply):
     ):
         raise ValueError("Unexpected branch")
     source, anchor, build, output = TARGETS[name]
-    if name == "PathwayMech" and not any((repo / "data/pathways").rglob("*.yaml")):
-        raise ValueError("Rendering requires the complete pathway inventory")
+    if name == "PathwayMech":
+        for folder in ("data/pathways", "history"):
+            paths = (
+                subprocess.check_output(
+                    ["git", "ls-tree", "-r", "-z", "--name-only", "HEAD", folder], cwd=repo
+                )
+                .decode()
+                .split("\0")[:-1]
+            )
+            if not paths or not all((repo / path).is_file() for path in paths):
+                raise ValueError(f"Rendering requires the complete {folder} tree")
+            run(repo, "git", "diff", "--exit-code", "HEAD", "--", folder)
     page = repo / source
     text = page.read_text()
     link = f'<a href="{BASE}{name}">KG-Microbe map</a>'
@@ -131,6 +141,16 @@ def update(work, name, apply):
     if (repo / output).read_text().count(link) != 1:
         raise ValueError("Link missing from rendered page")
     run(repo, "git", "diff", "--check")
+    changes = set(
+        subprocess.check_output(
+            ["git", "diff", "--name-only", "HEAD"], cwd=repo, text=True
+        ).splitlines()
+    )
+    expected = {source}
+    if output.startswith(("pages/", "docs/")):
+        expected.add(output)
+    if changes != expected:
+        raise ValueError(f"{name}: expected changes only to {expected}, found {len(changes)} files")
     run(repo, "git", "diff", "--stat")
     print(name, "link verified", flush=True)
 

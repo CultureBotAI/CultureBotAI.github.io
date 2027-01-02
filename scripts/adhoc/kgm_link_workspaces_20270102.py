@@ -34,6 +34,9 @@ def prepare(source, work, repo, sha):
                 "workflow",
                 "data",
                 "curation",
+                "history",
+                "reviews",
+                "templates",
                 "pages",
             )
         git(clone, "checkout", "--quiet", "-b", BRANCH, sha)

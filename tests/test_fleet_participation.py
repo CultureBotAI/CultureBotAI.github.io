@@ -235,6 +235,10 @@ class RegistryActivationTests(unittest.TestCase):
             root = Path(folder)
             shutil.copytree(ROOT / "scripts/fleet", root / "scripts/fleet",
                             ignore=shutil.ignore_patterns("__pycache__"))
+            # Activation changes the census, independently of the last published map.
+            release = Path("assets/kgm-map/index.json")
+            (root / release).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / release, root / release)
             data = root / "_fleet/data"
             data.mkdir(parents=True)
             for file in ["manifest.json", "admissions.json", "project_sites.json", "site_features.json",

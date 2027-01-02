@@ -8,7 +8,7 @@ from urllib.parse import quote
 
 import aggregate_only
 from check_text_map import checked_bytes, UNSAFE
-from kgm_coverage import EDGE, FIELDS, MAPPINGS, EDGE_FILE, EDGE_SHA, qualifies
+from kgm_coverage import EDGE, FIELDS, MAPPINGS, EDGE_FILE, EDGE_SHA, qualifies, verified_report
 from kgm_reference import DIM, SOURCE, MODEL, RELEASE, load_vectors
 from map_assets import OUT, ROOT, SHARD, SEED, encoded, project_landmarks, quantize, write_asset
 from map_inputs import PINS, CENSUS, records, roots
@@ -175,7 +175,7 @@ def build(directory, out, pilot=None):
         raise ValueError("Every catalogue requires explicit field decisions")
     coverage = {}
     for name in scope:
-        row = json.loads((directory / "matched" / (name + ".json")).read_text())
+        row = verified_report(directory, name)
         if name != EDGE and (row["source"] != PINS[name] or row["total"] != CENSUS[name]["files"]):
             raise ValueError("Source revision mismatch")
         coverage[name] = row

@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
-from kgm_reference import verified_keys
+from kgm_reference import verified_keys, SOURCE
+from kgm_inputs import digest, verify_input
 from map_inputs import CENSUS, PINS
 
 # An exact own ID wins over an explicit mapping. Otherwise use substantive
@@ -70,6 +71,32 @@ def qualifies(count, total):
     return total > 0 and 5 * count >= total
 
 
+def binding(directory, name):
+    target = directory / "matched" / (name + ".jsonl")
+    if name == EDGE:
+        source = digest(directory / "sites-src" / EDGE / EDGE_FILE)
+        if source != EDGE_SHA:
+            raise ValueError("Unexpected EdgeMech input")
+    else:
+        path = directory / "inputs" / (name + ".jsonl")
+        verify_input(name, path)
+        source = digest(path)
+    return dict(
+        source=source,
+        weights=SOURCE,
+        policy=digest(Path(__file__)),
+        decisions=digest(target.with_suffix(".json")),
+        matches=digest(target),
+    )
+
+
+def verified_report(directory, name):
+    target = directory / "matched" / (name + ".json")
+    if json.loads(target.with_suffix(".receipt").read_text()) != binding(directory, name):
+        raise ValueError(f"{name}: stale KG matches, recompute coverage")
+    return json.loads(target.read_text())
+
+
 def report(directory, name, nodes):
     counts = Counter()
     edge = name == EDGE
@@ -84,6 +111,7 @@ def report(directory, name, nodes):
     if edge:
         rows = sample(directory / "sites-src" / EDGE)
     else:
+        verify_input(name, directory / "inputs" / (name + ".jsonl"))
 
         def records():
             with (directory / "inputs" / (name + ".jsonl")).open() as stream:
@@ -114,6 +142,7 @@ def report(directory, name, nodes):
         included=qualifies(matched, total),
     )
     (output / (name + ".json")).write_text(json.dumps(data))
+    (output / (name + ".receipt")).write_text(json.dumps(binding(directory, name)))
     print(name, total, matched, round(matched / total * 100, 2), data["included"], flush=True)
 
 
