@@ -172,3 +172,7 @@ seven directed imports. Those links provide leads for further study and do not v
   https://github.com/CultureBotAI/AIMech) - AI concepts, with 442 imported AIO records and 1,490
   maintained concepts. Its website first deployed on October 12, 2026; heatmap record links point to
   pinned repository files.
+
+## January 2 KG-Microbe map
+
+The [reference and refresh guide](kgm-map.md) covers field selection, record eligibility, the separate edge sample and native link checks. Update the coverage report together with the map shards when the census moves.

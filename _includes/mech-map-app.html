@@ -1,0 +1,34 @@
+  <div id="map-app" hidden>
+    <form id="map-filters" role="search">
+      <select id="catalogue" aria-label="Filter by catalogue"><option value="">All catalogues</option></select>
+      <input id="map-query" type="search" placeholder="Record name or identifier" aria-label="Record name or identifier" maxlength="150">
+      <button type="submit" class="primary">Search</button>
+      <button type="reset">Clear</button>
+    </form>
+    <div class="map-layout">
+      <div class="map-primary">
+        <div id="plot">
+          <canvas id="points" tabindex="0" aria-label="{{ include.plot }}" aria-describedby="map-help">Use the results list to explore the same records.</canvas>
+          <div id="pin" hidden></div>
+          <div id="hover" role="tooltip" hidden></div>
+          <div id="tools" role="group" aria-label="Map controls">
+            <button id="closer" type="button" aria-label="Zoom in">+</button>
+            <button id="farther" type="button" aria-label="Zoom out">−</button>
+            <button id="fit" type="button">Fit</button>
+          </div>
+          <span id="magnification"></span>
+        </div>
+        <div class="map-caption"><strong id="point-count" role="status"></strong><span id="map-help">Hover for names. Select a dot or use the arrow keys to read details. Drag to pan.</span></div>
+      </div>
+      <div class="map-side">
+        <div id="details" aria-live="polite"></div>
+        <div id="results-head"><strong id="list-title">Records</strong><span id="range"></span></div>
+        <div id="rows" role="group" aria-label="Map results"></div>
+        <div class="map-pager">
+          <button id="previous" type="button">Previous</button>
+          <button id="next" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+    <div id="key" role="group" aria-label="Mech colours"></div>
+  </div>

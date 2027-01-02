@@ -1,6 +1,9 @@
-// Serverless, sharded reader for the X-Mech text map. Dot IDs are local to one build.
+// Serverless, sharded reader for X-Mech maps. Dot IDs are local to one build.
 const $ = id => document.getElementById(id);
-const root = $("xmap"), base = root.dataset.base;
+const root = $("xmap"), kgm = root.hasAttribute("data-kgm");
+const requested = kgm ? new URLSearchParams(location.search).get("mech") || "" : "";
+const sample = requested === "EdgeMech";
+const base = root.dataset.base + (sample ? "edges/" : "");
 const canvas = $("points"), ctx = canvas.getContext("2d");
 const fmt = n => n.toLocaleString("en-US");
 const pageSize = 12, cache = new Map();
@@ -79,6 +82,7 @@ const rank = i => matches !== null ? matches.indexOf(i) : projects ? i : i - sco
 async function record(i) {
   const group = groupFor(i), local = i - group.start;
   const row = (await shard(group, Math.floor(local / data.chunk)))[local % data.chunk];
+  if (kgm) return {name:group.name, id:row[0], label:row[1], url:row[2], kind:row[3], nodes:row[4]};
   return {name: group.name, id: row[0], label: row[1], url: group.base ? group.base + encodeURIComponent(row[0]) : row[2],
           links: row.slice(group.base ? 2 : 3)};
 }
@@ -247,7 +251,7 @@ async function list() {
   const token = ++listVersion, n=total();
   const rows = $("rows");
   const end = Math.min(offset+pageSize,n);
-  $("list-title").textContent = projects ? "Projects" : query ? "Results" : "Records";
+  $("list-title").textContent = projects ? "Projects" : query ? "Results" : sample ? "Occurrences" : "Records";
   $("range").textContent = n ? fmt(offset+1)+"–"+fmt(end)+" of "+fmt(n) : "0";
   $("previous").disabled=offset===0;
   $("next").disabled=end===n;
@@ -299,7 +303,17 @@ async function select(id) {
     box.replaceChildren(byline,title);
     if (row.id) box.append(node("code",row.id));
     if (row.summary) box.append(node("p",row.summary));
-    box.append(destination(projects?"Open project":"Open record",row.url));
+    box.append(destination(sample?"Open occurrence":projects?"Open project":"Open record",row.url));
+    if (kgm) {
+      const kinds={self:"Own identifier",mapping:"Mapped identifier",linked:sample?"Matched endpoints":"Linked terms"};
+      box.append(node("strong",kinds[row.kind]+" · "+fmt(row.nodes.length)));
+      const identifiers=node("div",row.nodes.join(" · "),"kgm-nodes");
+      identifiers.tabIndex=0;
+      identifiers.setAttribute("role","region");
+      identifiers.setAttribute("aria-label","Matched KG-Microbe identifiers");
+      box.append(identifiers);
+      return;
+    }
     if (projects) {
       if (data.sources[row.name]) {
         box.append(action("Map "+fmt(data.sources[row.name].count)+" records",()=>setView(false,row.name)));
@@ -347,7 +361,7 @@ function resetResults() {
   message("");
 }
 function updateResults() {
-  const noun=projects?"project profile":"record";
+  const noun=sample?"sampled occurrence":projects?"project profile":"record";
   $("point-count").textContent=fmt(total())+" "+noun+(total()===1?"":"s");
   if (!filter && !query && !projects && data.examples?.length) {
     const box=$("details");
@@ -365,6 +379,18 @@ async function search() {
   const active = projects?"":$("catalogue").value;
   resetResults();
   filter=active; query=value;
+  if (kgm) {
+    const url=new URL(location.href);
+    if (sample || filter) url.searchParams.set("mech",sample?"EdgeMech":filter);
+    else url.searchParams.delete("mech");
+    history.replaceState(null,"",url);
+    const group=sample?"EdgeMech":filter;
+    const stats=data.coverage[group];
+    $("map-lede").textContent=group ?
+      group+" · "+fmt(stats.matched)+" of "+fmt(stats.total)+(sample?" sampled edge occurrences":" records")+
+      " have a matching KG-Microbe node." :
+      "Explore "+fmt(data.count)+" records from "+sources.length+" catalogues. Select a dot to see the KG-Microbe IDs that placed it.";
+  }
   for (const btn of $("key").children) btn.setAttribute("aria-pressed",String(!projects && filter===btn.dataset.name));
   if (!value) return updateResults();
   const token=revision;
@@ -387,8 +413,9 @@ async function search() {
         const [g,n]=tasks.shift();
         const items=await shard(g,n);
         if (token!==revision || failed) return;
-        items.forEach(([key,label],j)=>{
-          if ((label+" "+key).toLowerCase().includes(value)) found.push(g.start+n*data.chunk+j);
+        items.forEach((row,j)=>{
+          if ((row[1]+" "+row[0]).toLowerCase().includes(value) ||
+              (kgm && row[4].some(term=>term.toLowerCase().includes(value)))) found.push(g.start+n*data.chunk+j);
         });
         done+=items.length;
         $("point-count").textContent="Searched "+fmt(done)+" of "+fmt(scope().count);
@@ -421,16 +448,19 @@ async function search() {
 function setView(isProjects,name="") {
   projects=isProjects;
   $("map-query").value="";
-  $("map-query").placeholder=projects?"Project name or scope":"Record name or identifier";
+  $("map-query").placeholder=kgm?"Name, record ID or KG node":projects?"Project name or scope":"Record name or identifier";
   $("map-query").setAttribute("aria-label",$("map-query").placeholder);
-  $("records").setAttribute("aria-pressed",String(!projects));
-  $("projects").setAttribute("aria-pressed",String(projects));
-  $("catalogue").hidden=projects;
+  if (!kgm) {
+    $("records").setAttribute("aria-pressed",String(!projects));
+    $("projects").setAttribute("aria-pressed",String(projects));
+  }
+  $("catalogue").hidden=projects || sample;
   $("catalogue").value=name;
-  $("map-lede").textContent=projects ?
+  if (!kgm) $("map-lede").textContent=projects ?
     "Compare the scope of all "+data.projects.length+" public Mechs. Select a profile to visit its site or browse its records." :
     "Explore "+fmt(data.count)+" records across "+sources.length+" catalogues. Select a dot to find similar text in other Mechs.";
-  const groups = projects ? data.projects : sources;
+  const groups = sample ? [] : projects ? data.projects : sources;
+  $("key").hidden=sample;
   $("key").replaceChildren(...groups.map((g,i)=>{
     const button=action("",()=>{
       if (projects) {
@@ -445,8 +475,10 @@ function setView(isProjects,name="") {
   search();
 }
 function controls() {
-  $("projects").onclick=()=>setView(true);
-  $("records").onclick=()=>setView(false);
+  if (!kgm) {
+    $("projects").onclick=()=>setView(true);
+    $("records").onclick=()=>setView(false);
+  }
   $("map-filters").onsubmit=e=>{ e.preventDefault(); search(); };
   $("map-filters").onreset=e=>{ e.preventDefault(); setView(projects); };
   $("catalogue").onchange=search;
@@ -500,6 +532,29 @@ function controls() {
   new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw);
 }
+function kgmCoverage() {
+  $(sample?"edge-view":"catalogues").setAttribute("aria-current","page");
+  $("kgm-data").href=base+"index.json";
+  $("scope").textContent="The "+data.asOf+" X-Mech census supplies the record totals. Projects qualify when at least "+
+    data.minimumPercent+"% of records have a usable vector. Empty registries have no denominator.";
+  const rows=Object.entries(data.coverage).sort(([a],[b])=>
+    Number(a==="EdgeMech")-Number(b==="EdgeMech") || a.localeCompare(b));
+  for (const [name,r] of rows) {
+    const tr=node("tr"), head=node("th");
+    head.scope="row";
+    if (name==="EdgeMech") tr.className="sample";
+    const title=name+(name==="EdgeMech"?" (sample)":"");
+    if (r.included) {
+      const link=node("a",title);
+      link.href="?mech="+encodeURIComponent(name);
+      head.append(link);
+    } else head.textContent=title;
+    tr.append(head);
+    for (const value of [r.total,r.own,r.mapped,r.linked,r.matched]) tr.append(node("td",value==null?"—":fmt(value)));
+    tr.append(node("td",r.total?(100*r.matched/r.total).toFixed(1)+"%":"—"));
+    $("coverage").append(tr);
+  }
+}
 async function boot() {
   const response=await fetch(base+"index.json");
   if (!response.ok || typeof DecompressionStream==="undefined") throw Error("Map unavailable");
@@ -517,21 +572,28 @@ async function boot() {
   const view=new DataView(buffer);
   coordinates=new Uint16Array(2*offset);
   for (let i=0;i<coordinates.length;i++) coordinates[i]=view.getUint16(i*2,true);
-  const excluded=sources.reduce((n,g)=>n+g.excluded,0);
-  const coverage=["The "+data.asOf+" UTC census includes "+fmt(data.count+excluded)+
-    " records. This map shows "+fmt(data.count)+".",
-    "The map includes CommunityMech isolates in addition to the communities counted on its card."];
-  for (const g of sources) if (g.excluded) coverage.push(fmt(g.excluded)+" "+g.name+" entries contribute only to counts.");
-  for (const {name} of data.projects) {
-    if (data.infrastructure.includes(name)) coverage.push(name+" provides shared infrastructure.");
-    else if (!data.sources[name]) coverage.push(name+" had no curated records at this snapshot.");
+  if (kgm) {
+    if (data.dimensions!==512 || Boolean(data.sources.EdgeMech)!==sample) throw Error("Unexpected map population");
+    kgmCoverage();
+  } else {
+    const excluded=sources.reduce((n,g)=>n+g.excluded,0);
+    const coverage=["The "+data.asOf+" UTC census includes "+fmt(data.count+excluded)+
+      " records. This map shows "+fmt(data.count)+".",
+      "The map includes CommunityMech isolates in addition to the communities counted on its card."];
+    for (const g of sources) if (g.excluded) coverage.push(fmt(g.excluded)+" "+g.name+" entries contribute only to counts.");
+    for (const {name} of data.projects) {
+      if (data.infrastructure.includes(name)) coverage.push(name+" provides shared infrastructure.");
+      else if (!data.sources[name]) coverage.push(name+" had no curated records at this snapshot.");
+    }
+    $("scope").textContent=coverage.join(" ");
   }
-  $("scope").textContent=coverage.join(" ");
   $("projection").textContent="PaCMAP placed "+fmt(data.landmarks)+" reference records, up to "+fmt(data.limit)+
     " per catalogue. Other dots use a weighted average of the eight closest references in embedding space. Overlapping dots are individually accessible in the result list.";
   $("map-app").hidden=false;
   controls();
-  setView(false);
+  const invalid=requested && !Object.hasOwn(data.sources,requested);
+  setView(false,invalid || sample ? "" : requested);
+  if (invalid) message("That project has no map in this release. Showing all mapped catalogues.");
 }
 boot().catch(()=>{
   $("map-app").hidden=true;

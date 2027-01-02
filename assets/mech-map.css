@@ -82,3 +82,12 @@
   #xmap #key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
   #xmap #key button { overflow-wrap: anywhere; }
 }
+
+#xmap[data-kgm] .map-modes a { padding: .5rem .8rem; border-radius: 9px; font-weight: 600; font-size: .88rem; }
+#xmap[data-kgm] .map-modes [aria-current] { background: var(--ink); color: var(--bg); }
+#xmap .kgm-table { max-width: 100%; overflow-x: auto; }
+#xmap .kgm-table table { width: 100%; border-collapse: collapse; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .88rem; }
+#xmap .kgm-table :is(th, td) { padding: .4rem .6rem; text-align: right; }
+#xmap .kgm-table th:first-child { text-align: left; }
+#xmap .kgm-table tr.sample { border-top: 2px solid var(--muted); }
+#xmap #details .kgm-nodes { overflow-wrap: anywhere; max-height: 9rem; overflow: auto; font-size: .81rem; }

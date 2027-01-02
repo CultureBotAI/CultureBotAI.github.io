@@ -92,7 +92,8 @@ class MapTests(unittest.TestCase):
         self.assertRegex(nav, r'href="/mechs/map/".*?<svg .*?</svg><span>Text map</span>')
         page = (ROOT / "mech-map.html").read_text()
         self.assertIn("permalink: /mechs/map/", page)
-        self.assertIn('id="map-help"', page)
+        controls = (ROOT / "_includes/mech-map-app.html").read_text()
+        self.assertIn('id="map-help"', controls)
         self.assertIn('id="projects"', page)
         self.assertIn('id="records"', page)
         js = (ROOT / "assets/mech-map.js").read_text()
@@ -101,8 +102,14 @@ class MapTests(unittest.TestCase):
         self.assertNotIn("fetch('https", js)
         for name in participation.eligible("map_profiles"):
             self.assertIn(name + ':"#', js)
-        for target in set(re.findall(r'\$\("([\w-]+)"\)', js)):
-            self.assertEqual(page.count('id="' + target + '"'), 1, target)
+        targets = set(re.findall(r'\$\("([\w-]+)"\)', js)) | {"catalogues", "edge-view"}
+        text_only = {"records","projects"}
+        graph_only = {"catalogues","edge-view","coverage","kgm-data"}
+        for source, absent in ((page,graph_only), ((ROOT / "kgm-map.html").read_text(),text_only)):
+            full, count = re.subn(r"{% include mech-map-app.html [^%]+%}", lambda m: controls, source)
+            self.assertEqual(count, 1)
+            for target in targets:
+                self.assertEqual(full.count('id="' + target + '"'), int(target not in absent), target)
 
     def test_coverage_urls_and_every_matching_record(self):
         total, catalogues, profiles, files = release.validate()
