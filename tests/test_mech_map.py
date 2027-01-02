@@ -92,7 +92,7 @@ class MapTests(unittest.TestCase):
         self.assertRegex(nav, r'href="/mechs/map/".*?<svg .*?</svg><span>Text map</span>')
         page = (ROOT / "mech-map.html").read_text()
         self.assertIn("permalink: /mechs/map/", page)
-        self.assertIn('id="map-help"', page)
+        self.assertIn('id="map-help"', (ROOT / "_includes/mech-map-app.html").read_text())
         self.assertIn('id="projects"', page)
         self.assertIn('id="records"', page)
         js = (ROOT / "assets/mech-map.js").read_text()

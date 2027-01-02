@@ -162,3 +162,5 @@ and for preprints check which version matches the title and author list.
 - `github-pages`, the meta-gem with GitHub Pages' Jekyll and plugins
 - `jekyll-feed`, `jekyll-sitemap`, `jekyll-seo-tag`
 - The fleet pipeline needs Python 3.12 and `scripts/fleet/requirements.txt`
+
+The [KG-Microbe map](_fleet/kgm-map.md) joins the census to the June 2026 reference. It shares the text-map viewer and keeps sampled edge occurrences separate.

@@ -1,0 +1,48 @@
+---
+layout: default
+title: X-Mech KG-Microbe map
+description: Compare Mech records through the KG-Microbe nodes they map to, and inspect coverage for each project.
+permalink: /mechs/kgm/
+---
+<link rel="stylesheet" href="{{ '/assets/mech-map.css' | relative_url }}">
+<article id="xmap" data-base="{{ '/assets/kgm-map/' | relative_url }}" data-kgm>
+  <div class="map-intro">
+    <div>
+      <a class="map-back" href="{{ '/mechs/' | relative_url }}">← X-Mech</a>
+      <h1>KG-Microbe map</h1>
+    </div>
+    <nav class="map-modes" aria-label="Map population">
+      <a id="catalogues" href="?">Records</a>
+      <a id="edge-view" href="?mech=EdgeMech">Edge sample</a>
+    </nav>
+  </div>
+  <p id="map-lede">Explore records through their links to KG-Microbe nodes.</p>
+  <noscript><p>The interactive map requires JavaScript. <a href="/mechs/#project-cards">Browse the catalogues</a>.</p></noscript>
+  <p id="map-message" role="status">Loading the map…</p>
+  {% include mech-map-app.html plot="KG-Microbe similarity map" %}
+  <aside class="map-notes">
+    <strong>Reading the map</strong>
+    <p>Each dot uses a record’s own KG-Microbe node when possible. Otherwise it uses a mapped node or a set of linked nodes, such as ingredients or organisms. Select a dot to inspect its IDs. Nearby dots suggest similar graph context. Check the original records for evidence of a relationship.</p>
+    <p>Records with the same set of IDs share one position. Use the list to explore overlapping points, or search for a node such as <code>CHEBI:15377</code>. For a comparison based on wording, open the <a href="/mechs/map/">text map</a>.</p>
+    <details open>
+      <summary>Coverage by project</summary>
+      <p id="scope"></p>
+      <div class="kgm-table" tabindex="0" role="region" aria-label="Coverage by project">
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col">Total</th><th scope="col">Own ID</th><th scope="col">Mapping</th><th scope="col">Linked</th><th scope="col">Matched</th><th scope="col">Coverage</th></tr></thead>
+          <tbody id="coverage"></tbody>
+        </table>
+      </div>
+      <p>Each match counts once, using the first available category from left to right. The total includes records reserved for counts. CommunityMech includes isolates here. Its separate <a href="/CommunityMech/community_umap.html">taxonomic map</a> uses a community-only population and a minimum fraction of matched taxa. EdgeMech occurrences are a separate sample and use the same axes.</p>
+    </details>
+    <details>
+      <summary>Embedding and projection</summary>
+      <p>The June 26, 2026 KG-Microbe DeepWalk release provides 512 numbers per node. The map averages distinct matched vectors for each record, then scales the result to unit length. For edge occurrences it uses whichever endpoints matched. Direction and predicate do not affect position.</p>
+      <p id="projection"></p>
+      <p>Distances in two dimensions can distort similarity. The plot has no biological axes. Searching across all catalogues downloads all label files.</p>
+      <a id="kgm-data" href="/assets/kgm-map/index.json">Sources, field lists and files</a> ·
+      <a href="https://github.com/CultureBotAI/CommunityMech/blob/d30504698ae9665889461d0af4299b878c230fb9/conf/embedding_references.json">Embedding reference</a>
+    </details>
+  </aside>
+</article>
+<script type="module" src="{{ '/assets/mech-map.js' | relative_url }}"></script>

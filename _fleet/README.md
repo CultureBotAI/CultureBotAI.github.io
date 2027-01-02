@@ -638,3 +638,5 @@ biological-order ties. kg-microbe is always the final row, with a small gap
 above it. Tests check
 source and namespace-registry hashes, complete cell coverage, matching counts and isolation from
 fleet membership and graph indexes.
+
+See the [KG-Microbe map procedure](kgm-map.md) to refresh the graph-based record positions and the separate EdgeMech sample after generating the text-map labels.

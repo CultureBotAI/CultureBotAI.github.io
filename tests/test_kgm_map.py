@@ -1,0 +1,170 @@
+"""KGM release integrity without access to private embedding files."""
+
+# ruff: noqa: E402
+import gzip
+import json
+from collections import Counter
+from pathlib import Path
+import re
+import sys
+import unittest
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts/fleet"))
+
+from check_text_map import checked_bytes, UNSAFE
+from kgm_coverage import EDGE, EDGE_PIN, EDGE_SHA, FIELDS, MAPPINGS, classify, qualifies
+from kgm_inputs import terms
+from kgm_map import DEST, LIMIT, labels
+from kgm_reference import SOURCE, DIM, MODEL, RELEASE
+from map_assets import OUT, SHARD, SEED
+from map_inputs import PINS, CENSUS
+from participation import eligible, registry_state
+
+
+class KgmTests(unittest.TestCase):
+    def test_only_declared_paths_and_exact_terms(self):
+        kg = {"METPO:1", "GO:0000123", "NCBITaxon:22", "CHEBI:123"}
+        self.assertEqual(
+            classify(
+                "AssayMech",
+                list(
+                    terms(
+                        {
+                            "description": "METPO:1",
+                            "evidence": [{"reference": "METPO:1"}],
+                            "ontology_groundings": [{"term_id": "METPO:11"}],
+                        }
+                    )
+                ),
+                kg,
+            ),
+            ("missing", []),
+        )
+        self.assertEqual(
+            classify(
+                "RNATraitsMech",
+                list(
+                    terms(
+                        {
+                            "molecular_functions": [
+                                {"term": {"id": "http://purl.obolibrary.org/obo/GO_0000123"}}
+                            ]
+                        }
+                    )
+                ),
+                kg,
+            ),
+            ("linked", ["GO:0000123"]),
+        )
+        self.assertEqual(classify("TaxonMech", [("parent_taxon", "NCBITaxon:22")], kg), ("missing", []))
+        self.assertEqual(
+            classify("CultureMech", [("ingredients.term.id", "CHEBI:123")] * 2, kg),
+            ("linked", ["CHEBI:123"]),
+        )
+        self.assertEqual(
+            classify(
+                "MediaIngredientMech",
+                [("kg_microbe_node_id", "GO:0000123"), ("ontology_mapping.ontology_id", "CHEBI:123")],
+                kg,
+            ),
+            ("mapping", ["GO:0000123"]),
+        )
+        self.assertEqual(
+            classify("TraitMech", [("identifier", "METPO:1"), ("parent_traits", "GO:0000123")], kg),
+            ("self", ["METPO:1"]),
+        )
+        self.assertEqual(classify(EDGE, [("predicate", "METPO:1")], kg), ("missing", []))
+
+    def test_threshold(self):
+        self.assertTrue(qualifies(1, 5))
+        self.assertFalse(qualifies(1, 6))
+        self.assertFalse(qualifies(19999, 100000))
+        self.assertFalse(qualifies(0, 0))
+
+    def test_release(self):
+        text = json.loads((OUT / "index.json").read_text())
+        release = json.loads((DEST / "index.json").read_text())
+        coverage = release["coverage"]
+        self.assertEqual(set(coverage), set(eligible("directory")))
+        self.assertEqual(set(FIELDS), set(eligible("map_records")) | {EDGE})
+        self.assertEqual(
+            set(release["sources"]),
+            {name for name, row in coverage.items() if row["included"]} - {EDGE},
+        )
+        cards = (ROOT / "mechs.md").read_text()
+        routes = re.findall(r'href="/mechs/kgm/\?mech=(\w+)"', cards)
+        self.assertCountEqual(routes, [name for name, row in coverage.items() if row["included"]])
+        for name, row in coverage.items():
+            self.assertEqual(row["included"], qualifies(row["matched"], row["total"]))
+            if name == EDGE:
+                self.assertEqual((row["source"], row["total"]), (EDGE_PIN, 10000))
+            elif name in PINS:
+                self.assertEqual((row["source"], row["total"]), (PINS[name], CENSUS[name]["files"]))
+                self.assertEqual(row["hidden"], text["sources"][name]["excluded"])
+            else:
+                self.assertEqual(
+                    (row["source"], row["total"]), (registry_state()[name]["source_revision"], 0)
+                )
+            if row["total"]:
+                self.assertEqual(row["matched"], row["own"] + row["mapped"] + row["linked"])
+                self.assertLessEqual(row["matched"] + row["hidden"], row["total"])
+        self.assertTrue(coverage[EDGE]["included"])
+        for directory in [DEST, DEST / "edges"]:
+            meta = json.loads((directory / "index.json").read_text())
+            self.assertEqual(meta["coverage"], coverage)
+            self.assertEqual(meta["fields"], FIELDS)
+            self.assertEqual(meta["mappings"], MAPPINGS)
+            self.assertEqual(meta["edgeDigest"], EDGE_SHA)
+            self.assertEqual(
+                (meta["version"], meta["asOf"], meta["minimumPercent"]), (1, CENSUS["_as_of"], 20)
+            )
+            self.assertEqual(
+                (meta["encoder"], meta["dimensions"], meta["weights"], meta["revision"]),
+                (MODEL, DIM, SOURCE, RELEASE),
+            )
+            self.assertEqual(
+                (meta["chunk"], meta["limit"], meta["seed"], meta["landmarks"]),
+                (SHARD, LIMIT, SEED, release["landmarks"]),
+            )
+            if directory != DEST:
+                self.assertEqual(set(meta["sources"]), {EDGE})
+            raw = checked_bytes(directory, meta["positions"])
+            self.assertEqual(len(raw), 4 * meta["count"])
+            self.assertGreater(len(set(raw)), 1)
+            found = {meta["positions"]["path"]}
+            count = 0
+            for name, g in meta["sources"].items():
+                self.assertEqual(g["start"], count)
+                self.assertEqual(g["count"], coverage[name]["matched"])
+                self.assertEqual(len(g["shards"]), (g["count"] + SHARD - 1) // SHARD)
+                kinds = Counter()
+                if name != EDGE:
+                    original = labels(name, text["sources"][name])
+                for j, shard in enumerate(g["shards"]):
+                    found.add(shard["path"])
+                    batch = json.loads(gzip.decompress(checked_bytes(directory, shard)))
+                    self.assertEqual(len(batch), min(SHARD, g["count"] - SHARD * j))
+                    for key, label, url, kind, nodes in batch:
+                        kinds[kind] += 1
+                        if not nodes or sorted(set(nodes)) != nodes or UNSAFE.search(" ".join(nodes)):
+                            self.fail(f"Invalid node list in {name}")
+                        if kind == "self" and nodes != [key]:
+                            self.fail("Mismatched focal ID")
+                        if name == EDGE:
+                            if not re.fullmatch(r"urn:kg-microbe:occurrence:v1:[0-9a-f]{64}", key):
+                                self.fail("Bad occurrence ID")
+                            self.assertEqual(
+                                url,
+                                "https://culturebotai.github.io/EdgeMech/?id="
+                                + quote(key, safe="")
+                                + "#detail",
+                            )
+                        elif [key, label, url] not in original:
+                            self.fail(f"Unrecognized or reordered {name} record")
+                        count += 1
+                for kind, field in (("self", "own"), ("mapping", "mapped"), ("linked", "linked")):
+                    self.assertEqual(kinds[kind], coverage[name][field])
+            self.assertEqual(count, meta["count"])
+            self.assertEqual(found, {p.name for p in directory.glob("*.bin")})

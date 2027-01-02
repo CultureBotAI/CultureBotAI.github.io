@@ -988,7 +988,17 @@ def assemble(template, fragment, data, snapshot, stats, census, features, recent
             or not re.search(r'<div class="mech-cards">\s*' + card_slot, page)):
         raise ValueError("Expected one directory card marker at the start of the project grid")
     page = page.replace(card_slot, "\n".join(registry_card(p, member=p.name in members) for p in projects))
-    return page
+    coverage = json.loads((REPO / "assets/kgm-map/index.json").read_text())["coverage"]
+
+    def add_map_link(match):
+        card = match[0]
+        heading = re.search(r"<h3\b[^>]*>(\w+Mech)</h3>", card)
+        if heading and coverage.get(heading[1], {}).get("included"):
+            link = f'<a href="/mechs/kgm/?mech={heading[1]}">KG-Microbe map</a>'
+            return re.sub(r'(<a class="primary"[^>]+>.*?</a>)', lambda m: m[0] + link, card, count=1)
+        return card
+
+    return re.sub(r'<article class="mech-card[^"]*".*?</article>', add_map_link, page, flags=re.S)
 
 
 def main():
